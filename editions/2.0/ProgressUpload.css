@@ -1,0 +1,43 @@
+/* ProgressUpload styles. Load Inter in the consuming app. */
+:root {
+  --color-grey-100: #E1E2E5;
+  --color-grey-300: #A3A5AD;
+  --color-grey-600: #4E4F57;
+  --color-grey-900: #121214;
+  --color-primary-600: #6880F6;
+  --color-red-500: #FF6161;
+  --color-red-700: #E54040;
+  --number-14px: 0.875rem;
+  --number-20px: 1.25rem;
+  --brand-primary: var(--color-primary-600);
+  --support-error-primary: var(--color-red-700);
+  --text-base-primary: var(--color-grey-900);
+  --text-base-secondary: var(--color-grey-600);
+  --font-family: Inter;
+  --font-line-height-web-body-body-md: var(--number-20px);
+  --font-size-web-body-md: var(--number-14px);
+  --font-weight-bold: 700;
+  --font-weight-regular: 400;
+  --font-family-stack: var(--font-family), system-ui, sans-serif;
+}
+.z-progress-upload { display:flex; align-items:center; gap:1rem; width:27rem; max-width:100%; color:var(--text-base-primary); font:var(--font-weight-regular) var(--font-size-web-body-md)/var(--font-line-height-web-body-body-md) var(--font-family-stack); }
+.z-upload-content { display:flex; flex:1; min-width:0; flex-direction:column; gap:0.5rem; }
+.z-upload-content > [role="progressbar"] { width:100%; }
+.z-upload-heading { display:flex; align-items:center; justify-content:space-between; font:var(--font-weight-regular) var(--font-size-web-body-md)/var(--font-line-height-web-body-body-md) var(--font-family-stack); color:var(--text-base-secondary); }
+.z-upload-heading strong { font-weight:var(--font-weight-bold); color:var(--text-base-primary); }
+.z-upload-subtext { margin:0; color:var(--text-base-secondary); }
+.z-progress-upload[data-status="error"] .z-upload-subtext { color:var(--support-error-primary); }
+.z-progress-upload > button { display:flex; align-items:center; justify-content:center; flex:none; width:1.5rem; height:1.5rem; padding:0; border:0; color:inherit; background:transparent; cursor:pointer; }
+.z-progress-upload > button:focus-visible { outline:0.125rem solid var(--brand-primary); outline-offset:0.125rem; }
+:root[data-theme="dark"] {
+  --support-error-primary: var(--color-red-500);
+  --text-base-primary: var(--color-grey-100);
+  --text-base-secondary: var(--color-grey-300);
+}
+@media (prefers-color-scheme: dark) {
+:root:not([data-theme]) {
+  --support-error-primary: var(--color-red-500);
+  --text-base-primary: var(--color-grey-100);
+  --text-base-secondary: var(--color-grey-300);
+}
+}

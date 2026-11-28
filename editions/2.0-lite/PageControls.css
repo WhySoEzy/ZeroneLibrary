@@ -1,0 +1,45 @@
+/* PageControls styles. Load Inter in the consuming app. */
+:root {
+  --color-grey-100: #E1E2E5;
+  --color-grey-300: #A3A5AD;
+  --color-grey-600: #4E4F57;
+  --color-grey-800: #202124;
+  --color-white-500: #FFFFFF;
+  --number-16px: 1rem;
+  --number-24px: 1.5rem;
+  --bg-base-primary: var(--color-white-500);
+  --border-base-primary: var(--color-grey-100);
+  --text-base-secondary: var(--color-grey-600);
+  --font-family: Inter;
+  --font-line-height-web-body-body-lg: var(--number-24px);
+  --font-size-web-body-lg: var(--number-16px);
+  --font-weight-regular: 400;
+  --font-family-stack: var(--font-family), system-ui, sans-serif;
+}
+.z-page-controls { display:flex; align-items:center; gap:2.5rem; font:var(--font-weight-regular) var(--font-size-web-body-lg)/var(--font-line-height-web-body-body-lg) var(--font-family-stack); }
+.z-page-controls > .z-page-controls-button { display:flex; justify-content:center; align-items:center; box-sizing:border-box; flex:0 0 2.5rem; width:2.5rem; height:2.5rem; min-height:2.5rem; padding:0; border:0.09375rem solid var(--border-base-primary); border-radius:0.5rem; color:var(--text-base-secondary); background:var(--bg-base-primary); }
+.z-page-controls[data-compact] { gap:1.5rem; }
+:root[data-theme="dark"] {
+  --bg-base-primary: var(--color-grey-800);
+  --border-base-primary: var(--color-grey-600);
+  --text-base-secondary: var(--color-grey-300);
+}
+@media (prefers-color-scheme: dark) {
+:root:not([data-theme]) {
+  --bg-base-primary: var(--color-grey-800);
+  --border-base-primary: var(--color-grey-600);
+  --text-base-secondary: var(--color-grey-300);
+}
+}
+:root[data-theme="dark"] {
+  --bg-base-primary: var(--color-grey-800);
+  --border-base-primary: var(--color-grey-600);
+  --text-base-secondary: var(--color-grey-300);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --bg-base-primary: var(--color-grey-800);
+    --border-base-primary: var(--color-grey-600);
+    --text-base-secondary: var(--color-grey-300);
+  }
+}

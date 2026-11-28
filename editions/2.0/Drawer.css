@@ -1,0 +1,47 @@
+/* Drawer styles. Load Inter in the consuming app. */
+:root {
+  --color-grey-100: #E1E2E5;
+  --color-grey-800: #202124;
+  --color-grey-900: #121214;
+  --color-white-500: #FFFFFF;
+  --number-14px: 0.875rem;
+  --number-18px: 1.125rem;
+  --number-20px: 1.25rem;
+  --number-24px: 1.5rem;
+  --number-26px: 1.625rem;
+  --number-32px: 2rem;
+  --bg-base-primary: var(--color-white-500);
+  --text-base-primary: var(--color-grey-900);
+  --font-family: Inter;
+  --font-line-height-web-body-body-md: var(--number-20px);
+  --font-line-height-web-body-body-xl: var(--number-26px);
+  --font-line-height-web-heading-h4: var(--number-32px);
+  --font-size-web-body-md: var(--number-14px);
+  --font-size-web-body-xl: var(--number-18px);
+  --font-size-web-heading-h4: var(--number-24px);
+  --font-weight-bold: 700;
+  --font-family-stack: var(--font-family), system-ui, sans-serif;
+}
+.z-drawer {
+  box-sizing: border-box; font-family: var(--font-family-stack); font-size: var(--font-size-web-body-md); line-height: var(--font-line-height-web-body-body-md);
+}
+.z-drawer * { box-sizing: border-box; }
+.z-drawer {display:flex;flex-direction:column;width:17.5rem;max-width:100%;height:48rem;background:var(--bg-base-primary);color:var(--text-base-primary);}
+.z-drawer > header {display:flex;flex:none;align-items:center;gap:1rem;padding:1.5rem 1.5rem 0;}
+.z-drawer h2 {flex:1;min-width:0;margin:0;font-size:var(--font-size-web-heading-h4);line-height:var(--font-line-height-web-heading-h4);font-weight:var(--font-weight-bold);}
+.z-drawer > header button {flex:none;}
+.z-drawer-body {display:flex;flex:1;min-height:0;padding:1.5rem;}
+.z-drawer-placeholder {display:flex;flex:1;align-items:center;justify-content:center;font:var(--font-weight-bold) var(--font-size-web-body-xl)/var(--font-line-height-web-body-body-xl) var(--font-family-stack);}
+.z-drawer > footer {flex:none;padding:0 1.5rem 1.5rem;}
+.z-drawer > footer > * {width:100%;}
+.z-drawer-skeleton { display:flex; flex-direction:column; gap:1.5rem; width:100%; }
+:root[data-theme="dark"] {
+  --bg-base-primary: var(--color-grey-800);
+  --text-base-primary: var(--color-grey-100);
+}
+@media (prefers-color-scheme: dark) {
+:root:not([data-theme]) {
+  --bg-base-primary: var(--color-grey-800);
+  --text-base-primary: var(--color-grey-100);
+}
+}

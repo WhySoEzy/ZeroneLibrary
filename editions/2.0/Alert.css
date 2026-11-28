@@ -1,0 +1,127 @@
+/* Alert styles. Load Inter in the consuming app. */
+:root {
+  --color-blue-50: #EBF0FF;
+  --color-blue-500: #6B90FF;
+  --color-blue-700: #255BFF;
+  --color-blue-dark-50: #19264D;
+  --color-green-50: #DCF5E8;
+  --color-green-600: #0EB260;
+  --color-green-800: #008F47;
+  --color-green-dark-40: #004020;
+  --color-grey-100: #E1E2E5;
+  --color-grey-900: #121214;
+  --color-red-50: #FFE5E5;
+  --color-red-500: #FF6161;
+  --color-red-700: #E54040;
+  --color-red-dark-50: #4D1515;
+  --color-yellow-50: #FAF2D7;
+  --color-yellow-800: #D1A200;
+  --color-yellow-900: #B89007;
+  --color-yellow-dark-40: #403100;
+  --number-8px: 0.5rem;
+  --number-14px: 0.875rem;
+  --number-20px: 1.25rem;
+  --bg-dim-blue-primary: var(--color-blue-50);
+  --bg-dim-green-primary: var(--color-green-50);
+  --bg-dim-red-primary: var(--color-red-50);
+  --bg-dim-yellow-primary: var(--color-yellow-50);
+  --border-status-error-primary: var(--support-error-primary);
+  --border-status-info-primary: var(--support-info-primary);
+  --border-status-success-primary: var(--support-success-primary);
+  --border-status-warning-primary: var(--support-warning-primary);
+  --icon-status-warning-primary: var(--support-warning-primary);
+  --support-error-primary: var(--color-red-700);
+  --support-info-primary: var(--color-blue-700);
+  --support-success-primary: var(--color-green-800);
+  --support-warning-primary: var(--color-yellow-900);
+  --text-base-primary: var(--color-grey-900);
+  --text-status-link-primary: var(--support-info-primary);
+  --font-family: Inter;
+  --font-line-height-web-body-body-md: var(--number-20px);
+  --font-size-web-body-md: var(--number-14px);
+  --font-weight-bold: 700;
+  --radius-rounded-8: var(--number-8px);
+  --font-family-stack: var(--font-family), system-ui, sans-serif;
+  --radius-base-rounded-8: var(--radius-rounded-8);
+  --component-globalcomponentradius-base: var(--radius-rounded-8, 0.5rem);
+  --component-inform-background-info: var(--bg-dim-blue-primary, #EBF0FF);
+  --component-inform-background-success: var(--bg-dim-green-primary, #DCF5E8);
+  --component-inform-background-error: var(--bg-dim-red-primary, #FFE5E5);
+  --component-inform-background-warning: var(--bg-dim-yellow-primary, #FAF2D7);
+  --component-inform-radiuscorner: var(--component-globalcomponentradius-base, 0.5rem);
+  --component-inform-text: var(--text-base-primary, #121214);
+  --component-inform-border-info: var(--border-status-info-primary, #255BFF);
+  --component-inform-border-success: var(--border-status-success-primary, #008F47);
+  --component-inform-border-error: var(--border-status-error-primary, #E54040);
+  --component-inform-border-warning: var(--border-status-warning-primary, #B89007);
+}
+.z-alert {
+  box-sizing: border-box; font-family: var(--font-family-stack); font-size: var(--font-size-web-body-md); line-height: var(--font-line-height-web-body-body-md);
+}
+.z-alert * { box-sizing: border-box; }
+.z-alert { width:21.4375rem;max-width:100%;display:flex;align-items:center;gap:0.5rem;padding:0.5rem 0.5rem 0.5rem 0.75rem;border:0;outline:0.03125rem solid var(--alert-border-color);outline-offset:-0.03125rem;border-radius:var(--component-inform-radiuscorner,var(--component-inform-radiuscorner));background:var(--component-inform-background-info,var(--component-inform-background-info));color:var(--component-inform-text,var(--component-inform-text));--alert-border-color: var(--component-inform-border-info,var(--component-inform-border-info)); }
+.z-alert[data-tone="error"] { background: var(--component-inform-background-error,var(--component-inform-background-error)); --alert-border-color: var(--component-inform-border-error,var(--component-inform-border-error)); }
+.z-alert[data-tone="success"] { background: var(--component-inform-background-success,var(--component-inform-background-success)); --alert-border-color: var(--component-inform-border-success,var(--component-inform-border-success)); }
+.z-alert[data-tone="warning"] { background: var(--component-inform-background-warning,var(--component-inform-background-warning)); --alert-border-color: var(--component-inform-border-warning,var(--component-inform-border-warning)); }
+.z-alert-icon { display:inline-flex;flex:none;align-self:flex-start;color:var(--text-status-link-primary); }
+.z-alert[data-tone="error"] .z-alert-icon { color: var(--support-error-primary); }
+.z-alert[data-tone="success"] .z-alert-icon { color: var(--support-success-primary); }
+.z-alert[data-tone="warning"] .z-alert-icon { color: var(--icon-status-warning-primary); }
+.z-alert-content { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 0.25rem; }
+.z-alert-content strong { font-size: var(--font-size-web-body-md); font-weight: var(--font-weight-bold); }
+.z-alert-wrapper {display:flex;flex:1;align-items:center;gap:0.5rem;min-width:0;padding:0.5rem 0.25rem 0.5rem 0;}
+.z-alert .z-alert-close { align-self:stretch; height:auto; padding:0.5rem; box-sizing:content-box; }
+:root[data-theme="dark"] {
+  --bg-dim-blue-primary: var(--color-blue-dark-50);
+  --bg-dim-green-primary: var(--color-green-dark-40);
+  --bg-dim-red-primary: var(--color-red-dark-50);
+  --bg-dim-yellow-primary: var(--color-yellow-dark-40);
+  --border-status-error-primary: var(--support-error-primary);
+  --border-status-info-primary: var(--support-info-primary);
+  --border-status-success-primary: var(--support-success-primary);
+  --border-status-warning-primary: var(--support-warning-primary);
+  --icon-status-warning-primary: var(--support-warning-primary);
+  --support-error-primary: var(--color-red-500);
+  --support-info-primary: var(--color-blue-500);
+  --support-success-primary: var(--color-green-600);
+  --support-warning-primary: var(--color-yellow-800);
+  --text-base-primary: var(--color-grey-100);
+  --text-status-link-primary: var(--support-info-primary);
+  --component-inform-background-info: var(--bg-dim-blue-primary, #19264D);
+  --component-inform-background-success: var(--bg-dim-green-primary, #004020);
+  --component-inform-background-error: var(--bg-dim-red-primary, #4D1515);
+  --component-inform-background-warning: var(--bg-dim-yellow-primary, #403100);
+  --component-inform-text: var(--text-base-primary, #E1E2E5);
+  --component-inform-border-info: var(--border-status-info-primary, #6B90FF);
+  --component-inform-border-success: var(--border-status-success-primary, #0EB260);
+  --component-inform-border-error: var(--border-status-error-primary, #FF6161);
+  --component-inform-border-warning: var(--border-status-warning-primary, #D1A200);
+}
+@media (prefers-color-scheme: dark) {
+:root:not([data-theme]) {
+  --bg-dim-blue-primary: var(--color-blue-dark-50);
+  --bg-dim-green-primary: var(--color-green-dark-40);
+  --bg-dim-red-primary: var(--color-red-dark-50);
+  --bg-dim-yellow-primary: var(--color-yellow-dark-40);
+  --border-status-error-primary: var(--support-error-primary);
+  --border-status-info-primary: var(--support-info-primary);
+  --border-status-success-primary: var(--support-success-primary);
+  --border-status-warning-primary: var(--support-warning-primary);
+  --icon-status-warning-primary: var(--support-warning-primary);
+  --support-error-primary: var(--color-red-500);
+  --support-info-primary: var(--color-blue-500);
+  --support-success-primary: var(--color-green-600);
+  --support-warning-primary: var(--color-yellow-800);
+  --text-base-primary: var(--color-grey-100);
+  --text-status-link-primary: var(--support-info-primary);
+  --component-inform-background-info: var(--bg-dim-blue-primary, #19264D);
+  --component-inform-background-success: var(--bg-dim-green-primary, #004020);
+  --component-inform-background-error: var(--bg-dim-red-primary, #4D1515);
+  --component-inform-background-warning: var(--bg-dim-yellow-primary, #403100);
+  --component-inform-text: var(--text-base-primary, #E1E2E5);
+  --component-inform-border-info: var(--border-status-info-primary, #6B90FF);
+  --component-inform-border-success: var(--border-status-success-primary, #0EB260);
+  --component-inform-border-error: var(--border-status-error-primary, #FF6161);
+  --component-inform-border-warning: var(--border-status-warning-primary, #D1A200);
+}
+}

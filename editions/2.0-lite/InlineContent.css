@@ -1,0 +1,49 @@
+/* InlineContent styles. Load Inter in the consuming app. */
+:root {
+  --color-grey-100: #E1E2E5;
+  --color-grey-900: #121214;
+  --number-12px: 0.75rem;
+  --number-14px: 0.875rem;
+  --number-16px: 1rem;
+  --number-20px: 1.25rem;
+  --number-24px: 1.5rem;
+  --text-base-primary: var(--color-grey-900);
+  --font-family: Inter;
+  --font-line-height-web-body-body-lg: var(--number-24px);
+  --font-line-height-web-body-body-md: var(--number-20px);
+  --font-line-height-web-body-body-sm: var(--number-16px);
+  --font-size-web-body-lg: var(--number-16px);
+  --font-size-web-body-md: var(--number-14px);
+  --font-size-web-body-sm: var(--number-12px);
+  --font-weight-regular: 400;
+  --font-family-stack: var(--font-family), system-ui, sans-serif;
+}
+.z-inline-content { display:flex; align-items:flex-start; gap:0.5rem; color:var(--text-base-primary); font:var(--font-weight-regular) var(--font-size-web-body-lg)/var(--font-line-height-web-body-body-lg) var(--font-family-stack); }
+.z-inline-content[data-with-label] { gap:0.25rem; }
+.z-inline-content[data-size="small"] { font-size:var(--font-size-web-body-sm); line-height:var(--font-line-height-web-body-body-sm); }
+.z-inline-content[data-size="medium"] { font-size:var(--font-size-web-body-md); line-height:var(--font-line-height-web-body-body-md); }
+.z-inline-icon { display:flex; align-items:center; flex:none; height:1.5rem; color:#4e4f57; }
+.z-inline-content[data-size="medium"] .z-inline-icon { height:1.25rem; }
+.z-inline-content[data-size="small"] .z-inline-icon { height:1rem; }
+.z-inline-label { color:#4e4f57; flex:none; }
+.z-inline-content[data-tone="secondary"] { color:#4e4f57; }
+.z-inline-content[data-tone="secondary"] .z-inline-label,
+.z-inline-content[data-tone="secondary"] .z-inline-icon { color:#888994; }
+.z-inline-content .z-inline-icon > :is(svg, img) { width:1.25rem; height:1.25rem; }
+.z-inline-content:is([data-size="medium"],[data-size="small"]) .z-inline-icon > :is(svg, img) { width:1rem; height:1rem; }
+:root[data-theme="dark"] {
+  --text-base-primary: var(--color-grey-100);
+}
+@media (prefers-color-scheme: dark) {
+:root:not([data-theme]) {
+  --text-base-primary: var(--color-grey-100);
+}
+}
+:root[data-theme="dark"] {
+  --text-base-primary: var(--color-grey-100);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --text-base-primary: var(--color-grey-100);
+  }
+}

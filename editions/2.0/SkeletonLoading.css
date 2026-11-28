@@ -1,0 +1,36 @@
+/* SkeletonLoading styles. Load Inter in the consuming app. */
+:root {
+  --color-grey-50: #F0F1F5;
+  --color-grey-100: #E1E2E5;
+  --color-grey-600: #4E4F57;
+  --color-grey-700: #36373D;
+  --color-grey-800: #202124;
+  --color-white-500: #FFFFFF;
+  --bg-base-primary: var(--color-white-500);
+  --bg-base-secondary: var(--color-grey-50);
+  --bg-base-tertiary: var(--color-grey-100);
+}
+.z-skeleton { --skeleton-gradient:linear-gradient(95deg,var(--bg-base-secondary,#f0f1f5),var(--bg-base-tertiary,#e1e2e5),var(--bg-base-secondary,#f0f1f5)); box-sizing:border-box; width:14rem; height:1rem; border-radius:0.25rem; background:var(--skeleton-gradient); }
+.z-skeleton[data-variant="paragraph"] { display:flex; flex-direction:column; gap:0.5rem; width:27.5rem; height:auto; background:none; }
+.z-skeleton[data-variant="paragraph"] > span { display:block; height:1rem; min-width:0; border-radius:0.25rem; background:var(--skeleton-gradient); }
+.z-skeleton[data-variant="button"] { width:6rem; height:2.5rem; border-radius:0.5rem; }
+.z-skeleton[data-variant="image"] { width:5rem; height:5rem; border-radius:0.5rem; }
+.z-skeleton[data-variant="avatar"] { width:2.5rem; height:2.5rem; border-radius:50%; }
+.z-skeleton,
+.z-skeleton[data-variant="paragraph"] > span { position:relative; overflow:hidden; }
+.z-skeleton[data-animate]:not([data-variant="paragraph"])::after,
+.z-skeleton[data-animate][data-variant="paragraph"] > span::after { content:''; position:absolute; inset:0; background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--bg-base-primary,#fff) 65%,transparent),transparent); transform:translateX(-100%); animation:z-skeleton-shimmer 1.6s linear infinite; }
+@keyframes z-skeleton-shimmer { from { transform:translateX(-100%); } to { transform:translateX(100%); } }
+@media (prefers-reduced-motion:reduce) { .z-skeleton[data-animate]::after, .z-skeleton[data-animate] > span::after { animation:none; content:none; } }
+:root[data-theme="dark"] {
+  --bg-base-primary: var(--color-grey-800);
+  --bg-base-secondary: var(--color-grey-700);
+  --bg-base-tertiary: var(--color-grey-600);
+}
+@media (prefers-color-scheme: dark) {
+:root:not([data-theme]) {
+  --bg-base-primary: var(--color-grey-800);
+  --bg-base-secondary: var(--color-grey-700);
+  --bg-base-tertiary: var(--color-grey-600);
+}
+}

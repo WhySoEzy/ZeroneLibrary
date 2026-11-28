@@ -1,0 +1,89 @@
+import assert from 'node:assert/strict';
+import { access, readFile, readdir } from 'node:fs/promises';
+import { createRequire } from 'node:module';
+import { join } from 'node:path';
+import { test } from 'node:test';
+import { fileURLToPath } from 'node:url';
+import { build } from 'esbuild';
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+
+const require = createRequire(import.meta.url);
+const versions = ['2.0', '2.0-lite'];
+const directory = version => fileURLToPath(new URL(`../editions/${version}/`, import.meta.url));
+const componentToken = /--component-[\w-]+\s*:/;
+const componentReference = /var\(\s*--component-/;
+
+for (const version of versions) {
+  test(`${version} bundles and renders as standalone React source`, async () => {
+    const root = directory(version);
+    const entries = (await readdir(root)).filter(name => /\.(tsx|css)$/.test(name));
+    const tokens = await readFile(join(root, 'zerone-tokens.css'), 'utf8');
+    assert.match(tokens, /\[data-theme="dark"\]/);
+    assert.match(tokens, /prefers-color-scheme:\s*dark/);
+
+    if (version === '2.0-lite') {
+      for (const name of entries.filter(name => name.endsWith('.css'))) {
+        const css = await readFile(join(root, name), 'utf8');
+        assert.doesNotMatch(css, componentToken, name);
+        assert.doesNotMatch(css, componentReference, name);
+      }
+    } else {
+      assert.match(tokens, componentToken);
+    }
+
+    await build({
+      absWorkingDir: root,
+      entryPoints: entries.map(name => ({
+        in: name,
+        out: name.endsWith('.css') ? `styles/${name.slice(0, -4)}` : `components/${name.slice(0, -4)}`,
+      })),
+      outdir: 'dist',
+      bundle: true,
+      write: false,
+      jsx: 'automatic',
+      format: 'esm',
+      external: ['react', 'react-dom'],
+      plugins: [{
+        name: 'check-public-css-assets',
+        setup(builder) {
+          builder.onResolve({ filter: /^\/assets\// }, async ({ path }) => {
+            await access(join(root, 'public', path));
+            return { path, external: true };
+          });
+        },
+      }],
+    });
+
+    const { outputFiles } = await build({
+      absWorkingDir: root,
+      stdin: {
+        contents: "export { Button } from './Button'; export { TextInput } from './TextInput'; export { Dropdown } from './Dropdown';",
+        resolveDir: root,
+      },
+      bundle: true,
+      write: false,
+      jsx: 'automatic',
+      platform: 'node',
+      format: 'cjs',
+      loader: { '.css': 'empty' },
+      external: ['react', 'react-dom'],
+    });
+    const module = { exports: {} };
+    new Function('module', 'exports', 'require', outputFiles[0].text)(module, module.exports, require);
+    const { Button, TextInput, Dropdown } = module.exports;
+    assert.match(renderToStaticMarkup(createElement(Button, { disabled: true }, 'Continue')), /<button[^>]*disabled[^>]*>Continue<\/button>/);
+    assert.match(renderToStaticMarkup(createElement(TextInput, { label: 'Email' })), /<label[^>]*>.*Email.*<\/label>/);
+    assert.match(renderToStaticMarkup(createElement(Dropdown, { options: [] })), /z-dropdown/);
+  });
+}
+
+test('both editions ship the same React modules', async () => {
+  const [full, lite] = versions.map(directory);
+  const modules = async root => (await readdir(root)).filter(name => name.endsWith('.tsx')).sort();
+  const names = await modules(full);
+  assert.deepEqual(await modules(lite), names);
+  for (const name of names) {
+    assert.deepEqual(await readFile(join(full, name)), await readFile(join(lite, name)), name);
+  }
+});

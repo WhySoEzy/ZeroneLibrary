@@ -1,0 +1,91 @@
+/* Upload styles. Load Inter in the consuming app. */
+:root {
+  --color-grey-50: #F0F1F5;
+  --color-grey-100: #E1E2E5;
+  --color-grey-300: #A3A5AD;
+  --color-grey-400: #888994;
+  --color-grey-500: #70717A;
+  --color-grey-600: #4E4F57;
+  --color-grey-700: #36373D;
+  --color-grey-800: #202124;
+  --color-grey-900: #121214;
+  --color-primary-600: #6880F6;
+  --color-white-500: #FFFFFF;
+  --number-4px: 0.25rem;
+  --number-8px: 0.5rem;
+  --number-12px: 0.75rem;
+  --number-14px: 0.875rem;
+  --number-16px: 1rem;
+  --number-20px: 1.25rem;
+  --bg-base-primary: var(--color-white-500);
+  --bg-base-secondary: var(--color-grey-50);
+  --border-base-primary: var(--color-grey-100);
+  --brand-primary: var(--color-primary-600);
+  --icon-base-tertiary: var(--color-grey-400);
+  --text-base-primary: var(--color-grey-900);
+  --text-base-secondary: var(--color-grey-600);
+  --font-family: Inter;
+  --font-line-height-web-body-body-md: var(--number-20px);
+  --font-line-height-web-body-body-sm: var(--number-16px);
+  --font-size-web-body-md: var(--number-14px);
+  --font-size-web-body-sm: var(--number-12px);
+  --font-weight-regular: 400;
+  --radius-rounded-4: var(--number-4px);
+  --radius-rounded-8: var(--number-8px);
+  --space-inset-4: var(--number-4px);
+  --space-inset-8: var(--number-8px);
+  --space-inset-16: var(--number-16px);
+  --space-gap-8: var(--number-8px);
+  --font-family-stack: var(--font-family), system-ui, sans-serif;
+  --radius-base-rounded-4: var(--radius-rounded-4);
+  --radius-base-rounded-8: var(--radius-rounded-8);
+  --component-globalcomponentradius-base: var(--radius-rounded-8, 0.5rem);
+  --component-globalcomponentradius-sm: var(--radius-rounded-4, 0.25rem);
+  --component-upload-radiuscorner-outer: var(--component-globalcomponentradius-base, 0.5rem);
+  --component-upload-radiuscorner-inner: var(--component-globalcomponentradius-sm, 0.25rem);
+  --component-upload-icon-default: var(--icon-base-tertiary, #888994);
+  --component-upload-background-default: var(--bg-base-primary, #FFFFFF);
+  --component-upload-background-hover: var(--bg-base-secondary, #F0F1F5);
+  --component-upload-text-default: var(--text-base-secondary, #4E4F57);
+  --component-upload-border-default: var(--border-base-primary, #E1E2E5);
+}
+.z-upload { display:inline-flex; flex-wrap:wrap; align-items:center; gap:1rem; color:var(--text-base-secondary); font:var(--font-weight-regular) var(--font-size-web-body-md)/var(--font-line-height-web-body-body-md) var(--font-family-stack); }
+.z-upload-image { display:flex; position:relative; box-sizing:border-box; width:6rem; height:6rem; padding:calc(var(--space-inset-4,0.25rem) - 0.0625rem); background:var(--component-upload-background-default,var(--bg-base-primary)); border:0.0625rem solid var(--component-upload-border-default,var(--border-base-primary)); border-radius:var(--component-upload-radiuscorner-outer,var(--radius-base-rounded-8)); }
+.z-upload-image > img { display:block; border-radius:var(--component-upload-radiuscorner-inner,var(--radius-base-rounded-4)); object-fit:cover; }
+.z-upload-image button { position:absolute; right:0.4375rem; bottom:0.4375rem; display:flex; justify-content:center; align-items:center; width:1.5rem; height:1.5rem; border:0; border-radius:50%; padding:0.25rem; background:var(--bg-base-primary); color:var(--text-base-primary); cursor:pointer; }
+.z-upload-add { display:flex; box-sizing:border-box; flex-direction:column; justify-content:center; align-items:center; gap:var(--space-gap-8,0.5rem); width:6rem; height:6rem; padding:var(--space-inset-8,0.5rem); border:0.0625rem solid var(--component-upload-border-default,var(--border-base-primary)); border-radius:var(--component-upload-radiuscorner-outer,var(--radius-base-rounded-8)); color:var(--component-upload-text-default,var(--text-base-secondary)); font:inherit; background:var(--component-upload-background-default,var(--bg-base-primary)); cursor:pointer; }
+.z-upload-add > svg { color:var(--component-upload-icon-default,var(--icon-base-tertiary)); }
+.z-upload-add:not(:disabled):hover { background:var(--component-upload-background-hover,var(--bg-base-secondary)); }
+.z-upload-add:focus-visible { outline:0.125rem solid var(--brand-primary); outline-offset:0.125rem; }
+.z-upload[data-variant="file"] .z-upload-add { flex-direction:row; width:auto; min-width:6.625rem; height:auto; min-height:1.75rem; padding:calc(var(--space-inset-4,0.25rem) - 0.0625rem) calc(var(--space-inset-16,1rem) - 0.0625rem); }
+.z-upload input[type="file"] { display:none; }
+.z-upload[data-disabled] { opacity:.4; }
+.z-upload small { color:var(--text-base-secondary); font:var(--font-weight-regular) var(--font-size-web-body-sm)/var(--font-line-height-web-body-body-sm) var(--font-family-stack); }
+:root[data-theme="dark"] {
+  --bg-base-primary: var(--color-grey-800);
+  --bg-base-secondary: var(--color-grey-700);
+  --border-base-primary: var(--color-grey-600);
+  --icon-base-tertiary: var(--color-grey-500);
+  --text-base-primary: var(--color-grey-100);
+  --text-base-secondary: var(--color-grey-300);
+  --component-upload-icon-default: var(--icon-base-tertiary, #70717A);
+  --component-upload-background-default: var(--bg-base-primary, #202124);
+  --component-upload-background-hover: var(--bg-base-secondary, #36373D);
+  --component-upload-text-default: var(--text-base-secondary, #A3A5AD);
+  --component-upload-border-default: var(--border-base-primary, #4E4F57);
+}
+@media (prefers-color-scheme: dark) {
+:root:not([data-theme]) {
+  --bg-base-primary: var(--color-grey-800);
+  --bg-base-secondary: var(--color-grey-700);
+  --border-base-primary: var(--color-grey-600);
+  --icon-base-tertiary: var(--color-grey-500);
+  --text-base-primary: var(--color-grey-100);
+  --text-base-secondary: var(--color-grey-300);
+  --component-upload-icon-default: var(--icon-base-tertiary, #70717A);
+  --component-upload-background-default: var(--bg-base-primary, #202124);
+  --component-upload-background-hover: var(--bg-base-secondary, #36373D);
+  --component-upload-text-default: var(--text-base-secondary, #A3A5AD);
+  --component-upload-border-default: var(--border-base-primary, #4E4F57);
+}
+}

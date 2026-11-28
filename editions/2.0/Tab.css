@@ -1,0 +1,148 @@
+/* Tab styles. Load Inter in the consuming app. */
+:root {
+  --color-black-100: #000000;
+  --color-grey-50: #F0F1F5;
+  --color-grey-100: #E1E2E5;
+  --color-grey-400: #888994;
+  --color-grey-500: #70717A;
+  --color-grey-600: #4E4F57;
+  --color-grey-700: #36373D;
+  --color-grey-800: #202124;
+  --color-grey-900: #121214;
+  --color-primary-50: #F0F2FA;
+  --color-primary-600: #6880F6;
+  --color-primary-alpha-10: #6880F61A;
+  --color-white-400: #FCFCFC;
+  --color-white-500: #FFFFFF;
+  --number-8px: 0.5rem;
+  --number-14px: 0.875rem;
+  --number-20px: 1.25rem;
+  --bg-base-primary: var(--color-white-500);
+  --bg-base-secondary: var(--color-grey-50);
+  --bg-base-tertiary: var(--color-grey-100);
+  --bg-dim-brand-primary: var(--color-primary-50);
+  --border-base-primary: var(--color-grey-100);
+  --border-base-pure-black: var(--color-black-100);
+  --border-brand-primary: var(--brand-primary);
+  --brand-primary: var(--color-primary-600);
+  --icon-base-primary: var(--color-grey-900);
+  --icon-base-tertiary: var(--color-grey-400);
+  --text-base-primary: var(--color-grey-900);
+  --text-base-tertiary: var(--color-grey-400);
+  --text-brand-primary: var(--brand-primary);
+  --font-family: Inter;
+  --font-line-height-web-body-body-md: var(--number-20px);
+  --font-size-web-body-md: var(--number-14px);
+  --font-weight-medium: 500;
+  --radius-rounded-8: var(--number-8px);
+  --font-family-stack: var(--font-family), system-ui, sans-serif;
+  --radius-base-rounded-8: var(--radius-rounded-8);
+  --component-globalcomponentradius-base: var(--radius-rounded-8, 0.5rem);
+  --component-tab-radiuscorner: var(--component-globalcomponentradius-base, 0.5rem);
+  --component-tab-contained-text-inactive: var(--text-base-primary, #121214);
+  --component-tab-contained-text-hover: var(--text-base-primary, #121214);
+  --component-tab-contained-text-active: var(--text-brand-primary, #6880F6);
+  --component-tab-contained-icon-inactive: var(--icon-base-primary, #121214);
+  --component-tab-contained-background-hover: var(--bg-base-secondary, #F0F1F5);
+  --component-tab-contained-background-active: var(--bg-dim-brand-primary, #F0F2FA);
+  --component-tab-underline-text-inactive: var(--text-base-tertiary, #888994);
+  --component-tab-underline-icon-inactive: var(--icon-base-tertiary, #888994);
+  --component-tab-underline-text-hover: var(--text-base-primary, #121214);
+  --component-tab-underline-text-active: var(--text-brand-primary, #6880F6);
+  --component-tab-underline-border-inactive: var(--border-base-primary, #E1E2E5);
+  --component-tab-underline-border-hover: var(--border-base-pure-black, #000000);
+  --component-tab-underline-border-active: var(--border-brand-primary, #6880F6);
+  --component-tab-browser-text: var(--text-base-primary, #121214);
+  --component-tab-browser-icon: var(--icon-base-primary, #121214);
+  --component-tab-browser-bg-hover: var(--bg-base-tertiary, #E1E2E5);
+  --component-tab-browser-bg-active: var(--bg-base-primary, #FFFFFF);
+  --component-tab-contained-border-default: var(--border-base-primary, #E1E2E5);
+  --component-tab-contained-border-active: var(--border-brand-primary, #6880F6);
+}
+.z-tabs { font:var(--font-weight-medium) var(--font-size-web-body-md)/var(--font-line-height-web-body-body-md) var(--font-family-stack); }
+.z-tabs-list { display:flex; align-items:stretch; gap:0.5rem; }
+.z-tabs-list > button { display:flex; align-items:center; justify-content:center; gap:0.5rem; padding:0.25rem 1rem; box-sizing:border-box; border:0; border-radius:var(--component-tab-radiuscorner,var(--radius-base-rounded-8)); color:inherit; background:transparent; font:inherit; white-space:nowrap; cursor:pointer; }
+.z-tabs[data-variant="contained"] .z-tabs-list > button { border:0.0625rem solid var(--component-tab-contained-border-default,var(--border-base-primary)); color:var(--component-tab-contained-text-inactive,var(--text-base-primary)); }
+.z-tabs[data-variant="contained"] .z-tabs-list > button[aria-selected="true"] { border-color:var(--component-tab-contained-border-active,var(--border-brand-primary)); background:var(--component-tab-contained-background-active,var(--bg-dim-brand-primary)); color:var(--component-tab-contained-text-active,var(--text-brand-primary)); }
+.z-tabs[data-variant="contained"]:not([data-demo-state="hover"]) .z-tabs-list > button[aria-selected="false"]:not(:hover) > svg { color:var(--component-tab-contained-icon-inactive,var(--icon-base-primary)); }
+.z-tabs-list > button:focus-visible { outline:0.125rem solid var(--brand-primary); outline-offset:0.125rem; }
+.z-tabs[data-variant="underline"] .z-tabs-list { gap:0; }
+.z-tabs[data-variant="underline"] .z-tabs-list > button { padding:0 1rem 0.5rem; border-bottom:0.125rem solid var(--component-tab-underline-border-inactive,var(--border-base-primary)); border-radius:0; color:var(--component-tab-underline-text-inactive,var(--text-base-tertiary)); }
+.z-tabs[data-variant="underline"] .z-tabs-list > button[aria-selected="true"] { border-bottom-color:var(--component-tab-underline-border-active,var(--border-brand-primary)); color:var(--component-tab-underline-text-active,var(--text-brand-primary)); }
+.z-tabs[data-variant="underline"]:not([data-demo-state="hover"]) .z-tabs-list > button[aria-selected="false"]:not(:hover) > svg { color:var(--component-tab-underline-icon-inactive,var(--icon-base-tertiary)); }
+.z-tabs[data-variant="contained"] .z-tabs-list > button { height:1.75rem; padding-block:0; padding-inline:calc(1rem - 0.0625rem); }
+.z-tabs[data-variant="contained"][data-size="32"] .z-tabs-list > button { height:2rem; }
+.z-tabs[data-variant="contained"][data-size="40"] .z-tabs-list > button { height:2.5rem; }
+.z-tabs[data-variant="underline"] .z-tabs-list > button { height:1.75rem; padding-bottom:0.375rem; }
+.z-tabs-list > button:disabled { opacity:.4; cursor:not-allowed; }
+.z-tabs[data-variant="browser"] .z-tabs-list { padding:0.25rem 0.25rem 0; background:var(--bg-base-secondary); gap:0; }
+.z-tabs[data-variant="browser"][data-item-only] .z-tabs-list { padding:0; background:transparent; }
+.z-tabs[data-variant="browser"] .z-tabs-list > button { position:relative; padding:0.25rem 0.75rem; gap:1rem; border-end-start-radius:0; border-end-end-radius:0; color:var(--component-tab-browser-text,var(--text-base-primary)); }
+.z-tabs[data-variant="browser"] .z-tabs-list > button > svg { color:var(--component-tab-browser-icon,var(--icon-base-primary)); }
+.z-tabs[data-variant="browser"] .z-tabs-list > button[aria-selected="true"] { background:var(--component-tab-browser-bg-active,var(--bg-base-primary)); }
+.z-tabs[data-variant="browser"] .z-tabs-list > button:not([aria-selected="true"])::after { content:""; position:absolute; right:0; top:50%; transform:translateY(-50%); height:0.875rem; width:0.0625rem; background:var(--border-base-primary); }
+.z-tabs[data-variant="contained"] .z-tabs-list > button:not(:disabled):not([aria-selected="true"]):hover,
+.z-tabs[data-variant="contained"][data-demo-state="hover"] .z-tabs-list > button:not(:disabled):not([aria-selected="true"]) { background:var(--component-tab-contained-background-hover,var(--bg-base-secondary)); color:var(--component-tab-contained-text-hover,var(--text-base-primary)); border-color:transparent; }
+.z-tabs[data-variant="underline"] .z-tabs-list > button:not(:disabled):not([aria-selected="true"]):hover,
+.z-tabs[data-variant="underline"][data-demo-state="hover"] .z-tabs-list > button:not(:disabled):not([aria-selected="true"]) { border-bottom-color:var(--component-tab-underline-border-hover,var(--border-base-pure-black)); color:var(--component-tab-underline-text-hover,var(--text-base-primary)); }
+.z-tabs[data-variant="browser"] .z-tabs-list > button:not(:disabled):not([aria-selected="true"]):hover,
+.z-tabs[data-variant="browser"][data-demo-state="hover"] .z-tabs-list > button:not(:disabled):not([aria-selected="true"]) { background:var(--component-tab-browser-bg-hover,var(--bg-base-tertiary)); }
+.z-tabs[data-variant="browser"] .z-tabs-list > button:not(:disabled):hover::after,
+.z-tabs[data-variant="browser"][data-demo-state="hover"] .z-tabs-list > button::after { display:none; }
+.z-tabs-list > button > :is(svg, img) {
+  width:1.25rem;
+  height:1.25rem;
+  flex-shrink:0;
+}
+:root[data-theme="dark"] {
+  --bg-base-primary: var(--color-grey-800);
+  --bg-base-secondary: var(--color-grey-700);
+  --bg-base-tertiary: var(--color-grey-600);
+  --bg-dim-brand-primary: var(--color-primary-alpha-10);
+  --border-base-primary: var(--color-grey-600);
+  --border-base-pure-black: var(--color-white-400);
+  --icon-base-primary: var(--color-grey-100);
+  --icon-base-tertiary: var(--color-grey-500);
+  --text-base-primary: var(--color-grey-100);
+  --component-tab-contained-text-inactive: var(--text-base-primary, #E1E2E5);
+  --component-tab-contained-text-hover: var(--text-base-primary, #E1E2E5);
+  --component-tab-contained-icon-inactive: var(--icon-base-primary, #E1E2E5);
+  --component-tab-contained-background-hover: var(--bg-base-secondary, #36373D);
+  --component-tab-contained-background-active: var(--bg-dim-brand-primary, #6880F61A);
+  --component-tab-underline-icon-inactive: var(--icon-base-tertiary, #70717A);
+  --component-tab-underline-text-hover: var(--text-base-primary, #E1E2E5);
+  --component-tab-underline-border-inactive: var(--border-base-primary, #4E4F57);
+  --component-tab-underline-border-hover: var(--border-base-pure-black, #FCFCFC);
+  --component-tab-browser-text: var(--text-base-primary, #E1E2E5);
+  --component-tab-browser-icon: var(--icon-base-primary, #E1E2E5);
+  --component-tab-browser-bg-hover: var(--bg-base-tertiary, #4E4F57);
+  --component-tab-browser-bg-active: var(--bg-base-primary, #202124);
+  --component-tab-contained-border-default: var(--border-base-primary, #4E4F57);
+}
+@media (prefers-color-scheme: dark) {
+:root:not([data-theme]) {
+  --bg-base-primary: var(--color-grey-800);
+  --bg-base-secondary: var(--color-grey-700);
+  --bg-base-tertiary: var(--color-grey-600);
+  --bg-dim-brand-primary: var(--color-primary-alpha-10);
+  --border-base-primary: var(--color-grey-600);
+  --border-base-pure-black: var(--color-white-400);
+  --icon-base-primary: var(--color-grey-100);
+  --icon-base-tertiary: var(--color-grey-500);
+  --text-base-primary: var(--color-grey-100);
+  --component-tab-contained-text-inactive: var(--text-base-primary, #E1E2E5);
+  --component-tab-contained-text-hover: var(--text-base-primary, #E1E2E5);
+  --component-tab-contained-icon-inactive: var(--icon-base-primary, #E1E2E5);
+  --component-tab-contained-background-hover: var(--bg-base-secondary, #36373D);
+  --component-tab-contained-background-active: var(--bg-dim-brand-primary, #6880F61A);
+  --component-tab-underline-icon-inactive: var(--icon-base-tertiary, #70717A);
+  --component-tab-underline-text-hover: var(--text-base-primary, #E1E2E5);
+  --component-tab-underline-border-inactive: var(--border-base-primary, #4E4F57);
+  --component-tab-underline-border-hover: var(--border-base-pure-black, #FCFCFC);
+  --component-tab-browser-text: var(--text-base-primary, #E1E2E5);
+  --component-tab-browser-icon: var(--icon-base-primary, #E1E2E5);
+  --component-tab-browser-bg-hover: var(--bg-base-tertiary, #4E4F57);
+  --component-tab-browser-bg-active: var(--bg-base-primary, #202124);
+  --component-tab-contained-border-default: var(--border-base-primary, #4E4F57);
+}
+}

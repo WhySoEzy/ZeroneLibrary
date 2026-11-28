@@ -1,0 +1,35 @@
+/* SmallHeader styles. Load Inter in the consuming app. */
+:root {
+  --color-grey-100: #E1E2E5;
+  --color-grey-400: #888994;
+  --color-grey-900: #121214;
+  --number-14px: 0.875rem;
+  --number-20px: 1.25rem;
+  --text-base-primary: var(--color-grey-900);
+  --text-base-tertiary: var(--color-grey-400);
+  --font-family: Inter;
+  --font-line-height-web-body-body-md: var(--number-20px);
+  --font-size-web-body-md: var(--number-14px);
+  --font-weight-medium: 500;
+  --font-family-stack: var(--font-family), system-ui, sans-serif;
+}
+.z-small-header { display:flex; align-items:center; gap:1rem; width:15rem; font:var(--font-weight-medium) var(--font-size-web-body-md)/var(--font-line-height-web-body-body-md) var(--font-family-stack); color:var(--text-base-primary); }
+.z-small-header-label { flex:1; min-width:0; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
+.z-small-header[data-uppercase] .z-small-header-label { text-transform:uppercase; }
+.z-small-header[data-secondary] .z-small-header-label { color:var(--text-base-tertiary,#888994); }
+:root[data-theme="dark"] {
+  --text-base-primary: var(--color-grey-100);
+}
+@media (prefers-color-scheme: dark) {
+:root:not([data-theme]) {
+  --text-base-primary: var(--color-grey-100);
+}
+}
+:root[data-theme="dark"] {
+  --text-base-primary: var(--color-grey-100);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --text-base-primary: var(--color-grey-100);
+  }
+}

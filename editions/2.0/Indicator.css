@@ -1,0 +1,42 @@
+/* Indicator styles. Load Inter in the consuming app. */
+:root {
+  --color-grey-50: #F0F1F5;
+  --color-grey-100: #E1E2E5;
+  --color-grey-600: #4E4F57;
+  --color-grey-700: #36373D;
+  --color-grey-900: #121214;
+  --color-primary-600: #6880F6;
+  --number-16px: 1rem;
+  --number-24px: 1.5rem;
+  --bg-base-secondary: var(--color-grey-50);
+  --border-base-primary: var(--color-grey-100);
+  --brand-primary: var(--color-primary-600);
+  --text-base-primary: var(--color-grey-900);
+  --font-family: Inter;
+  --font-line-height-web-body-body-lg: var(--number-24px);
+  --font-size-web-body-lg: var(--number-16px);
+  --font-weight-regular: 400;
+  --font-family-stack: var(--font-family), system-ui, sans-serif;
+}
+.z-indicator { box-sizing:border-box; display:inline-flex; align-items:center; gap:1rem; color:var(--text-base-primary); font:var(--font-weight-regular) var(--font-size-web-body-lg)/var(--font-line-height-web-body-body-lg) var(--font-family-stack); }
+.z-indicator button { box-sizing:border-box; width:0.75rem; height:0.75rem; flex:none; padding:0; border:0; border-radius:62.4375rem; background:#dadbe0; cursor:pointer; }
+.z-indicator button[aria-pressed="true"] { background:var(--brand-primary); }
+.z-indicator button:focus-visible { outline:0.125rem solid var(--brand-primary); outline-offset:0.1875rem; }
+.z-indicator[data-i-indicator="lines"] { gap:0.5rem; }
+.z-indicator[data-i-indicator="lines"] button { width:2.5rem; height:0.25rem; background:var(--bg-base-secondary); }
+.z-indicator[data-i-indicator="line"] { gap:0; overflow:hidden; border-radius:62.4375rem; background:var(--border-base-primary); }
+.z-indicator[data-i-indicator="line"] button { width:2.5rem; height:0.25rem; background:transparent; }
+.z-indicator:is([data-i-indicator="line"],[data-i-indicator="lines"]) button[aria-pressed="true"] { background:var(--brand-primary); }
+.z-indicator[data-i-indicator="number"] { padding:0.25rem 1rem; border-radius:62.4375rem; background:var(--bg-base-secondary); }
+:root[data-theme="dark"] {
+  --bg-base-secondary: var(--color-grey-700);
+  --border-base-primary: var(--color-grey-600);
+  --text-base-primary: var(--color-grey-100);
+}
+@media (prefers-color-scheme: dark) {
+:root:not([data-theme]) {
+  --bg-base-secondary: var(--color-grey-700);
+  --border-base-primary: var(--color-grey-600);
+  --text-base-primary: var(--color-grey-100);
+}
+}

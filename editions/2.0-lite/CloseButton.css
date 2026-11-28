@@ -1,0 +1,75 @@
+/* CloseButton styles. Load Inter in the consuming app. */
+:root {
+  --color-grey-100: #E1E2E5;
+  --color-grey-200: #BFC1C7;
+  --color-grey-500: #70717A;
+  --color-grey-600: #4E4F57;
+  --color-grey-900: #121214;
+  --color-primary-600: #6880F6;
+  --bg-base-quaternary: var(--color-grey-200);
+  --bg-base-tertiary: var(--color-grey-100);
+  --brand-primary: var(--color-primary-600);
+  --icon-base-primary: var(--color-grey-900);
+}
+.z-close-md { --close-size:1.75rem; box-sizing:border-box; position:relative; display:inline-flex; align-items:center; justify-content:center; flex:none; width:var(--close-size); height:var(--close-size); min-width:var(--close-size); padding:0; border:0; border-radius:0; background:transparent; color:inherit; }
+.z-close-md img { position:absolute; top:0; left:0; display:block; width:var(--close-size); height:var(--close-size); max-width:none; pointer-events:none; }
+.z-close-md[data-close-size="sm"] { --close-size:1rem; border-radius:50%; }
+.z-close-md[data-close-size="20"] { --close-size:1.25rem; }
+.z-close-md[data-close-size="24"] { --close-size:1.5rem; }
+.z-close-md[data-close-size="32"] { --close-size:2rem; }
+.z-close-md[data-close-fill="true"] { border-radius:50%; background:transparent; }
+.z-close-md[data-close-fill="true"] img {
+  inset:5%;
+  width:90%;
+  height:90%;
+}
+.z-close-md[data-close-surface] { background:var(--bg-base-tertiary); color:var(--icon-base-primary); }
+button.z-close-md[data-close-surface]:not(:disabled):hover { background:var(--bg-base-quaternary); }
+.z-close-md-glyph {
+  display:block;
+  flex:none;
+  width:calc(var(--close-size) * 0.9);
+  height:calc(var(--close-size) * 0.9);
+  background:currentColor;
+  mask:var(--close-glyph) center / contain no-repeat;
+}
+.z-close-md[data-close-glyph="x"] .z-close-md-glyph {
+  width:var(--close-size);
+  height:var(--close-size);
+}
+.z-close-md[data-close-surface] .z-close-md-glyph {
+  width:calc(var(--close-size) * 0.625);
+  height:calc(var(--close-size) * 0.625);
+}
+button.z-close-md:not(:disabled) { cursor:pointer; }
+.z-close-md .z-close-md-default { opacity:1; }
+.z-close-md .z-close-md-hover { opacity:0; }
+button.z-close-md:not(:disabled):hover .z-close-md-default { opacity:0; }
+button.z-close-md:not(:disabled):hover .z-close-md-hover { opacity:1; }
+.z-close-md:focus-visible { outline:0.125rem solid var(--brand-primary); outline-offset:0.125rem; }
+.z-close-md:disabled { cursor:default; }
+:root[data-theme="dark"] .z-close-md img { filter:invert(.85); }
+:root[data-theme="dark"] {
+  --bg-base-quaternary: var(--color-grey-500);
+  --bg-base-tertiary: var(--color-grey-600);
+  --icon-base-primary: var(--color-grey-100);
+}
+@media (prefers-color-scheme: dark) {
+:root:not([data-theme]) {
+  --bg-base-quaternary: var(--color-grey-500);
+  --bg-base-tertiary: var(--color-grey-600);
+  --icon-base-primary: var(--color-grey-100);
+}
+}
+:root[data-theme="dark"] {
+  --bg-base-quaternary: var(--color-grey-500);
+  --bg-base-tertiary: var(--color-grey-600);
+  --icon-base-primary: var(--color-grey-100);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --bg-base-quaternary: var(--color-grey-500);
+    --bg-base-tertiary: var(--color-grey-600);
+    --icon-base-primary: var(--color-grey-100);
+  }
+}

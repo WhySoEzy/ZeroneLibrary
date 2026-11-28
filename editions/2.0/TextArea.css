@@ -1,0 +1,102 @@
+/* TextArea styles. Load Inter in the consuming app. */
+:root {
+  --color-grey-50: #F0F1F5;
+  --color-grey-100: #E1E2E5;
+  --color-grey-300: #A3A5AD;
+  --color-grey-400: #888994;
+  --color-grey-600: #4E4F57;
+  --color-grey-700: #36373D;
+  --color-grey-900: #121214;
+  --color-primary-600: #6880F6;
+  --color-red-500: #FF6161;
+  --color-red-700: #E54040;
+  --number-8px: 0.5rem;
+  --number-12px: 0.75rem;
+  --number-14px: 0.875rem;
+  --number-16px: 1rem;
+  --number-24px: 1.5rem;
+  --bg-base-secondary: var(--color-grey-50);
+  --bg-base-tertiary: var(--color-grey-100);
+  --border-brand-primary: var(--brand-primary);
+  --border-status-error-primary: var(--support-error-primary);
+  --brand-primary: var(--color-primary-600);
+  --support-error-primary: var(--color-red-700);
+  --text-base-primary: var(--color-grey-900);
+  --text-base-secondary: var(--color-grey-600);
+  --text-base-tertiary: var(--color-grey-400);
+  --text-status-error-primary: var(--support-error-primary);
+  --font-family: Inter;
+  --font-line-height-web-body-body-sm: var(--number-16px);
+  --font-line-height-web-component-input: var(--number-24px);
+  --font-size-web-body-sm: var(--number-12px);
+  --font-size-web-component-input-sm: var(--number-14px);
+  --font-weight-regular: 400;
+  --radius-rounded-8: var(--number-8px);
+  --font-family-stack: var(--font-family), system-ui, sans-serif;
+  --radius-base-rounded-8: var(--radius-rounded-8);
+  --component-input-radiuscorner-textarea: var(--radius-rounded-8, 0.5rem);
+  --component-input-text-error: var(--text-status-error-primary, #E54040);
+  --component-input-background-default: var(--bg-base-secondary, #F0F1F5);
+  --component-input-background-hover: var(--bg-base-tertiary, #E1E2E5);
+  --component-input-border-focus: var(--border-brand-primary, #6880F6);
+  --component-input-border-error: var(--border-status-error-primary, #E54040);
+  --component-input-text-filled: var(--text-base-primary, #121214);
+  --component-input-text-helper: var(--text-base-secondary, #4E4F57);
+  --component-input-text-unfill: var(--text-base-tertiary, #888994);
+}
+.z-text-area { display:flex; flex-direction:column; gap:0.25rem; width:21.4375rem; max-width:100%; color:var(--component-input-text-filled); font:var(--font-weight-regular) var(--font-size-web-component-input-sm)/var(--font-line-height-web-component-input) var(--font-family-stack); }
+.z-text-area-help { font:var(--font-weight-regular) var(--font-size-web-body-sm)/var(--font-line-height-web-body-body-sm) var(--font-family-stack); color:var(--component-input-text-helper); }
+.z-text-area[data-status="error"] .z-text-area-help { color:var(--component-input-text-error,var(--component-input-text-error)); }
+.z-text-area[data-disabled] { opacity:.4; }
+.z-text-area-control { position:relative; display:flex; width:100%; border-radius:0.5rem; }
+.z-text-area textarea { display:block; box-sizing:border-box; width:100%; min-height:9.25rem; height:9.25rem; border:0; outline:0; border-radius:var(--component-input-radiuscorner-textarea,var(--component-input-radiuscorner-textarea)); padding:0.5rem 0.75rem; background:var(--component-input-background-default,var(--component-input-background-default)); color:inherit; font:inherit; }
+.z-text-area-control:focus-within { outline:0.125rem solid var(--component-input-border-focus,var(--border-brand-primary)); outline-offset:-0.125rem; }
+.z-text-area textarea:focus { outline:none; }
+.z-text-area textarea::placeholder { color:var(--component-input-text-unfill); opacity:1; }
+.z-text-area-control > button { position:absolute; top:0.75rem; right:0.75rem; }
+.z-text-area-control [data-tu-clear] { visibility:hidden; pointer-events:none; }
+.z-text-area[data-filled] .z-text-area-control:focus-within [data-tu-clear],
+.z-text-area[data-filled] .z-text-area-control:has(textarea[data-demo-state="focus"],textarea[data-demo-state="typing"]) [data-tu-clear] { visibility:visible; pointer-events:auto; }
+.z-text-area textarea { padding-right:2.5rem; border-radius: var(--component-input-radiuscorner-textarea,var(--component-input-radiuscorner-textarea)); background: var(--component-input-background-default,var(--component-input-background-default)); }
+.z-text-area textarea:focus { caret-color:var(--text-base-primary); }
+.z-text-area-control:not(:focus-within):has(textarea[data-demo-state="hover"]) { background:var(--component-input-background-hover,var(--component-input-background-hover)); }
+.z-text-area-control:has(textarea[data-demo-state="typing"],textarea[data-demo-state="focus"]) { outline:0.125rem solid var(--component-input-border-focus,var(--border-brand-primary)); outline-offset:-0.125rem; }
+.z-text-area:not([data-disabled]) textarea:not(:focus):is(:not([data-demo-state]),[data-demo-state="default"],[data-demo-state="unfill"]):hover { background:var(--component-input-background-hover,var(--component-input-background-hover)); }
+.z-text-area-control:not(:focus-within):has(textarea[data-demo-state="hover"]) textarea { background:var(--component-input-background-hover,var(--component-input-background-hover)); }
+.z-text-area-control:has(textarea[data-demo-state="typing"],textarea[data-demo-state="focus"]) textarea { outline:none; }
+.z-text-area-control > svg { color:var(--text-base-tertiary); }
+:root[data-theme="dark"] .z-text-area-control > svg { color:#70717a; }
+.z-text-area[data-status="error"] .z-text-area-control { outline:0.0625rem solid var(--component-input-border-error,var(--border-status-error-primary)); outline-offset:-0.0625rem; }
+.z-text-area[data-status="error"] .z-text-area-control { outline:0.0625rem solid var(--component-input-border-error,var(--border-status-error-primary)); outline-offset:-0.0625rem; box-shadow:none; }
+:root[data-theme="dark"] {
+  --bg-base-secondary: var(--color-grey-700);
+  --bg-base-tertiary: var(--color-grey-600);
+  --border-status-error-primary: var(--support-error-primary);
+  --support-error-primary: var(--color-red-500);
+  --text-base-primary: var(--color-grey-100);
+  --text-base-secondary: var(--color-grey-300);
+  --text-status-error-primary: var(--support-error-primary);
+  --component-input-text-error: var(--text-status-error-primary, #FF6161);
+  --component-input-background-default: var(--bg-base-secondary, #36373D);
+  --component-input-background-hover: var(--bg-base-tertiary, #4E4F57);
+  --component-input-border-error: var(--border-status-error-primary, #FF6161);
+  --component-input-text-filled: var(--text-base-primary, #E1E2E5);
+  --component-input-text-helper: var(--text-base-secondary, #A3A5AD);
+}
+@media (prefers-color-scheme: dark) {
+:root:not([data-theme]) {
+  --bg-base-secondary: var(--color-grey-700);
+  --bg-base-tertiary: var(--color-grey-600);
+  --border-status-error-primary: var(--support-error-primary);
+  --support-error-primary: var(--color-red-500);
+  --text-base-primary: var(--color-grey-100);
+  --text-base-secondary: var(--color-grey-300);
+  --text-status-error-primary: var(--support-error-primary);
+  --component-input-text-error: var(--text-status-error-primary, #FF6161);
+  --component-input-background-default: var(--bg-base-secondary, #36373D);
+  --component-input-background-hover: var(--bg-base-tertiary, #4E4F57);
+  --component-input-border-error: var(--border-status-error-primary, #FF6161);
+  --component-input-text-filled: var(--text-base-primary, #E1E2E5);
+  --component-input-text-helper: var(--text-base-secondary, #A3A5AD);
+}
+}

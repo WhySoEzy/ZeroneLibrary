@@ -1,0 +1,63 @@
+/* Dropzone styles. Load Inter in the consuming app. */
+:root {
+  --color-blue-500: #6B90FF;
+  --color-blue-700: #255BFF;
+  --color-grey-50: #F0F1F5;
+  --color-grey-100: #E1E2E5;
+  --color-grey-200: #BFC1C7;
+  --color-grey-500: #70717A;
+  --color-grey-600: #4E4F57;
+  --color-grey-700: #36373D;
+  --color-primary-600: #6880F6;
+  --number-16px: 1rem;
+  --number-24px: 1.5rem;
+  --number-32px: 2rem;
+  --bg-base-secondary: var(--color-grey-50);
+  --bg-base-tertiary: var(--color-grey-100);
+  --border-base-primary: var(--color-grey-100);
+  --border-base-secondary: var(--color-grey-200);
+  --border-brand-primary: var(--brand-primary);
+  --brand-primary: var(--color-primary-600);
+  --support-info-primary: var(--color-blue-700);
+  --text-status-link-primary: var(--support-info-primary);
+  --font-family: Inter;
+  --font-line-height-web-heading-h4: var(--number-32px);
+  --font-size-web-heading-h4: var(--number-24px);
+  --font-weight-semibold: 600;
+  --radius-rounded-16: var(--number-16px);
+  --font-family-stack: var(--font-family), system-ui, sans-serif;
+  --radius-base-rounded-16: var(--radius-rounded-16);
+}
+.z-dropzone .z-dropzone-zone { display:flex; box-sizing:border-box; flex-direction:column; align-items:center; justify-content:center; gap:0.5rem; width:100%; height:auto; padding:calc(1rem - 0.0625rem) min(2.5rem, 6%); border:0.09375rem dashed var(--border-base-secondary); border-radius:var(--radius-base-rounded-16); background:var(--bg-base-secondary); color:inherit; font:inherit; text-align:center; }
+button.z-dropzone-zone { cursor:pointer; }
+button.z-dropzone-zone:focus-visible { outline:0.125rem solid var(--border-brand-primary); outline-offset:0.125rem; }
+.z-dropzone-zone:disabled { cursor:default; }
+.z-dropzone[data-zone-type="2"] .z-dropzone-zone,
+.z-dropzone[data-zone-type="3"] .z-dropzone-zone { gap:1rem; padding:2.5rem 1rem; border:0.0625rem dashed var(--border-base-primary); }
+.z-dropzone:not([data-disabled]) .z-dropzone-zone[data-dragging],
+.z-dropzone:not([data-disabled],[data-zone-type="1"]) button.z-dropzone-zone:hover { background:var(--bg-base-tertiary); }
+.z-dropzone-copy strong span { color:var(--text-status-link-primary); }
+.z-dropzone-copy { display:grid; justify-items:center; gap:0.5rem; }
+.z-dropzone-copy strong { max-width:15.625rem; font:var(--font-weight-semibold) var(--font-size-web-heading-h4)/var(--font-line-height-web-heading-h4) var(--font-family-stack); }
+.z-dropzone-picture { display:block; flex:none; width:5rem; height:5rem; object-fit:contain; }
+.z-dropzone-attachments { display:flex; flex-wrap:wrap; gap:0.5rem; margin:0; padding:0; list-style:none; }
+.z-dropzone[data-zone-type="2"] .z-dropzone-attachments,
+.z-dropzone[data-zone-type="3"] .z-dropzone-attachments { flex-direction:column; }
+:root[data-theme="dark"] {
+  --bg-base-secondary: var(--color-grey-700);
+  --bg-base-tertiary: var(--color-grey-600);
+  --border-base-primary: var(--color-grey-600);
+  --border-base-secondary: var(--color-grey-500);
+  --support-info-primary: var(--color-blue-500);
+  --text-status-link-primary: var(--support-info-primary);
+}
+@media (prefers-color-scheme: dark) {
+:root:not([data-theme]) {
+  --bg-base-secondary: var(--color-grey-700);
+  --bg-base-tertiary: var(--color-grey-600);
+  --border-base-primary: var(--color-grey-600);
+  --border-base-secondary: var(--color-grey-500);
+  --support-info-primary: var(--color-blue-500);
+  --text-status-link-primary: var(--support-info-primary);
+}
+}

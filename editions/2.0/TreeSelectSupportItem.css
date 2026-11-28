@@ -1,0 +1,33 @@
+/* TreeSelectSupportItem styles. Load Inter in the consuming app. */
+:root {
+  --color-grey-100: #E1E2E5;
+  --color-grey-400: #888994;
+  --color-grey-600: #4E4F57;
+  --border-base-primary: var(--color-grey-100);
+  --icon-base-secondary: var(--color-grey-600);
+}
+.z-tree-support-item {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  inline-size: 1.5rem;
+  block-size: 2rem;
+  color: var(--icon-base-secondary);
+}
+.z-tree-support-item[data-type="line"]::before {
+  content: "";
+  inline-size: 0.0625rem;
+  block-size: 100%;
+  background: var(--border-base-primary);
+}
+:root[data-theme="dark"] {
+  --border-base-primary: var(--color-grey-600);
+  --icon-base-secondary: var(--color-grey-400);
+}
+@media (prefers-color-scheme: dark) {
+:root:not([data-theme]) {
+  --border-base-primary: var(--color-grey-600);
+  --icon-base-secondary: var(--color-grey-400);
+}
+}

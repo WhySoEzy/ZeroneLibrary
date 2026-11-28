@@ -1,0 +1,196 @@
+/* TextInput styles. Load Inter in the consuming app. */
+:root {
+  --color-green-600: #0EB260;
+  --color-green-800: #008F47;
+  --color-grey-50: #F0F1F5;
+  --color-grey-100: #E1E2E5;
+  --color-grey-200: #BFC1C7;
+  --color-grey-300: #A3A5AD;
+  --color-grey-400: #888994;
+  --color-grey-500: #70717A;
+  --color-grey-600: #4E4F57;
+  --color-grey-700: #36373D;
+  --color-grey-800: #202124;
+  --color-grey-900: #121214;
+  --color-primary-600: #6880F6;
+  --color-red-500: #FF6161;
+  --color-red-700: #E54040;
+  --color-white-500: #FFFFFF;
+  --number-8px: 0.5rem;
+  --number-12px: 0.75rem;
+  --number-14px: 0.875rem;
+  --number-16px: 1rem;
+  --number-24px: 1.5rem;
+  --bg-base-primary: var(--color-white-500);
+  --bg-base-secondary: var(--color-grey-50);
+  --bg-base-tertiary: var(--color-grey-100);
+  --bg-status-disable-primary: var(--support-disable-primary);
+  --border-base-primary: var(--color-grey-100);
+  --border-brand-primary: var(--brand-primary);
+  --border-status-error-primary: var(--support-error-primary);
+  --border-status-success-primary: var(--support-success-primary);
+  --brand-primary: var(--color-primary-600);
+  --icon-base-tertiary: var(--color-grey-400);
+  --icon-status-disable-primary: var(--color-grey-200);
+  --support-disable-primary: var(--color-grey-50);
+  --support-error-primary: var(--color-red-700);
+  --support-success-primary: var(--color-green-800);
+  --text-base-primary: var(--color-grey-900);
+  --text-base-secondary: var(--color-grey-600);
+  --text-base-tertiary: var(--color-grey-400);
+  --text-status-disable-secondary: var(--color-grey-200);
+  --text-status-error-primary: var(--support-error-primary);
+  --text-status-success-primary: var(--support-success-primary);
+  --font-family: Inter;
+  --font-line-height-web-body-body-sm: var(--number-16px);
+  --font-line-height-web-component-input: var(--number-24px);
+  --font-size-web-body-sm: var(--number-12px);
+  --font-size-web-component-input-sm: var(--number-14px);
+  --font-weight-regular: 400;
+  --radius-rounded-8: var(--number-8px);
+  --font-family-stack: var(--font-family), system-ui, sans-serif;
+  --radius-base-rounded-8: var(--radius-rounded-8);
+  --component-globalcomponentradius-base: var(--radius-rounded-8, 0.5rem);
+  --component-input-radiuscorner-inputfield: var(--component-globalcomponentradius-base, 0.5rem);
+  --component-input-text-unfill: var(--text-base-tertiary, #888994);
+  --component-input-text-filled: var(--text-base-primary, #121214);
+  --component-input-text-disable: var(--text-status-disable-secondary, #BFC1C7);
+  --component-input-text-error: var(--text-status-error-primary, #E54040);
+  --component-input-text-success: var(--text-status-success-primary, #008F47);
+  --component-input-text-helper: var(--text-base-secondary, #4E4F57);
+  --component-input-background-default: var(--bg-base-secondary, #F0F1F5);
+  --component-input-background-hover: var(--bg-base-tertiary, #E1E2E5);
+  --component-input-background-disable: var(--bg-status-disable-primary, #F0F1F5);
+  --component-input-background-inverse-default: var(--bg-base-primary, #FFFFFF);
+  --component-input-background-inverse-hover: var(--bg-base-primary, #FFFFFF);
+  --component-input-background-inverse-disable: var(--bg-base-primary, #FFFFFF);
+  --component-input-border-focus: var(--border-brand-primary, #6880F6);
+  --component-input-border-error: var(--border-status-error-primary, #E54040);
+  --component-input-border-success: var(--border-status-success-primary, #008F47);
+  --component-input-icon-unfill: var(--icon-base-tertiary, #888994);
+  --component-input-border-inverse-hover: var(--border-base-primary, #E1E2E5);
+  --component-input-icon-filled: var(--icon-base-tertiary, #888994);
+  --component-input-icon-disable: var(--icon-status-disable-primary, #BFC1C7);
+}
+.z-text-input { display:flex; flex-direction:column; gap:0.25rem; width:21.4375rem; max-width:100%; color:var(--component-input-text-filled); font:var(--font-weight-regular) var(--font-size-web-component-input-sm)/var(--font-line-height-web-component-input) var(--font-family-stack); }
+.z-text-input {
+  --text-input-icon-size:1.25rem;
+  --text-input-icon-color:var(--component-input-icon-unfill,var(--icon-base-tertiary));
+}
+.z-text-input[data-size="small"] { --text-input-icon-size:1rem; }
+.z-text-input[data-filled] { --text-input-icon-color:var(--component-input-icon-filled,var(--icon-base-tertiary)); }
+.z-text-input-control { display:flex; align-items:center; gap:0.5rem; min-height:2.5rem; padding:0.5rem 0.75rem; box-sizing:border-box; background:var(--text-input-bg,var(--component-input-background-default,var(--component-input-background-default))); color:var(--component-input-text-filled,var(--component-input-text-filled)); border-radius:var(--component-input-radiuscorner-inputfield,var(--component-input-radiuscorner-inputfield)); }
+.z-text-input-control:focus-within,
+.z-text-input-control:has(input:is([data-demo-state="typing"],[data-demo-state="focus"])) { outline:0.125rem solid var(--component-input-border-focus,var(--border-brand-primary)); outline-offset:0; }
+.z-text-input-control input { flex:1; min-width:0; width:100%; border:0; padding:0; outline:0; background:transparent; color:inherit; font:inherit; text-overflow:ellipsis; }
+.z-text-input-control input::placeholder { color:var(--component-input-text-unfill); opacity:1; }
+.z-text-input-control > :not(input) { flex:none; }
+.z-text-input-control > :is(svg,img,.z-text-input-password-toggle),
+.z-text-input-password-toggle > :is(svg,img) { width:var(--text-input-icon-size); height:var(--text-input-icon-size); color:var(--text-input-icon-color); }
+.z-text-input-password-toggle { display:inline-flex; align-items:center; justify-content:center; border:0; padding:0; background:transparent; cursor:pointer; }
+.z-text-input-password-toggle:focus-visible { outline:0.125rem solid var(--component-input-border-focus,var(--border-brand-primary)); outline-offset:0.125rem; }
+.z-text-input-password-toggle:disabled { cursor:default; }
+.z-text-input-help { font:var(--font-weight-regular) var(--font-size-web-body-sm)/var(--font-line-height-web-body-body-sm) var(--font-family-stack); color:var(--component-input-text-helper); }
+.z-text-input[data-size="small"] .z-text-input-control { height:2rem; min-height:2rem; padding:0.25rem 0.5rem; }
+.z-text-input-help { color:var(--component-input-text-helper); }
+.z-text-input[data-size="large"] .z-text-input-control { min-height:3rem; padding:0.75rem; }
+.z-text-input[data-status="error"] .z-text-input-control { outline:0.0625rem solid var(--component-input-border-error,var(--border-status-error-primary)); }
+.z-text-input[data-status="error"] .z-text-input-help { color:var(--component-input-text-error,var(--component-input-text-error)); }
+.z-text-input[data-status="success"] .z-text-input-help { color:var(--component-input-text-success,var(--component-input-text-success)); }
+.z-text-input[data-disabled] {
+  --text-input-icon-color:var(--component-input-icon-disable,var(--icon-status-disable-primary));
+  --text-input-bg:var(--component-input-background-disable,var(--bg-status-disable-primary));
+}
+.z-text-input[data-disabled] :is(.z-text-input-control,.z-text-input-help),
+.z-text-input[data-disabled] input::placeholder { color:var(--component-input-text-disable); }
+.z-text-input[data-disabled] input { opacity:1; }
+.z-text-input[data-status="success"] .z-text-input-control { box-shadow: inset 0 0 0 0.0625rem var(--component-input-border-success,var(--border-status-success-primary)); }
+.z-text-input-control [data-tu-clear] { display:none; }
+.z-text-input[data-filled] .z-text-input-control:is(:focus-within,:has(input:is([data-demo-state="focus"],[data-demo-state="typing"]))) [data-tu-clear]:not(:disabled) { display:inline-flex; }
+.z-text-input input:focus { caret-color:var(--text-base-primary); }
+.z-text-input-control { box-sizing:border-box; height:2.5rem; min-height:2.5rem; }
+.z-text-input[data-inverse] {
+  --text-input-bg:var(--component-input-background-inverse-default,var(--bg-base-primary));
+  --text-input-hover-bg:var(--component-input-background-inverse-hover,var(--bg-base-primary));
+}
+.z-text-input[data-inverse][data-disabled] { --text-input-bg:var(--component-input-background-inverse-disable,var(--bg-base-primary)); }
+.z-text-input[data-inverse]:not([data-disabled],[data-status="error"],[data-status="success"]) .z-text-input-control:not(:focus-within):is(:has(input[data-demo-state="hover"]),:not(:has(input[data-demo-state]:not([data-demo-state="default"],[data-demo-state="unfill"]))):hover) {
+  outline:0.0625rem solid var(--component-input-border-inverse-hover,var(--border-base-primary));
+  outline-offset:0;
+}
+.z-text-input:not([data-disabled]) .z-text-input-control:not(:focus-within):is(:has(input[data-demo-state="hover"]),:not(:has(input[data-demo-state]:not([data-demo-state="default"],[data-demo-state="unfill"]))):hover) { background:var(--text-input-hover-bg,var(--component-input-background-hover,var(--component-input-background-hover))); }
+.z-text-input[data-status="error"] .z-text-input-control { outline:0.0625rem solid var(--component-input-border-error,var(--border-status-error-primary)); outline-offset:-0.0625rem; box-shadow:none; }
+:root[data-theme="dark"] {
+  --bg-base-primary: var(--color-grey-800);
+  --bg-base-secondary: var(--color-grey-700);
+  --bg-base-tertiary: var(--color-grey-600);
+  --bg-status-disable-primary: var(--support-disable-primary);
+  --border-base-primary: var(--color-grey-600);
+  --border-status-error-primary: var(--support-error-primary);
+  --border-status-success-primary: var(--support-success-primary);
+  --icon-base-tertiary: var(--color-grey-500);
+  --icon-status-disable-primary: var(--color-grey-600);
+  --support-disable-primary: var(--color-grey-700);
+  --support-error-primary: var(--color-red-500);
+  --support-success-primary: var(--color-green-600);
+  --text-base-primary: var(--color-grey-100);
+  --text-base-secondary: var(--color-grey-300);
+  --text-status-disable-secondary: var(--color-grey-500);
+  --text-status-error-primary: var(--support-error-primary);
+  --text-status-success-primary: var(--support-success-primary);
+  --component-input-text-filled: var(--text-base-primary, #E1E2E5);
+  --component-input-text-disable: var(--text-status-disable-secondary, #70717A);
+  --component-input-text-error: var(--text-status-error-primary, #FF6161);
+  --component-input-text-success: var(--text-status-success-primary, #0EB260);
+  --component-input-text-helper: var(--text-base-secondary, #A3A5AD);
+  --component-input-background-default: var(--bg-base-secondary, #36373D);
+  --component-input-background-hover: var(--bg-base-tertiary, #4E4F57);
+  --component-input-background-disable: var(--bg-status-disable-primary, #36373D);
+  --component-input-background-inverse-default: var(--bg-base-primary, #202124);
+  --component-input-background-inverse-hover: var(--bg-base-primary, #202124);
+  --component-input-background-inverse-disable: var(--bg-base-primary, #202124);
+  --component-input-border-error: var(--border-status-error-primary, #FF6161);
+  --component-input-border-success: var(--border-status-success-primary, #0EB260);
+  --component-input-icon-unfill: var(--icon-base-tertiary, #70717A);
+  --component-input-border-inverse-hover: var(--border-base-primary, #4E4F57);
+  --component-input-icon-filled: var(--icon-base-tertiary, #70717A);
+  --component-input-icon-disable: var(--icon-status-disable-primary, #4E4F57);
+}
+@media (prefers-color-scheme: dark) {
+:root:not([data-theme]) {
+  --bg-base-primary: var(--color-grey-800);
+  --bg-base-secondary: var(--color-grey-700);
+  --bg-base-tertiary: var(--color-grey-600);
+  --bg-status-disable-primary: var(--support-disable-primary);
+  --border-base-primary: var(--color-grey-600);
+  --border-status-error-primary: var(--support-error-primary);
+  --border-status-success-primary: var(--support-success-primary);
+  --icon-base-tertiary: var(--color-grey-500);
+  --icon-status-disable-primary: var(--color-grey-600);
+  --support-disable-primary: var(--color-grey-700);
+  --support-error-primary: var(--color-red-500);
+  --support-success-primary: var(--color-green-600);
+  --text-base-primary: var(--color-grey-100);
+  --text-base-secondary: var(--color-grey-300);
+  --text-status-disable-secondary: var(--color-grey-500);
+  --text-status-error-primary: var(--support-error-primary);
+  --text-status-success-primary: var(--support-success-primary);
+  --component-input-text-filled: var(--text-base-primary, #E1E2E5);
+  --component-input-text-disable: var(--text-status-disable-secondary, #70717A);
+  --component-input-text-error: var(--text-status-error-primary, #FF6161);
+  --component-input-text-success: var(--text-status-success-primary, #0EB260);
+  --component-input-text-helper: var(--text-base-secondary, #A3A5AD);
+  --component-input-background-default: var(--bg-base-secondary, #36373D);
+  --component-input-background-hover: var(--bg-base-tertiary, #4E4F57);
+  --component-input-background-disable: var(--bg-status-disable-primary, #36373D);
+  --component-input-background-inverse-default: var(--bg-base-primary, #202124);
+  --component-input-background-inverse-hover: var(--bg-base-primary, #202124);
+  --component-input-background-inverse-disable: var(--bg-base-primary, #202124);
+  --component-input-border-error: var(--border-status-error-primary, #FF6161);
+  --component-input-border-success: var(--border-status-success-primary, #0EB260);
+  --component-input-icon-unfill: var(--icon-base-tertiary, #70717A);
+  --component-input-border-inverse-hover: var(--border-base-primary, #4E4F57);
+  --component-input-icon-filled: var(--icon-base-tertiary, #70717A);
+  --component-input-icon-disable: var(--icon-status-disable-primary, #4E4F57);
+}
+}

@@ -1,0 +1,100 @@
+/* ActionButton styles. Load Inter in the consuming app. */
+:root {
+  --color-blue-500: #6B90FF;
+  --color-blue-700: #255BFF;
+  --color-grey-50: #F0F1F5;
+  --color-grey-700: #36373D;
+  --color-grey-900: #121214;
+  --color-grey-950: #09090A;
+  --color-primary-600: #6880F6;
+  --color-red-500: #FF6161;
+  --color-red-700: #E54040;
+  --color-white-400: #FCFCFC;
+  --number-4px: 0.25rem;
+  --number-14px: 0.875rem;
+  --number-20px: 1.25rem;
+  --bg-base-inverse-primary: var(--color-grey-900);
+  --bg-base-secondary: var(--color-grey-50);
+  --border-brand-primary: var(--brand-primary);
+  --brand-primary: var(--color-primary-600);
+  --icon-base-inverse-primary: var(--color-white-400);
+  --icon-status-error-primary: var(--support-error-primary);
+  --icon-status-info-primary: var(--support-info-primary);
+  --support-error-primary: var(--color-red-700);
+  --support-info-primary: var(--color-blue-700);
+  --text-base-inverse-primary: var(--color-white-400);
+  --text-status-error-primary: var(--support-error-primary);
+  --text-status-link-primary: var(--support-info-primary);
+  --font-family: Inter;
+  --font-line-height-web-body-body-md: var(--number-20px);
+  --font-size-web-body-md: var(--number-14px);
+  --font-weight-medium: 500;
+  --radius-rounded-4: var(--number-4px);
+  --font-family-stack: var(--font-family), system-ui, sans-serif;
+  --radius-base-rounded-4: var(--radius-rounded-4);
+  --component-globalcomponentradius-sm: var(--radius-rounded-4, 0.25rem);
+  --component-action-text-default: var(--text-status-link-primary, #255BFF);
+  --component-action-text-destructive: var(--text-status-error-primary, #E54040);
+  --component-action-radiuscorner: var(--component-globalcomponentradius-sm, 0.25rem);
+  --component-action-text-inverse: var(--text-base-inverse-primary, #FCFCFC);
+  --component-action-background-hoverdefault: var(--bg-base-secondary, #F0F1F5);
+  --component-action-background-hoverinverse: var(--bg-base-inverse-primary, #121214);
+  --component-input-border-focus: var(--border-brand-primary, #6880F6);
+  --component-action-icon-default: var(--icon-status-info-primary, #255BFF);
+  --component-action-icon-destructive: var(--icon-status-error-primary, #E54040);
+  --component-action-icon-inverse: var(--icon-base-inverse-primary, #FCFCFC);
+}
+.z-action {
+  box-sizing: border-box; font-family: var(--font-family-stack); font-size: var(--font-size-web-body-md); line-height: var(--font-line-height-web-body-body-md);
+}
+.z-action * { box-sizing: border-box; }
+.z-action { display:inline-flex;align-items:center;justify-content:center;gap:0.25rem;border:0;border-radius:var(--component-action-radiuscorner,var(--component-action-radiuscorner));padding:0 0.25rem;background:transparent;color:var(--component-action-text-default,var(--component-action-text-default));font-weight:var(--font-weight-medium);font-size:var(--font-size-web-body-md);line-height:var(--font-line-height-web-body-body-md);cursor:pointer; }
+.z-action > svg { color:var(--component-action-icon-default,var(--component-action-icon-default)); }
+.z-action[data-tone="destructive"] { color:var(--component-action-text-destructive,var(--component-action-text-destructive)); }
+.z-action[data-tone="destructive"] > svg { color:var(--component-action-icon-destructive,var(--component-action-icon-destructive)); }
+.z-action[data-tone="inverse"] { color:var(--component-action-text-inverse,var(--component-action-text-inverse)); }
+.z-action[data-tone="inverse"] > svg { color:var(--component-action-icon-inverse,var(--component-action-icon-inverse)); }
+.z-action:not(:disabled):is(:hover,[data-demo-state="hover"]) { background:var(--component-action-background-hoverdefault,var(--component-action-background-hoverdefault)); }
+.z-action[data-tone="inverse"]:not(:disabled):is(:hover,[data-demo-state="hover"]) { background:var(--component-action-background-hoverinverse,var(--component-action-background-hoverinverse)); }
+.z-action:disabled { opacity: .4; cursor: not-allowed; }
+.z-action:focus-visible { outline: 0.125rem solid var(--component-input-border-focus,var(--border-brand-primary)); outline-offset: 0.125rem; }
+.z-action[data-icon-only] {padding:0.125rem;}
+.z-action > :is(svg, img) {
+  width:1.125rem;
+  height:1.125rem;
+  flex-shrink:0;
+}
+:root[data-theme="dark"] {
+  --bg-base-inverse-primary: var(--color-grey-950);
+  --bg-base-secondary: var(--color-grey-700);
+  --icon-status-error-primary: var(--support-error-primary);
+  --icon-status-info-primary: var(--support-info-primary);
+  --support-error-primary: var(--color-red-500);
+  --support-info-primary: var(--color-blue-500);
+  --text-status-error-primary: var(--support-error-primary);
+  --text-status-link-primary: var(--support-info-primary);
+  --component-action-text-default: var(--text-status-link-primary, #6B90FF);
+  --component-action-text-destructive: var(--text-status-error-primary, #FF6161);
+  --component-action-background-hoverdefault: var(--bg-base-secondary, #36373D);
+  --component-action-background-hoverinverse: var(--bg-base-inverse-primary, #09090A);
+  --component-action-icon-default: var(--icon-status-info-primary, #6B90FF);
+  --component-action-icon-destructive: var(--icon-status-error-primary, #FF6161);
+}
+@media (prefers-color-scheme: dark) {
+:root:not([data-theme]) {
+  --bg-base-inverse-primary: var(--color-grey-950);
+  --bg-base-secondary: var(--color-grey-700);
+  --icon-status-error-primary: var(--support-error-primary);
+  --icon-status-info-primary: var(--support-info-primary);
+  --support-error-primary: var(--color-red-500);
+  --support-info-primary: var(--color-blue-500);
+  --text-status-error-primary: var(--support-error-primary);
+  --text-status-link-primary: var(--support-info-primary);
+  --component-action-text-default: var(--text-status-link-primary, #6B90FF);
+  --component-action-text-destructive: var(--text-status-error-primary, #FF6161);
+  --component-action-background-hoverdefault: var(--bg-base-secondary, #36373D);
+  --component-action-background-hoverinverse: var(--bg-base-inverse-primary, #09090A);
+  --component-action-icon-default: var(--icon-status-info-primary, #6B90FF);
+  --component-action-icon-destructive: var(--icon-status-error-primary, #FF6161);
+}
+}

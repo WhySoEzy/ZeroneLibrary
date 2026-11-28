@@ -1,0 +1,141 @@
+/* SelectionControls styles. Load Inter in the consuming app. */
+:root {
+  --color-blue-500: #6B90FF;
+  --color-blue-700: #255BFF;
+  --color-green-600: #0EB260;
+  --color-green-800: #008F47;
+  --color-grey-50: #F0F1F5;
+  --color-grey-100: #E1E2E5;
+  --color-grey-200: #BFC1C7;
+  --color-grey-300: #A3A5AD;
+  --color-grey-500: #70717A;
+  --color-grey-600: #4E4F57;
+  --color-grey-700: #36373D;
+  --color-grey-800: #202124;
+  --color-grey-900: #121214;
+  --color-primary-600: #6880F6;
+  --color-white-400: #FCFCFC;
+  --color-white-500: #FFFFFF;
+  --number-4px: 0.25rem;
+  --number-14px: 0.875rem;
+  --number-16px: 1rem;
+  --number-20px: 1.25rem;
+  --number-24px: 1.5rem;
+  --number-999px: 62.4375rem;
+  --bg-base-primary: var(--color-white-500);
+  --bg-base-secondary: var(--color-grey-50);
+  --bg-base-tertiary: var(--color-grey-100);
+  --bg-status-info-primary: var(--support-info-primary);
+  --bg-status-success-primary: var(--support-success-primary);
+  --border-base-secondary: var(--color-grey-200);
+  --brand-primary: var(--color-primary-600);
+  --icon-base-inverse-primary: var(--color-white-400);
+  --support-info-primary: var(--color-blue-700);
+  --support-success-primary: var(--color-green-800);
+  --text-base-primary: var(--color-grey-900);
+  --text-base-secondary: var(--color-grey-600);
+  --font-family: Inter;
+  --font-line-height-web-body-body-lg: var(--number-24px);
+  --font-line-height-web-body-body-md: var(--number-20px);
+  --font-size-web-body-lg: var(--number-16px);
+  --font-size-web-body-md: var(--number-14px);
+  --font-weight-regular: 400;
+  --radius-rounded-4: var(--number-4px);
+  --radius-pill: var(--number-999px);
+  --font-family-stack: var(--font-family), system-ui, sans-serif;
+  --radius-base-rounded-4: var(--radius-rounded-4);
+  --radius-base-pill: var(--radius-pill);
+  --component-radio-background-default: var(--bg-base-primary, #FFFFFF);
+  --component-radio-background-active: var(--bg-status-info-primary, #255BFF);
+  --component-toggle-icon: var(--icon-base-inverse-primary, #FCFCFC);
+  --component-toggle-background-active: var(--bg-status-success-primary, #008F47);
+  --component-toggle-background-inactive: var(--bg-base-tertiary, #E1E2E5);
+  --component-toggle-background-disabled: var(--bg-base-secondary, #F0F1F5);
+  --component-radio-border-inactive: var(--border-base-secondary, #BFC1C7);
+  --component-radio-radiuscorner: var(--radius-pill, 62.4375rem);
+  --component-checkbox-border-inactive: var(--border-base-secondary, #BFC1C7);
+  --component-checkbox-background-default: var(--bg-base-primary, #FFFFFF);
+  --component-checkbox-radiuscorner: var(--radius-rounded-4, 0.25rem);
+}
+.z-selection { display:inline-flex; gap:0.5rem; align-items:flex-start; cursor:pointer; font:var(--font-weight-regular) var(--font-size-web-body-lg)/var(--font-line-height-web-body-body-lg) var(--font-family-stack); color:var(--text-base-primary); }
+.z-selection-control { display:inline-flex; position:relative; width:1.5rem; height:1.5rem; flex:none; align-items:center; justify-content:center; }
+.z-selection[data-size="small"] { align-items:center; font-size:var(--font-size-web-body-md); line-height:var(--font-line-height-web-body-body-md); }
+.z-selection[data-size="small"]:not([data-type="toggle"]) .z-selection-control { width:1.25rem; height:1.25rem; }
+.z-selection[data-label-tone="secondary"]:not([data-disabled]) .z-selection-label { color:var(--text-base-secondary); }
+.z-selection input { position:absolute; inset:0; opacity:0; cursor:inherit; z-index:1; margin:0; width:100%; height:100%; }
+.z-selection-off { box-sizing:border-box; display:block; width:1.25rem; height:1.25rem; border:0.09375rem solid; }
+.z-selection[data-type="radio"][data-size="small"] :is(.z-selection-off,.z-selection-on svg) { width:1.041667rem; height:1.041667rem; }
+.z-selection[data-type="radio"] .z-selection-off { border-color:var(--component-radio-border-inactive); background:var(--component-radio-background-default); border-radius:var(--component-radio-radiuscorner); }
+.z-selection[data-type="checkbox"] .z-selection-off { border-color:var(--component-checkbox-border-inactive); background:var(--component-checkbox-background-default); border-radius:var(--component-checkbox-radiuscorner); }
+.z-selection-on { display:none; }
+.z-selection input:checked ~ .z-selection-off { display:none; }
+.z-selection input:checked ~ .z-selection-on { display:block; }
+.z-selection :is(img,svg) { display:block; }
+.z-selection .z-selection-radio-ring { fill:var(--component-radio-background-default,var(--bg-base-primary)); stroke:var(--component-radio-background-active,var(--bg-status-info-primary)); }
+.z-selection .z-selection-radio-dot { fill:var(--component-radio-background-active,var(--bg-status-info-primary)); }
+.z-selection[data-type="toggle"] .z-selection-control { width:2.75rem; }
+.z-selection[data-type="toggle"] .z-selection-off { width:2.75rem; height:1.5rem; border:0; background:transparent; }
+.z-selection input:focus-visible ~ span { outline:0.125rem solid var(--brand-primary); outline-offset:0.125rem; border-radius:0.25rem; }
+.z-selection[data-disabled] { cursor:not-allowed; color:#c2c3cc; }
+.z-selection[data-disabled]:not([data-type="toggle"]) .z-selection-control { opacity:.4; }
+.z-selection[data-inverse] { --text-base-primary:#fcfcfc; --text-base-secondary:#E1E2E5; --bg-base-secondary:#121214; }
+.z-selection[data-reverse] { flex-direction:row-reverse; }
+:root[data-theme="dark"] .z-selection[data-type="toggle"] .z-selection-off img { filter:invert(.85); }
+.z-selection[data-type="checkbox"] :is(.z-selection-off,.z-selection-on) { position:absolute; display:block; transition:opacity 160ms ease,transform 160ms ease; }
+.z-selection[data-type="checkbox"] .z-selection-on { opacity:0; transform:scale(.75); }
+.z-selection[data-type="checkbox"] input:checked ~ .z-selection-off { opacity:0; }
+.z-selection[data-type="checkbox"] input:checked ~ .z-selection-on { opacity:1; transform:scale(1); }
+.z-selection[data-type="toggle"] .z-selection-off { display:block; position:relative; border-radius:62.4375rem; background:var(--component-toggle-background-inactive,var(--component-toggle-background-inactive)); transition:background-color 180ms ease; }
+.z-selection[data-type="toggle"] .z-selection-off img,
+.z-selection[data-type="toggle"] .z-selection-on { display:none; }
+.z-selection[data-type="toggle"] .z-selection-off::after { content:''; position:absolute; top:0.125rem; left:0.125rem; width:1.25rem; height:1.25rem; border-radius:50%; background:var(--component-toggle-icon,var(--bg-base-primary)); transition:transform 180ms ease; }
+.z-selection[data-type="toggle"] input:checked ~ .z-selection-off { display:block; background:var(--component-toggle-background-active,var(--bg-status-success-primary)); }
+.z-selection[data-type="toggle"] input:disabled ~ .z-selection-off { background:var(--component-toggle-background-disabled,var(--component-toggle-background-disabled)); }
+.z-selection[data-type="toggle"] input:checked ~ .z-selection-off::after { transform:translateX(1.25rem); }
+.z-selection[data-type="toggle"] input:checked ~ .z-selection-on { display:none; }
+.z-selection[data-type="checkbox"] :is(.z-selection-off,.z-selection-on),
+.z-selection[data-type="toggle"] .z-selection-off,
+.z-selection[data-type="toggle"] .z-selection-off::after { transition:none; }
+.z-selection[data-type="toggle"] input:focus-visible ~ .z-selection-off { border-radius:62.4375rem; }
+:root[data-theme="dark"] {
+  --bg-base-primary: var(--color-grey-800);
+  --bg-base-secondary: var(--color-grey-700);
+  --bg-base-tertiary: var(--color-grey-600);
+  --bg-status-info-primary: var(--support-info-primary);
+  --bg-status-success-primary: var(--support-success-primary);
+  --border-base-secondary: var(--color-grey-500);
+  --support-info-primary: var(--color-blue-500);
+  --support-success-primary: var(--color-green-600);
+  --text-base-primary: var(--color-grey-100);
+  --text-base-secondary: var(--color-grey-300);
+  --component-radio-background-default: var(--bg-base-primary, #202124);
+  --component-radio-background-active: var(--bg-status-info-primary, #6B90FF);
+  --component-toggle-background-active: var(--bg-status-success-primary, #0EB260);
+  --component-toggle-background-inactive: var(--bg-base-tertiary, #4E4F57);
+  --component-toggle-background-disabled: var(--bg-base-secondary, #36373D);
+  --component-radio-border-inactive: var(--border-base-secondary, #70717A);
+  --component-checkbox-border-inactive: var(--border-base-secondary, #70717A);
+  --component-checkbox-background-default: var(--bg-base-primary, #202124);
+}
+@media (prefers-color-scheme: dark) {
+:root:not([data-theme]) {
+  --bg-base-primary: var(--color-grey-800);
+  --bg-base-secondary: var(--color-grey-700);
+  --bg-base-tertiary: var(--color-grey-600);
+  --bg-status-info-primary: var(--support-info-primary);
+  --bg-status-success-primary: var(--support-success-primary);
+  --border-base-secondary: var(--color-grey-500);
+  --support-info-primary: var(--color-blue-500);
+  --support-success-primary: var(--color-green-600);
+  --text-base-primary: var(--color-grey-100);
+  --text-base-secondary: var(--color-grey-300);
+  --component-radio-background-default: var(--bg-base-primary, #202124);
+  --component-radio-background-active: var(--bg-status-info-primary, #6B90FF);
+  --component-toggle-background-active: var(--bg-status-success-primary, #0EB260);
+  --component-toggle-background-inactive: var(--bg-base-tertiary, #4E4F57);
+  --component-toggle-background-disabled: var(--bg-base-secondary, #36373D);
+  --component-radio-border-inactive: var(--border-base-secondary, #70717A);
+  --component-checkbox-border-inactive: var(--border-base-secondary, #70717A);
+  --component-checkbox-background-default: var(--bg-base-primary, #202124);
+}
+}

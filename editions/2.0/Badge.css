@@ -1,0 +1,115 @@
+/* Badge styles. Load Inter in the consuming app. */
+:root {
+  --color-blue-500: #6B90FF;
+  --color-blue-700: #255BFF;
+  --color-green-600: #0EB260;
+  --color-green-800: #008F47;
+  --color-grey-100: #E1E2E5;
+  --color-grey-600: #4E4F57;
+  --color-grey-900: #121214;
+  --color-orange-400: #EBA46C;
+  --color-orange-600: #E0833A;
+  --color-red-500: #FF6161;
+  --color-red-700: #E54040;
+  --color-white-400: #FCFCFC;
+  --color-white-500: #FFFFFF;
+  --color-yellow-800: #D1A200;
+  --color-yellow-900: #B89007;
+  --number-12px: 0.75rem;
+  --number-14px: 0.875rem;
+  --number-16px: 1rem;
+  --number-20px: 1.25rem;
+  --number-999px: 62.4375rem;
+  --bg-base-tertiary: var(--color-grey-100);
+  --bg-status-error-primary: var(--support-error-primary);
+  --bg-status-info-primary: var(--support-info-primary);
+  --bg-status-inprogress-primary: var(--support-inprogress-primary);
+  --bg-status-success-primary: var(--support-success-primary);
+  --bg-status-warning-primary: var(--support-warning-primary);
+  --border-base-pure-white: var(--color-white-500);
+  --support-error-primary: var(--color-red-700);
+  --support-info-primary: var(--color-blue-700);
+  --support-inprogress-primary: var(--color-orange-600);
+  --support-success-primary: var(--color-green-800);
+  --support-warning-primary: var(--color-yellow-900);
+  --text-base-inverse-primary: var(--color-white-400);
+  --text-base-primary: var(--color-grey-900);
+  --font-family: Inter;
+  --font-line-height-web-body-body-md: var(--number-20px);
+  --font-line-height-web-body-body-sm: var(--number-16px);
+  --font-size-web-body-md: var(--number-14px);
+  --font-size-web-body-sm: var(--number-12px);
+  --font-weight-semibold: 600;
+  --radius-pill: var(--number-999px);
+  --font-family-stack: var(--font-family), system-ui, sans-serif;
+  --radius-base-pill: var(--radius-pill);
+  --component-badge-background-negative: var(--bg-status-error-primary, #E54040);
+  --component-badge-background-positive: var(--bg-status-success-primary, #008F47);
+  --component-badge-radiuscorner: var(--radius-pill, 62.4375rem);
+  --component-badge-border: var(--border-base-pure-white, #FFFFFF);
+  --component-badge-text-default: var(--text-base-primary, #121214);
+  --component-badge-background-normal: var(--bg-base-tertiary, #E1E2E5);
+  --component-badge-text-inverse: var(--text-base-inverse-primary, #FCFCFC);
+  --component-badge-background-warning: var(--bg-status-warning-primary, #B89007);
+  --component-badge-background-inprogress: var(--bg-status-inprogress-primary, #E0833A);
+  --component-badge-background-info: var(--bg-status-info-primary, #255BFF);
+}
+.z-badge {
+  box-sizing: border-box; font-family: var(--font-family-stack); font-size: var(--font-size-web-body-md); line-height: var(--font-line-height-web-body-body-md);
+}
+.z-badge * { box-sizing: border-box; }
+.z-badge { display:inline-flex;flex:none;align-items:center;justify-content:center;padding:0.125rem 0.5rem;border:0.0625rem solid white;border-radius:var(--component-badge-radiuscorner,var(--component-badge-radiuscorner));background:var(--component-badge-background-negative,var(--component-badge-background-negative));color:var(--component-badge-text-inverse,var(--component-badge-text-inverse));font-size:var(--font-size-web-body-sm);font-weight:var(--font-weight-semibold);line-height:var(--font-line-height-web-body-body-sm);border-color: var(--component-badge-border,var(--component-badge-border)); }
+.z-badge[data-variant="dot"] { width:0.5rem;height:0.5rem;padding:0; }
+.z-badge[data-tone="positive"] { background: var(--component-badge-background-positive,var(--component-badge-background-positive)); }
+.z-badge[data-tone="normal"] { background: var(--component-badge-background-normal,var(--component-badge-background-normal)); color: var(--component-badge-text-default,var(--component-badge-text-default)); }
+.z-badge[data-tone="warning"] { background: var(--component-badge-background-warning); }
+.z-badge[data-tone="inprogress"] { background: var(--component-badge-background-inprogress,var(--component-badge-background-inprogress)); }
+.z-badge[data-tone="info"] { background: var(--component-badge-background-info,var(--component-badge-background-info)); }
+:root[data-theme="dark"] {
+  --bg-base-tertiary: var(--color-grey-600);
+  --bg-status-error-primary: var(--support-error-primary);
+  --bg-status-info-primary: var(--support-info-primary);
+  --bg-status-inprogress-primary: var(--support-inprogress-primary);
+  --bg-status-success-primary: var(--support-success-primary);
+  --bg-status-warning-primary: var(--support-warning-primary);
+  --border-base-pure-white: var(--color-grey-900);
+  --support-error-primary: var(--color-red-500);
+  --support-info-primary: var(--color-blue-500);
+  --support-inprogress-primary: var(--color-orange-400);
+  --support-success-primary: var(--color-green-600);
+  --support-warning-primary: var(--color-yellow-800);
+  --text-base-primary: var(--color-grey-100);
+  --component-badge-background-negative: var(--bg-status-error-primary, #FF6161);
+  --component-badge-background-positive: var(--bg-status-success-primary, #0EB260);
+  --component-badge-border: var(--border-base-pure-white, #121214);
+  --component-badge-text-default: var(--text-base-primary, #E1E2E5);
+  --component-badge-background-normal: var(--bg-base-tertiary, #4E4F57);
+  --component-badge-background-warning: var(--bg-status-warning-primary, #D1A200);
+  --component-badge-background-inprogress: var(--bg-status-inprogress-primary, #EBA46C);
+  --component-badge-background-info: var(--bg-status-info-primary, #6B90FF);
+}
+@media (prefers-color-scheme: dark) {
+:root:not([data-theme]) {
+  --bg-base-tertiary: var(--color-grey-600);
+  --bg-status-error-primary: var(--support-error-primary);
+  --bg-status-info-primary: var(--support-info-primary);
+  --bg-status-inprogress-primary: var(--support-inprogress-primary);
+  --bg-status-success-primary: var(--support-success-primary);
+  --bg-status-warning-primary: var(--support-warning-primary);
+  --border-base-pure-white: var(--color-grey-900);
+  --support-error-primary: var(--color-red-500);
+  --support-info-primary: var(--color-blue-500);
+  --support-inprogress-primary: var(--color-orange-400);
+  --support-success-primary: var(--color-green-600);
+  --support-warning-primary: var(--color-yellow-800);
+  --text-base-primary: var(--color-grey-100);
+  --component-badge-background-negative: var(--bg-status-error-primary, #FF6161);
+  --component-badge-background-positive: var(--bg-status-success-primary, #0EB260);
+  --component-badge-border: var(--border-base-pure-white, #121214);
+  --component-badge-text-default: var(--text-base-primary, #E1E2E5);
+  --component-badge-background-normal: var(--bg-base-tertiary, #4E4F57);
+  --component-badge-background-warning: var(--bg-status-warning-primary, #D1A200);
+  --component-badge-background-inprogress: var(--bg-status-inprogress-primary, #EBA46C);
+  --component-badge-background-info: var(--bg-status-info-primary, #6B90FF);
+}
+}

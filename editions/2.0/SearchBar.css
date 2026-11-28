@@ -1,0 +1,155 @@
+/* SearchBar styles. Load Inter in the consuming app. */
+:root {
+  --color-grey-50: #F0F1F5;
+  --color-grey-100: #E1E2E5;
+  --color-grey-200: #BFC1C7;
+  --color-grey-400: #888994;
+  --color-grey-500: #70717A;
+  --color-grey-600: #4E4F57;
+  --color-grey-700: #36373D;
+  --color-grey-800: #202124;
+  --color-grey-900: #121214;
+  --color-primary-600: #6880F6;
+  --color-white-500: #FFFFFF;
+  --number-8px: 0.5rem;
+  --number-12px: 0.75rem;
+  --number-14px: 0.875rem;
+  --number-24px: 1.5rem;
+  --bg-base-primary: var(--color-white-500);
+  --bg-base-secondary: var(--color-grey-50);
+  --bg-base-tertiary: var(--color-grey-100);
+  --bg-status-disable-primary: var(--support-disable-primary);
+  --border-base-primary: var(--color-grey-100);
+  --border-brand-primary: var(--brand-primary);
+  --brand-primary: var(--color-primary-600);
+  --icon-base-tertiary: var(--color-grey-400);
+  --icon-status-disable-primary: var(--color-grey-200);
+  --support-disable-primary: var(--color-grey-50);
+  --text-base-primary: var(--color-grey-900);
+  --text-base-tertiary: var(--color-grey-400);
+  --text-status-disable-secondary: var(--color-grey-200);
+  --font-family: Inter;
+  --font-line-height-web-body-body-lg: var(--number-24px);
+  --font-size-web-body-md: var(--number-14px);
+  --font-weight-regular: 400;
+  --radius-rounded-8: var(--number-8px);
+  --space-inset-8: var(--number-8px);
+  --space-inset-12: var(--number-12px);
+  --space-gap-8: var(--number-8px);
+  --font-family-stack: var(--font-family), system-ui, sans-serif;
+  --radius-base-rounded-8: var(--radius-rounded-8);
+  --component-globalcomponentradius-base: var(--radius-rounded-8, 0.5rem);
+  --component-input-radiuscorner-inputfield: var(--component-globalcomponentradius-base, 0.5rem);
+  --component-input-text-unfill: var(--text-base-tertiary, #888994);
+  --component-input-text-filled: var(--text-base-primary, #121214);
+  --component-input-text-disable: var(--text-status-disable-secondary, #BFC1C7);
+  --component-input-background-default: var(--bg-base-secondary, #F0F1F5);
+  --component-input-background-hover: var(--bg-base-tertiary, #E1E2E5);
+  --component-input-background-disable: var(--bg-status-disable-primary, #F0F1F5);
+  --component-input-background-inverse-default: var(--bg-base-primary, #FFFFFF);
+  --component-input-background-inverse-hover: var(--bg-base-primary, #FFFFFF);
+  --component-input-background-inverse-disable: var(--bg-base-primary, #FFFFFF);
+  --component-input-border-focus: var(--border-brand-primary, #6880F6);
+  --component-input-icon-unfill: var(--icon-base-tertiary, #888994);
+  --component-input-border-inverse-hover: var(--border-base-primary, #E1E2E5);
+  --component-input-icon-filled: var(--icon-base-tertiary, #888994);
+  --component-input-icon-disable: var(--icon-status-disable-primary, #BFC1C7);
+}
+.z-search-bar {
+  --search-background:var(--component-input-background-default,var(--component-input-background-default));
+  --search-background-hover:var(--component-input-background-hover,var(--component-input-background-hover));
+  --search-background-disabled:var(--component-input-background-disable,var(--component-input-background-disable));
+  display:flex;
+  box-sizing:border-box;
+  align-items:center;
+  gap:var(--space-gap-8);
+  width:20rem;
+  max-width:100%;
+  height:2.5rem;
+  padding:var(--space-inset-8) var(--space-inset-12);
+  border-radius:var(--component-input-radiuscorner-inputfield,var(--component-input-radiuscorner-inputfield));
+  background:var(--search-background);
+  color:var(--component-input-icon-unfill,var(--icon-base-tertiary));
+  font:var(--font-weight-regular) var(--font-size-web-body-md)/var(--font-line-height-web-body-body-lg) var(--font-family-stack);
+}
+.z-search-bar[data-inverse] {
+  --search-background:var(--component-input-background-inverse-default,var(--component-input-background-inverse-default));
+  --search-background-hover:var(--component-input-background-inverse-hover,var(--component-input-background-inverse-hover));
+  --search-background-disabled:var(--component-input-background-inverse-disable,var(--component-input-background-inverse-disable));
+}
+.z-search-bar[data-filled] { color:var(--component-input-icon-filled,var(--icon-base-tertiary)); }
+.z-search-bar input { min-width:0; width:100%; flex:1; border:0; outline:0; padding:0; background:transparent; font:inherit; color:var(--component-input-text-filled,var(--component-input-text-filled)); text-overflow:ellipsis; }
+.z-search-bar input::placeholder { color:var(--component-input-text-unfill,var(--component-input-text-unfill)); opacity:1; }
+.z-search-bar input::-webkit-search-cancel-button { appearance:none; }
+.z-search-bar[data-disabled] {
+  background:var(--search-background-disabled);
+  color:var(--component-input-icon-disable,var(--icon-status-disable-primary));
+}
+.z-search-bar[data-disabled] input,
+.z-search-bar[data-disabled] input::placeholder { color:var(--component-input-text-disable,var(--component-input-text-disable)); }
+.z-search-bar[data-disabled] input { cursor:not-allowed; }
+.z-search-bar:not([data-disabled]):is(:focus-within,:has(input[data-demo-state="typing"])) {
+  outline:0.125rem solid var(--component-input-border-focus,var(--border-brand-primary));
+}
+.z-search-bar:not([data-disabled],:focus-within):is(:has(input[data-demo-state="hover"]), :not([data-filled],:has(input[data-demo-state="typing"],input[data-demo-state="filled"])):hover) {
+  background:var(--search-background-hover);
+}
+.z-search-bar[data-inverse]:not([data-disabled],:focus-within):is(:has(input[data-demo-state="hover"]), :not([data-filled],:has(input[data-demo-state="typing"],input[data-demo-state="filled"])):hover) {
+  outline:0.0625rem solid var(--component-input-border-inverse-hover,var(--border-base-primary));
+}
+.z-search-bar input:focus { caret-color:var(--text-base-primary); }
+.z-search-bar > :is(svg, img) {
+  width:1.25rem;
+  height:1.25rem;
+  flex-shrink:0;
+}
+:root[data-theme="dark"] {
+  --bg-base-primary: var(--color-grey-800);
+  --bg-base-secondary: var(--color-grey-700);
+  --bg-base-tertiary: var(--color-grey-600);
+  --bg-status-disable-primary: var(--support-disable-primary);
+  --border-base-primary: var(--color-grey-600);
+  --icon-base-tertiary: var(--color-grey-500);
+  --icon-status-disable-primary: var(--color-grey-600);
+  --support-disable-primary: var(--color-grey-700);
+  --text-base-primary: var(--color-grey-100);
+  --text-status-disable-secondary: var(--color-grey-500);
+  --component-input-text-filled: var(--text-base-primary, #E1E2E5);
+  --component-input-text-disable: var(--text-status-disable-secondary, #70717A);
+  --component-input-background-default: var(--bg-base-secondary, #36373D);
+  --component-input-background-hover: var(--bg-base-tertiary, #4E4F57);
+  --component-input-background-disable: var(--bg-status-disable-primary, #36373D);
+  --component-input-background-inverse-default: var(--bg-base-primary, #202124);
+  --component-input-background-inverse-hover: var(--bg-base-primary, #202124);
+  --component-input-background-inverse-disable: var(--bg-base-primary, #202124);
+  --component-input-icon-unfill: var(--icon-base-tertiary, #70717A);
+  --component-input-border-inverse-hover: var(--border-base-primary, #4E4F57);
+  --component-input-icon-filled: var(--icon-base-tertiary, #70717A);
+  --component-input-icon-disable: var(--icon-status-disable-primary, #4E4F57);
+}
+@media (prefers-color-scheme: dark) {
+:root:not([data-theme]) {
+  --bg-base-primary: var(--color-grey-800);
+  --bg-base-secondary: var(--color-grey-700);
+  --bg-base-tertiary: var(--color-grey-600);
+  --bg-status-disable-primary: var(--support-disable-primary);
+  --border-base-primary: var(--color-grey-600);
+  --icon-base-tertiary: var(--color-grey-500);
+  --icon-status-disable-primary: var(--color-grey-600);
+  --support-disable-primary: var(--color-grey-700);
+  --text-base-primary: var(--color-grey-100);
+  --text-status-disable-secondary: var(--color-grey-500);
+  --component-input-text-filled: var(--text-base-primary, #E1E2E5);
+  --component-input-text-disable: var(--text-status-disable-secondary, #70717A);
+  --component-input-background-default: var(--bg-base-secondary, #36373D);
+  --component-input-background-hover: var(--bg-base-tertiary, #4E4F57);
+  --component-input-background-disable: var(--bg-status-disable-primary, #36373D);
+  --component-input-background-inverse-default: var(--bg-base-primary, #202124);
+  --component-input-background-inverse-hover: var(--bg-base-primary, #202124);
+  --component-input-background-inverse-disable: var(--bg-base-primary, #202124);
+  --component-input-icon-unfill: var(--icon-base-tertiary, #70717A);
+  --component-input-border-inverse-hover: var(--border-base-primary, #4E4F57);
+  --component-input-icon-filled: var(--icon-base-tertiary, #70717A);
+  --component-input-icon-disable: var(--icon-status-disable-primary, #4E4F57);
+}
+}

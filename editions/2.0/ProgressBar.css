@@ -1,0 +1,33 @@
+/* ProgressBar styles. Load Inter in the consuming app. */
+:root {
+  --color-green-600: #0EB260;
+  --color-green-800: #008F47;
+  --color-grey-50: #F0F1F5;
+  --color-grey-700: #36373D;
+  --color-primary-600: #6880F6;
+  --color-red-500: #FF6161;
+  --color-red-700: #E54040;
+  --bg-base-secondary: var(--color-grey-50);
+  --brand-primary: var(--color-primary-600);
+  --support-error-primary: var(--color-red-700);
+  --support-success-primary: var(--color-green-800);
+}
+.z-progress-bar { display:block; position:relative; width:21.4375rem; max-width:100%; height:0.25rem; border-radius:6.1875rem; background:var(--bg-base-secondary); overflow:hidden; }
+.z-progress-fill { display:block; height:100%; border-radius:inherit; background:var(--brand-primary); }
+.z-progress-bar[data-status="success"] .z-progress-fill { background:var(--support-success-primary); }
+.z-progress-bar[data-status="error"] .z-progress-fill { background:var(--support-error-primary); }
+.z-progress-bar[data-indeterminate] .z-progress-fill { position:absolute; inset-block:0; animation:z-progress-indeterminate 1.4s linear infinite; }
+.z-progress-bar[data-indeterminate] .z-progress-fill { animation:none; left:42.5%; }
+@keyframes z-progress-indeterminate { from {left:0;transform:translateX(-100%);} to {left:100%;transform:translateX(0);} }
+:root[data-theme="dark"] {
+  --bg-base-secondary: var(--color-grey-700);
+  --support-error-primary: var(--color-red-500);
+  --support-success-primary: var(--color-green-600);
+}
+@media (prefers-color-scheme: dark) {
+:root:not([data-theme]) {
+  --bg-base-secondary: var(--color-grey-700);
+  --support-error-primary: var(--color-red-500);
+  --support-success-primary: var(--color-green-600);
+}
+}

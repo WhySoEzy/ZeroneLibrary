@@ -1,0 +1,68 @@
+/* TableCell styles. Load Inter in the consuming app. */
+:root {
+  --color-grey-100: #E1E2E5;
+  --color-grey-300: #A3A5AD;
+  --color-grey-600: #4E4F57;
+  --color-grey-800: #202124;
+  --color-grey-900: #121214;
+  --color-red-500: #FF6161;
+  --color-red-700: #E54040;
+  --color-white-500: #FFFFFF;
+  --number-12px: 0.75rem;
+  --number-14px: 0.875rem;
+  --number-16px: 1rem;
+  --number-20px: 1.25rem;
+  --bg-base-primary: var(--color-white-500);
+  --support-error-primary: var(--color-red-700);
+  --text-base-primary: var(--color-grey-900);
+  --text-base-secondary: var(--color-grey-600);
+  --font-family: Inter;
+  --font-line-height-web-body-body-md: var(--number-20px);
+  --font-line-height-web-body-body-sm: var(--number-16px);
+  --font-size-web-body-md: var(--number-14px);
+  --font-size-web-body-sm: var(--number-12px);
+  --font-weight-regular: 400;
+  --font-weight-semibold: 600;
+  --font-family-stack: var(--font-family), system-ui, sans-serif;
+}
+.z-table-cell { box-sizing:border-box; display:inline-flex; align-items:center; justify-content:center; flex:none; gap:0.5rem; width:max-content; padding:0.5rem 1rem; color:var(--text-base-primary); font:var(--font-weight-regular) var(--font-size-web-body-md)/var(--font-line-height-web-body-body-md) var(--font-family-stack); }
+.z-table-cell[data-kind="header"] { color:var(--text-base-secondary); font-weight:var(--font-weight-semibold); }
+.z-table-cell[data-type="empty"] { width:3.8125rem; height:2.25rem; }
+.z-table-cell[data-kind="header"][data-type="empty"] { width:3.9375rem; }
+.z-table-cell[data-kind="support"] { padding:0.5rem; }
+.z-table-cell-text { display:flex; flex-direction:column; align-items:flex-start; gap:0.25rem; white-space:nowrap; }
+.z-table-cell-text small { color:var(--text-base-secondary); font:var(--font-weight-regular) var(--font-size-web-body-sm)/var(--font-line-height-web-body-body-sm) var(--font-family-stack); }
+.z-table-cell-actions { display:flex; flex-direction:column; align-items:flex-start; gap:0.25rem; }
+.z-table-cell .z-table-cell-delete { padding:0.5rem; width:2.5rem; height:2.5rem; border-radius:62.4375rem; background:color-mix(in srgb,var(--support-error-primary) 12%,var(--bg-base-primary)); }
+.z-table-cell .z-table-cell-delete:hover { background:color-mix(in srgb,var(--support-error-primary) 20%,var(--bg-base-primary)); }
+.z-table-cell .z-table-cell-menu { width:1.5rem; height:1.5rem; padding:0; color:var(--text-base-primary); }
+.z-table-cell[data-type="text-input"] { width:12.5rem; padding-inline:1rem; }
+.z-table-cell[data-type="skeleton"] { width:10rem; padding-inline:1rem; }
+:root[data-theme="dark"] {
+  --bg-base-primary: var(--color-grey-800);
+  --support-error-primary: var(--color-red-500);
+  --text-base-primary: var(--color-grey-100);
+  --text-base-secondary: var(--color-grey-300);
+}
+@media (prefers-color-scheme: dark) {
+:root:not([data-theme]) {
+  --bg-base-primary: var(--color-grey-800);
+  --support-error-primary: var(--color-red-500);
+  --text-base-primary: var(--color-grey-100);
+  --text-base-secondary: var(--color-grey-300);
+}
+}
+:root[data-theme="dark"] {
+  --bg-base-primary: var(--color-grey-800);
+  --support-error-primary: var(--color-red-500);
+  --text-base-primary: var(--color-grey-100);
+  --text-base-secondary: var(--color-grey-300);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --bg-base-primary: var(--color-grey-800);
+    --support-error-primary: var(--color-red-500);
+    --text-base-primary: var(--color-grey-100);
+    --text-base-secondary: var(--color-grey-300);
+  }
+}

@@ -1,0 +1,50 @@
+/* TreeSelect styles. Load Inter in the consuming app. */
+:root {
+  --color-grey-50: #F0F1F5;
+  --color-grey-100: #E1E2E5;
+  --color-grey-700: #36373D;
+  --color-grey-900: #121214;
+  --color-primary-600: #6880F6;
+  --number-8px: 0.5rem;
+  --number-14px: 0.875rem;
+  --number-24px: 1.5rem;
+  --bg-base-secondary: var(--color-grey-50);
+  --brand-primary: var(--color-primary-600);
+  --text-base-primary: var(--color-grey-900);
+  --font-family: Inter;
+  --font-line-height-web-body-body-lg: var(--number-24px);
+  --font-size-web-body-md: var(--number-14px);
+  --font-weight-medium: 500;
+  --font-weight-regular: 400;
+  --radius-rounded-8: var(--number-8px);
+  --font-family-stack: var(--font-family), system-ui, sans-serif;
+  --radius-base-rounded-8: var(--radius-rounded-8);
+  --component-globalcomponentradius-base: var(--radius-rounded-8, 0.5rem);
+  --component-treeselect-radiuscorner: var(--component-globalcomponentradius-base, 0.5rem);
+  --component-treeselect-background-default: #FFFFFF00;
+  --component-treeselect-background-hover: var(--bg-base-secondary, #F0F1F5);
+}
+.z-tree,
+.z-tree ul { list-style:none; padding:0; margin:0; font:var(--font-weight-regular) var(--font-size-web-body-md)/var(--font-line-height-web-body-body-lg) var(--font-family-stack); color:var(--text-base-primary); }
+.z-tree { width:21.4375rem; max-width:100%; }
+.z-tree ul[hidden] { display:none; }
+.z-tree-row { background:var(--component-treeselect-background-default); display:flex; align-items:center; min-height:2rem; box-sizing:border-box; border-radius:var(--component-treeselect-radiuscorner,var(--component-treeselect-radiuscorner)); }
+.z-tree-row:hover { background:var(--component-treeselect-background-hover,var(--component-treeselect-background-hover)); }
+.z-tree-row > button { display:flex; align-items:center; padding:0; border:0; background:transparent; font:inherit; color:inherit; cursor:pointer; }
+.z-tree-row > .z-tree-label { flex:1; min-width:0; padding-inline:0.5rem; min-height:2rem; text-align:left; }
+.z-tree li[aria-expanded] > .z-tree-row > .z-tree-label { font-weight:var(--font-weight-medium); }
+.z-tree li[aria-selected="true"] > .z-tree-row { color:var(--brand-primary); background:var(--bg-base-secondary); }
+.z-tree-row > button:focus-visible { outline:0.125rem solid var(--brand-primary); outline-offset:0.125rem; }
+.z-tree[data-demo-state="hover"]:not(:has(.z-tree-row:hover)) > li:first-child > .z-tree-row { background:var(--component-treeselect-background-hover); }
+:root[data-theme="dark"] {
+  --bg-base-secondary: var(--color-grey-700);
+  --text-base-primary: var(--color-grey-100);
+  --component-treeselect-background-hover: var(--bg-base-secondary, #36373D);
+}
+@media (prefers-color-scheme: dark) {
+:root:not([data-theme]) {
+  --bg-base-secondary: var(--color-grey-700);
+  --text-base-primary: var(--color-grey-100);
+  --component-treeselect-background-hover: var(--bg-base-secondary, #36373D);
+}
+}
