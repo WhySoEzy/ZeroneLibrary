@@ -1,24 +1,4 @@
 /* Table styles. Load Inter in the consuming app. */
-:root {
-  --color-grey-50: #F0F1F5;
-  --color-grey-100: #E1E2E5;
-  --color-grey-300: #A3A5AD;
-  --color-grey-600: #4E4F57;
-  --color-grey-700: #36373D;
-  --color-grey-900: #121214;
-  --number-14px: 0.875rem;
-  --number-20px: 1.25rem;
-  --bg-base-secondary: var(--color-grey-50);
-  --border-base-primary: var(--color-grey-100);
-  --text-base-primary: var(--color-grey-900);
-  --text-base-secondary: var(--color-grey-600);
-  --font-family: Inter;
-  --font-line-height-web-body-body-md: var(--number-20px);
-  --font-size-web-body-md: var(--number-14px);
-  --font-weight-regular: 400;
-  --font-weight-semibold: 600;
-  --font-family-stack: var(--font-family), system-ui, sans-serif;
-}
 .z-table { width:62.5rem; max-width:100%; overflow:auto; box-sizing:border-box; border:0.0625rem solid var(--border-base-primary); border-radius:0.75rem; font:var(--font-weight-regular) var(--font-size-web-body-md)/var(--font-line-height-web-body-body-md) var(--font-family-stack); color:var(--text-base-primary); }
 .z-table table { width:100%; border-collapse:collapse; table-layout:fixed; }
 .z-table caption { position:absolute; width:0.0625rem; height:0.0625rem; padding:0; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
@@ -32,31 +12,3 @@
 .z-table[data-demo-state="hover"] tbody td { background:var(--bg-base-secondary); }
 .z-table td > img { display:inline-block; object-fit:cover; border-radius:50%; vertical-align:middle; }
 .z-table[data-demo-state="hover"] tbody tr { background:var(--bg-base-secondary); }
-:root[data-theme="dark"] {
-  --bg-base-secondary: var(--color-grey-700);
-  --border-base-primary: var(--color-grey-600);
-  --text-base-primary: var(--color-grey-100);
-  --text-base-secondary: var(--color-grey-300);
-}
-@media (prefers-color-scheme: dark) {
-:root:not([data-theme]) {
-  --bg-base-secondary: var(--color-grey-700);
-  --border-base-primary: var(--color-grey-600);
-  --text-base-primary: var(--color-grey-100);
-  --text-base-secondary: var(--color-grey-300);
-}
-}
-:root[data-theme="dark"] {
-  --bg-base-secondary: var(--color-grey-700);
-  --border-base-primary: var(--color-grey-600);
-  --text-base-primary: var(--color-grey-100);
-  --text-base-secondary: var(--color-grey-300);
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme]) {
-    --bg-base-secondary: var(--color-grey-700);
-    --border-base-primary: var(--color-grey-600);
-    --text-base-primary: var(--color-grey-100);
-    --text-base-secondary: var(--color-grey-300);
-  }
-}

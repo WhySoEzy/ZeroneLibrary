@@ -1,38 +1,6 @@
 /* Loading styles. Load Inter in the consuming app. */
-:root {
-  --color-grey-100: #E1E2E5;
-  --color-grey-900: #121214;
-  --number-12px: 0.75rem;
-  --number-14px: 0.875rem;
-  --number-16px: 1rem;
-  --number-20px: 1.25rem;
-  --text-base-primary: var(--color-grey-900);
-  --font-family: Inter;
-  --font-line-height-web-body-body-md: var(--number-20px);
-  --font-line-height-web-body-body-sm: var(--number-16px);
-  --font-size-web-body-md: var(--number-14px);
-  --font-size-web-body-sm: var(--number-12px);
-  --font-weight-regular: 400;
-  --font-family-stack: var(--font-family), system-ui, sans-serif;
-}
 .z-loading { display:flex; flex-direction:column; align-items:center; gap:0.5rem; font:var(--font-weight-regular) var(--font-size-web-body-sm)/var(--font-line-height-web-body-body-sm) var(--font-family-stack); color:var(--text-base-primary); }
 .z-loading:is([data-size="xl"],[data-size="xxl"]) { font-size:var(--font-size-web-body-md); line-height:var(--font-line-height-web-body-body-md); }
 .z-loading img { display:block; flex:none; animation:z-loading-spin 1s linear infinite; }
 @keyframes z-loading-spin { to {transform:rotate(360deg);} }
 @media (prefers-reduced-motion:reduce) { .z-loading img { animation:none; } }
-:root[data-theme="dark"] {
-  --text-base-primary: var(--color-grey-100);
-}
-@media (prefers-color-scheme: dark) {
-:root:not([data-theme]) {
-  --text-base-primary: var(--color-grey-100);
-}
-}
-:root[data-theme="dark"] {
-  --text-base-primary: var(--color-grey-100);
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme]) {
-    --text-base-primary: var(--color-grey-100);
-  }
-}

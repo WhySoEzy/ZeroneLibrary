@@ -1,38 +1,4 @@
 /* AppNavbar styles. Load Inter in the consuming app. */
-:root {
-  --color-grey-100: #E1E2E5;
-  --color-grey-800: #202124;
-  --color-grey-900: #121214;
-  --color-primary-600: #6880F6;
-  --color-white-500: #FFFFFF;
-  --number-8px: 0.5rem;
-  --number-12px: 0.75rem;
-  --number-14px: 0.875rem;
-  --number-16px: 1rem;
-  --number-20px: 1.25rem;
-  --bg-base-primary: var(--color-white-500);
-  --border-brand-primary: var(--brand-primary);
-  --brand-primary: var(--color-primary-600);
-  --icon-base-primary: var(--color-grey-900);
-  --icon-brand-primary: var(--brand-primary);
-  --text-base-primary: var(--color-grey-900);
-  --text-brand-primary: var(--brand-primary);
-  --font-family: Inter;
-  --font-letter-spacing-app-body: 0rem;
-  --font-line-height-app-body-body-sm: var(--number-16px);
-  --font-line-height-web-body-body-md: var(--number-20px);
-  --font-size-app-body-sm: var(--number-12px);
-  --font-size-web-body-md: var(--number-14px);
-  --font-type-body: var(--font-family);
-  --font-weight-medium: 500;
-  --space-gap-8: var(--number-8px);
-  --effect-shadow-component-app-navbar-blur: 0.75rem;
-  --effect-shadow-component-app-navbar-color: #00000033;
-  --effect-shadow-component-app-navbar-position-x: 0rem;
-  --effect-shadow-component-app-navbar-position-y: 0.1875rem;
-  --effect-shadow-component-app-navbar-spread: 0rem;
-  --font-family-stack: var(--font-family), system-ui, sans-serif;
-}
 .z-app-navbar {
   box-sizing: border-box; font-family: var(--font-family-stack); font-size: var(--font-size-web-body-md); line-height: var(--font-line-height-web-body-body-md);
 }
@@ -49,31 +15,3 @@
 .z-app-navbar button[aria-pressed="true"] .z-nav-icon { color:var(--icon-brand-primary); }
 .z-app-navbar button:focus-visible { outline: 0.125rem solid var(--border-brand-primary,var(--border-brand-primary)); outline-offset: 0.125rem; }
 .z-app-navbar[data-item-only] { width:5rem; padding:0; background:transparent; box-shadow:none; }
-:root[data-theme="dark"] {
-  --bg-base-primary: var(--color-grey-800);
-  --icon-base-primary: var(--color-grey-100);
-  --text-base-primary: var(--color-grey-100);
-  --effect-shadow-component-app-navbar-color: #000000CC;
-}
-@media (prefers-color-scheme: dark) {
-:root:not([data-theme]) {
-  --bg-base-primary: var(--color-grey-800);
-  --icon-base-primary: var(--color-grey-100);
-  --text-base-primary: var(--color-grey-100);
-  --effect-shadow-component-app-navbar-color: #000000CC;
-}
-}
-:root[data-theme="dark"] {
-  --bg-base-primary: var(--color-grey-800);
-  --icon-base-primary: var(--color-grey-100);
-  --text-base-primary: var(--color-grey-100);
-  --effect-shadow-component-app-navbar-color: #000000CC;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme]) {
-    --bg-base-primary: var(--color-grey-800);
-    --icon-base-primary: var(--color-grey-100);
-    --text-base-primary: var(--color-grey-100);
-    --effect-shadow-component-app-navbar-color: #000000CC;
-  }
-}

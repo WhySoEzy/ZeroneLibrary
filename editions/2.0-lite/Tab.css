@@ -1,42 +1,4 @@
 /* Tab styles. Load Inter in the consuming app. */
-:root {
-  --color-black-100: #000000;
-  --color-grey-50: #F0F1F5;
-  --color-grey-100: #E1E2E5;
-  --color-grey-400: #888994;
-  --color-grey-500: #70717A;
-  --color-grey-600: #4E4F57;
-  --color-grey-700: #36373D;
-  --color-grey-800: #202124;
-  --color-grey-900: #121214;
-  --color-primary-50: #F0F2FA;
-  --color-primary-600: #6880F6;
-  --color-primary-alpha-10: #6880F61A;
-  --color-white-400: #FCFCFC;
-  --color-white-500: #FFFFFF;
-  --number-8px: 0.5rem;
-  --number-14px: 0.875rem;
-  --number-20px: 1.25rem;
-  --bg-base-primary: var(--color-white-500);
-  --bg-base-secondary: var(--color-grey-50);
-  --bg-base-tertiary: var(--color-grey-100);
-  --bg-dim-brand-primary: var(--color-primary-50);
-  --border-base-primary: var(--color-grey-100);
-  --border-base-pure-black: var(--color-black-100);
-  --border-brand-primary: var(--brand-primary);
-  --brand-primary: var(--color-primary-600);
-  --icon-base-primary: var(--color-grey-900);
-  --icon-base-tertiary: var(--color-grey-400);
-  --text-base-primary: var(--color-grey-900);
-  --text-base-tertiary: var(--color-grey-400);
-  --text-brand-primary: var(--brand-primary);
-  --font-family: Inter;
-  --font-line-height-web-body-body-md: var(--number-20px);
-  --font-size-web-body-md: var(--number-14px);
-  --font-weight-medium: 500;
-  --font-family-stack: var(--font-family), system-ui, sans-serif;
-  --radius-base-rounded-8: var(--number-8px);
-}
 .z-tabs { font:var(--font-weight-medium) var(--font-size-web-body-md)/var(--font-line-height-web-body-body-md) var(--font-family-stack); }
 .z-tabs-list { display:flex; align-items:stretch; gap:0.5rem; }
 .z-tabs-list > button { display:flex; align-items:center; justify-content:center; gap:0.5rem; padding:0.25rem 1rem; box-sizing:border-box; border:0; border-radius:var(--radius-base-rounded-8,var(--radius-base-rounded-8)); color:inherit; background:transparent; font:inherit; white-space:nowrap; cursor:pointer; }
@@ -71,52 +33,4 @@
   width:1.25rem;
   height:1.25rem;
   flex-shrink:0;
-}
-:root[data-theme="dark"] {
-  --bg-base-primary: var(--color-grey-800);
-  --bg-base-secondary: var(--color-grey-700);
-  --bg-base-tertiary: var(--color-grey-600);
-  --bg-dim-brand-primary: var(--color-primary-alpha-10);
-  --border-base-primary: var(--color-grey-600);
-  --border-base-pure-black: var(--color-white-400);
-  --icon-base-primary: var(--color-grey-100);
-  --icon-base-tertiary: var(--color-grey-500);
-  --text-base-primary: var(--color-grey-100);
-}
-@media (prefers-color-scheme: dark) {
-:root:not([data-theme]) {
-  --bg-base-primary: var(--color-grey-800);
-  --bg-base-secondary: var(--color-grey-700);
-  --bg-base-tertiary: var(--color-grey-600);
-  --bg-dim-brand-primary: var(--color-primary-alpha-10);
-  --border-base-primary: var(--color-grey-600);
-  --border-base-pure-black: var(--color-white-400);
-  --icon-base-primary: var(--color-grey-100);
-  --icon-base-tertiary: var(--color-grey-500);
-  --text-base-primary: var(--color-grey-100);
-}
-}
-:root[data-theme="dark"] {
-  --bg-base-primary: var(--color-grey-800);
-  --bg-base-secondary: var(--color-grey-700);
-  --bg-base-tertiary: var(--color-grey-600);
-  --bg-dim-brand-primary: var(--color-primary-alpha-10);
-  --border-base-primary: var(--color-grey-600);
-  --border-base-pure-black: var(--color-white-400);
-  --icon-base-primary: var(--color-grey-100);
-  --icon-base-tertiary: var(--color-grey-500);
-  --text-base-primary: var(--color-grey-100);
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme]) {
-    --bg-base-primary: var(--color-grey-800);
-    --bg-base-secondary: var(--color-grey-700);
-    --bg-base-tertiary: var(--color-grey-600);
-    --bg-dim-brand-primary: var(--color-primary-alpha-10);
-    --border-base-primary: var(--color-grey-600);
-    --border-base-pure-black: var(--color-white-400);
-    --icon-base-primary: var(--color-grey-100);
-    --icon-base-tertiary: var(--color-grey-500);
-    --text-base-primary: var(--color-grey-100);
-  }
 }

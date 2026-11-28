@@ -1,21 +1,4 @@
 /* Tooltip styles. Load Inter in the consuming app. */
-:root {
-  --color-grey-100: #E1E2E5;
-  --color-grey-800: #202124;
-  --color-grey-900: #121214;
-  --color-white-500: #FFFFFF;
-  --number-8px: 0.5rem;
-  --number-14px: 0.875rem;
-  --number-20px: 1.25rem;
-  --bg-base-primary: var(--color-white-500);
-  --text-base-primary: var(--color-grey-900);
-  --font-family: Inter;
-  --font-line-height-web-body-body-md: var(--number-20px);
-  --font-size-web-body-md: var(--number-14px);
-  --font-weight-regular: 400;
-  --font-family-stack: var(--font-family), system-ui, sans-serif;
-  --radius-base-rounded-8: var(--number-8px);
-}
 .z-tooltip { display:inline-flex; position:relative; max-width:100%; --tooltip-arrow-depth:0.5rem; filter:drop-shadow(0 0.0625rem 0.125rem #0003); font:var(--font-weight-regular) var(--font-size-web-body-md)/var(--font-line-height-web-body-body-md) var(--font-family-stack); color:var(--text-base-primary,var(--text-base-primary)); }
 .z-tooltip[hidden] { display:none; }
 .z-tooltip-body { display:flex; align-items:flex-start; border-radius:var(--radius-base-rounded-8,var(--radius-base-rounded-8)); background:var(--bg-base-primary,var(--bg-base-primary)); }
@@ -39,23 +22,3 @@
 .z-tooltip-trigger > .z-tooltip[data-side="right"] { top:50%; left:calc(100% + var(--tooltip-right-gap, 0.25rem) + var(--tooltip-arrow-depth)); bottom:auto; transform:translateY(-50%); }
 .z-tooltip-trigger > .z-tooltip[data-side="bottom"] { top:calc(100% + 0.75rem); bottom:auto; }
 .z-tooltip-trigger > .z-tooltip { max-width:min(20rem, calc(100vw - 2rem)); }
-:root[data-theme="dark"] {
-  --bg-base-primary: var(--color-grey-800);
-  --text-base-primary: var(--color-grey-100);
-}
-@media (prefers-color-scheme: dark) {
-:root:not([data-theme]) {
-  --bg-base-primary: var(--color-grey-800);
-  --text-base-primary: var(--color-grey-100);
-}
-}
-:root[data-theme="dark"] {
-  --bg-base-primary: var(--color-grey-800);
-  --text-base-primary: var(--color-grey-100);
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme]) {
-    --bg-base-primary: var(--color-grey-800);
-    --text-base-primary: var(--color-grey-100);
-  }
-}

@@ -1,47 +1,4 @@
 /* Sidebar styles. Load Inter in the consuming app. */
-:root {
-  --color-grey-50: #F0F1F5;
-  --color-grey-100: #E1E2E5;
-  --color-grey-600: #4E4F57;
-  --color-grey-700: #36373D;
-  --color-grey-800: #202124;
-  --color-grey-900: #121214;
-  --color-primary-50: #F0F2FA;
-  --color-primary-600: #6880F6;
-  --color-primary-alpha-10: #6880F61A;
-  --color-white-500: #FFFFFF;
-  --number-8px: 0.5rem;
-  --number-12px: 0.75rem;
-  --number-14px: 0.875rem;
-  --number-16px: 1rem;
-  --number-24px: 1.5rem;
-  --bg-base-primary: var(--color-white-500);
-  --bg-base-secondary: var(--color-grey-50);
-  --bg-dim-brand-primary: var(--color-primary-50);
-  --border-base-primary: var(--color-grey-100);
-  --brand-primary: var(--color-primary-600);
-  --text-base-primary: var(--color-grey-900);
-  --text-brand-primary: var(--brand-primary);
-  --font-family: Inter;
-  --font-line-height-web-body-body-lg: var(--number-24px);
-  --font-line-height-web-body-body-sm: var(--number-16px);
-  --font-size-web-body-md: var(--number-14px);
-  --font-size-web-body-sm: var(--number-12px);
-  --font-weight-medium: 500;
-  --font-weight-semibold: 600;
-  --radius-rounded-8: var(--number-8px);
-  --space-inset-8: var(--number-8px);
-  --space-inset-12: var(--number-12px);
-  --space-gap-8: var(--number-8px);
-  --font-family-stack: var(--font-family), system-ui, sans-serif;
-  --radius-base-rounded-8: var(--radius-rounded-8);
-  --component-globalcomponentradius-base: var(--radius-rounded-8, 0.5rem);
-  --component-sidebar-text-default: var(--text-base-primary, #121214);
-  --component-sidebar-text-active: var(--text-brand-primary, #6880F6);
-  --component-sidebar-radiuscorner: var(--component-globalcomponentradius-base, 0.5rem);
-  --component-sidebar-background-hover: var(--bg-base-secondary, #F0F1F5);
-  --component-sidebar-background-active: var(--bg-dim-brand-primary, #F0F2FA);
-}
 .z-sidebar { box-sizing:border-box; display:flex; flex-direction:column; gap:1.5rem; width:15rem; min-height:36.25rem; padding:1rem 0.75rem; background:var(--bg-base-primary); color:var(--component-sidebar-text-default); font:var(--font-weight-medium) var(--font-size-web-body-md)/var(--font-line-height-web-body-body-lg) var(--font-family-stack); }
 .z-sidebar header { display:flex; align-items:center; justify-content:space-between; padding:0 0.5rem 0.5rem; }
 .z-sidebar-logo { display:flex; gap:0.5rem; align-items:center; justify-content:center; padding:0.5rem 0.75rem; height:2.5rem; box-sizing:border-box; border-radius:0.5rem; background:#000; color:#fff; white-space:nowrap; }
@@ -136,26 +93,4 @@
   width:0.0625rem;
   height:2.5rem;
   background:var(--border-base-primary);
-}
-:root[data-theme="dark"] {
-  --bg-base-primary: var(--color-grey-800);
-  --bg-base-secondary: var(--color-grey-700);
-  --bg-dim-brand-primary: var(--color-primary-alpha-10);
-  --border-base-primary: var(--color-grey-600);
-  --text-base-primary: var(--color-grey-100);
-  --component-sidebar-text-default: var(--text-base-primary, #E1E2E5);
-  --component-sidebar-background-hover: var(--bg-base-secondary, #36373D);
-  --component-sidebar-background-active: var(--bg-dim-brand-primary, #6880F61A);
-}
-@media (prefers-color-scheme: dark) {
-:root:not([data-theme]) {
-  --bg-base-primary: var(--color-grey-800);
-  --bg-base-secondary: var(--color-grey-700);
-  --bg-dim-brand-primary: var(--color-primary-alpha-10);
-  --border-base-primary: var(--color-grey-600);
-  --text-base-primary: var(--color-grey-100);
-  --component-sidebar-text-default: var(--text-base-primary, #E1E2E5);
-  --component-sidebar-background-hover: var(--bg-base-secondary, #36373D);
-  --component-sidebar-background-active: var(--bg-dim-brand-primary, #6880F61A);
-}
 }

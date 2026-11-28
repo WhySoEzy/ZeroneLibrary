@@ -1,22 +1,4 @@
 /* Slider styles. Load Inter in the consuming app. */
-:root {
-  --color-grey-50: #F0F1F5;
-  --color-grey-100: #E1E2E5;
-  --color-grey-600: #4E4F57;
-  --color-grey-700: #36373D;
-  --color-grey-800: #202124;
-  --color-primary-600: #6880F6;
-  --color-white-500: #FFFFFF;
-  --bg-base-primary: var(--color-white-500);
-  --bg-base-secondary: var(--color-grey-50);
-  --border-base-primary: var(--color-grey-100);
-  --border-brand-primary: var(--brand-primary);
-  --brand-primary: var(--color-primary-600);
-  --effect-shadow-component-slider-handle: 0rem 0.0625rem 0.25rem 0rem #0000003D;
-  --component-slider-handle-circle: var(--color-white-500, #FFFFFF);
-  --component-slider-background-base: var(--bg-base-secondary, #F0F1F5);
-  --component-slider-handle-square: var(--bg-base-primary, #FFFFFF);
-}
 .z-slider { position:relative; width:30rem; max-width:100%; height:0.25rem; border-radius:2.5rem; background:var(--component-slider-background-base); touch-action:none; }
 .z-slider-fill { position:absolute; left:var(--slider-low); width:calc(var(--slider-high) - var(--slider-low)); top:0; height:100%; z-index:1; border-radius:inherit; background:var(--brand-primary); }
 .z-slider-handle { z-index:2; position:absolute; display:flex; justify-content:center; align-items:center; top:50%; width:var(--slider-size); height:var(--slider-size); transform:translate(-50%,-50%); pointer-events:none; }
@@ -43,19 +25,3 @@
 .z-slider-value-tip { position:absolute; bottom:calc(100% + 0.75rem); left:50%; transform:translateX(-50%); max-width:none; white-space:nowrap; }
 .z-slider output { font:inherit; }
 .z-slider input:disabled { cursor:not-allowed; }
-:root[data-theme="dark"] {
-  --bg-base-primary: var(--color-grey-800);
-  --bg-base-secondary: var(--color-grey-700);
-  --border-base-primary: var(--color-grey-600);
-  --component-slider-background-base: var(--bg-base-secondary, #36373D);
-  --component-slider-handle-square: var(--bg-base-primary, #202124);
-}
-@media (prefers-color-scheme: dark) {
-:root:not([data-theme]) {
-  --bg-base-primary: var(--color-grey-800);
-  --bg-base-secondary: var(--color-grey-700);
-  --border-base-primary: var(--color-grey-600);
-  --component-slider-background-base: var(--bg-base-secondary, #36373D);
-  --component-slider-handle-square: var(--bg-base-primary, #202124);
-}
-}

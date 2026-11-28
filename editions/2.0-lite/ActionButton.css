@@ -1,37 +1,4 @@
 /* ActionButton styles. Load Inter in the consuming app. */
-:root {
-  --color-blue-500: #6B90FF;
-  --color-blue-700: #255BFF;
-  --color-grey-50: #F0F1F5;
-  --color-grey-700: #36373D;
-  --color-grey-900: #121214;
-  --color-grey-950: #09090A;
-  --color-primary-600: #6880F6;
-  --color-red-500: #FF6161;
-  --color-red-700: #E54040;
-  --color-white-400: #FCFCFC;
-  --number-4px: 0.25rem;
-  --number-14px: 0.875rem;
-  --number-20px: 1.25rem;
-  --bg-base-inverse-primary: var(--color-grey-900);
-  --bg-base-secondary: var(--color-grey-50);
-  --border-brand-primary: var(--brand-primary);
-  --brand-primary: var(--color-primary-600);
-  --icon-base-inverse-primary: var(--color-white-400);
-  --icon-status-error-primary: var(--support-error-primary);
-  --icon-status-info-primary: var(--support-info-primary);
-  --support-error-primary: var(--color-red-700);
-  --support-info-primary: var(--color-blue-700);
-  --text-base-inverse-primary: var(--color-white-400);
-  --text-status-error-primary: var(--support-error-primary);
-  --text-status-link-primary: var(--support-info-primary);
-  --font-family: Inter;
-  --font-line-height-web-body-body-md: var(--number-20px);
-  --font-size-web-body-md: var(--number-14px);
-  --font-weight-medium: 500;
-  --font-family-stack: var(--font-family), system-ui, sans-serif;
-  --radius-base-rounded-4: var(--number-4px);
-}
 .z-action {
   box-sizing: border-box; font-family: var(--font-family-stack); font-size: var(--font-size-web-body-md); line-height: var(--font-line-height-web-body-body-md);
 }
@@ -51,46 +18,4 @@
   width:1.125rem;
   height:1.125rem;
   flex-shrink:0;
-}
-:root[data-theme="dark"] {
-  --bg-base-inverse-primary: var(--color-grey-900);
-  --bg-base-secondary: var(--color-grey-700);
-  --icon-status-error-primary: var(--support-error-primary);
-  --icon-status-info-primary: var(--support-info-primary);
-  --support-error-primary: var(--color-red-500);
-  --support-info-primary: var(--color-blue-500);
-  --text-status-error-primary: var(--support-error-primary);
-  --text-status-link-primary: var(--support-info-primary);
-}
-@media (prefers-color-scheme: dark) {
-:root:not([data-theme]) {
-  --bg-base-inverse-primary: var(--color-grey-900);
-  --bg-base-secondary: var(--color-grey-700);
-  --icon-status-error-primary: var(--support-error-primary);
-  --icon-status-info-primary: var(--support-info-primary);
-  --support-error-primary: var(--color-red-500);
-  --support-info-primary: var(--color-blue-500);
-  --text-status-error-primary: var(--support-error-primary);
-  --text-status-link-primary: var(--support-info-primary);
-}
-}
-:root[data-theme="dark"] {
-  --bg-base-secondary: var(--color-grey-700);
-  --icon-status-error-primary: var(--support-error-primary);
-  --icon-status-info-primary: var(--support-info-primary);
-  --support-error-primary: var(--color-red-500);
-  --support-info-primary: var(--color-blue-500);
-  --text-status-error-primary: var(--support-error-primary);
-  --text-status-link-primary: var(--support-info-primary);
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme]) {
-    --bg-base-secondary: var(--color-grey-700);
-    --icon-status-error-primary: var(--support-error-primary);
-    --icon-status-info-primary: var(--support-info-primary);
-    --support-error-primary: var(--color-red-500);
-    --support-info-primary: var(--color-blue-500);
-    --text-status-error-primary: var(--support-error-primary);
-    --text-status-link-primary: var(--support-info-primary);
-  }
 }

@@ -1,46 +1,4 @@
 /* CalendarCell styles. Load Inter in the consuming app. */
-:root {
-  --color-grey-100: #E1E2E5;
-  --color-grey-200: #BFC1C7;
-  --color-grey-500: #70717A;
-  --color-grey-900: #121214;
-  --color-primary-50: #F0F2FA;
-  --color-primary-100: #E2E5F6;
-  --color-primary-600: #6880F6;
-  --color-primary-alpha-10: #6880F61A;
-  --color-primary-alpha-20: #6880F633;
-  --color-white-400: #FCFCFC;
-  --number-8px: 0.5rem;
-  --number-16px: 1rem;
-  --number-24px: 1.5rem;
-  --bg-brand-primary: var(--brand-primary);
-  --bg-dim-brand-primary: var(--color-primary-50);
-  --bg-dim-brand-secondary: var(--color-primary-100);
-  --border-brand-primary: var(--brand-primary);
-  --brand-primary: var(--color-primary-600);
-  --text-base-inverse-primary: var(--color-white-400);
-  --text-base-primary: var(--color-grey-900);
-  --text-brand-primary: var(--brand-primary);
-  --text-status-disable-secondary: var(--color-grey-200);
-  --font-family: Inter;
-  --font-line-height-web-body-body-lg: var(--number-24px);
-  --font-size-web-body-lg: var(--number-16px);
-  --font-weight-regular: 400;
-  --radius-rounded-8: var(--number-8px);
-  --font-family-stack: var(--font-family), system-ui, sans-serif;
-  --radius-base-rounded-8: var(--radius-rounded-8);
-  --component-globalcomponentradius-base: var(--radius-rounded-8, 0.5rem);
-  --component-calendar-radiuscorner-cell: var(--component-globalcomponentradius-base, 0.5rem);
-  --component-calendar-border: var(--border-brand-primary, #6880F6);
-  --component-calendar-number-default: var(--text-base-primary, #121214);
-  --component-calendar-number-disable: var(--text-status-disable-secondary, #BFC1C7);
-  --component-calendar-number-inverse: var(--text-base-inverse-primary, #FCFCFC);
-  --component-calendar-number-selected: var(--text-brand-primary, #6880F6);
-  --component-calendar-background-range: var(--bg-dim-brand-primary, #F0F2FA);
-  --component-calendar-background-hover: var(--bg-dim-brand-primary, #F0F2FA);
-  --component-calendar-background-pressed: var(--bg-dim-brand-secondary, #E2E5F6);
-  --component-calendar-background-selected: var(--bg-brand-primary, #6880F6);
-}
 .z-calendar-cell { box-sizing:border-box; width:2.75rem; height:2.75rem; border:0; border-radius:var(--component-calendar-radiuscorner-cell,var(--radius-base-rounded-8)); padding:0; background:transparent; color:var(--component-calendar-number-default,var(--text-base-primary)); font:var(--font-weight-regular) var(--font-size-web-body-lg)/var(--font-line-height-web-body-body-lg) var(--font-family-stack); cursor:pointer; }
 .z-calendar-cell[data-outside],
 .z-calendar-cell:disabled { color:var(--component-calendar-number-disable,var(--text-status-disable-secondary)); }
@@ -57,27 +15,3 @@
 .z-calendar-range-endpoint { display:grid; place-items:center; width:100%; height:100%; border-radius:var(--component-calendar-radiuscorner-cell,var(--radius-base-rounded-8)); }
 .z-calendar-cell[aria-pressed="true"] > .z-calendar-range-endpoint { background:var(--component-calendar-background-selected,var(--bg-brand-primary)); color:var(--component-calendar-number-inverse,var(--text-base-inverse-primary)); }
 .z-calendar-cell:focus-visible { outline:0.125rem solid var(--component-calendar-border,var(--border-brand-primary)); outline-offset:-0.125rem; }
-:root[data-theme="dark"] {
-  --bg-dim-brand-primary: var(--color-primary-alpha-10);
-  --bg-dim-brand-secondary: var(--color-primary-alpha-20);
-  --text-base-primary: var(--color-grey-100);
-  --text-status-disable-secondary: var(--color-grey-500);
-  --component-calendar-number-default: var(--text-base-primary, #E1E2E5);
-  --component-calendar-number-disable: var(--text-status-disable-secondary, #70717A);
-  --component-calendar-background-range: var(--bg-dim-brand-primary, #6880F61A);
-  --component-calendar-background-hover: var(--bg-dim-brand-primary, #6880F61A);
-  --component-calendar-background-pressed: var(--bg-dim-brand-secondary, #6880F633);
-}
-@media (prefers-color-scheme: dark) {
-:root:not([data-theme]) {
-  --bg-dim-brand-primary: var(--color-primary-alpha-10);
-  --bg-dim-brand-secondary: var(--color-primary-alpha-20);
-  --text-base-primary: var(--color-grey-100);
-  --text-status-disable-secondary: var(--color-grey-500);
-  --component-calendar-number-default: var(--text-base-primary, #E1E2E5);
-  --component-calendar-number-disable: var(--text-status-disable-secondary, #70717A);
-  --component-calendar-background-range: var(--bg-dim-brand-primary, #6880F61A);
-  --component-calendar-background-hover: var(--bg-dim-brand-primary, #6880F61A);
-  --component-calendar-background-pressed: var(--bg-dim-brand-secondary, #6880F633);
-}
-}

@@ -1,38 +1,4 @@
 /* Chart styles. Load Inter in the consuming app. */
-:root {
-  --color-grey-50: #F0F1F5;
-  --color-grey-100: #E1E2E5;
-  --color-grey-200: #BFC1C7;
-  --color-grey-300: #A3A5AD;
-  --color-grey-600: #4E4F57;
-  --color-grey-700: #36373D;
-  --color-grey-900: #121214;
-  --color-grey-950: #09090A;
-  --color-primary-400: #98A8F6;
-  --color-primary-500: #8094F6;
-  --color-primary-600: #6880F6;
-  --color-primary-700: #5D72DB;
-  --color-primary-800: #5265C2;
-  --color-primary-900: #4758A8;
-  --color-primary-950: #3C4A8F;
-  --color-white-400: #FCFCFC;
-  --number-8px: 0.5rem;
-  --number-12px: 0.75rem;
-  --number-14px: 0.875rem;
-  --bg-base-inverse-primary: var(--color-grey-900);
-  --bg-base-secondary: var(--color-grey-50);
-  --text-base-inverse-primary: var(--color-white-400);
-  --text-base-inverse-secondary: var(--color-grey-300);
-  --text-base-primary: var(--color-grey-900);
-  --text-base-secondary: var(--color-grey-600);
-  --font-family: Inter;
-  --font-size-web-body-md: var(--number-14px);
-  --font-size-web-body-sm: var(--number-12px);
-  --radius-rounded-8: var(--number-8px);
-  --space-gap-8: var(--number-8px);
-  --font-family-stack: var(--font-family), system-ui, sans-serif;
-  --radius-base-rounded-8: var(--radius-rounded-8);
-}
 .z-chart {
   --chart-blue-400: var(--color-primary-400);
   --chart-blue-500: var(--color-primary-500);
@@ -126,19 +92,3 @@
 .z-chart-tooltip strong { font-weight: 600; }
 .z-chart-tooltip .z-chart-swatch { inline-size: 0.625rem; block-size: 0.625rem; border-radius: 0.125rem; background: var(--chart-blue-600); }
 .z-chart-tooltip .z-chart-swatch[data-series="1"] { background: var(--chart-blue-400); }
-:root[data-theme="dark"] {
-  --bg-base-inverse-primary: var(--color-grey-950);
-  --bg-base-secondary: var(--color-grey-700);
-  --text-base-inverse-secondary: var(--color-grey-200);
-  --text-base-primary: var(--color-grey-100);
-  --text-base-secondary: var(--color-grey-300);
-}
-@media (prefers-color-scheme: dark) {
-:root:not([data-theme]) {
-  --bg-base-inverse-primary: var(--color-grey-950);
-  --bg-base-secondary: var(--color-grey-700);
-  --text-base-inverse-secondary: var(--color-grey-200);
-  --text-base-primary: var(--color-grey-100);
-  --text-base-secondary: var(--color-grey-300);
-}
-}

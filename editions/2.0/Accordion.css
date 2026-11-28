@@ -1,27 +1,4 @@
 /* Accordion styles. Load Inter in the consuming app. */
-:root {
-  --color-grey-100: #E1E2E5;
-  --color-grey-300: #A3A5AD;
-  --color-grey-600: #4E4F57;
-  --color-grey-900: #121214;
-  --color-primary-600: #6880F6;
-  --number-14px: 0.875rem;
-  --number-20px: 1.25rem;
-  --number-28px: 1.75rem;
-  --border-base-primary: var(--color-grey-100);
-  --brand-primary: var(--color-primary-600);
-  --text-base-primary: var(--color-grey-900);
-  --text-base-secondary: var(--color-grey-600);
-  --font-family: Inter;
-  --font-line-height-web-body-body-md: var(--number-20px);
-  --font-line-height-web-heading-h5: var(--number-28px);
-  --font-size-web-body-md: var(--number-14px);
-  --font-size-web-heading-h5: var(--number-20px);
-  --font-weight-semibold: 600;
-  --font-family-stack: var(--font-family), system-ui, sans-serif;
-  --component-accordion-header-default: var(--text-base-primary, #121214);
-  --component-accordion-content-default: var(--text-base-secondary, #4E4F57);
-}
 .z-accordion {
   box-sizing: border-box; font-family: var(--font-family-stack); font-size: var(--font-size-web-body-md); line-height: var(--font-line-height-web-body-body-md);
 }
@@ -45,19 +22,3 @@
 .z-accordion[data-readonly] summary { cursor:default; }
 .z-accordion[data-readonly][open] .z-accordion-icon { transform:none; }
 @media (prefers-reduced-motion:reduce) { .z-accordion::details-content,.z-accordion-icon { transition:none; } }
-:root[data-theme="dark"] {
-  --border-base-primary: var(--color-grey-600);
-  --text-base-primary: var(--color-grey-100);
-  --text-base-secondary: var(--color-grey-300);
-  --component-accordion-header-default: var(--text-base-primary, #E1E2E5);
-  --component-accordion-content-default: var(--text-base-secondary, #A3A5AD);
-}
-@media (prefers-color-scheme: dark) {
-:root:not([data-theme]) {
-  --border-base-primary: var(--color-grey-600);
-  --text-base-primary: var(--color-grey-100);
-  --text-base-secondary: var(--color-grey-300);
-  --component-accordion-header-default: var(--text-base-primary, #E1E2E5);
-  --component-accordion-content-default: var(--text-base-secondary, #A3A5AD);
-}
-}

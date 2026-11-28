@@ -1,48 +1,4 @@
 /* ProgressStep styles. Load Inter in the consuming app. */
-:root {
-  --color-grey-100: #E1E2E5;
-  --color-grey-300: #A3A5AD;
-  --color-grey-600: #4E4F57;
-  --color-grey-900: #121214;
-  --color-primary-600: #6880F6;
-  --color-white-400: #FCFCFC;
-  --number-14px: 0.875rem;
-  --number-16px: 1rem;
-  --number-20px: 1.25rem;
-  --number-24px: 1.5rem;
-  --number-999px: 62.4375rem;
-  --bg-base-tertiary: var(--color-grey-100);
-  --bg-brand-primary: var(--brand-primary);
-  --border-base-primary: var(--color-grey-100);
-  --border-brand-primary: var(--brand-primary);
-  --brand-primary: var(--color-primary-600);
-  --icon-base-inverse-primary: var(--color-white-400);
-  --text-base-inverse-primary: var(--color-white-400);
-  --text-base-primary: var(--color-grey-900);
-  --text-base-secondary: var(--color-grey-600);
-  --text-brand-primary: var(--brand-primary);
-  --font-family: Inter;
-  --font-line-height-web-body-body-lg: var(--number-24px);
-  --font-line-height-web-body-body-md: var(--number-20px);
-  --font-size-web-body-lg: var(--number-16px);
-  --font-size-web-body-md: var(--number-14px);
-  --font-weight-regular: 400;
-  --font-weight-semibold: 600;
-  --radius-pill: var(--number-999px);
-  --font-family-stack: var(--font-family), system-ui, sans-serif;
-  --radius-base-pill: var(--radius-pill);
-  --component-progressstep-background-default: var(--bg-base-tertiary, #E1E2E5);
-  --component-progressstep-background-success: var(--bg-brand-primary, #6880F6);
-  --component-progressstep-line-default: var(--border-base-primary, #E1E2E5);
-  --component-progressstep-line-success: var(--border-brand-primary, #6880F6);
-  --component-progressstep-radiuscorner: var(--radius-pill, 62.4375rem);
-  --component-progressstep-icon: var(--icon-base-inverse-primary, #FCFCFC);
-  --component-progressstep-number: var(--text-base-inverse-primary, #FCFCFC);
-  --component-progressstep-label-default: var(--text-base-primary, #121214);
-  --component-progressstep-label-success: var(--text-brand-primary, #6880F6);
-  --component-progressstep-description-default: var(--text-base-secondary, #4E4F57);
-  --component-progressstep-description-success: var(--text-base-primary, #121214);
-}
 .z-progress-steps { display:flex; margin:0; padding:0; list-style:none; font-family:var(--font-family-stack); color:var(--component-progressstep-label-default); }
 .z-step { position:relative; width:7rem; flex:none; display:flex; flex-direction:column; align-items:center; gap:0.25rem; }
 .z-step-marker { display:flex; align-items:center; gap:0.25rem; width:100%; height:1.5rem; }
@@ -65,27 +21,3 @@
 .z-progress-steps[data-orientation="vertical"] .z-step-marker > .z-step-line:first-child { display:none; }
 .z-progress-steps[data-orientation="vertical"] .z-step-line { width:0.0625rem; height:auto; min-height:1.5rem; }
 .z-progress-steps[data-orientation="vertical"] .z-step-text { flex:1; min-width:0; align-items:flex-start; text-align:left; padding-bottom:1rem; }
-:root[data-theme="dark"] {
-  --bg-base-tertiary: var(--color-grey-600);
-  --border-base-primary: var(--color-grey-600);
-  --text-base-primary: var(--color-grey-100);
-  --text-base-secondary: var(--color-grey-300);
-  --component-progressstep-background-default: var(--bg-base-tertiary, #4E4F57);
-  --component-progressstep-line-default: var(--border-base-primary, #4E4F57);
-  --component-progressstep-label-default: var(--text-base-primary, #E1E2E5);
-  --component-progressstep-description-default: var(--text-base-secondary, #A3A5AD);
-  --component-progressstep-description-success: var(--text-base-primary, #E1E2E5);
-}
-@media (prefers-color-scheme: dark) {
-:root:not([data-theme]) {
-  --bg-base-tertiary: var(--color-grey-600);
-  --border-base-primary: var(--color-grey-600);
-  --text-base-primary: var(--color-grey-100);
-  --text-base-secondary: var(--color-grey-300);
-  --component-progressstep-background-default: var(--bg-base-tertiary, #4E4F57);
-  --component-progressstep-line-default: var(--border-base-primary, #4E4F57);
-  --component-progressstep-label-default: var(--text-base-primary, #E1E2E5);
-  --component-progressstep-description-default: var(--text-base-secondary, #A3A5AD);
-  --component-progressstep-description-success: var(--text-base-primary, #E1E2E5);
-}
-}

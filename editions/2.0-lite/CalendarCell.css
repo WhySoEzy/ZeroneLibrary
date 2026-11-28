@@ -1,37 +1,4 @@
-:root {
-  --color-grey-600: #4E4F57;
-}
 /* CalendarCell styles. Load Inter in the consuming app. */
-:root {
-  --color-grey-100: #E1E2E5;
-  --color-grey-200: #BFC1C7;
-  --color-grey-500: #70717A;
-  --color-grey-900: #121214;
-  --color-primary-50: #F0F2FA;
-  --color-primary-100: #E2E5F6;
-  --color-primary-600: #6880F6;
-  --color-primary-alpha-10: #6880F61A;
-  --color-primary-alpha-20: #6880F633;
-  --color-white-400: #FCFCFC;
-  --number-8px: 0.5rem;
-  --number-16px: 1rem;
-  --number-24px: 1.5rem;
-  --bg-brand-primary: var(--brand-primary);
-  --bg-dim-brand-primary: var(--color-primary-50);
-  --bg-dim-brand-secondary: var(--color-primary-100);
-  --border-brand-primary: var(--brand-primary);
-  --brand-primary: var(--color-primary-600);
-  --text-base-inverse-primary: var(--color-white-400);
-  --text-base-primary: var(--color-grey-900);
-  --text-brand-primary: var(--brand-primary);
-  --text-status-disable-secondary: var(--color-grey-200);
-  --font-family: Inter;
-  --font-line-height-web-body-body-lg: var(--number-24px);
-  --font-size-web-body-lg: var(--number-16px);
-  --font-weight-regular: 400;
-  --font-family-stack: var(--font-family), system-ui, sans-serif;
-  --radius-base-rounded-8: var(--number-8px);
-}
 .z-calendar-cell { box-sizing:border-box; width:2.75rem; height:2.75rem; border:0; border-radius:var(--radius-base-rounded-8,var(--radius-base-rounded-8)); padding:0; background:transparent; color:var(--text-base-primary,var(--text-base-primary)); font:var(--font-weight-regular) var(--font-size-web-body-lg)/var(--font-line-height-web-body-body-lg) var(--font-family-stack); cursor:pointer; }
 .z-calendar-cell[data-outside],
 .z-calendar-cell:disabled { color:var(--text-status-disable-secondary,var(--text-status-disable-secondary)); }
@@ -48,31 +15,3 @@
 .z-calendar-range-endpoint { display:grid; place-items:center; width:100%; height:100%; border-radius:var(--radius-base-rounded-8,var(--radius-base-rounded-8)); }
 .z-calendar-cell[aria-pressed="true"] > .z-calendar-range-endpoint { background:var(--bg-brand-primary,var(--bg-brand-primary)); color:var(--text-base-inverse-primary,var(--text-base-inverse-primary)); }
 .z-calendar-cell:focus-visible { outline:0.125rem solid var(--border-brand-primary,var(--border-brand-primary)); outline-offset:-0.125rem; }
-:root[data-theme="dark"] {
-  --bg-dim-brand-primary: var(--color-primary-alpha-10);
-  --bg-dim-brand-secondary: var(--color-primary-alpha-20);
-  --text-base-primary: var(--color-grey-100);
-  --text-status-disable-secondary: var(--color-grey-600);
-}
-@media (prefers-color-scheme: dark) {
-:root:not([data-theme]) {
-  --bg-dim-brand-primary: var(--color-primary-alpha-10);
-  --bg-dim-brand-secondary: var(--color-primary-alpha-20);
-  --text-base-primary: var(--color-grey-100);
-  --text-status-disable-secondary: var(--color-grey-600);
-}
-}
-:root[data-theme="dark"] {
-  --bg-dim-brand-primary: var(--color-primary-alpha-10);
-  --bg-dim-brand-secondary: var(--color-primary-alpha-20);
-  --text-base-primary: var(--color-grey-100);
-  --text-status-disable-secondary: var(--color-grey-600);
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme]) {
-    --bg-dim-brand-primary: var(--color-primary-alpha-10);
-    --bg-dim-brand-secondary: var(--color-primary-alpha-20);
-    --text-base-primary: var(--color-grey-100);
-    --text-status-disable-secondary: var(--color-grey-600);
-  }
-}

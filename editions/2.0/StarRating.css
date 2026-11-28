@@ -1,8 +1,4 @@
 /* StarRating styles. Load Inter in the consuming app. */
-:root {
-  --color-primary-600: #6880F6;
-  --brand-primary: var(--color-primary-600);
-}
 .z-rating { display:inline-flex; gap:0.5rem; align-items:center; }
 .z-rating button { display:flex; width:1.25rem; height:1.25rem; padding:0; border:0; background:transparent; cursor:pointer; }
 .z-rating button:focus-visible { outline:0.125rem solid var(--brand-primary); outline-offset:0.1875rem; }

@@ -1,12 +1,4 @@
 /* ButtonGroup styles. Load Inter in the consuming app. */
-:root {
-  --number-14px: 0.875rem;
-  --number-20px: 1.25rem;
-  --font-family: Inter;
-  --font-line-height-web-body-body-md: var(--number-20px);
-  --font-size-web-body-md: var(--number-14px);
-  --font-family-stack: var(--font-family), system-ui, sans-serif;
-}
 .z-button-group {
   box-sizing: border-box; font-family: var(--font-family-stack); font-size: var(--font-size-web-body-md); line-height: var(--font-line-height-web-body-body-md);
 }

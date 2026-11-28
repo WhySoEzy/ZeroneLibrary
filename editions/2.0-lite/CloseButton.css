@@ -1,16 +1,4 @@
 /* CloseButton styles. Load Inter in the consuming app. */
-:root {
-  --color-grey-100: #E1E2E5;
-  --color-grey-200: #BFC1C7;
-  --color-grey-500: #70717A;
-  --color-grey-600: #4E4F57;
-  --color-grey-900: #121214;
-  --color-primary-600: #6880F6;
-  --bg-base-quaternary: var(--color-grey-200);
-  --bg-base-tertiary: var(--color-grey-100);
-  --brand-primary: var(--color-primary-600);
-  --icon-base-primary: var(--color-grey-900);
-}
 .z-close-md { --close-size:1.75rem; box-sizing:border-box; position:relative; display:inline-flex; align-items:center; justify-content:center; flex:none; width:var(--close-size); height:var(--close-size); min-width:var(--close-size); padding:0; border:0; border-radius:0; background:transparent; color:inherit; }
 .z-close-md img { position:absolute; top:0; left:0; display:block; width:var(--close-size); height:var(--close-size); max-width:none; pointer-events:none; }
 .z-close-md[data-close-size="sm"] { --close-size:1rem; border-radius:50%; }
@@ -49,27 +37,3 @@ button.z-close-md:not(:disabled):hover .z-close-md-hover { opacity:1; }
 .z-close-md:focus-visible { outline:0.125rem solid var(--brand-primary); outline-offset:0.125rem; }
 .z-close-md:disabled { cursor:default; }
 :root[data-theme="dark"] .z-close-md img { filter:invert(.85); }
-:root[data-theme="dark"] {
-  --bg-base-quaternary: var(--color-grey-500);
-  --bg-base-tertiary: var(--color-grey-600);
-  --icon-base-primary: var(--color-grey-100);
-}
-@media (prefers-color-scheme: dark) {
-:root:not([data-theme]) {
-  --bg-base-quaternary: var(--color-grey-500);
-  --bg-base-tertiary: var(--color-grey-600);
-  --icon-base-primary: var(--color-grey-100);
-}
-}
-:root[data-theme="dark"] {
-  --bg-base-quaternary: var(--color-grey-500);
-  --bg-base-tertiary: var(--color-grey-600);
-  --icon-base-primary: var(--color-grey-100);
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme]) {
-    --bg-base-quaternary: var(--color-grey-500);
-    --bg-base-tertiary: var(--color-grey-600);
-    --icon-base-primary: var(--color-grey-100);
-  }
-}

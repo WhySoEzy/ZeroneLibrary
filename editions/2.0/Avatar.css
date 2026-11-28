@@ -1,42 +1,4 @@
 /* Avatar styles. Load Inter in the consuming app. */
-:root {
-  --color-grey-50: #F0F1F5;
-  --color-grey-100: #E1E2E5;
-  --color-grey-400: #888994;
-  --color-grey-600: #4E4F57;
-  --color-grey-700: #36373D;
-  --color-grey-900: #121214;
-  --color-primary-50: #F0F2FA;
-  --color-primary-alpha-10: #6880F61A;
-  --color-white-500: #FFFFFF;
-  --number-14px: 0.875rem;
-  --number-20px: 1.25rem;
-  --number-999px: 62.4375rem;
-  --number-null: 0rem;
-  --bg-base-secondary: var(--color-grey-50);
-  --bg-base-tertiary: var(--color-grey-100);
-  --bg-dim-brand-primary: var(--color-primary-50);
-  --border-base-pure-white: var(--color-white-500);
-  --icon-base-secondary: var(--color-grey-600);
-  --text-base-primary: var(--color-grey-900);
-  --font-family: Inter;
-  --font-line-height-web-body-body-md: var(--number-20px);
-  --font-size-web-body-md: var(--number-14px);
-  --font-weight-medium: 500;
-  --radius-sharp: var(--number-null);
-  --radius-pill: var(--number-999px);
-  --font-family-stack: var(--font-family), system-ui, sans-serif;
-  --radius-base-sharp: var(--radius-sharp);
-  --radius-base-pill: var(--radius-pill);
-  --component-avatar-border: var(--border-base-pure-white, #FFFFFF);
-  --component-avatar-text: var(--text-base-primary, #121214);
-  --component-avatar-radiuscorner-circle: var(--radius-pill, 62.4375rem);
-  --component-avatar-radiuscorner-square: var(--radius-sharp, 0rem);
-  --component-avatar-background-noavatar: var(--bg-base-tertiary, #E1E2E5);
-  --component-avatar-icon: var(--icon-base-secondary, #4E4F57);
-  --component-avatar-background-textavatar: var(--bg-dim-brand-primary, #F0F2FA);
-  --component-avatar-background-truncated: var(--bg-base-secondary, #F0F1F5);
-}
 .z-avatar {
   box-sizing: border-box; font-family: var(--font-family-stack); font-size: var(--font-size-web-body-md); line-height: var(--font-line-height-web-body-body-md);
 }
@@ -52,33 +14,3 @@
 .z-avatar-group > .z-avatar { margin-left: -0.5rem; }
 .z-avatar-group[data-stacked="false"] { padding-left:0; gap:0.5rem; }
 .z-avatar-group[data-stacked="false"] > .z-avatar { margin-left:0; }
-:root[data-theme="dark"] {
-  --bg-base-secondary: var(--color-grey-700);
-  --bg-base-tertiary: var(--color-grey-600);
-  --bg-dim-brand-primary: var(--color-primary-alpha-10);
-  --border-base-pure-white: var(--color-grey-900);
-  --icon-base-secondary: var(--color-grey-400);
-  --text-base-primary: var(--color-grey-100);
-  --component-avatar-border: var(--border-base-pure-white, #121214);
-  --component-avatar-text: var(--text-base-primary, #E1E2E5);
-  --component-avatar-background-noavatar: var(--bg-base-tertiary, #4E4F57);
-  --component-avatar-icon: var(--icon-base-secondary, #888994);
-  --component-avatar-background-textavatar: var(--bg-dim-brand-primary, #6880F61A);
-  --component-avatar-background-truncated: var(--bg-base-secondary, #36373D);
-}
-@media (prefers-color-scheme: dark) {
-:root:not([data-theme]) {
-  --bg-base-secondary: var(--color-grey-700);
-  --bg-base-tertiary: var(--color-grey-600);
-  --bg-dim-brand-primary: var(--color-primary-alpha-10);
-  --border-base-pure-white: var(--color-grey-900);
-  --icon-base-secondary: var(--color-grey-400);
-  --text-base-primary: var(--color-grey-100);
-  --component-avatar-border: var(--border-base-pure-white, #121214);
-  --component-avatar-text: var(--text-base-primary, #E1E2E5);
-  --component-avatar-background-noavatar: var(--bg-base-tertiary, #4E4F57);
-  --component-avatar-icon: var(--icon-base-secondary, #888994);
-  --component-avatar-background-textavatar: var(--bg-dim-brand-primary, #6880F61A);
-  --component-avatar-background-truncated: var(--bg-base-secondary, #36373D);
-}
-}

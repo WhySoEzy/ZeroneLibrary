@@ -13,6 +13,7 @@ const versions = ['2.0', '2.0-lite'];
 const directory = version => fileURLToPath(new URL(`../editions/${version}/`, import.meta.url));
 const componentToken = /--component-[\w-]+\s*:/;
 const componentReference = /var\(\s*--component-/;
+const globalTokenRule = /(?:^|[\s}])\s*:root(?:\[data-theme="dark"\]|:not\(\[data-theme\]\))?\s*\{/;
 
 for (const version of versions) {
   test(`${version} bundles and renders as standalone React source`, async () => {
@@ -22,15 +23,15 @@ for (const version of versions) {
     assert.match(tokens, /\[data-theme="dark"\]/);
     assert.match(tokens, /prefers-color-scheme:\s*dark/);
 
-    if (version === '2.0-lite') {
-      for (const name of entries.filter(name => name.endsWith('.css'))) {
-        const css = await readFile(join(root, name), 'utf8');
+    for (const name of entries.filter(name => name.endsWith('.css'))) {
+      const css = name === 'zerone-tokens.css' ? tokens : await readFile(join(root, name), 'utf8');
+      if (name !== 'zerone-tokens.css') assert.doesNotMatch(css, globalTokenRule, name);
+      if (version === '2.0-lite') {
         assert.doesNotMatch(css, componentToken, name);
         assert.doesNotMatch(css, componentReference, name);
       }
-    } else {
-      assert.match(tokens, componentToken);
     }
+    if (version === '2.0') assert.match(tokens, componentToken);
 
     await build({
       absWorkingDir: root,

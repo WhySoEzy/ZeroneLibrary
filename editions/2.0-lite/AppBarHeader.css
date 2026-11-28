@@ -1,26 +1,4 @@
 /* AppBarHeader styles. Load Inter in the consuming app. */
-:root {
-  --color-grey-100: #E1E2E5;
-  --color-grey-800: #202124;
-  --color-grey-900: #121214;
-  --color-white-400: #FCFCFC;
-  --color-white-500: #FFFFFF;
-  --number-14px: 0.875rem;
-  --number-20px: 1.25rem;
-  --number-28px: 1.75rem;
-  --bg-base-primary: var(--color-white-500);
-  --icon-base-inverse-primary: var(--color-white-400);
-  --icon-base-primary: var(--color-grey-900);
-  --text-base-inverse-primary: var(--color-white-400);
-  --text-base-primary: var(--color-grey-900);
-  --font-family: Inter;
-  --font-line-height-app-heading-h4: var(--number-28px);
-  --font-line-height-web-body-body-md: var(--number-20px);
-  --font-size-app-heading-h4: var(--number-20px);
-  --font-size-web-body-md: var(--number-14px);
-  --font-weight-bold: 700;
-  --font-family-stack: var(--font-family), system-ui, sans-serif;
-}
 .z-app-header {
   box-sizing: border-box; font-family: var(--font-family-stack); font-size: var(--font-size-web-body-md); line-height: var(--font-line-height-web-body-body-md);
 }
@@ -34,27 +12,3 @@
 .z-header-trailing { display:flex;align-items:center;flex:none;width:2.75rem;height:2.75rem; }
 .z-header-trailing { justify-content: flex-end; }
 .z-header-title { display:flex;flex:1;align-items:center;justify-content:center;min-width:0;height:2.75rem;padding:0.5rem;font-size:var(--font-size-app-heading-h4);font-weight:var(--font-weight-bold);line-height:var(--font-line-height-app-heading-h4); }
-:root[data-theme="dark"] {
-  --bg-base-primary: var(--color-grey-800);
-  --icon-base-primary: var(--color-grey-100);
-  --text-base-primary: var(--color-grey-100);
-}
-@media (prefers-color-scheme: dark) {
-:root:not([data-theme]) {
-  --bg-base-primary: var(--color-grey-800);
-  --icon-base-primary: var(--color-grey-100);
-  --text-base-primary: var(--color-grey-100);
-}
-}
-:root[data-theme="dark"] {
-  --bg-base-primary: var(--color-grey-800);
-  --icon-base-primary: var(--color-grey-100);
-  --text-base-primary: var(--color-grey-100);
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme]) {
-    --bg-base-primary: var(--color-grey-800);
-    --icon-base-primary: var(--color-grey-100);
-    --text-base-primary: var(--color-grey-100);
-  }
-}

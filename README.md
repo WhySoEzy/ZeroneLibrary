@@ -13,7 +13,7 @@ Both editions use the same React source and have their own stylesheets. Choose o
 
 1. Get an edition from [GitHub Releases](https://github.com/WhySoEzy/ZeroneLibrary/releases) or clone this repository.
 2. Copy its root `.tsx` and `.css` files into `src/zerone` in your React + TypeScript app. Merge its `public/assets` into your app's public directory so those files are served at `/assets/`.
-3. Import the selected token stylesheet once, usually in your app entry point. Load Inter in your application or use the system font fallback.
+3. Import the selected `zerone-tokens.css` once in your app entry point. All component styles rely on this shared stylesheet. Load Inter in your application or use the system font fallback.
 
 ```tsx
 import './zerone/zerone-tokens.css';

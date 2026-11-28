@@ -1,47 +1,4 @@
 /* SegmentedControls styles. Load Inter in the consuming app. */
-:root {
-  --color-grey-50: #F0F1F5;
-  --color-grey-100: #E1E2E5;
-  --color-grey-400: #888994;
-  --color-grey-700: #36373D;
-  --color-grey-800: #202124;
-  --color-grey-900: #121214;
-  --color-primary-600: #6880F6;
-  --color-white-500: #FFFFFF;
-  --number-4px: 0.25rem;
-  --number-8px: 0.5rem;
-  --number-14px: 0.875rem;
-  --number-24px: 1.5rem;
-  --number-999px: 62.4375rem;
-  --bg-base-primary: var(--color-white-500);
-  --bg-base-secondary: var(--color-grey-50);
-  --brand-primary: var(--color-primary-600);
-  --text-base-primary: var(--color-grey-900);
-  --text-base-tertiary: var(--color-grey-400);
-  --text-brand-primary: var(--brand-primary);
-  --font-family: Inter;
-  --font-line-height-web-body-body-lg: var(--number-24px);
-  --font-size-web-body-md: var(--number-14px);
-  --font-weight-semibold: 600;
-  --radius-rounded-4: var(--number-4px);
-  --radius-rounded-8: var(--number-8px);
-  --radius-pill: var(--number-999px);
-  --font-family-stack: var(--font-family), system-ui, sans-serif;
-  --radius-base-rounded-4: var(--radius-rounded-4);
-  --radius-base-rounded-8: var(--radius-rounded-8);
-  --radius-base-pill: var(--radius-pill);
-  --component-globalcomponentradius-pill: var(--radius-pill, 62.4375rem);
-  --component-globalcomponentradius-base: var(--radius-rounded-8, 0.5rem);
-  --component-globalcomponentradius-sm: var(--radius-rounded-4, 0.25rem);
-  --component-segmented-radiuscorner-base: var(--component-globalcomponentradius-base, 0.5rem);
-  --component-segmented-radiuscorner-item-default: var(--component-globalcomponentradius-sm, 0.25rem);
-  --component-segmented-radiuscorner-item-pill: var(--component-globalcomponentradius-pill, 62.4375rem);
-  --component-segmented-text-default: var(--text-base-tertiary, #888994);
-  --component-segmented-text-hover: var(--text-base-primary, #121214);
-  --component-segmented-text-active: var(--text-brand-primary, #6880F6);
-  --component-segmented-background-base: var(--bg-base-secondary, #F0F1F5);
-  --component-segmented-background-active: var(--bg-base-primary, #FFFFFF);
-}
 .z-segments { display:flex; box-sizing:border-box; width:calc(0.5rem + 7.5rem * var(--segment-count,2)); max-width:100%; height:2.5rem; padding:0.25rem; border-radius:var(--component-segmented-radiuscorner-base,var(--radius-base-rounded-8)); background:var(--component-segmented-background-base,var(--bg-base-secondary)); font:var(--font-weight-semibold) var(--font-size-web-body-md)/var(--font-line-height-web-body-body-lg) var(--font-family-stack); }
 .z-segments button { display:flex; flex:1; min-width:0; align-items:center; justify-content:center; padding:0.25rem; border:0; border-radius:var(--component-segmented-radiuscorner-item-default,var(--radius-base-rounded-4)); color:var(--component-segmented-text-default,var(--text-base-tertiary)); background:transparent; font:inherit; cursor:pointer; }
 .z-segments button[aria-pressed="true"] { color:var(--component-segmented-text-active,var(--text-brand-primary)); background:var(--component-segmented-background-active,var(--bg-base-primary)); }
@@ -52,21 +9,3 @@
 .z-segments[data-shape="pill"] > button { border-radius:var(--component-segmented-radiuscorner-item-pill,var(--radius-base-pill)); }
 .z-segments[data-demo-state="hover"] button:not([aria-pressed="true"]) { color:var(--component-segmented-text-hover,var(--text-base-primary)); }
 .z-segments[data-item-only] { width:7.5rem; height:2rem; padding:0; background:transparent; }
-:root[data-theme="dark"] {
-  --bg-base-primary: var(--color-grey-800);
-  --bg-base-secondary: var(--color-grey-700);
-  --text-base-primary: var(--color-grey-100);
-  --component-segmented-text-hover: var(--text-base-primary, #E1E2E5);
-  --component-segmented-background-base: var(--bg-base-secondary, #36373D);
-  --component-segmented-background-active: var(--bg-base-primary, #202124);
-}
-@media (prefers-color-scheme: dark) {
-:root:not([data-theme]) {
-  --bg-base-primary: var(--color-grey-800);
-  --bg-base-secondary: var(--color-grey-700);
-  --text-base-primary: var(--color-grey-100);
-  --component-segmented-text-hover: var(--text-base-primary, #E1E2E5);
-  --component-segmented-background-base: var(--bg-base-secondary, #36373D);
-  --component-segmented-background-active: var(--bg-base-primary, #202124);
-}
-}

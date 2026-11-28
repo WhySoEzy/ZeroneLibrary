@@ -1,49 +1,4 @@
 /* BottomSheet styles. Load Inter in the consuming app. */
-:root {
-  --color-black-100: #000000;
-  --color-grey-50: #F0F1F5;
-  --color-grey-100: #E1E2E5;
-  --color-grey-600: #4E4F57;
-  --color-grey-700: #36373D;
-  --color-grey-800: #202124;
-  --color-grey-900: #121214;
-  --color-primary-600: #6880F6;
-  --color-white-500: #FFFFFF;
-  --number-14px: 0.875rem;
-  --number-16px: 1rem;
-  --number-18px: 1.125rem;
-  --number-20px: 1.25rem;
-  --number-24px: 1.5rem;
-  --number-26px: 1.625rem;
-  --bg-base-primary: var(--color-white-500);
-  --bg-base-pure-black: var(--color-black-100);
-  --bg-base-secondary: var(--color-grey-50);
-  --bg-base-tertiary: var(--color-grey-100);
-  --border-base-primary: var(--color-grey-100);
-  --border-brand-primary: var(--brand-primary);
-  --brand-primary: var(--color-primary-600);
-  --icon-base-primary: var(--color-grey-900);
-  --text-base-primary: var(--color-grey-900);
-  --font-family: Inter;
-  --font-letter-spacing-app-body: 0rem;
-  --font-line-height-app-body-body-lg: var(--number-24px);
-  --font-line-height-web-body-body-md: var(--number-20px);
-  --font-line-height-web-body-body-xl: var(--number-26px);
-  --font-size-app-body-lg: var(--number-16px);
-  --font-size-web-body-md: var(--number-14px);
-  --font-size-web-body-xl: var(--number-18px);
-  --font-weight-bold: 700;
-  --radius-rounded-16: var(--number-16px);
-  --space-inset-16: var(--number-16px);
-  --font-family-stack: var(--font-family), system-ui, sans-serif;
-  --radius-base-rounded-16: var(--radius-rounded-16);
-  --component-bottomsheet-radiuscorner: var(--radius-rounded-16, 1rem);
-  --component-bottomsheet-background: var(--bg-base-primary, #FFFFFF);
-  --component-bottomsheet-text: var(--text-base-primary, #121214);
-  --component-bottomsheet-icon: var(--icon-base-primary, #121214);
-  --component-bottomsheet-divider: var(--border-base-primary, #E1E2E5);
-  --component-input-border-focus: var(--border-brand-primary, #6880F6);
-}
 .z-skeleton { --skeleton-gradient:linear-gradient(95deg,var(--bg-base-secondary,#f0f1f5),var(--bg-base-tertiary,#e1e2e5),var(--bg-base-secondary,#f0f1f5)); box-sizing:border-box; width:14rem; height:1rem; border-radius:0.25rem; background:var(--skeleton-gradient); }
 .z-skeleton[data-variant="paragraph"] { display:flex; flex-direction:column; gap:0.5rem; width:27.5rem; height:auto; background:none; }
 .z-skeleton[data-variant="paragraph"] > span { display:block; height:1rem; min-width:0; border-radius:0.25rem; background:var(--skeleton-gradient); }
@@ -80,31 +35,3 @@
 .z-sheet-header :is(.z-sheet-leading,.z-sheet-close) > :is(svg,img) { width:1.5rem;height:1.5rem;flex:none; }
 @keyframes z-skeleton-shimmer { from { transform:translateX(-100%); } to { transform:translateX(100%); } }
 @media (prefers-reduced-motion:reduce) { .z-skeleton[data-animate]::after, .z-skeleton[data-animate] > span::after { animation:none; content:none; } }
-:root[data-theme="dark"] {
-  --bg-base-primary: var(--color-grey-800);
-  --bg-base-pure-black: var(--color-white-500);
-  --bg-base-secondary: var(--color-grey-700);
-  --bg-base-tertiary: var(--color-grey-600);
-  --border-base-primary: var(--color-grey-600);
-  --icon-base-primary: var(--color-grey-100);
-  --text-base-primary: var(--color-grey-100);
-  --component-bottomsheet-background: var(--bg-base-primary, #202124);
-  --component-bottomsheet-text: var(--text-base-primary, #E1E2E5);
-  --component-bottomsheet-icon: var(--icon-base-primary, #E1E2E5);
-  --component-bottomsheet-divider: var(--border-base-primary, #4E4F57);
-}
-@media (prefers-color-scheme: dark) {
-:root:not([data-theme]) {
-  --bg-base-primary: var(--color-grey-800);
-  --bg-base-pure-black: var(--color-white-500);
-  --bg-base-secondary: var(--color-grey-700);
-  --bg-base-tertiary: var(--color-grey-600);
-  --border-base-primary: var(--color-grey-600);
-  --icon-base-primary: var(--color-grey-100);
-  --text-base-primary: var(--color-grey-100);
-  --component-bottomsheet-background: var(--bg-base-primary, #202124);
-  --component-bottomsheet-text: var(--text-base-primary, #E1E2E5);
-  --component-bottomsheet-icon: var(--icon-base-primary, #E1E2E5);
-  --component-bottomsheet-divider: var(--border-base-primary, #4E4F57);
-}
-}

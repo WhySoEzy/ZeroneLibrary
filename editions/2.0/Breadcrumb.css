@@ -1,22 +1,4 @@
 /* Breadcrumb styles. Load Inter in the consuming app. */
-:root {
-  --color-grey-100: #E1E2E5;
-  --color-grey-900: #121214;
-  --color-primary-600: #6880F6;
-  --number-14px: 0.875rem;
-  --number-16px: 1rem;
-  --number-20px: 1.25rem;
-  --number-24px: 1.5rem;
-  --brand-primary: var(--color-primary-600);
-  --text-base-primary: var(--color-grey-900);
-  --font-family: Inter;
-  --font-line-height-web-body-body-lg: var(--number-24px);
-  --font-line-height-web-body-body-md: var(--number-20px);
-  --font-size-web-body-lg: var(--number-16px);
-  --font-size-web-body-md: var(--number-14px);
-  --font-weight-bold: 700;
-  --font-family-stack: var(--font-family), system-ui, sans-serif;
-}
 .z-breadcrumb {
   box-sizing: border-box; font-family: var(--font-family-stack); font-size: var(--font-size-web-body-md); line-height: var(--font-line-height-web-body-body-md);
 }
@@ -29,11 +11,3 @@
 .z-breadcrumb [aria-current="page"] { color:var(--brand-primary);font-weight:var(--font-weight-bold); }
 .z-breadcrumb-separator { display:inline-flex;align-items:center;color:#8c8d98; }
 .z-breadcrumb {font-size:var(--font-size-web-body-lg);line-height:var(--font-line-height-web-body-body-lg);}
-:root[data-theme="dark"] {
-  --text-base-primary: var(--color-grey-100);
-}
-@media (prefers-color-scheme: dark) {
-:root:not([data-theme]) {
-  --text-base-primary: var(--color-grey-100);
-}
-}
