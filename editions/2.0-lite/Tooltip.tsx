@@ -13,7 +13,7 @@ export function Tooltip({content='This is tooltip',rich=false,side='left',closab
   const [internal,setInternal]=useState(defaultOpen??!trigger),visible=!disabled&&(open??internal);
   const change=(next:boolean)=>{if(disabled)return;setInternal(next);onOpenChange?.(next);};
   const bubble=<div {...props} id={tooltipId} className={`z-tooltip ${className}`} role="tooltip" data-rich={rich||undefined} data-side={side} hidden={!visible}>
-    <div className="z-tooltip-body"><span>{content}</span>{closable&&<CloseButton size={20} fill={false} aria-label="Close tooltip" onClick={onClose} />}</div>
+    <div className="z-tooltip-body"><span>{content}</span>{closable&&<CloseButton size={20} fill={false} glyph="x" aria-label="Close tooltip" onClick={onClose} />}</div>
     <span className="z-tooltip-arrow" aria-hidden="true"><img src={tuAssets.tooltipArrow} width="14" height="8" alt=""/></span>
   </div>;
   if(!trigger)return bubble;

@@ -59,7 +59,7 @@ for (const version of versions) {
     const { outputFiles } = await build({
       absWorkingDir: root,
       stdin: {
-        contents: "export { Button } from './Button'; export { TextInput } from './TextInput'; export { Dropdown } from './Dropdown';",
+        contents: "export { Button } from './Button'; export { TextInput } from './TextInput'; export { Dropdown } from './Dropdown'; export { Dropzone } from './Dropzone';",
         resolveDir: root,
       },
       bundle: true,
@@ -72,10 +72,14 @@ for (const version of versions) {
     });
     const module = { exports: {} };
     new Function('module', 'exports', 'require', outputFiles[0].text)(module, module.exports, require);
-    const { Button, TextInput, Dropdown } = module.exports;
+    const { Button, TextInput, Dropdown, Dropzone } = module.exports;
     assert.match(renderToStaticMarkup(createElement(Button, { disabled: true }, 'Continue')), /<button[^>]*disabled[^>]*>Continue<\/button>/);
     assert.match(renderToStaticMarkup(createElement(TextInput, { label: 'Email' })), /<label[^>]*>.*Email.*<\/label>/);
     assert.match(renderToStaticMarkup(createElement(Dropdown, { options: [] })), /z-dropdown/);
+    assert.match(renderToStaticMarkup(createElement(Dropzone, { device: 'mobile' })), /data-device="mobile"/);
+    assert.doesNotMatch(renderToStaticMarkup(createElement(Dropzone, { zoneType: '2', device: 'mobile' })), /data-device=/);
+    const dropzoneStyles = await readFile(join(root, 'Dropzone.css'), 'utf8');
+    assert.match(dropzoneStyles, /\[data-device="mobile"\]\s*\{\s*width:21\.4375rem/);
   });
 }
 

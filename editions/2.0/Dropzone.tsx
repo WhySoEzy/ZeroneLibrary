@@ -8,6 +8,7 @@ import './Dropzone.css';
 
 export interface DropzoneProps extends HTMLAttributes<HTMLDivElement> {
   zoneType?: '1' | '2' | '3';
+  device?: 'desktop' | 'mobile';
   subtext?: string;
   showAttachments?: boolean;
   defaultAttachments?: Pick<FileAttachmentProps,'fileName'|'fileSize'|'fileIcon'>[];
@@ -23,7 +24,7 @@ export interface DropzoneProps extends HTMLAttributes<HTMLDivElement> {
 const headlines = <>Drag &amp; drop <span>images, videos,</span> or any <span>file</span></>;
 
 export function Dropzone({
-  zoneType = '1', subtext, showAttachments = true, defaultAttachments = [], accept,
+  zoneType = '1', device, subtext, showAttachments = true, defaultAttachments = [], accept,
   multiple = true, disabled = false, showAdd = true, status = 'default', progress = 40,
   onFilesChange, children, className = '', ...props
 }: DropzoneProps) {
@@ -56,7 +57,7 @@ export function Dropzone({
   };
 
   return <div {...props} className={`z-upload z-dropzone ${className}`} data-variant="dropzone"
-    data-zone-type={zoneType} data-tu-upload="" data-disabled={disabled || undefined}>
+    data-zone-type={zoneType} data-device={zoneType === '1' ? device : undefined} data-tu-upload="" data-disabled={disabled || undefined}>
     {children}
     {showAdd && (zoneType === '2' && status !== 'uploading' ? (
       <div className="z-dropzone-zone z-dropzone-expanded" data-dragging={dragging || undefined} data-status={status} {...dropHandlers}>

@@ -630,7 +630,6 @@
   --font-family-stack: var(--font-family), system-ui, sans-serif;
 
   /* Compatibility aliases */
-  --button-neutral-contrast: var(--text-base-inverse-primary);
   --radius-base-sharp: var(--radius-sharp);
   --radius-base-rounded-4: var(--radius-rounded-4);
   --radius-base-rounded-6: var(--radius-rounded-6);
@@ -1256,9 +1255,6 @@
   --effect-shadow-base-elevation-1: 0rem 0.0625rem 0.25rem 0rem #00000099;
   --effect-shadow-base-elevation-2: 0rem 0.125rem 0.5rem 0rem #00000099;
 
-  /* Compatibility aliases */
-  --button-neutral-contrast: var(--color-grey-900);
-
   /* AppBarHeader */
   --component-appbarheader-text-onlight: var(--text-base-primary, #E1E2E5);
   --component-appbarheader-icon-onlight: var(--icon-base-primary, #E1E2E5);
@@ -1725,9 +1721,6 @@
   /* Effect / shadow / base */
   --effect-shadow-base-elevation-1: 0rem 0.0625rem 0.25rem 0rem #00000099;
   --effect-shadow-base-elevation-2: 0rem 0.125rem 0.5rem 0rem #00000099;
-
-  /* Compatibility aliases */
-  --button-neutral-contrast: var(--color-grey-900);
 
   /* AppBarHeader */
   --component-appbarheader-text-onlight: var(--text-base-primary, #E1E2E5);

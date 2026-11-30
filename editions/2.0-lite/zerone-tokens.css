@@ -618,9 +618,6 @@
 
   /* Font / family */
   --font-family-stack: var(--font-family), system-ui, sans-serif;
-
-  /* Compatibility aliases */
-  --button-neutral-contrast: var(--text-base-inverse-primary);
 }
 :root[data-theme="dark"] {
   /* Bg / base */
@@ -815,9 +812,6 @@
   /* Effect / shadow / base */
   --effect-shadow-base-elevation-1: 0rem 0.0625rem 0.25rem 0rem #00000099;
   --effect-shadow-base-elevation-2: 0rem 0.125rem 0.5rem 0rem #00000099;
-
-  /* Compatibility aliases */
-  --button-neutral-contrast: var(--color-grey-900);
 }
 @media (prefers-color-scheme: dark) {
 :root:not([data-theme]) {
@@ -1013,8 +1007,5 @@
   /* Effect / shadow / base */
   --effect-shadow-base-elevation-1: 0rem 0.0625rem 0.25rem 0rem #00000099;
   --effect-shadow-base-elevation-2: 0rem 0.125rem 0.5rem 0rem #00000099;
-
-  /* Compatibility aliases */
-  --button-neutral-contrast: var(--color-grey-900);
 }
 }

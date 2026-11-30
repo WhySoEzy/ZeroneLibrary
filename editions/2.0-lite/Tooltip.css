@@ -2,9 +2,10 @@
 .z-tooltip { display:inline-flex; position:relative; max-width:100%; --tooltip-arrow-depth:0.5rem; filter:drop-shadow(0 0.0625rem 0.125rem #0003); font:var(--font-weight-regular) var(--font-size-web-body-md)/var(--font-line-height-web-body-body-md) var(--font-family-stack); color:var(--text-base-primary,var(--text-base-primary)); }
 .z-tooltip[hidden] { display:none; }
 .z-tooltip-body { display:flex; align-items:flex-start; border-radius:var(--radius-base-rounded-8,var(--radius-base-rounded-8)); background:var(--bg-base-primary,var(--bg-base-primary)); }
-.z-tooltip-body > span { padding:0.5rem; }
-.z-tooltip-body > button { width:auto; height:auto; padding:0.5rem 0.5rem 0.5rem 0; }
+.z-tooltip-body > span { padding:var(--space-inset-8); }
+.z-tooltip-body > button { margin:var(--space-inset-8); }
 .z-tooltip[data-rich] { width:15rem; }
+.z-tooltip[data-rich] .z-tooltip-body { flex:1; min-width:0; }
 .z-tooltip[data-rich] .z-tooltip-body > span { flex:1; min-width:0; }
 .z-tooltip-arrow { position:absolute; display:flex; align-items:center; justify-content:center; width:0.5rem; height:0.875rem; top:calc(50% - 0.4375rem); right:-0.5rem; pointer-events:none; }
 .z-tooltip-arrow > img { display:block; flex:none; width:0.875rem; height:0.5rem; max-width:none; transform:rotate(90deg); }

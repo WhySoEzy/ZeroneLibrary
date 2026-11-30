@@ -10,8 +10,7 @@
 .z-text-area textarea::placeholder { color:var(--component-input-text-unfill); opacity:1; }
 .z-text-area-control > button { position:absolute; top:0.75rem; right:0.75rem; }
 .z-text-area-control [data-tu-clear] { visibility:hidden; pointer-events:none; }
-.z-text-area[data-filled] .z-text-area-control:focus-within [data-tu-clear],
-.z-text-area[data-filled] .z-text-area-control:has(textarea[data-demo-state="focus"],textarea[data-demo-state="typing"]) [data-tu-clear] { visibility:visible; pointer-events:auto; }
+.z-text-area[data-filled] .z-text-area-control:is(:focus-within,:has(textarea:is([data-demo-state="focus"],[data-demo-state="typing"]))) [data-tu-clear]:not(:disabled) { visibility:visible; pointer-events:auto; }
 .z-text-area textarea { padding-right:2.5rem; border-radius: var(--component-input-radiuscorner-textarea,var(--component-input-radiuscorner-textarea)); background: var(--component-input-background-default,var(--component-input-background-default)); }
 .z-text-area textarea:focus { caret-color:var(--text-base-primary); }
 .z-text-area-control:not(:focus-within):has(textarea[data-demo-state="hover"]) { background:var(--component-input-background-hover,var(--component-input-background-hover)); }

@@ -305,6 +305,7 @@
 :root .z-button[data-tone="neutral"]:not([data-inverse])[data-variant="solid"] {
   background: var(--component-button-neutral-solid-background-default);
   color: var(--component-button-neutral-solid-text);
+  border-radius: var(--component-button-radiuscorner);
 }
 
 :root .z-button[data-tone="neutral"]:not([data-inverse])[data-variant="solid"] > [aria-hidden="true"] {
@@ -330,19 +331,14 @@
 }
 
 :root .z-button[data-tone="neutral"]:not([data-inverse])[data-variant="solid"]:disabled {
-  opacity: 1;
-  color: var(--text-status-disable-secondary);
-  background: var(--bg-status-disable-primary);
-}
-
-:root .z-button[data-tone="neutral"]:not([data-inverse])[data-variant="solid"]:disabled > [aria-hidden="true"] {
-  color: var(--icon-status-disable-primary);
+  opacity: 0.4;
 }
 
 :root .z-button[data-tone="neutral"]:not([data-inverse])[data-variant="outline"] {
   background: transparent;
   color: var(--component-button-neutral-outline-text-default);
   border-color: var(--component-button-neutral-outline-border-default);
+  border-radius: var(--component-button-radiuscorner);
 }
 
 :root .z-button[data-tone="neutral"]:not([data-inverse])[data-variant="outline"] > [aria-hidden="true"] {
@@ -370,18 +366,13 @@
 }
 
 :root .z-button[data-tone="neutral"]:not([data-inverse])[data-variant="outline"]:disabled {
-  opacity: 1;
-  color: var(--text-status-disable-secondary);
-  border-color: var(--border-status-disable-primary);
-}
-
-:root .z-button[data-tone="neutral"]:not([data-inverse])[data-variant="outline"]:disabled > [aria-hidden="true"] {
-  color: var(--icon-status-disable-primary);
+  opacity: 0.4;
 }
 
 :root .z-button[data-tone="neutral"]:not([data-inverse])[data-variant="tonal"] {
   background: var(--component-button-neutral-filledtonal-background-default);
   color: var(--component-button-neutral-filledtonal-text);
+  border-radius: var(--component-button-radiuscorner);
 }
 
 :root .z-button[data-tone="neutral"]:not([data-inverse])[data-variant="tonal"] > [aria-hidden="true"] {
@@ -407,18 +398,13 @@
 }
 
 :root .z-button[data-tone="neutral"]:not([data-inverse])[data-variant="tonal"]:disabled {
-  opacity: 1;
-  color: var(--text-status-disable-secondary);
-  background: var(--bg-status-disable-primary);
-}
-
-:root .z-button[data-tone="neutral"]:not([data-inverse])[data-variant="tonal"]:disabled > [aria-hidden="true"] {
-  color: var(--icon-status-disable-primary);
+  opacity: 0.4;
 }
 
 :root .z-button[data-tone="neutral"]:not([data-inverse])[data-variant="ghost"] {
   background: transparent;
   color: var(--component-button-neutral-ghost-text-default);
+  border-radius: var(--component-button-radiuscorner);
 }
 
 :root .z-button[data-tone="neutral"]:not([data-inverse])[data-variant="ghost"] > [aria-hidden="true"] {
@@ -444,12 +430,7 @@
 }
 
 :root .z-button[data-tone="neutral"]:not([data-inverse])[data-variant="ghost"]:disabled {
-  opacity: 1;
-  color: var(--text-status-disable-secondary);
-}
-
-:root .z-button[data-tone="neutral"]:not([data-inverse])[data-variant="ghost"]:disabled > [aria-hidden="true"] {
-  color: var(--icon-status-disable-primary);
+  opacity: 0.4;
 }
 
 :root .z-button[data-tone="negative"]:not([data-inverse])[data-variant="solid"] {
