@@ -761,10 +761,6 @@
 | `TreeSelect/radiusCorner` | `GlobalComponentRadius/base` (8) |
 | `TreeSelect/text/parent` | `Text/base/primary` (#121214) |
 | `TreeSelect/text/child` | `Text/base/primary` (#121214) |
-| `LanguageSwitcher/background/base` | `Bg/base/secondary` (#F0F1F5) |
-| `LanguageSwitcher/background/handle` | `Bg/body/website/white` (#FFFFFF) |
-| `LanguageSwitcher/text/inactive` | `Text/base/tertiary` (#888994) |
-| `LanguageSwitcher/text/active` | `Text/brand/primary` (#6880F6) |
 | `Loading/background` | `Bg/dim/brand/secondary` (#E2E5F6) |
 | `Loading/spinner` | `Bg/brand/primary` (#6880F6) |
 | `Loading/text` | `Text/base/primary` (#121214) |

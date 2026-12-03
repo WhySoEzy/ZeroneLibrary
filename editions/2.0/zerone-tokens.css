@@ -944,12 +944,6 @@
   --component-treeselect-text-parent: var(--text-base-primary, #121214);
   --component-treeselect-text-child: var(--text-base-primary, #121214);
 
-  /* LanguageSwitcher */
-  --component-languageswitcher-background-base: var(--bg-base-secondary, #F0F1F5);
-  --component-languageswitcher-background-handle: var(--bg-body-website-white, #FFFFFF);
-  --component-languageswitcher-text-inactive: var(--text-base-tertiary, #888994);
-  --component-languageswitcher-text-active: var(--text-brand-primary, #6880F6);
-
   /* Loading */
   --component-loading-background: var(--bg-dim-brand-secondary, #E2E5F6);
   --component-loading-spinner: var(--bg-brand-primary, #6880F6);
@@ -1443,10 +1437,6 @@
   --component-treeselect-text-parent: var(--text-base-primary, #E1E2E5);
   --component-treeselect-text-child: var(--text-base-primary, #E1E2E5);
 
-  /* LanguageSwitcher */
-  --component-languageswitcher-background-base: var(--bg-base-secondary, #36373D);
-  --component-languageswitcher-background-handle: var(--bg-body-website-white, #121214);
-
   /* Loading */
   --component-loading-background: var(--bg-dim-brand-secondary, #6880F633);
   --component-loading-text: var(--text-base-primary, #E1E2E5);
@@ -1909,10 +1899,6 @@
   /* TreeSelect */
   --component-treeselect-text-parent: var(--text-base-primary, #E1E2E5);
   --component-treeselect-text-child: var(--text-base-primary, #E1E2E5);
-
-  /* LanguageSwitcher */
-  --component-languageswitcher-background-base: var(--bg-base-secondary, #36373D);
-  --component-languageswitcher-background-handle: var(--bg-body-website-white, #121214);
 
   /* Loading */
   --component-loading-background: var(--bg-dim-brand-secondary, #6880F633);
