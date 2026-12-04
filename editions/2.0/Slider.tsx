@@ -4,7 +4,7 @@ import { Tooltip } from './Tooltip';
 import './Slider.css';
 export const sliderDefaults={handleSize:20 as const};
 export function SliderThumb({className='',...props}:HTMLAttributes<HTMLSpanElement>){return <span {...props} className={`z-slider-thumb ${className}`}/>;}
-export interface SliderProps extends Omit<HTMLAttributes<HTMLDivElement>,'defaultValue'|'onChange'> { variant?:'continuous'|'range'|'discrete'; appearance?:'classic'|'inline'; ticks?:boolean; min?:number; max?:number; step?:number; value?:number|[number,number]; defaultValue?:number|[number,number]; size?:20|24|32; disabled?:boolean; showValue?:boolean; onValueChange?:(value:number|[number,number])=>void; }
+export interface SliderProps extends Omit<HTMLAttributes<HTMLDivElement>,'defaultValue'|'onChange'> { variant?:'continuous'|'range'|'discrete'; appearance?:'classic'|'inline'; ticks?:boolean; min?:number; max?:number; step?:number; value?:number|[number,number]; defaultValue?:number|[number,number]; size?:20|24; disabled?:boolean; showValue?:boolean; onValueChange?:(value:number|[number,number])=>void; }
 export function Slider({variant='continuous',appearance='classic',ticks,min=0,max=100,step=1,value,defaultValue,size=sliderDefaults.handleSize,disabled=false,showValue=false,onValueChange,className='',style,...props}:SliderProps){
  const drag=useRef<{pointer:number;index:number}|null>(null);
  const [draggedIndex,setDraggedIndex]=useState<number|null>(null);
