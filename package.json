@@ -5,6 +5,7 @@
   "license": "MIT",
   "scripts": {
     "check": "tsc --noEmit",
+    "generate:skill": "node scripts/generate-skill-references.mjs",
     "test": "node --test"
   },
   "devDependencies": {

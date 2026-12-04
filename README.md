@@ -26,6 +26,12 @@ export default function App() {
 
 Set `data-theme="light"` or `data-theme="dark"` on the root `<html>` element. Omit the attribute to follow the system color preference. Components import their own CSS and can import sibling modules. React and React DOM 19 are used by this repository's verification.
 
+## For AI agents
+
+The [Zerone Agent Skill](skills/zerone/SKILL.md) guides coding agents through finding an app's edition, reading component APIs, and using the tokens the app already ships. Add the `skills/zerone` folder to a skill directory supported by your agent. For Codex, use `.agents/skills/zerone/` in your application repository. Keep `references/` with `SKILL.md`.
+
+After updating edition catalogs or component exports, run `npm run generate:skill` to refresh the token tables and component catalog. The skill's guidance files are maintained separately from the generated references.
+
 ## Development
 
 Use Node.js 24. Run `npm ci`, `npm run check`, and `npm test` to type-check and bundle both editions and smoke-test their React rendering. See [contributing](CONTRIBUTING.md) for the edition and asset conventions.
