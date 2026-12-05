@@ -1,5 +1,6 @@
 /** @jsxImportSource react */
 import type { CSSProperties } from 'react';
+import { LucideIconBase } from './LucideIconBase';
 import { lucideSvg } from './LucideIconData';
 import { lucideNavbarSvg } from './LucideNavbarData';
 
@@ -56,14 +57,8 @@ export function lucideName(name: string): string {
 
 export function LucideIcon({ name, size = 20, style, originalGeometry }: LucideIconProps) {
   const canonical = lucideName(name);
-  if (originalGeometry && Object.hasOwn(lucideNavbarSvg, canonical)) {
-    return <svg aria-hidden="true" focusable="false" data-lucide-name={canonical}
-      viewBox="0 0 24 24" width={size} height={size} fill="none" stroke="currentColor"
-      strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round"
-      style={{ display: 'block', flexShrink: 0, ...style }} dangerouslySetInnerHTML={{ __html: lucideNavbarSvg[canonical] }} />;
-  }
-  const glyph = Object.hasOwn(lucideSvg, canonical) ? lucideSvg[canonical] : lucideSvg.Circle;
-  return <svg aria-hidden="true" focusable="false" data-lucide-name={canonical}
-    viewBox="0 0 24 24" width={size} height={size} fill="currentColor"
-    style={{ display: 'block', flexShrink: 0, ...style }} dangerouslySetInnerHTML={{ __html: glyph }} />;
+  const outline = Boolean(originalGeometry && Object.hasOwn(lucideNavbarSvg, canonical));
+  const glyph = outline ? lucideNavbarSvg[canonical]
+    : Object.hasOwn(lucideSvg, canonical) ? lucideSvg[canonical] : lucideSvg.Circle;
+  return <LucideIconBase name={canonical} size={size} style={style} glyph={glyph} outline={outline} />;
 }

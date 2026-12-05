@@ -63,7 +63,7 @@ for (const version of versions) {
     const { outputFiles } = await build({
       absWorkingDir: root,
       stdin: {
-        contents: "export { Button } from './Button'; export { TextInput } from './TextInput'; export { Dropdown } from './Dropdown'; export { Dropzone } from './Dropzone';",
+        contents: "export { Button } from './Button'; export { TextInput } from './TextInput'; export { Dropdown } from './Dropdown'; export { Dropzone } from './Dropzone'; export { Icon } from './Icon'; export { Loading } from './Loading';",
         resolveDir: root,
       },
       bundle: true,
@@ -76,7 +76,16 @@ for (const version of versions) {
     });
     const module = { exports: {} };
     new Function('module', 'exports', 'require', outputFiles[0].text)(module, module.exports, require);
-    const { Button, TextInput, Dropdown, Dropzone } = module.exports;
+    const { Button, TextInput, Dropdown, Dropzone, Icon, Loading } = module.exports;
+    const close = renderToStaticMarkup(createElement(Icon, { name: 'close' }));
+    assert.match(close, /data-lucide-name="X" data-z-icon="close"/);
+    assert.doesNotMatch(close, /\/assets\/lucide\//);
+    const success = renderToStaticMarkup(createElement(Icon, { name: 'success' }));
+    assert.match(success, /data-z-icon="success".*<path/s);
+    assert.doesNotMatch(success, /data-lucide-name/);
+    const largeSpinner = renderToStaticMarkup(createElement(Loading, { size: 'xl' }));
+    assert.match(largeSpinner, /\/assets\/components-lm\/loading-xl\.svg/);
+    await access(join(root, 'public', 'assets', 'components-lm', 'loading-xl.svg'));
     assert.match(renderToStaticMarkup(createElement(Button, { disabled: true }, 'Continue')), /<button[^>]*disabled[^>]*>Continue<\/button>/);
     assert.match(renderToStaticMarkup(createElement(TextInput, { label: 'Email' })), /<label[^>]*>.*Email.*<\/label>/);
     assert.match(renderToStaticMarkup(createElement(Dropdown, { options: [] })), /z-dropdown/);

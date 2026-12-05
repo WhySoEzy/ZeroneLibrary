@@ -4,7 +4,7 @@ Copy the TSX file and matching CSS file into the same directory in your React pr
 For example, Button.tsx imports Button.css. Import zerone-tokens.css once at your app entry point to provide the shared tokens for all components.
 See zerone-library.md for the variable names, modes and usage guidelines.
 React and react-dom 18+ are peer requirements; TypeScript users need @types/react.
-Examples with swapped icons also use LucideIcon.tsx, LucideIconData.tsx, and LucideNavbarData.tsx. Keep LUCIDE-LICENSE with redistributed Lucide artwork.
+Default component icons use the bundled LucideIconBase.tsx. To browse or choose other icons, use LucideIcon.tsx with its sibling data modules. Both render local SVG data without an extra icon package. Keep LUCIDE-LICENSE with redistributed Lucide artwork.
 Load the Inter font in your app. Components accept native HTML attributes in addition to their typed props.
 
 Example:

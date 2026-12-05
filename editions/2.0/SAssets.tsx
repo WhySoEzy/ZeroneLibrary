@@ -10,11 +10,5 @@ export const starAssets = {
   "half": embeddedSvg("/assets/components-s/asset-133.svg")
 };
 export const sAssets = {
-  handle32: embeddedSvg("/assets/components-s/asset-100.svg"),
-  handle24: embeddedSvg("/assets/components-s/asset-093.svg"),
-  "search": embeddedSvg("/assets/components-s/asset-071.svg"),
-  "clear": embeddedSvg("/assets/components-s/asset-073.svg"),
-  "logo": embeddedSvg("/assets/components-s/asset-016.svg"),
-  "collapse": embeddedSvg("/assets/components-s/asset-017.svg"),
-  "expand": embeddedSvg("/assets/components-s/asset-022.svg")
+  logo: embeddedSvg('/assets/components-s/asset-016.svg'),
 };

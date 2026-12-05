@@ -1,75 +1,83 @@
 /** @jsxImportSource react */
 import { useId, type CSSProperties } from 'react';
 import { embeddedSvg } from './EmbeddedSvg';
+import { LucideIconBase } from './LucideIconBase';
 
-const icons = {
-  paperclip: "/assets/lucide/paperclip.svg",
+const artworkIcons = {
   avatarFallback: "/assets/components-a/asset-009.svg",
   Google: "/assets/playground/google.svg",
-  tableCircle: "/assets/lucide/circle.svg",
-  tableMenu: "/assets/lucide/ellipsis-vertical.svg",
-  tableTrash: "/assets/lucide/trash.svg",
-  sidebarExpand: "/assets/lucide/panel-left-open.svg",
-  sidebarCollapse: "/assets/lucide/panel-left-close.svg",
   Apple: "/assets/playground/apple.svg",
   Github: "/assets/playground/github.svg",
-  reset: "/assets/lucide/rotate-ccw.svg",
-  eye: "/assets/lucide/eye.svg",
-  eyeSlash: "/assets/lucide/eye-off.svg",
-  home: "/assets/lucide/house.svg",
-  setting: "/assets/lucide/settings.svg",
-  game: "/assets/lucide/gamepad2.svg",
-  notification: "/assets/lucide/bell.svg",
-  plus: "/assets/lucide/plus.svg",
-  paginationPrevious: "/assets/lucide/chevron-left.svg",
-  paginationNext: "/assets/lucide/chevron-right.svg",
-  pagePrevious: "/assets/lucide/chevron-left.svg",
-  pageNext: "/assets/lucide/chevron-right.svg",
-  progressCheck: "/assets/lucide/check.svg",
-  uploadRetry: "/assets/lucide/rotate-ccw.svg",
-  uploadCancel: "/assets/lucide/x.svg",
   uploadError: "/assets/components-p/asset-049.svg",
   uploadSuccess: "/assets/components-p/asset-048.svg",
-  modalClose: "/assets/lucide/x.svg",
-  labelInfo: "/assets/lucide/info.svg",
-  stepperMinus: "/assets/lucide/minus.svg",
-  stepperPlus: "/assets/lucide/plus.svg",
-  inlineUser: "/assets/lucide/circle.svg",
   separatorSlash: "/assets/components-d/asset-048.svg",
   separatorDot: "/assets/components-d/asset-049.svg",
-  dateRangeArrow: "/assets/lucide/arrow-right.svg",
-  dropdownCaret: "/assets/lucide/chevron-down.svg",
-  dateCalendar: "/assets/lucide/calendar.svg",
-  separatorArrow: "/assets/components-d/asset-047.svg",
-  drawerClose: "/assets/lucide/x.svg",
-  userCircle: "/assets/lucide/circle-user-round.svg",
-  userCircleSmall: "/assets/lucide/circle.svg",
-  caretLeft: "/assets/lucide/chevron-left.svg",
-  caretRight: "/assets/lucide/chevron-right.svg",
-  caretDown: "/assets/lucide/chevron-down.svg",
-  comboCaret: "/assets/lucide/chevron-down.svg",
-  close: "/assets/lucide/x.svg",
-  closeSmall: "/assets/lucide/x.svg",
   "info": "data:image/svg+xml,%3Csvg%20preserveAspectRatio%3D%22none%22%20overflow%3D%22visible%22%20style%3D%22display%3A%20block%3B%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Cg%20id%3D%22Notification%20icons%22%3E%0A%3Cpath%20id%3D%22Vector%22%20d%3D%22M12%202.25C10.0716%202.25%208.18657%202.82183%206.58319%203.89317C4.97981%204.96451%203.73013%206.48726%202.99217%208.26884C2.25422%2010.0504%202.06114%2012.0108%202.43734%2013.9021C2.81355%2015.7934%203.74215%2017.5307%205.10571%2018.8943C6.46927%2020.2579%208.20655%2021.1865%2010.0979%2021.5627C11.9892%2021.9389%2013.9496%2021.7458%2015.7312%2021.0078C17.5127%2020.2699%2019.0355%2019.0202%2020.1068%2017.4168C21.1782%2015.8134%2021.75%2013.9284%2021.75%2012C21.7473%209.41498%2020.7192%206.93661%2018.8913%205.10872C17.0634%203.28084%2014.585%202.25273%2012%202.25ZM11.25%207.5C11.25%207.30109%2011.329%207.11032%2011.4697%206.96967C11.6103%206.82902%2011.8011%206.75%2012%206.75C12.1989%206.75%2012.3897%206.82902%2012.5303%206.96967C12.671%207.11032%2012.75%207.30109%2012.75%207.5V12.75C12.75%2012.9489%2012.671%2013.1397%2012.5303%2013.2803C12.3897%2013.421%2012.1989%2013.5%2012%2013.5C11.8011%2013.5%2011.6103%2013.421%2011.4697%2013.2803C11.329%2013.1397%2011.25%2012.9489%2011.25%2012.75V7.5ZM12%2017.25C11.7775%2017.25%2011.56%2017.184%2011.375%2017.0604C11.19%2016.9368%2011.0458%2016.7611%2010.9606%2016.5555C10.8755%2016.35%2010.8532%2016.1238%2010.8966%2015.9055C10.94%2015.6873%2011.0472%2015.4868%2011.2045%2015.3295C11.3618%2015.1722%2011.5623%2015.065%2011.7805%2015.0216C11.9988%2014.9782%2012.225%2015.0005%2012.4305%2015.0856C12.6361%2015.1708%2012.8118%2015.315%2012.9354%2015.5C13.059%2015.685%2013.125%2015.9025%2013.125%2016.125C13.125%2016.4234%2013.0065%2016.7095%2012.7955%2016.9205C12.5845%2017.1315%2012.2984%2017.25%2012%2017.25Z%22%20fill%3D%22%23386AFF%22%2F%3E%0A%3C%2Fg%3E%0A%3C%2Fsvg%3E%0A",
   "success": "data:image/svg+xml,%3Csvg%20width%3D%2220%22%20height%3D%2220%22%20viewBox%3D%220%200%2020%2020%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Cpath%20d%3D%22M10%201.875C8.39303%201.875%206.82214%202.35152%205.486%203.24431C4.14985%204.1371%203.10844%205.40605%202.49348%206.8907C1.87852%208.37535%201.71762%2010.009%202.03112%2011.5851C2.34463%2013.1612%203.11846%2014.6089%204.25476%2015.7452C5.39106%2016.8815%206.8388%2017.6554%208.4149%2017.9689C9.99099%2018.2824%2011.6247%2018.1215%2013.1093%2017.5065C14.594%2016.8916%2015.8629%2015.8502%2016.7557%2014.514C17.6485%2013.1779%2018.125%2011.607%2018.125%2010C18.1227%207.84581%2017.266%205.78051%2015.7427%204.25727C14.2195%202.73403%2012.1542%201.87727%2010%201.875ZM13.5672%208.56719L9.19219%2012.9422C9.13415%2013.0003%209.06522%2013.0464%208.98934%2013.0779C8.91347%2013.1093%208.83214%2013.1255%208.75%2013.1255C8.66787%2013.1255%208.58654%2013.1093%208.51067%2013.0779C8.43479%2013.0464%208.36586%2013.0003%208.30782%2012.9422L6.43282%2011.0672C6.31554%2010.9499%206.24966%2010.7909%206.24966%2010.625C6.24966%2010.4591%206.31554%2010.3001%206.43282%2010.1828C6.55009%2010.0655%206.70915%209.99965%206.875%209.99965C7.04086%209.99965%207.19992%2010.0655%207.31719%2010.1828L8.75%2011.6164L12.6828%207.68281C12.7409%207.62474%2012.8098%207.57868%2012.8857%207.54725C12.9616%207.51583%2013.0429%207.49965%2013.125%207.49965C13.2071%207.49965%2013.2884%207.51583%2013.3643%207.54725C13.4402%207.57868%2013.5091%207.62474%2013.5672%207.68281C13.6253%207.74088%2013.6713%207.80982%2013.7027%207.88569C13.7342%207.96156%2013.7504%208.04288%2013.7504%208.125C13.7504%208.20712%2013.7342%208.28844%2013.7027%208.36431C13.6713%208.44018%2013.6253%208.50912%2013.5672%208.56719Z%22%20fill%3D%22%23008F47%22%2F%3E%0A%3C%2Fsvg%3E%0A",
   "warning": "data:image/svg+xml,%3Csvg%20width%3D%2220%22%20height%3D%2220%22%20viewBox%3D%220%200%2020%2020%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Cpath%20d%3D%22M10%201.875C8.39303%201.875%206.82214%202.35152%205.486%203.24431C4.14985%204.1371%203.10844%205.40605%202.49348%206.8907C1.87852%208.37535%201.71762%2010.009%202.03112%2011.5851C2.34463%2013.1612%203.11846%2014.6089%204.25476%2015.7452C5.39106%2016.8815%206.8388%2017.6554%208.4149%2017.9689C9.99099%2018.2824%2011.6247%2018.1215%2013.1093%2017.5065C14.594%2016.8916%2015.8629%2015.8502%2016.7557%2014.514C17.6485%2013.1779%2018.125%2011.607%2018.125%2010C18.1227%207.84581%2017.266%205.78051%2015.7427%204.25727C14.2195%202.73403%2012.1542%201.87727%2010%201.875ZM9.375%206.25C9.375%206.08424%209.44085%205.92527%209.55806%205.80806C9.67527%205.69085%209.83424%205.625%2010%205.625C10.1658%205.625%2010.3247%205.69085%2010.4419%205.80806C10.5592%205.92527%2010.625%206.08424%2010.625%206.25V10.625C10.625%2010.7908%2010.5592%2010.9497%2010.4419%2011.0669C10.3247%2011.1842%2010.1658%2011.25%2010%2011.25C9.83424%2011.25%209.67527%2011.1842%209.55806%2011.0669C9.44085%2010.9497%209.375%2010.7908%209.375%2010.625V6.25ZM10%2014.375C9.81458%2014.375%209.63333%2014.32%209.47916%2014.217C9.32499%2014.114%209.20482%2013.9676%209.13387%2013.7963C9.06291%2013.625%209.04434%2013.4365%209.08052%2013.2546C9.11669%2013.0727%209.20598%2012.9057%209.33709%2012.7746C9.4682%2012.6435%209.63525%2012.5542%209.81711%2012.518C9.99896%2012.4818%2010.1875%2012.5004%2010.3588%2012.5714C10.5301%2012.6423%2010.6765%2012.7625%2010.7795%2012.9167C10.8825%2013.0708%2010.9375%2013.2521%2010.9375%2013.4375C10.9375%2013.6861%2010.8387%2013.9246%2010.6629%2014.1004C10.4871%2014.2762%2010.2486%2014.375%2010%2014.375Z%22%20fill%3D%22%23B89007%22%2F%3E%0A%3C%2Fsvg%3E%0A",
   "error": "data:image/svg+xml,%3Csvg%20width%3D%2220%22%20height%3D%2220%22%20viewBox%3D%220%200%2020%2020%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Cpath%20d%3D%22M18.5%2014.6945L11.668%202.82968C11.4972%202.53899%2011.2535%202.29797%2010.9609%202.13051C10.6684%201.96304%2010.3371%201.87494%209.99998%201.87494C9.66287%201.87494%209.33161%201.96304%209.03904%202.13051C8.74647%202.29797%208.50274%202.53899%208.33202%202.82968L1.49998%2014.6945C1.33571%2014.9757%201.24915%2015.2955%201.24915%2015.6211C1.24915%2015.9467%201.33571%2016.2665%201.49998%2016.5476C1.66852%2016.8401%201.91184%2017.0824%202.20495%2017.2498C2.49807%2017.4171%202.83044%2017.5035%203.16795%2017.5H16.832C17.1693%2017.5032%2017.5013%2017.4167%2017.7941%2017.2494C18.0869%2017.082%2018.33%2016.8399%2018.4984%2016.5476C18.6629%2016.2666%2018.7498%2015.9469%2018.75%2015.6213C18.7503%2015.2957%2018.664%2014.9758%2018.5%2014.6945ZM9.37498%208.12499C9.37498%207.95923%209.44083%207.80026%209.55804%207.68305C9.67525%207.56584%209.83422%207.49999%209.99998%207.49999C10.1657%207.49999%2010.3247%207.56584%2010.4419%207.68305C10.5591%207.80026%2010.625%207.95923%2010.625%208.12499V11.25C10.625%2011.4157%2010.5591%2011.5747%2010.4419%2011.6919C10.3247%2011.8091%2010.1657%2011.875%209.99998%2011.875C9.83422%2011.875%209.67525%2011.8091%209.55804%2011.6919C9.44083%2011.5747%209.37498%2011.4157%209.37498%2011.25V8.12499ZM9.99998%2015C9.81456%2015%209.63331%2014.945%209.47914%2014.842C9.32497%2014.739%209.2048%2014.5926%209.13385%2014.4213C9.06289%2014.2499%209.04432%2014.0614%209.0805%2013.8796C9.11667%2013.6977%209.20596%2013.5307%209.33707%2013.3996C9.46818%2013.2685%209.63523%2013.1792%209.81709%2013.143C9.99894%2013.1068%2010.1874%2013.1254%2010.3587%2013.1964C10.5301%2013.2673%2010.6765%2013.3875%2010.7795%2013.5416C10.8825%2013.6958%2010.9375%2013.8771%2010.9375%2014.0625C10.9375%2014.3111%2010.8387%2014.5496%2010.6629%2014.7254C10.4871%2014.9012%2010.2486%2015%209.99998%2015Z%22%20fill%3D%22%23E54040%22%2F%3E%0A%3C%2Fsvg%3E%0A",
   "separator": "data:image/svg+xml,%3Csvg%20preserveAspectRatio%3D%22none%22%20overflow%3D%22visible%22%20style%3D%22display%3A%20block%3B%22%20width%3D%228.97727%22%20height%3D%2217.9318%22%20viewBox%3D%220%200%208.97727%2017.9318%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Cg%20id%3D%22Separator%22%3E%0A%3Cpath%20id%3D%22%2F%22%20d%3D%22M6.97727%202L3.22727%2015.9318H2L5.75%202H6.97727Z%22%20fill%3D%22%23888994%22%2F%3E%0A%3C%2Fg%3E%0A%3C%2Fsvg%3E%0A",
-  circle: "/assets/lucide/circle.svg",
-  search: "/assets/lucide/search.svg",
-  upload: "/assets/lucide/upload.svg",
-  download: "/assets/lucide/download.svg",
-  chevronUp: "/assets/lucide/chevron-up.svg",
-  menu: "/assets/lucide/menu.svg",
-  arrowLeft: "/assets/lucide/arrow-left.svg",
-  arrowRight: "/assets/lucide/arrow-right.svg"
 } as const;
 
-export interface IconProps { name: keyof typeof icons; size?: number; style?: CSSProperties; }
+const standardIcons = {
+  paperclip: 'Paperclip',
+  tableCircle: 'Circle',
+  tableMenu: 'EllipsisVertical',
+  tableTrash: 'Trash',
+  sidebarExpand: 'PanelLeftOpen',
+  sidebarCollapse: 'PanelLeftClose',
+  reset: 'RotateCcw',
+  eye: 'Eye',
+  eyeSlash: 'EyeOff',
+  home: 'House',
+  setting: 'Settings',
+  game: 'Gamepad2',
+  notification: 'Bell',
+  plus: 'Plus',
+  paginationPrevious: 'ChevronLeft',
+  paginationNext: 'ChevronRight',
+  pagePrevious: 'ChevronLeft',
+  pageNext: 'ChevronRight',
+  progressCheck: 'Check',
+  uploadRetry: 'RotateCcw',
+  uploadCancel: 'X',
+  modalClose: 'X',
+  labelInfo: 'Info',
+  stepperMinus: 'Minus',
+  stepperPlus: 'Plus',
+  inlineUser: 'Circle',
+  dateRangeArrow: 'ArrowRight',
+  dropdownCaret: 'ChevronDown',
+  dateCalendar: 'Calendar',
+  drawerClose: 'X',
+  userCircle: 'CircleUserRound',
+  userCircleSmall: 'Circle',
+  caretLeft: 'ChevronLeft',
+  caretRight: 'ChevronRight',
+  caretDown: 'ChevronDown',
+  comboCaret: 'ChevronDown',
+  close: 'X',
+  closeSmall: 'X',
+  circle: 'Circle',
+  search: 'Search',
+  upload: 'Upload',
+  download: 'Download',
+  chevronUp: 'ChevronUp',
+  menu: 'Menu',
+  arrowLeft: 'ArrowLeft',
+  arrowRight: 'ArrowRight',
+  separatorArrow: 'ChevronRight',
+} as const;
+
+export interface IconProps { name: keyof typeof standardIcons | keyof typeof artworkIcons; size?: number; style?: CSSProperties; }
 
 // Local interface icons and brand logos render inline on first paint.
 export function Icon({ name, size = 24, style }: IconProps) {
-  const id=useId().replace(/[^a-zA-Z0-9_-]/g,''),asset=embeddedSvg(icons[name]);
+  const id = useId().replace(/[^a-zA-Z0-9_-]/g, '');
+  if (Object.hasOwn(standardIcons, name)) {
+    return <LucideIconBase name={standardIcons[name as keyof typeof standardIcons]} size={size} style={style} iconAlias={name} />;
+  }
+  const asset = embeddedSvg(artworkIcons[name as keyof typeof artworkIcons]);
   const svg=decodeURIComponent(asset.slice(asset.indexOf(',')+1));
   const viewBox=svg.match(/viewBox="([^"]+)"/)?.[1]||'0 0 24 24';
   let body=svg.replace(/^[\s\S]*?<svg[^>]*>/,'').replace(/<\/svg>\s*$/,'');
@@ -81,5 +89,5 @@ export function Icon({ name, size = 24, style }: IconProps) {
   }
   const ids=[...body.matchAll(/id="([^"]+)"/g)].map(m=>m[1]);
   for(const value of ids){const scoped=id+'-'+value;body=body.replaceAll('id="'+value+'"','id="'+scoped+'"').replaceAll('url(#'+value+')','url(#'+scoped+')').replaceAll('href="#'+value+'"','href="#'+scoped+'"');}
-  return <svg aria-hidden="true" focusable="false" data-z-icon={name} viewBox={viewBox} width={size} height={size} fill={['reset','home','setting','game','notification','plus','Apple','Github','tableMenu','tableCircle','eye','eyeSlash'].includes(name)?'currentColor':'none'} style={{display:'block',flexShrink:0,...style}} dangerouslySetInnerHTML={{__html:body}}/>;
+  return <svg aria-hidden="true" focusable="false" data-z-icon={name} viewBox={viewBox} width={size} height={size} fill={['Apple','Github'].includes(name)?'currentColor':'none'} style={{display:'block',flexShrink:0,...style}} dangerouslySetInnerHTML={{__html:body}}/>;
 }
