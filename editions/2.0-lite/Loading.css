@@ -1,5 +1,5 @@
 /* Loading styles. Load Inter in the consuming app. */
-.z-loading { display:flex; flex-direction:column; align-items:center; gap:0.5rem; font:var(--font-weight-regular) var(--font-size-web-body-sm)/var(--font-line-height-web-body-body-sm) var(--font-family-stack); color:var(--text-base-primary); }
+.z-loading { display:flex; flex-direction:column; align-items:center; gap:0.5rem; font:var(--font-weight-regular) var(--font-size-web-body-sm)/var(--font-line-height-web-body-body-sm) var(--font-family), system-ui, sans-serif; color:var(--text-base-primary); }
 .z-loading:is([data-size="xl"],[data-size="xxl"]) { font-size:var(--font-size-web-body-md); line-height:var(--font-line-height-web-body-body-md); }
 .z-loading img { display:block; flex:none; animation:z-loading-spin 1s linear infinite; }
 @keyframes z-loading-spin { to {transform:rotate(360deg);} }

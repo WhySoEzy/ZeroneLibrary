@@ -1,13 +1,13 @@
 /* ProgressStep styles. Load Inter in the consuming app. */
-.z-progress-steps { display:flex; margin:0; padding:0; list-style:none; font-family:var(--font-family-stack); color:var(--text-base-primary); }
+.z-progress-steps { display:flex; margin:0; padding:0; list-style:none; font-family:var(--font-family), system-ui, sans-serif; color:var(--text-base-primary); }
 .z-step { position:relative; width:7rem; flex:none; display:flex; flex-direction:column; align-items:center; gap:0.25rem; }
 .z-step-marker { display:flex; align-items:center; gap:0.25rem; width:100%; height:1.5rem; }
-.z-step-circle { display:flex; align-items:center; justify-content:center; width:1.5rem; height:1.5rem; flex:none; border-radius:var(--radius-base-pill,var(--radius-base-pill)); background:var(--bg-base-tertiary,var(--bg-base-tertiary)); color:var(--text-base-inverse-primary,var(--text-base-inverse-primary)); font:var(--font-weight-regular) var(--font-size-web-body-md)/var(--font-line-height-web-body-body-md) var(--font-family-stack); }
-.z-step-line { height:0.0625rem; flex:1; background:var(--bg-base-tertiary,var(--bg-base-tertiary)); }
+.z-step-circle { display:flex; align-items:center; justify-content:center; width:1.5rem; height:1.5rem; flex:none; border-radius:var(--radius-base-pill,var(--radius-base-pill)); background:var(--bg-surface-tertiary,var(--bg-surface-tertiary)); color:var(--text-base-inverse-primary,var(--text-base-inverse-primary)); font:var(--font-weight-regular) var(--font-size-web-body-md)/var(--font-line-height-web-body-body-md) var(--font-family), system-ui, sans-serif; }
+.z-step-line { height:0.0625rem; flex:1; background:var(--bg-surface-tertiary,var(--bg-surface-tertiary)); }
 .z-step-line[data-hidden] { visibility:hidden; }
 .z-step-text { display:flex; flex-direction:column; align-items:center; width:100%; }
-.z-step-label { font:var(--font-weight-semibold) var(--font-size-web-body-lg)/var(--font-line-height-web-body-body-lg) var(--font-family-stack); color: var(--text-base-primary,var(--text-base-primary)); }
-.z-step-description { font:var(--font-weight-regular) var(--font-size-web-body-md)/var(--font-line-height-web-body-body-md) var(--font-family-stack); color:var(--text-base-secondary,var(--text-base-secondary)); }
+.z-step-label { font:var(--font-weight-semibold) var(--font-size-web-body-lg)/var(--font-line-height-web-body-body-lg) var(--font-family), system-ui, sans-serif; color: var(--text-base-primary,var(--text-base-primary)); }
+.z-step-description { font:var(--font-weight-regular) var(--font-size-web-body-md)/var(--font-line-height-web-body-body-md) var(--font-family), system-ui, sans-serif; color:var(--text-base-secondary,var(--text-base-secondary)); }
 .z-step[data-current] .z-step-circle,
 .z-step[data-completed] .z-step-circle { background:var(--bg-brand-primary,var(--bg-brand-primary)); }
 .z-step[data-current] .z-step-label,

@@ -1,5 +1,5 @@
 /* Label styles. Load Inter in the consuming app. */
-.z-label { display:inline-flex; align-items:center; gap:var(--space-gap-4); font:var(--font-weight-medium) var(--font-size-web-body-lg)/var(--font-line-height-web-body-body-lg) var(--font-family-stack); letter-spacing:var(--font-letter-spacing-web-body); color:var(--text-base-primary); }
+.z-label { display:inline-flex; align-items:center; gap:var(--space-gap-4); font:var(--font-weight-medium) var(--font-size-web-body-lg)/var(--font-line-height-web-body-body-lg) var(--font-family), system-ui, sans-serif; letter-spacing:var(--font-letter-spacing-web-body); color:var(--text-base-primary); }
 .z-label[data-size="12"] { font-size:var(--font-size-web-body-sm); line-height:var(--font-line-height-web-body-body-sm); }
 .z-label:is([data-size="14"], [data-size="small"]) { font-size:var(--font-size-web-body-md); line-height:var(--font-line-height-web-body-body-md); }
 .z-label[data-disabled] { color:var(--text-status-disable-secondary); }

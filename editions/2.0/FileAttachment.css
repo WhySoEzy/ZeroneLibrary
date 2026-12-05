@@ -8,20 +8,20 @@
   max-inline-size: 100%;
   padding: 0.4375rem;
   border: 0.0625rem solid var(--border-base-primary);
-  border-radius: var(--radius-base-rounded-8);
-  background: var(--bg-base-primary);
+  border-radius: var(--radius-rounded-8);
+  background: var(--bg-surface-primary);
   color: var(--text-base-secondary);
-  font: var(--font-weight-regular) var(--font-size-web-body-sm)/var(--font-line-height-web-body-body-sm) var(--font-family-stack);
+  font: var(--font-weight-regular) var(--font-size-web-body-sm)/var(--font-line-height-web-body-body-sm) var(--font-family), system-ui, sans-serif;
 }
 .z-file-attachment[data-type="large"] {
   inline-size: 13.375rem;
   gap: 0.5rem;
   color: var(--text-base-primary);
-  font: var(--font-weight-medium) var(--font-size-web-body-lg)/var(--font-line-height-web-body-body-lg) var(--font-family-stack);
+  font: var(--font-weight-medium) var(--font-size-web-body-lg)/var(--font-line-height-web-body-body-lg) var(--font-family), system-ui, sans-serif;
 }
 .z-file-attachment[data-type="small"] { min-height:2rem; padding-block:0.3125rem; }
 .z-file-attachment[hidden] { display: none; }
-.z-file-attachment:is(:hover, [data-state="hover"]) { background: var(--bg-base-secondary); }
+.z-file-attachment:is(:hover, [data-state="hover"]) { background: var(--bg-surface-secondary); }
 .z-file-attachment-icon {
   display: flex;
   align-items: center;
@@ -42,4 +42,4 @@
 .z-file-attachment-clip { flex: none; color: var(--icon-base-tertiary); }
 .z-file-attachment-details { display: grid; grid-template-columns: minmax(0, 1fr); min-inline-size: 0; flex: 1; gap: 0.125rem; }
 .z-file-attachment-name { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
-.z-file-attachment-size { color: var(--text-base-tertiary); font: var(--font-weight-regular) var(--font-size-web-body-sm)/var(--font-line-height-web-body-body-sm) var(--font-family-stack); }
+.z-file-attachment-size { color: var(--text-base-tertiary); font: var(--font-weight-regular) var(--font-size-web-body-sm)/var(--font-line-height-web-body-body-sm) var(--font-family), system-ui, sans-serif; }

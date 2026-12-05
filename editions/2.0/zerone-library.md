@@ -204,15 +204,15 @@
 
 | Variable | Light | Dark |
 | --- | --- | --- |
-| `Bg/base/inverse/primary` | `Color/grey/900` (#121214) | `Color/grey/950` (#09090A) |
-| `Bg/base/inverse/secondary` | `Color/grey/800` (#202124) | `Color/grey/900` (#121214) |
-| `Bg/base/inverse/tertiary` | `Color/grey/700` (#36373D) | `Color/grey/950` (#09090A) |
-| `Bg/base/primary` | `Color/white/500` (#FFFFFF) | `Color/grey/800` (#202124) |
-| `Bg/base/pure/black` | `Color/black/100` (#000000) | `Color/white/500` (#FFFFFF) |
-| `Bg/base/pure/white` | `Color/white/500` (#FFFFFF) | `Color/black/100` (#000000) |
-| `Bg/base/quaternary` | `Color/grey/200` (#BFC1C7) | `Color/grey/500` (#70717A) |
-| `Bg/base/secondary` | `Color/grey/50` (#F0F1F5) | `Color/grey/700` (#36373D) |
-| `Bg/base/tertiary` | `Color/grey/100` (#E1E2E5) | `Color/grey/600` (#4E4F57) |
+| `Bg/surface/inverse/primary` | `Color/grey/900` (#121214) | `Color/grey/950` (#09090A) |
+| `Bg/surface/inverse/secondary` | `Color/grey/800` (#202124) | `Color/grey/900` (#121214) |
+| `Bg/surface/inverse/tertiary` | `Color/grey/700` (#36373D) | `Color/grey/950` (#09090A) |
+| `Bg/surface/primary` | `Color/white/500` (#FFFFFF) | `Color/grey/800` (#202124) |
+| `Bg/surface/pure/black` | `Color/black/100` (#000000) | `Color/white/500` (#FFFFFF) |
+| `Bg/surface/pure/white` | `Color/white/500` (#FFFFFF) | `Color/black/100` (#000000) |
+| `Bg/surface/quaternary` | `Color/grey/200` (#BFC1C7) | `Color/grey/500` (#70717A) |
+| `Bg/surface/secondary` | `Color/grey/50` (#F0F1F5) | `Color/grey/700` (#36373D) |
+| `Bg/surface/tertiary` | `Color/grey/100` (#E1E2E5) | `Color/grey/600` (#4E4F57) |
 | `Bg/body/app/grey` | `Color/grey/50` (#F0F1F5) | `Color/grey/900` (#121214) |
 | `Bg/body/app/white` | `Color/white/500` (#FFFFFF) | `Color/grey/900` (#121214) |
 | `Bg/body/dashboard/grey` | `Color/grey/50` (#F0F1F5) | `Color/grey/900` (#121214) |
@@ -560,8 +560,8 @@
 | `Accordion/header/hover` | `Text/brand/primary` (#6880F6) |
 | `Action/radiusCorner` | `GlobalComponentRadius/sm` (4) |
 | `Action/text/inverse` | `Text/base/inverse/primary` (#FCFCFC) |
-| `Action/background/hoverDefault` | `Bg/base/secondary` (#F0F1F5) |
-| `Action/background/hoverInverse` | `Bg/base/inverse/primary` (#121214) |
+| `Action/background/hoverDefault` | `Bg/surface/secondary` (#F0F1F5) |
+| `Action/background/hoverInverse` | `Bg/surface/inverse/primary` (#121214) |
 | `Avatar/border` | `Border/base/pure/white` (#FFFFFF) |
 | `Badge/background/negative` | `Bg/status/error/primary` (#E54040) |
 | `Button/radiusCorner` | `GlobalComponentRadius/base` (8) |
@@ -597,10 +597,10 @@
 | `Badge/radiusCorner` | `Radius/pill` (999) |
 | `Badge/border` | `Border/base/pure/white` (#FFFFFF) |
 | `Badge/text/default` | `Text/base/primary` (#121214) |
-| `Badge/background/normal` | `Bg/base/tertiary` (#E1E2E5) |
+| `Badge/background/normal` | `Bg/surface/tertiary` (#E1E2E5) |
 | `Badge/text/inverse` | `Text/base/inverse/primary` (#FCFCFC) |
 | `BottomSheet/radiusCorner` | `Radius/rounded-16` (16) |
-| `BottomSheet/background` | `Bg/base/primary` (#FFFFFF) |
+| `BottomSheet/background` | `Bg/surface/primary` (#FFFFFF) |
 | `BottomSheet/text` | `Text/base/primary` (#121214) |
 | `BottomSheet/icon` | `Icon/base/primary` (#121214) |
 | `BottomSheet/divider` | `Border/base/primary` (#E1E2E5) |
@@ -618,7 +618,7 @@
 | `Calendar/background/selected` | `Bg/brand/primary` (#6880F6) |
 | `Checkbox/border/inactive` | `Border/base/secondary` (#BFC1C7) |
 | `Checkbox/border/disabled` | `Border/status/disable/secondary` (#E1E2E5) |
-| `Checkbox/background/default` | `Bg/base/primary` (#FFFFFF) |
+| `Checkbox/background/default` | `Bg/surface/primary` (#FFFFFF) |
 | `Checkbox/background/active` | `Bg/status/info/primary` (#255BFF) |
 | `Checkbox/border/active` | `Border/status/info/primary` (#255BFF) |
 | `Inform/background/info` | `Bg/dim/blue/primary` (#EBF0FF) |
@@ -633,12 +633,12 @@
 | `Input/text/error` | `Text/status/error/primary` (#E54040) |
 | `Input/text/success` | `Text/status/success/primary` (#008F47) |
 | `Input/text/helper` | `Text/base/secondary` (#4E4F57) |
-| `Input/background/default` | `Bg/base/secondary` (#F0F1F5) |
-| `Input/background/hover` | `Bg/base/tertiary` (#E1E2E5) |
+| `Input/background/default` | `Bg/surface/secondary` (#F0F1F5) |
+| `Input/background/hover` | `Bg/surface/tertiary` (#E1E2E5) |
 | `Input/background/disable` | `Bg/status/disable/primary` (#F0F1F5) |
-| `Input/background/inverse/default` | `Bg/base/primary` (#FFFFFF) |
-| `Input/background/inverse/hover` | `Bg/base/primary` (#FFFFFF) |
-| `Input/background/inverse/disable` | `Bg/base/primary` (#FFFFFF) |
+| `Input/background/inverse/default` | `Bg/surface/primary` (#FFFFFF) |
+| `Input/background/inverse/hover` | `Bg/surface/primary` (#FFFFFF) |
+| `Input/background/inverse/disable` | `Bg/surface/primary` (#FFFFFF) |
 | `Input/border/focus` | `Border/brand/primary` (#6880F6) |
 | `Input/border/error` | `Border/status/error/primary` (#E54040) |
 | `Input/border/success` | `Border/status/success/primary` (#008F47) |
@@ -660,7 +660,7 @@
 | `Pagination/border/hover` | `Border/brand/primary` (#6880F6) |
 | `Inform/text` | `Text/base/primary` (#121214) |
 | `Inform/icon` | `Icon/base/primary` (#121214) |
-| `ProgressStep/background/default` | `Bg/base/tertiary` (#E1E2E5) |
+| `ProgressStep/background/default` | `Bg/surface/tertiary` (#E1E2E5) |
 | `ProgressStep/background/success` | `Bg/brand/primary` (#6880F6) |
 | `ProgressStep/line/default` | `Border/base/primary` (#E1E2E5) |
 | `ProgressStep/line/success` | `Border/brand/primary` (#6880F6) |
@@ -669,7 +669,7 @@
 | `Radio/border/inactive` | `Border/base/secondary` (#BFC1C7) |
 | `Radio/border/disabled` | `Border/status/disable/secondary` (#E1E2E5) |
 | `Radio/border/active` | `Border/status/info/primary` (#255BFF) |
-| `Radio/background/default` | `Bg/base/primary` (#FFFFFF) |
+| `Radio/background/default` | `Bg/surface/primary` (#FFFFFF) |
 | `Radio/background/active` | `Bg/status/info/primary` (#255BFF) |
 | `ProgressStep/number` | `Text/base/inverse/primary` (#FCFCFC) |
 | `Radio/radiusCorner` | `Radius/pill` (999) |
@@ -678,7 +678,7 @@
 | `Sidebar/icon/default` | `Icon/base/secondary` (#4E4F57) |
 | `Sidebar/icon/active` | `Icon/brand/primary` (#6880F6) |
 | `Sidebar/radiusCorner` | `GlobalComponentRadius/base` (8) |
-| `Sidebar/background/hover` | `Bg/base/secondary` (#F0F1F5) |
+| `Sidebar/background/hover` | `Bg/surface/secondary` (#F0F1F5) |
 | `Sidebar/background/active` | `Bg/dim/brand/primary` (#F0F2FA) |
 | `Segmented/radiusCorner/base` | `GlobalComponentRadius/base` (8) |
 | `Segmented/radiusCorner/item/default` | `GlobalComponentRadius/sm` (4) |
@@ -686,39 +686,39 @@
 | `Segmented/text/default` | `Text/base/tertiary` (#888994) |
 | `Segmented/text/hover` | `Text/base/primary` (#121214) |
 | `Segmented/text/active` | `Text/brand/primary` (#6880F6) |
-| `Slider/background/base` | `Bg/base/secondary` (#F0F1F5) |
+| `Slider/background/base` | `Bg/surface/secondary` (#F0F1F5) |
 | `Slider/background/value` | `Bg/brand/primary` (#6880F6) |
 | `Slider/dot/brand` | `Bg/brand/primary` (#6880F6) |
-| `Slider/dot/inverse` | `Bg/base/quaternary` (#BFC1C7) |
+| `Slider/dot/inverse` | `Bg/surface/quaternary` (#BFC1C7) |
 | `Slider/handle/circle` | `Color/white/500` (#FFFFFF) |
-| `Slider/handle/square` | `Bg/base/primary` (#FFFFFF) |
-| `Scroll/handle` | `Bg/base/tertiary` (#E1E2E5) |
+| `Slider/handle/square` | `Bg/surface/primary` (#FFFFFF) |
+| `Scroll/handle` | `Bg/surface/tertiary` (#E1E2E5) |
 | `Modal/radiusCorner` | `Radius/rounded-20` (20) |
 | `Toggle/icon` | `Icon/base/inverse/primary` (#FCFCFC) |
-| `Toggle/handle` | `Bg/base/primary` (#FFFFFF) |
+| `Toggle/handle` | `Bg/surface/primary` (#FFFFFF) |
 | `Toggle/background/active` | `Bg/status/success/primary` (#008F47) |
-| `Toggle/background/inactive` | `Bg/base/tertiary` (#E1E2E5) |
-| `Toggle/background/disabled` | `Bg/base/secondary` (#F0F1F5) |
+| `Toggle/background/inactive` | `Bg/surface/tertiary` (#E1E2E5) |
+| `Toggle/background/disabled` | `Bg/surface/secondary` (#F0F1F5) |
 | `Toast/radiusCorner` | `GlobalComponentRadius/base` (8) |
 | `Toast/text` | `Text/base/inverse/primary` (#FCFCFC) |
 | `Toast/icon` | `Icon/base/inverse/primary` (#FCFCFC) |
-| `Toast/background` | `Bg/base/inverse/secondary` (#202124) |
+| `Toast/background` | `Bg/surface/inverse/secondary` (#202124) |
 | `Toast/divider` | `Border/base/primary` (#E1E2E5) |
 | `Modal/text` | `Text/base/primary` (#121214) |
 | `Modal/icon` | `Icon/base/primary` (#121214) |
-| `Modal/background` | `Bg/base/primary` (#FFFFFF) |
+| `Modal/background` | `Bg/surface/primary` (#FFFFFF) |
 | `Modal/divider` | `Border/base/primary` (#E1E2E5) |
 | `Table/text/header` | `Text/base/secondary` (#4E4F57) |
-| `Table/background/header` | `Bg/base/secondary` (#F0F1F5) |
-| `Table/background/row/default` | `Bg/base/primary` (#FFFFFF) |
-| `Table/background/row/hover` | `Bg/base/secondary` (#F0F1F5) |
+| `Table/background/header` | `Bg/surface/secondary` (#F0F1F5) |
+| `Table/background/row/default` | `Bg/surface/primary` (#FFFFFF) |
+| `Table/background/row/hover` | `Bg/surface/secondary` (#F0F1F5) |
 | `Table/text/content` | `Text/base/primary` (#121214) |
 | `Table/text/description` | `Text/base/secondary` (#4E4F57) |
 | `Table/radiusCorner` | `Radius/rounded-12` (12) |
 | `Table/border` | `Border/base/primary` (#E1E2E5) |
 | `Table/icon` | `Icon/base/secondary` (#4E4F57) |
-| `Segmented/background/base` | `Bg/base/secondary` (#F0F1F5) |
-| `Segmented/background/active` | `Bg/base/primary` (#FFFFFF) |
+| `Segmented/background/base` | `Bg/surface/secondary` (#F0F1F5) |
+| `Segmented/background/active` | `Bg/surface/primary` (#FFFFFF) |
 | `ProgressStep/label/default` | `Text/base/primary` (#121214) |
 | `ProgressStep/label/success` | `Text/brand/primary` (#6880F6) |
 | `ProgressStep/description/default` | `Text/base/secondary` (#4E4F57) |
@@ -728,8 +728,8 @@
 | `Tag/text/default` | `Text/base/primary` (#121214) |
 | `Tag/text/hover` | `Text/base/primary` (#121214) |
 | `Tag/text/active` | `Text/brand/primary` (#6880F6) |
-| `Tag/background/default` | `Bg/base/secondary` (#F0F1F5) |
-| `Tag/background/inverse` | `Bg/base/primary` (#FFFFFF) |
+| `Tag/background/default` | `Bg/surface/secondary` (#F0F1F5) |
+| `Tag/background/inverse` | `Bg/surface/primary` (#FFFFFF) |
 | `Tag/background/active` | `Bg/dim/brand/primary` (#F0F2FA) |
 | `Tag/border/hover` | `Border/base/tertiary` (#888994) |
 | `Tag/border/active` | `Border/brand/primary` (#6880F6) |
@@ -740,14 +740,14 @@
 | `Tooltip/radiusCorner` | `GlobalComponentRadius/base` (8) |
 | `Tooltip/text` | `Text/base/primary` (#121214) |
 | `Tooltip/icon` | `Icon/base/primary` (#121214) |
-| `Tooltip/background` | `Bg/base/primary` (#FFFFFF) |
+| `Tooltip/background` | `Bg/surface/primary` (#FFFFFF) |
 | `Tab/contained/text/inactive` | `Text/base/primary` (#121214) |
 | `Tab/contained/text/hover` | `Text/base/primary` (#121214) |
 | `Tab/contained/text/active` | `Text/brand/primary` (#6880F6) |
 | `Tab/contained/icon/inactive` | `Icon/base/primary` (#121214) |
 | `Tab/contained/icon/hover` | `Icon/base/primary` (#121214) |
 | `Tab/contained/icon/active` | `Icon/brand/primary` (#6880F6) |
-| `Tab/contained/background/hover` | `Bg/base/secondary` (#F0F1F5) |
+| `Tab/contained/background/hover` | `Bg/surface/secondary` (#F0F1F5) |
 | `Tab/contained/background/active` | `Bg/dim/brand/primary` (#F0F2FA) |
 | `Tab/underline/text/inactive` | `Text/base/tertiary` (#888994) |
 | `Tab/underline/icon/inactive` | `Icon/base/tertiary` (#888994) |
@@ -768,8 +768,8 @@
 | `Upload/radiusCorner/inner` | `GlobalComponentRadius/sm` (4) |
 | `Upload/icon/default` | `Icon/base/tertiary` (#888994) |
 | `Upload/icon/error` | `Icon/status/error/primary` (#E54040) |
-| `Upload/background/default` | `Bg/base/primary` (#FFFFFF) |
-| `Upload/background/hover` | `Bg/base/secondary` (#F0F1F5) |
+| `Upload/background/default` | `Bg/surface/primary` (#FFFFFF) |
+| `Upload/background/hover` | `Bg/surface/secondary` (#F0F1F5) |
 | `Upload/text/default` | `Text/base/secondary` (#4E4F57) |
 | `Upload/text/error` | `Text/status/error/primary` (#E54040) |
 | `Upload/border/default` | `Border/base/primary` (#E1E2E5) |
@@ -779,24 +779,24 @@
 | `Inform/border/success` | `Border/status/success/primary` (#008F47) |
 | `Inform/border/error` | `Border/status/error/primary` (#E54040) |
 | `Inform/border/warning` | `Border/status/warning/primary` (#B89007) |
-| `Avatar/background/noAvatar` | `Bg/base/tertiary` (#E1E2E5) |
+| `Avatar/background/noAvatar` | `Bg/surface/tertiary` (#E1E2E5) |
 | `Avatar/icon` | `Icon/base/secondary` (#4E4F57) |
 | `Avatar/background/textAvatar` | `Bg/dim/brand/primary` (#F0F2FA) |
-| `Avatar/background/truncated` | `Bg/base/secondary` (#F0F1F5) |
+| `Avatar/background/truncated` | `Bg/surface/secondary` (#F0F1F5) |
 | `Action/icon/default` | `Icon/status/info/primary` (#255BFF) |
 | `Action/icon/destructive` | `Icon/status/error/primary` (#E54040) |
 | `Action/icon/inverse` | `Icon/base/inverse/primary` (#FCFCFC) |
 | `TreeSelect/background/default` | #FFFFFF00 |
-| `TreeSelect/background/hover` | `Bg/base/secondary` (#F0F1F5) |
+| `TreeSelect/background/hover` | `Bg/surface/secondary` (#F0F1F5) |
 | `Tab/browser/text` | `Text/base/primary` (#121214) |
 | `Tab/browser/icon` | `Icon/base/primary` (#121214) |
 | `Button/neutral/solid/text` | `Text/base/inverse/primary` (#FCFCFC) |
 | `Button/neutral/solid/icon` | `Icon/base/inverse/primary` (#FCFCFC) |
-| `Button/neutral/solid/background/default` | `Bg/base/inverse/primary` (#121214) |
-| `Button/neutral/solid/background/hover` | `Bg/base/inverse/secondary` (#202124) |
-| `Button/neutral/solid/background/pressed` | `Bg/base/inverse/tertiary` (#36373D) |
-| `Button/neutral/outline/background/hover` | `Bg/base/secondary` (#F0F1F5) |
-| `Button/neutral/outline/background/pressed` | `Bg/base/tertiary` (#E1E2E5) |
+| `Button/neutral/solid/background/default` | `Bg/surface/inverse/primary` (#121214) |
+| `Button/neutral/solid/background/hover` | `Bg/surface/inverse/secondary` (#202124) |
+| `Button/neutral/solid/background/pressed` | `Bg/surface/inverse/tertiary` (#36373D) |
+| `Button/neutral/outline/background/hover` | `Bg/surface/secondary` (#F0F1F5) |
+| `Button/neutral/outline/background/pressed` | `Bg/surface/tertiary` (#E1E2E5) |
 | `Button/neutral/outline/text/default` | `Text/base/primary` (#121214) |
 | `Button/neutral/outline/text/hover` | `Text/base/primary` (#121214) |
 | `Button/neutral/outline/text/pressed` | `Text/base/primary` (#121214) |
@@ -808,9 +808,9 @@
 | `Button/neutral/outline/border/pressed` | `Border/base/secondary` (#BFC1C7) |
 | `Button/neutral/filledTonal/text` | `Text/base/primary` (#121214) |
 | `Button/neutral/filledTonal/icon` | `Icon/base/primary` (#121214) |
-| `Button/neutral/filledTonal/background/default` | `Bg/base/secondary` (#F0F1F5) |
-| `Button/neutral/filledTonal/background/hover` | `Bg/base/tertiary` (#E1E2E5) |
-| `Button/neutral/filledTonal/background/pressed` | `Bg/base/quaternary` (#BFC1C7) |
+| `Button/neutral/filledTonal/background/default` | `Bg/surface/secondary` (#F0F1F5) |
+| `Button/neutral/filledTonal/background/hover` | `Bg/surface/tertiary` (#E1E2E5) |
+| `Button/neutral/filledTonal/background/pressed` | `Bg/surface/quaternary` (#BFC1C7) |
 | `Button/neutral/ghost/text/default` | `Text/base/primary` (#121214) |
 | `Button/neutral/ghost/text/hover` | `Text/base/secondary` (#4E4F57) |
 | `Button/neutral/ghost/text/pressed` | `Text/base/primary` (#121214) |
@@ -845,8 +845,8 @@
 | `Button/brandInverse/ghost/icon/default` | `Icon/base/inverse/primary` (#FCFCFC) |
 | `Button/brandInverse/ghost/icon/hover` | `Icon/base/inverse/primary` (#FCFCFC) |
 | `Button/brandInverse/ghost/icon/pressed` | `Icon/base/inverse/primary` (#FCFCFC) |
-| `Tab/browser/bg/hover` | `Bg/base/tertiary` (#E1E2E5) |
-| `Tab/browser/bg/active` | `Bg/base/primary` (#FFFFFF) |
+| `Tab/browser/bg/hover` | `Bg/surface/tertiary` (#E1E2E5) |
+| `Tab/browser/bg/active` | `Bg/surface/primary` (#FFFFFF) |
 | `Tab/contained/border/default` | `Border/base/primary` (#E1E2E5) |
 | `Tab/contained/border/active` | `Border/brand/primary` (#6880F6) |
 

@@ -1,182 +1,211 @@
 :root {
-  /* Color / black */
-  --color-black-100: #000000;
-  --color-black-200: #050505;
-  --color-black-300: #0A0A0A;
-  --color-black-400: #0F0F0F;
-  --color-black-500: #141414;
+  /* Global */
+
+  /* Color / primary */
+  --color-primary-50: #f0f2fa;
+  --color-primary-100: #e2e5f6;
+  --color-primary-200: #cad1f6;
+  --color-primary-300: #b1bdf6;
+  --color-primary-400: #98a8f6;
+  --color-primary-500: #8094f6;
+  --color-primary-600: #6880f6;
+  --color-primary-700: #5d72db;
+  --color-primary-800: #5265c2;
+  --color-primary-900: #4758a8;
+  --color-primary-950: #3c4a8f;
+
+  /* Color / primary / alpha */
+  --color-primary-alpha-50: #6880f680;
+  --color-primary-alpha-40: #6880f666;
+  --color-primary-alpha-30: #6880f64d;
+  --color-primary-alpha-20: #6880f633;
+  --color-primary-alpha-10: #6880f61a;
+
+  /* Color / grey */
+  --color-grey-50: #f0f1f5;
+  --color-grey-100: #e1e2e5;
+  --color-grey-200: #bfc1c7;
+  --color-grey-300: #a3a5ad;
+  --color-grey-400: #888994;
+  --color-grey-500: #70717a;
+  --color-grey-600: #4e4f57;
+  --color-grey-700: #36373d;
+  --color-grey-800: #202124;
+  --color-grey-900: #121214;
+  --color-grey-950: #09090a;
+
+  /* Color / black / alpha */
   --color-black-alpha-0: #00000000;
-  --color-black-alpha-5: #0000000D;
-  --color-black-alpha-10: #0000001A;
+  --color-black-alpha-5: #0000000d;
+  --color-black-alpha-10: #0000001a;
   --color-black-alpha-20: #00000033;
-  --color-black-alpha-30: #0000004D;
+  --color-black-alpha-30: #0000004d;
   --color-black-alpha-40: #00000066;
   --color-black-alpha-50: #00000080;
   --color-black-alpha-60: #00000099;
-  --color-black-alpha-70: #000000B2;
-  --color-black-alpha-80: #000000CC;
-  --color-black-alpha-90: #000000E5;
+  --color-black-alpha-70: #000000b2;
+  --color-black-alpha-80: #000000cc;
+  --color-black-alpha-90: #000000e5;
 
-  /* Color / blue */
-  --color-blue-50: #EBF0FF;
-  --color-blue-100: #D6E1FF;
-  --color-blue-200: #B8C9FF;
-  --color-blue-300: #A6BCFF;
-  --color-blue-400: #8CA8FF;
-  --color-blue-500: #6B90FF;
-  --color-blue-600: #4D79FF;
-  --color-blue-700: #255BFF;
-  --color-blue-800: #144EFF;
-  --color-blue-900: #003FFF;
-  --color-blue-alpha-10: #255BFF1A;
-  --color-blue-alpha-20: #255BFF33;
-  --color-blue-alpha-30: #255BFF4D;
-  --color-blue-alpha-40: #255BFF66;
-  --color-blue-alpha-50: #255BFF80;
-  --color-blue-dark-10: #04060D;
-  --color-blue-dark-20: #0C1326;
-  --color-blue-dark-30: #101933;
-  --color-blue-dark-40: #151F40;
-  --color-blue-dark-50: #19264D;
+  /* Color / black */
+  --color-black-100: #000000;
+  --color-black-200: #050505;
+  --color-black-300: #0a0a0a;
+  --color-black-400: #0f0f0f;
+  --color-black-500: #141414;
+
+  /* Color / white */
+  --color-white-100: #f5f5f5;
+  --color-white-200: #f7f7f7;
+  --color-white-300: #fafafa;
+  --color-white-400: #fcfcfc;
+  --color-white-500: #ffffff;
+
+  /* Color / white / alpha */
+  --color-white-alpha-0: #ffffff00;
+  --color-white-alpha-5: #ffffff0d;
+  --color-white-alpha-10: #ffffff1a;
+  --color-white-alpha-20: #ffffff33;
+  --color-white-alpha-30: #ffffff4d;
+  --color-white-alpha-40: #ffffff66;
+  --color-white-alpha-50: #ffffff80;
+  --color-white-alpha-60: #ffffff99;
+  --color-white-alpha-70: #ffffffb2;
+  --color-white-alpha-80: #ffffffcc;
+  --color-white-alpha-90: #ffffffe5;
+
+  /* Color / red */
+  --color-red-50: #ffe5e5;
+  --color-red-100: #ffc7c7;
+  --color-red-200: #ffadad;
+  --color-red-300: #ff9494;
+  --color-red-400: #ff7a7a;
+  --color-red-500: #ff6161;
+  --color-red-600: #ff4747;
+  --color-red-700: #e54040;
+  --color-red-800: #d13a3a;
+  --color-red-900: #bf3636;
+
+  /* Color / red / alpha */
+  --color-red-alpha-10: #e540401a;
+  --color-red-alpha-20: #e5404033;
+  --color-red-alpha-30: #e540404d;
+  --color-red-alpha-40: #e5404066;
+  --color-red-alpha-50: #e5404080;
+
+  /* Color / red / dark */
+  --color-red-dark-10: #0d0404;
+  --color-red-dark-20: #260b0b;
+  --color-red-dark-30: #330e0e;
+  --color-red-dark-40: #401212;
+  --color-red-dark-50: #4d1515;
 
   /* Color / green */
-  --color-green-50: #DCF5E8;
-  --color-green-100: #BBF0D4;
-  --color-green-200: #91E5BB;
-  --color-green-300: #5ED89B;
-  --color-green-400: #3ECD85;
-  --color-green-500: #25C173;
-  --color-green-600: #0EB260;
-  --color-green-700: #00A351;
-  --color-green-800: #008F47;
+  --color-green-50: #dcf5e8;
+  --color-green-100: #bbf0d4;
+  --color-green-200: #91e5bb;
+  --color-green-300: #5ed89b;
+  --color-green-400: #3ecd85;
+  --color-green-500: #25c173;
+  --color-green-600: #0eb260;
+  --color-green-700: #00a351;
+  --color-green-800: #008f47;
   --color-green-900: #008040;
-  --color-green-alpha-10: #008F471A;
-  --color-green-alpha-20: #008F4733;
-  --color-green-alpha-30: #008F474D;
-  --color-green-alpha-40: #008F4766;
-  --color-green-alpha-50: #008F4780;
-  --color-green-dark-10: #000D06;
+
+  /* Color / green / alpha */
+  --color-green-alpha-10: #008f471a;
+  --color-green-alpha-20: #008f4733;
+  --color-green-alpha-30: #008f474d;
+  --color-green-alpha-40: #008f4766;
+  --color-green-alpha-50: #008f4780;
+
+  /* Color / green / dark */
+  --color-green-dark-10: #000d06;
   --color-green-dark-20: #002613;
   --color-green-dark-30: #003319;
   --color-green-dark-40: #004020;
-  --color-green-dark-50: #004D26;
+  --color-green-dark-50: #004d26;
 
-  /* Color / grey */
-  --color-grey-50: #F0F1F5;
-  --color-grey-100: #E1E2E5;
-  --color-grey-200: #BFC1C7;
-  --color-grey-300: #A3A5AD;
-  --color-grey-400: #888994;
-  --color-grey-500: #70717A;
-  --color-grey-600: #4E4F57;
-  --color-grey-700: #36373D;
-  --color-grey-800: #202124;
-  --color-grey-900: #121214;
-  --color-grey-950: #09090A;
+  /* Color / blue */
+  --color-blue-50: #ebf0ff;
+  --color-blue-100: #d6e1ff;
+  --color-blue-200: #b8c9ff;
+  --color-blue-300: #a6bcff;
+  --color-blue-400: #8ca8ff;
+  --color-blue-500: #6b90ff;
+  --color-blue-600: #4d79ff;
+  --color-blue-700: #255bff;
+  --color-blue-800: #144eff;
+  --color-blue-900: #003fff;
 
-  /* Color / orange */
-  --color-orange-50: #FFEBDB;
-  --color-orange-100: #FAD9BE;
-  --color-orange-200: #F5C7A2;
-  --color-orange-300: #F0B586;
-  --color-orange-400: #EBA46C;
-  --color-orange-500: #E59453;
-  --color-orange-600: #E0833A;
-  --color-orange-700: #DB7423;
-  --color-orange-800: #D6650D;
-  --color-orange-900: #CC5900;
-  --color-orange-alpha-10: #E0833A1A;
-  --color-orange-alpha-20: #E0833A33;
-  --color-orange-alpha-30: #E0833A4D;
-  --color-orange-alpha-40: #E0833A66;
-  --color-orange-alpha-50: #E0833A80;
-  --color-orange-dark-10: #0D0703;
-  --color-orange-dark-20: #26160A;
-  --color-orange-dark-30: #331E0D;
-  --color-orange-dark-40: #402511;
-  --color-orange-dark-50: #4D2D14;
+  /* Color / blue / alpha */
+  --color-blue-alpha-10: #255bff1a;
+  --color-blue-alpha-20: #255bff33;
+  --color-blue-alpha-30: #255bff4d;
+  --color-blue-alpha-40: #255bff66;
+  --color-blue-alpha-50: #255bff80;
 
-  /* Color / primary */
-  --color-primary-50: #F0F2FA;
-  --color-primary-100: #E2E5F6;
-  --color-primary-200: #CAD1F6;
-  --color-primary-300: #B1BDF6;
-  --color-primary-400: #98A8F6;
-  --color-primary-500: #8094F6;
-  --color-primary-600: #6880F6;
-  --color-primary-700: #5D72DB;
-  --color-primary-800: #5265C2;
-  --color-primary-900: #4758A8;
-  --color-primary-950: #3C4A8F;
-  --color-primary-alpha-10: #6880F61A;
-  --color-primary-alpha-20: #6880F633;
-  --color-primary-alpha-30: #6880F64D;
-  --color-primary-alpha-40: #6880F666;
-  --color-primary-alpha-50: #6880F680;
-
-  /* Color / red */
-  --color-red-50: #FFE5E5;
-  --color-red-100: #FFC7C7;
-  --color-red-200: #FFADAD;
-  --color-red-300: #FF9494;
-  --color-red-400: #FF7A7A;
-  --color-red-500: #FF6161;
-  --color-red-600: #FF4747;
-  --color-red-700: #E54040;
-  --color-red-800: #D13A3A;
-  --color-red-900: #BF3636;
-  --color-red-alpha-10: #E540401A;
-  --color-red-alpha-20: #E5404033;
-  --color-red-alpha-30: #E540404D;
-  --color-red-alpha-40: #E5404066;
-  --color-red-alpha-50: #E5404080;
-  --color-red-dark-10: #0D0404;
-  --color-red-dark-20: #260B0B;
-  --color-red-dark-30: #330E0E;
-  --color-red-dark-40: #401212;
-  --color-red-dark-50: #4D1515;
-
-  /* Color / white */
-  --color-white-100: #F5F5F5;
-  --color-white-200: #F7F7F7;
-  --color-white-300: #FAFAFA;
-  --color-white-400: #FCFCFC;
-  --color-white-500: #FFFFFF;
-  --color-white-alpha-0: #FFFFFF00;
-  --color-white-alpha-5: #FFFFFF0D;
-  --color-white-alpha-10: #FFFFFF1A;
-  --color-white-alpha-20: #FFFFFF33;
-  --color-white-alpha-30: #FFFFFF4D;
-  --color-white-alpha-40: #FFFFFF66;
-  --color-white-alpha-50: #FFFFFF80;
-  --color-white-alpha-60: #FFFFFF99;
-  --color-white-alpha-70: #FFFFFFB2;
-  --color-white-alpha-80: #FFFFFFCC;
-  --color-white-alpha-90: #FFFFFFE5;
+  /* Color / blue / dark */
+  --color-blue-dark-10: #04060d;
+  --color-blue-dark-20: #0c1326;
+  --color-blue-dark-30: #101933;
+  --color-blue-dark-40: #151f40;
+  --color-blue-dark-50: #19264d;
 
   /* Color / yellow */
-  --color-yellow-50: #FAF2D7;
-  --color-yellow-100: #FAECBE;
-  --color-yellow-200: #F5E2A2;
-  --color-yellow-300: #F0D886;
-  --color-yellow-400: #EBCE6C;
-  --color-yellow-500: #E5C453;
-  --color-yellow-600: #E0BB3A;
-  --color-yellow-700: #D6AE22;
-  --color-yellow-800: #D1A200;
-  --color-yellow-900: #B89007;
-  --color-yellow-alpha-10: #D1A2001A;
-  --color-yellow-alpha-20: #D1A20033;
-  --color-yellow-alpha-30: #D1A2004D;
-  --color-yellow-alpha-40: #D1A20066;
-  --color-yellow-alpha-50: #D1A20080;
-  --color-yellow-dark-10: #0D0A00;
-  --color-yellow-dark-20: #261E00;
+  --color-yellow-50: #faf2d7;
+  --color-yellow-100: #faecbe;
+  --color-yellow-200: #f5e2a2;
+  --color-yellow-300: #f0d886;
+  --color-yellow-400: #ebce6c;
+  --color-yellow-500: #e5c453;
+  --color-yellow-600: #e0bb3a;
+  --color-yellow-700: #d6ae22;
+  --color-yellow-800: #d1a200;
+  --color-yellow-900: #b89007;
+
+  /* Color / yellow / alpha */
+  --color-yellow-alpha-10: #d1a2001a;
+  --color-yellow-alpha-20: #d1a20033;
+  --color-yellow-alpha-30: #d1a2004d;
+  --color-yellow-alpha-40: #d1a20066;
+  --color-yellow-alpha-50: #d1a20080;
+
+  /* Color / yellow / dark */
+  --color-yellow-dark-10: #0d0a00;
+  --color-yellow-dark-20: #261e00;
   --color-yellow-dark-30: #332800;
   --color-yellow-dark-40: #403100;
-  --color-yellow-dark-50: #4D3B00;
+  --color-yellow-dark-50: #4d3b00;
+
+  /* Color / orange */
+  --color-orange-50: #ffebdb;
+  --color-orange-100: #fad9be;
+  --color-orange-200: #f5c7a2;
+  --color-orange-300: #f0b586;
+  --color-orange-400: #eba46c;
+  --color-orange-500: #e59453;
+  --color-orange-600: #e0833a;
+  --color-orange-700: #db7423;
+  --color-orange-800: #d6650d;
+  --color-orange-900: #cc5900;
+
+  /* Color / orange / alpha */
+  --color-orange-alpha-10: #e0833a1a;
+  --color-orange-alpha-20: #e0833a33;
+  --color-orange-alpha-30: #e0833a4d;
+  --color-orange-alpha-40: #e0833a66;
+  --color-orange-alpha-50: #e0833a80;
+
+  /* Color / orange / dark */
+  --color-orange-dark-10: #0d0703;
+  --color-orange-dark-20: #26160a;
+  --color-orange-dark-30: #331e0d;
+  --color-orange-dark-40: #402511;
+  --color-orange-dark-50: #4d2d14;
 
   /* Number */
+  --number-null: 0rem;
   --number-1px: 0.0625rem;
   --number-2px: 0.125rem;
   --number-4px: 0.25rem;
@@ -212,135 +241,175 @@
   --number-96px: 6rem;
   --number-128px: 8rem;
   --number-999px: 62.4375rem;
-  --number-null: 0rem;
 
-  /* Bg / base */
-  --bg-base-inverse-primary: var(--color-grey-900);
-  --bg-base-inverse-secondary: var(--color-grey-800);
-  --bg-base-inverse-tertiary: var(--color-grey-700);
-  --bg-base-primary: var(--color-white-500);
-  --bg-base-pure-black: var(--color-black-100);
-  --bg-base-pure-white: var(--color-white-500);
-  --bg-base-quaternary: var(--color-grey-200);
-  --bg-base-secondary: var(--color-grey-50);
-  --bg-base-tertiary: var(--color-grey-100);
+  /* Alias: color */
 
-  /* Bg / body */
-  --bg-body-app-grey: var(--color-grey-50);
-  --bg-body-app-white: var(--color-white-500);
-  --bg-body-dashboard-grey: var(--color-grey-50);
+  /* Brand */
+  --brand-primary: var(--color-primary-600);
+  --brand-secondary: var(--color-primary-800);
+  --brand-tertiary: var(--color-primary-600);
+
+  /* Bg / body / dashboard */
   --bg-body-dashboard-white: var(--color-white-500);
-  --bg-body-website-grey: var(--color-grey-50);
+  --bg-body-dashboard-grey: var(--color-grey-50);
+
+  /* Bg / body / app */
+  --bg-body-app-white: var(--color-white-500);
+  --bg-body-app-grey: var(--color-grey-50);
+
+  /* Bg / body / website */
   --bg-body-website-white: var(--color-white-500);
+  --bg-body-website-grey: var(--color-grey-50);
+
+  /* Bg / surface */
+  --bg-surface-primary: var(--color-white-500);
+  --bg-surface-secondary: var(--color-grey-50);
+  --bg-surface-tertiary: var(--color-grey-100);
+  --bg-surface-quaternary: var(--color-grey-200);
+
+  /* Bg / surface / inverse */
+  --bg-surface-inverse-primary: var(--color-grey-900);
+  --bg-surface-inverse-secondary: var(--color-grey-800);
+  --bg-surface-inverse-tertiary: var(--color-grey-700);
+
+  /* Bg / surface / pure */
+  --bg-surface-pure-black: var(--color-black-100);
+  --bg-surface-pure-white: var(--color-white-500);
 
   /* Bg / brand */
-  --bg-brand-inverse-primary: var(--color-white-500);
-  --bg-brand-inverse-secondary: var(--color-grey-50);
-  --bg-brand-inverse-tertiary: var(--color-grey-100);
   --bg-brand-primary: var(--brand-primary);
   --bg-brand-secondary: var(--brand-secondary);
   --bg-brand-tertiary: var(--brand-tertiary);
 
-  /* Bg / dim */
-  --bg-dim-blue-primary: var(--color-blue-50);
-  --bg-dim-blue-secondary: var(--color-blue-100);
-  --bg-dim-blue-tertiary: var(--color-blue-200);
-  --bg-dim-brand-primary: var(--color-primary-50);
-  --bg-dim-brand-secondary: var(--color-primary-100);
-  --bg-dim-brand-tertiary: var(--color-primary-200);
+  /* Bg / brand / inverse */
+  --bg-brand-inverse-primary: var(--color-white-500);
+  --bg-brand-inverse-secondary: var(--color-grey-50);
+  --bg-brand-inverse-tertiary: var(--color-grey-100);
+
+  /* Bg / dim / green */
   --bg-dim-green-primary: var(--color-green-50);
   --bg-dim-green-secondary: var(--color-green-100);
   --bg-dim-green-tertiary: var(--color-green-200);
-  --bg-dim-neutral-primary: var(--color-grey-50);
-  --bg-dim-neutral-secondary: var(--color-grey-100);
-  --bg-dim-neutral-tertiary: var(--color-grey-200);
-  --bg-dim-orange-primary: var(--color-orange-50);
-  --bg-dim-orange-secondary: var(--color-orange-100);
-  --bg-dim-orange-tertiary: var(--color-orange-200);
+
+  /* Bg / dim / red */
   --bg-dim-red-primary: var(--color-red-50);
   --bg-dim-red-secondary: var(--color-red-100);
   --bg-dim-red-tertiary: var(--color-red-200);
-  --bg-dim-white-primary: var(--color-white-alpha-10);
-  --bg-dim-white-secondary: var(--color-white-alpha-20);
-  --bg-dim-white-tertiary: var(--color-white-alpha-30);
+
+  /* Bg / dim / yellow */
   --bg-dim-yellow-primary: var(--color-yellow-50);
   --bg-dim-yellow-secondary: var(--color-yellow-100);
   --bg-dim-yellow-tertiary: var(--color-yellow-200);
+
+  /* Bg / dim / blue */
+  --bg-dim-blue-primary: var(--color-blue-50);
+  --bg-dim-blue-secondary: var(--color-blue-100);
+  --bg-dim-blue-tertiary: var(--color-blue-200);
+
+  /* Bg / dim / orange */
+  --bg-dim-orange-primary: var(--color-orange-50);
+  --bg-dim-orange-secondary: var(--color-orange-100);
+  --bg-dim-orange-tertiary: var(--color-orange-200);
+
+  /* Bg / dim / white */
+  --bg-dim-white-primary: var(--color-white-alpha-10);
+  --bg-dim-white-secondary: var(--color-white-alpha-20);
+  --bg-dim-white-tertiary: var(--color-white-alpha-30);
+
+  /* Bg / dim / neutral */
+  --bg-dim-neutral-primary: var(--color-grey-50);
+  --bg-dim-neutral-secondary: var(--color-grey-100);
+  --bg-dim-neutral-tertiary: var(--color-grey-200);
+
+  /* Bg / dim / brand */
+  --bg-dim-brand-primary: var(--color-primary-50);
+  --bg-dim-brand-secondary: var(--color-primary-100);
+  --bg-dim-brand-tertiary: var(--color-primary-200);
+
+  /* Bg / status / disable */
+  --bg-status-disable-primary: var(--support-disable-primary);
+  --bg-status-disable-secondary: var(--support-disable-secondary);
+
+  /* Bg / status / info */
+  --bg-status-info-primary: var(--support-info-primary);
+  --bg-status-info-secondary: var(--support-info-secondary);
+  --bg-status-info-tertiary: var(--support-info-tertiary);
+
+  /* Bg / status / error */
+  --bg-status-error-primary: var(--support-error-primary);
+  --bg-status-error-secondary: var(--support-error-secondary);
+  --bg-status-error-tertiary: var(--support-error-tertiary);
+
+  /* Bg / status / success */
+  --bg-status-success-primary: var(--support-success-primary);
+  --bg-status-success-secondary: var(--support-success-secondary);
+  --bg-status-success-tertiary: var(--support-success-tertiary);
+
+  /* Bg / status / warning */
+  --bg-status-warning-primary: var(--support-warning-primary);
+  --bg-status-warning-secondary: var(--support-warning-secondary);
+  --bg-status-warning-tertiary: var(--support-warning-tertiary);
+
+  /* Bg / status / inprogress */
+  --bg-status-inprogress-primary: var(--support-inprogress-primary);
+  --bg-status-inprogress-secondary: var(--support-inprogress-secondary);
+  --bg-status-inprogress-tertiary: var(--support-inprogress-tertiary);
 
   /* Bg / overlay */
   --bg-overlay-primary: var(--color-black-alpha-60);
   --bg-overlay-secondary: var(--color-black-alpha-40);
   --bg-overlay-tertiary: var(--color-black-alpha-20);
 
-  /* Bg / status */
-  --bg-status-disable-primary: var(--support-disable-primary);
-  --bg-status-disable-secondary: var(--support-disable-secondary);
-  --bg-status-error-primary: var(--support-error-primary);
-  --bg-status-error-secondary: var(--support-error-secondary);
-  --bg-status-error-tertiary: var(--support-error-tertiary);
-  --bg-status-info-primary: var(--support-info-primary);
-  --bg-status-info-secondary: var(--support-info-secondary);
-  --bg-status-info-tertiary: var(--support-info-tertiary);
-  --bg-status-inprogress-primary: var(--support-inprogress-primary);
-  --bg-status-inprogress-secondary: var(--support-inprogress-secondary);
-  --bg-status-inprogress-tertiary: var(--support-inprogress-tertiary);
-  --bg-status-success-primary: var(--support-success-primary);
-  --bg-status-success-secondary: var(--support-success-secondary);
-  --bg-status-success-tertiary: var(--support-success-tertiary);
-  --bg-status-warning-primary: var(--support-warning-primary);
-  --bg-status-warning-secondary: var(--support-warning-secondary);
-  --bg-status-warning-tertiary: var(--support-warning-tertiary);
+  /* Text / base */
+  --text-base-primary: var(--color-grey-900);
+  --text-base-secondary: var(--color-grey-600);
+  --text-base-tertiary: var(--color-grey-400);
 
-  /* Border / base */
-  --border-base-inverse-primary: var(--color-grey-900);
-  --border-base-inverse-secondary: var(--color-grey-800);
-  --border-base-inverse-tertiary: var(--color-grey-700);
-  --border-base-primary: var(--color-grey-100);
-  --border-base-pure-black: var(--color-black-100);
-  --border-base-pure-white: var(--color-white-500);
-  --border-base-secondary: var(--color-grey-200);
-  --border-base-tertiary: var(--color-grey-400);
+  /* Text / base / inverse */
+  --text-base-inverse-primary: var(--color-white-400);
+  --text-base-inverse-secondary: var(--color-grey-300);
+  --text-base-inverse-tertiary: var(--color-grey-500);
 
-  /* Border / brand */
-  --border-brand-inverse-primary: var(--color-white-500);
-  --border-brand-inverse-secondary: var(--color-grey-50);
-  --border-brand-inverse-tertiary: var(--color-grey-100);
-  --border-brand-primary: var(--brand-primary);
-  --border-brand-secondary: var(--brand-secondary);
-  --border-brand-tertiary: var(--brand-tertiary);
+  /* Text / brand */
+  --text-brand-primary: var(--brand-primary);
+  --text-brand-secondary: var(--brand-secondary);
+  --text-brand-tertiary: var(--brand-tertiary);
 
-  /* Border / status */
-  --border-status-disable-primary: var(--support-disable-primary);
-  --border-status-disable-secondary: var(--support-disable-secondary);
-  --border-status-error-primary: var(--support-error-primary);
-  --border-status-error-secondary: var(--support-error-secondary);
-  --border-status-error-tertiary: var(--support-error-tertiary);
-  --border-status-info-primary: var(--support-info-primary);
-  --border-status-info-secondary: var(--support-info-secondary);
-  --border-status-info-tertiary: var(--support-info-tertiary);
-  --border-status-inprogress-primary: var(--support-inprogress-primary);
-  --border-status-inprogress-secondary: var(--support-inprogress-secondary);
-  --border-status-inprogress-tertiary: var(--support-inprogress-tertiary);
-  --border-status-success-primary: var(--support-success-primary);
-  --border-status-success-secondary: var(--support-success-secondary);
-  --border-status-success-tertiary: var(--support-success-tertiary);
-  --border-status-warning-primary: var(--support-warning-primary);
-  --border-status-warning-secondary: var(--support-warning-secondary);
-  --border-status-warning-tertiary: var(--support-warning-tertiary);
+  /* Text / status / disable */
+  --text-status-disable-primary: var(--color-grey-100);
+  --text-status-disable-secondary: var(--color-grey-200);
 
-  /* Brand / primary */
-  --brand-primary: var(--color-primary-600);
+  /* Text / status / link */
+  --text-status-link-primary: var(--support-info-primary);
+  --text-status-link-secondary: var(--support-info-secondary);
+  --text-status-link-tertiary: var(--support-info-tertiary);
 
-  /* Brand / secondary */
-  --brand-secondary: var(--color-primary-800);
+  /* Text / status / error */
+  --text-status-error-primary: var(--support-error-primary);
+  --text-status-error-secondary: var(--support-error-secondary);
+  --text-status-error-tertiary: var(--support-error-tertiary);
 
-  /* Brand / tertiary */
-  --brand-tertiary: var(--color-primary-600);
+  /* Text / status / success */
+  --text-status-success-primary: var(--support-success-primary);
+  --text-status-success-secondary: var(--support-success-secondary);
+  --text-status-success-tertiary: var(--support-success-tertiary);
 
-  /* Icon / base */
+  /* Text / status / warning */
+  --text-status-warning-primary: var(--support-warning-primary);
+  --text-status-warning-secondary: var(--support-warning-secondary);
+  --text-status-warning-tertiary: var(--support-warning-tertiary);
+
+  /* Text / status / inprogress */
+  --text-status-inprogress-primary: var(--support-inprogress-primary);
+  --text-status-inprogress-secondary: var(--support-inprogress-secondary);
+  --text-status-inprogress-tertiary: var(--support-inprogress-tertiary);
+
+  /* Icon / base / inverse */
   --icon-base-inverse-primary: var(--color-white-400);
   --icon-base-inverse-secondary: var(--color-grey-300);
   --icon-base-inverse-tertiary: var(--color-grey-500);
+
+  /* Icon / base */
   --icon-base-primary: var(--color-grey-900);
   --icon-base-secondary: var(--color-grey-600);
   --icon-base-tertiary: var(--color-grey-400);
@@ -350,43 +419,101 @@
   --icon-brand-secondary: var(--brand-secondary);
   --icon-brand-tertiary: var(--brand-tertiary);
 
-  /* Icon / status */
+  /* Icon / status / disable */
   --icon-status-disable-primary: var(--color-grey-200);
   --icon-status-disable-secondary: var(--color-grey-300);
-  --icon-status-error-primary: var(--support-error-primary);
-  --icon-status-error-secondary: var(--support-error-secondary);
-  --icon-status-error-tertiary: var(--support-error-tertiary);
+
+  /* Icon / status / info */
   --icon-status-info-primary: var(--support-info-primary);
   --icon-status-info-secondary: var(--support-info-secondary);
   --icon-status-info-tertiary: var(--support-info-tertiary);
-  --icon-status-inprogress-primary: var(--support-inprogress-primary);
-  --icon-status-inprogress-secondary: var(--support-inprogress-secondary);
-  --icon-status-inprogress-tertiary: var(--support-inprogress-tertiary);
+
+  /* Icon / status / error */
+  --icon-status-error-primary: var(--support-error-primary);
+  --icon-status-error-secondary: var(--support-error-secondary);
+  --icon-status-error-tertiary: var(--support-error-tertiary);
+
+  /* Icon / status / success */
   --icon-status-success-primary: var(--support-success-primary);
   --icon-status-success-secondary: var(--support-success-secondary);
   --icon-status-success-tertiary: var(--support-success-tertiary);
+
+  /* Icon / status / warning */
   --icon-status-warning-primary: var(--support-warning-primary);
   --icon-status-warning-secondary: var(--support-warning-secondary);
   --icon-status-warning-tertiary: var(--support-warning-tertiary);
 
+  /* Icon / status / inprogress */
+  --icon-status-inprogress-primary: var(--support-inprogress-primary);
+  --icon-status-inprogress-secondary: var(--support-inprogress-secondary);
+  --icon-status-inprogress-tertiary: var(--support-inprogress-tertiary);
+
+  /* Border / base */
+  --border-base-primary: var(--color-grey-100);
+  --border-base-secondary: var(--color-grey-200);
+  --border-base-tertiary: var(--color-grey-400);
+
+  /* Border / base / inverse */
+  --border-base-inverse-primary: var(--color-grey-900);
+  --border-base-inverse-secondary: var(--color-grey-800);
+  --border-base-inverse-tertiary: var(--color-grey-700);
+
+  /* Border / base / pure */
+  --border-base-pure-white: var(--color-white-500);
+  --border-base-pure-black: var(--color-black-100);
+
+  /* Border / brand */
+  --border-brand-primary: var(--brand-primary);
+  --border-brand-secondary: var(--brand-secondary);
+  --border-brand-tertiary: var(--brand-tertiary);
+
+  /* Border / brand / inverse */
+  --border-brand-inverse-primary: var(--color-white-500);
+  --border-brand-inverse-secondary: var(--color-grey-50);
+  --border-brand-inverse-tertiary: var(--color-grey-100);
+
+  /* Border / status / disable */
+  --border-status-disable-primary: var(--support-disable-primary);
+  --border-status-disable-secondary: var(--support-disable-secondary);
+
+  /* Border / status / info */
+  --border-status-info-primary: var(--support-info-primary);
+  --border-status-info-secondary: var(--support-info-secondary);
+  --border-status-info-tertiary: var(--support-info-tertiary);
+
+  /* Border / status / error */
+  --border-status-error-primary: var(--support-error-primary);
+  --border-status-error-secondary: var(--support-error-secondary);
+  --border-status-error-tertiary: var(--support-error-tertiary);
+
+  /* Border / status / success */
+  --border-status-success-primary: var(--support-success-primary);
+  --border-status-success-secondary: var(--support-success-secondary);
+  --border-status-success-tertiary: var(--support-success-tertiary);
+
+  /* Border / status / warning */
+  --border-status-warning-primary: var(--support-warning-primary);
+  --border-status-warning-secondary: var(--support-warning-secondary);
+  --border-status-warning-tertiary: var(--support-warning-tertiary);
+
+  /* Border / status / inprogress */
+  --border-status-inprogress-primary: var(--support-inprogress-primary);
+  --border-status-inprogress-secondary: var(--support-inprogress-secondary);
+  --border-status-inprogress-tertiary: var(--support-inprogress-tertiary);
+
   /* Support / disable */
   --support-disable-primary: var(--color-grey-50);
   --support-disable-secondary: var(--color-grey-100);
-
-  /* Support / error */
-  --support-error-primary: var(--color-red-700);
-  --support-error-secondary: var(--color-red-600);
-  --support-error-tertiary: var(--color-red-500);
 
   /* Support / info */
   --support-info-primary: var(--color-blue-700);
   --support-info-secondary: var(--color-blue-600);
   --support-info-tertiary: var(--color-blue-500);
 
-  /* Support / inprogress */
-  --support-inprogress-primary: var(--color-orange-600);
-  --support-inprogress-secondary: var(--color-orange-500);
-  --support-inprogress-tertiary: var(--color-orange-400);
+  /* Support / error */
+  --support-error-primary: var(--color-red-700);
+  --support-error-secondary: var(--color-red-600);
+  --support-error-tertiary: var(--color-red-500);
 
   /* Support / success */
   --support-success-primary: var(--color-green-800);
@@ -398,143 +525,133 @@
   --support-warning-secondary: var(--color-yellow-800);
   --support-warning-tertiary: var(--color-yellow-700);
 
-  /* Text / base */
-  --text-base-inverse-primary: var(--color-white-400);
-  --text-base-inverse-secondary: var(--color-grey-300);
-  --text-base-inverse-tertiary: var(--color-grey-500);
-  --text-base-primary: var(--color-grey-900);
-  --text-base-secondary: var(--color-grey-600);
-  --text-base-tertiary: var(--color-grey-400);
+  /* Support / inprogress */
+  --support-inprogress-primary: var(--color-orange-600);
+  --support-inprogress-secondary: var(--color-orange-500);
+  --support-inprogress-tertiary: var(--color-orange-400);
 
-  /* Text / brand */
-  --text-brand-primary: var(--brand-primary);
-  --text-brand-secondary: var(--brand-secondary);
-  --text-brand-tertiary: var(--brand-tertiary);
-
-  /* Text / status */
-  --text-status-disable-primary: var(--color-grey-100);
-  --text-status-disable-secondary: var(--color-grey-200);
-  --text-status-error-primary: var(--support-error-primary);
-  --text-status-error-secondary: var(--support-error-secondary);
-  --text-status-error-tertiary: var(--support-error-tertiary);
-  --text-status-inprogress-primary: var(--support-inprogress-primary);
-  --text-status-inprogress-secondary: var(--support-inprogress-secondary);
-  --text-status-inprogress-tertiary: var(--support-inprogress-tertiary);
-  --text-status-link-primary: var(--support-info-primary);
-  --text-status-link-secondary: var(--support-info-secondary);
-  --text-status-link-tertiary: var(--support-info-tertiary);
-  --text-status-success-primary: var(--support-success-primary);
-  --text-status-success-secondary: var(--support-success-secondary);
-  --text-status-success-tertiary: var(--support-success-tertiary);
-  --text-status-warning-primary: var(--support-warning-primary);
-  --text-status-warning-secondary: var(--support-warning-secondary);
-  --text-status-warning-tertiary: var(--support-warning-tertiary);
-
-  /* transparent */
   --transparent: var(--color-white-alpha-0);
 
-  /* Font / family */
-  --font-family: Inter;
-
-  /* Font / letter spacing */
-  --font-letter-spacing-app-body: 0rem;
-  --font-letter-spacing-app-heading: 0rem;
-  --font-letter-spacing-web-body: 0rem;
-  --font-letter-spacing-web-display: 0rem;
-  --font-letter-spacing-web-heading: 0rem;
-
-  /* Font / line height */
-  --font-line-height-app-body-body-lg: var(--number-24px);
-  --font-line-height-app-body-body-md: var(--number-20px);
-  --font-line-height-app-body-body-sm: var(--number-16px);
-  --font-line-height-app-body-body-xl: var(--number-26px);
-  --font-line-height-app-body-body-xs: var(--number-14px);
-  --font-line-height-app-component-button: var(--number-24px);
-  --font-line-height-app-component-input: var(--number-24px);
-  --font-line-height-app-heading-h1: var(--number-40px);
-  --font-line-height-app-heading-h2: var(--number-36px);
-  --font-line-height-app-heading-h3: var(--number-32px);
-  --font-line-height-app-heading-h4: var(--number-28px);
-  --font-line-height-web-body-body-lg: var(--number-24px);
-  --font-line-height-web-body-body-md: var(--number-20px);
-  --font-line-height-web-body-body-sm: var(--number-16px);
-  --font-line-height-web-body-body-xl: var(--number-26px);
-  --font-line-height-web-component-button: var(--number-24px);
-  --font-line-height-web-component-input: var(--number-24px);
-  --font-line-height-web-display-d1: var(--number-88px);
-  --font-line-height-web-display-d2: var(--number-72px);
-  --font-line-height-web-heading-h1: var(--number-56px);
-  --font-line-height-web-heading-h2: var(--number-48px);
-  --font-line-height-web-heading-h3: var(--number-40px);
-  --font-line-height-web-heading-h4: var(--number-32px);
-  --font-line-height-web-heading-h5: var(--number-28px);
-
-  /* Font / size */
-  --font-size-app-body-lg: var(--number-16px);
-  --font-size-app-body-md: var(--number-14px);
-  --font-size-app-body-sm: var(--number-12px);
-  --font-size-app-body-xl: var(--number-18px);
-  --font-size-app-body-xs: var(--number-10px);
-  --font-size-app-component-button-base: var(--number-14px);
-  --font-size-app-component-button-sm: var(--number-12px);
-  --font-size-app-component-input-base: var(--number-14px);
-  --font-size-app-component-input-sm: var(--number-12px);
-  --font-size-app-heading-h1: var(--number-32px);
-  --font-size-app-heading-h2: var(--number-28px);
-  --font-size-app-heading-h3: var(--number-24px);
-  --font-size-app-heading-h4: var(--number-20px);
-  --font-size-web-body-lg: var(--number-16px);
-  --font-size-web-body-md: var(--number-14px);
-  --font-size-web-body-sm: var(--number-12px);
-  --font-size-web-body-xl: var(--number-18px);
-  --font-size-web-component-button-base: var(--number-16px);
-  --font-size-web-component-button-sm: var(--number-14px);
-  --font-size-web-component-input-base: var(--number-16px);
-  --font-size-web-component-input-sm: var(--number-14px);
-  --font-size-web-display-d1: var(--number-80px);
-  --font-size-web-display-d2: var(--number-64px);
-  --font-size-web-heading-h1: var(--number-48px);
-  --font-size-web-heading-h2: var(--number-40px);
-  --font-size-web-heading-h3: var(--number-32px);
-  --font-size-web-heading-h4: var(--number-24px);
-  --font-size-web-heading-h5: var(--number-20px);
+  /* Typography */
 
   /* Font / type */
-  --font-type-body: var(--font-family);
   --font-type-display: var(--font-family);
   --font-type-heading: var(--font-family);
+  --font-type-body: var(--font-family);
+
+  /* Font / size / web / body */
+  --font-size-web-body-sm: var(--number-12px);
+  --font-size-web-body-md: var(--number-14px);
+  --font-size-web-body-lg: var(--number-16px);
+  --font-size-web-body-xl: var(--number-18px);
+
+  /* Font / size / web / heading */
+  --font-size-web-heading-h5: var(--number-20px);
+  --font-size-web-heading-h4: var(--number-24px);
+  --font-size-web-heading-h3: var(--number-32px);
+  --font-size-web-heading-h2: var(--number-40px);
+  --font-size-web-heading-h1: var(--number-48px);
+
+  /* Font / size / web / display */
+  --font-size-web-display-d2: var(--number-64px);
+  --font-size-web-display-d1: var(--number-80px);
+
+  /* Font / size / web / component / button */
+  --font-size-web-component-button-sm: var(--number-14px);
+  --font-size-web-component-button-base: var(--number-16px);
+
+  /* Font / size / web / component / input */
+  --font-size-web-component-input-sm: var(--number-14px);
+  --font-size-web-component-input-base: var(--number-16px);
+
+  /* Font / size / app / body */
+  --font-size-app-body-xs: var(--number-10px);
+  --font-size-app-body-sm: var(--number-12px);
+  --font-size-app-body-md: var(--number-14px);
+  --font-size-app-body-lg: var(--number-16px);
+  --font-size-app-body-xl: var(--number-18px);
+
+  /* Font / size / app / heading */
+  --font-size-app-heading-h4: var(--number-20px);
+  --font-size-app-heading-h3: var(--number-24px);
+  --font-size-app-heading-h2: var(--number-28px);
+  --font-size-app-heading-h1: var(--number-32px);
+
+  /* Font / size / app / component / button */
+  --font-size-app-component-button-sm: var(--number-12px);
+  --font-size-app-component-button-base: var(--number-14px);
+
+  /* Font / size / app / component / input */
+  --font-size-app-component-input-sm: var(--number-12px);
+  --font-size-app-component-input-base: var(--number-14px);
+
+  /* Font / line height / web / body */
+  --font-line-height-web-body-body-sm: var(--number-16px);
+  --font-line-height-web-body-body-md: var(--number-20px);
+  --font-line-height-web-body-body-lg: var(--number-24px);
+  --font-line-height-web-body-body-xl: var(--number-26px);
+
+  /* Font / line height / web / heading */
+  --font-line-height-web-heading-h5: var(--number-28px);
+  --font-line-height-web-heading-h4: var(--number-32px);
+  --font-line-height-web-heading-h3: var(--number-40px);
+  --font-line-height-web-heading-h2: var(--number-48px);
+  --font-line-height-web-heading-h1: var(--number-56px);
+
+  /* Font / line height / web / display */
+  --font-line-height-web-display-d1: var(--number-88px);
+  --font-line-height-web-display-d2: var(--number-72px);
+
+  /* Font / line height / web / component */
+  --font-line-height-web-component-input: var(--number-24px);
+  --font-line-height-web-component-button: var(--number-24px);
+
+  /* Font / line height / app / body */
+  --font-line-height-app-body-body-xs: var(--number-14px);
+  --font-line-height-app-body-body-sm: var(--number-16px);
+  --font-line-height-app-body-body-md: var(--number-20px);
+  --font-line-height-app-body-body-lg: var(--number-24px);
+  --font-line-height-app-body-body-xl: var(--number-26px);
+
+  /* Font / line height / app / heading */
+  --font-line-height-app-heading-h4: var(--number-28px);
+  --font-line-height-app-heading-h3: var(--number-32px);
+  --font-line-height-app-heading-h2: var(--number-36px);
+  --font-line-height-app-heading-h1: var(--number-40px);
+
+  /* Font / line height / app / component */
+  --font-line-height-app-component-input: var(--number-24px);
+  --font-line-height-app-component-button: var(--number-24px);
+
+  /* Font / letter spacing / web */
+  --font-letter-spacing-web-display: 0rem;
+  --font-letter-spacing-web-heading: 0rem;
+  --font-letter-spacing-web-body: 0rem;
+
+  /* Font / letter spacing / app */
+  --font-letter-spacing-app-heading: 0rem;
+  --font-letter-spacing-app-body: 0rem;
 
   /* Font / weight */
-  --font-weight-bold: 700;
-  --font-weight-medium: 500;
   --font-weight-regular: 400;
+  --font-weight-medium: 500;
   --font-weight-semibold: 600;
+  --font-weight-bold: 700;
 
-  /* Radius / sharp */
+  /* Font */
+  --font-family: Inter;
+
+  /* Alias: number */
+
+  /* Radius */
   --radius-sharp: var(--number-null);
-
-  /* Radius / rounded-4 */
   --radius-rounded-4: var(--number-4px);
-
-  /* Radius / rounded-6 */
   --radius-rounded-6: var(--number-6px);
-
-  /* Radius / rounded-8 */
   --radius-rounded-8: var(--number-8px);
-
-  /* Radius / rounded-12 */
   --radius-rounded-12: var(--number-12px);
-
-  /* Radius / rounded-16 */
   --radius-rounded-16: var(--number-16px);
-
-  /* Radius / rounded-20 */
   --radius-rounded-20: var(--number-20px);
-
-  /* Radius / rounded-24 */
   --radius-rounded-24: var(--number-24px);
-
-  /* Radius / pill */
   --radius-pill: var(--number-999px);
 
   /* Space / inset */
@@ -565,80 +682,79 @@
   --space-gap-56: var(--number-56px);
   --space-gap-64: var(--number-64px);
 
-  /* Effect / shadow / base */
-  --effect-shadow-base-elevation-1-blur: 0.25rem;
-  --effect-shadow-base-elevation-1-color: #00000024;
+  /* Alias: effect */
+
+  /* Effect / shadow / base / elevation-1 */
   --effect-shadow-base-elevation-1-position-x: 0rem;
   --effect-shadow-base-elevation-1-position-y: 0.0625rem;
+  --effect-shadow-base-elevation-1-blur: 0.25rem;
   --effect-shadow-base-elevation-1-spread: 0rem;
-  --effect-shadow-base-elevation-2-blur: 0.5rem;
-  --effect-shadow-base-elevation-2-color: #00000024;
+  --effect-shadow-base-elevation-1-color: #00000024;
+
+  /* Effect / shadow / base / elevation-2 */
   --effect-shadow-base-elevation-2-position-x: 0rem;
   --effect-shadow-base-elevation-2-position-y: 0.125rem;
+  --effect-shadow-base-elevation-2-blur: 0.5rem;
   --effect-shadow-base-elevation-2-spread: 0rem;
-  --effect-shadow-base-elevation-3-blur: 0.75rem;
-  --effect-shadow-base-elevation-3-color: #00000024;
+  --effect-shadow-base-elevation-2-color: #00000024;
+
+  /* Effect / shadow / base / elevation-3 */
   --effect-shadow-base-elevation-3-position-x: 0rem;
   --effect-shadow-base-elevation-3-position-y: 0.25rem;
+  --effect-shadow-base-elevation-3-blur: 0.75rem;
   --effect-shadow-base-elevation-3-spread: 0rem;
-  --effect-shadow-base-elevation-4-blur: 1rem;
-  --effect-shadow-base-elevation-4-color: #00000029;
+  --effect-shadow-base-elevation-3-color: #00000024;
+
+  /* Effect / shadow / base / elevation-4 */
   --effect-shadow-base-elevation-4-position-x: 0rem;
   --effect-shadow-base-elevation-4-position-y: 0.375rem;
+  --effect-shadow-base-elevation-4-blur: 1rem;
   --effect-shadow-base-elevation-4-spread: 0rem;
-  --effect-shadow-base-elevation-5-blur: 1.5rem;
-  --effect-shadow-base-elevation-5-color: #00000029;
+  --effect-shadow-base-elevation-4-color: #00000029;
+
+  /* Effect / shadow / base / elevation-5 */
   --effect-shadow-base-elevation-5-position-x: 0rem;
   --effect-shadow-base-elevation-5-position-y: 0.5rem;
+  --effect-shadow-base-elevation-5-blur: 1.5rem;
   --effect-shadow-base-elevation-5-spread: 0rem;
-  --effect-shadow-base-elevation-6-blur: 2rem;
-  --effect-shadow-base-elevation-6-color: #00000033;
+  --effect-shadow-base-elevation-5-color: #00000029;
+
+  /* Effect / shadow / base / elevation-6 */
   --effect-shadow-base-elevation-6-position-x: 0rem;
   --effect-shadow-base-elevation-6-position-y: 0.75rem;
+  --effect-shadow-base-elevation-6-blur: 2rem;
   --effect-shadow-base-elevation-6-spread: 0rem;
-  --effect-shadow-base-elevation-7-blur: 2.5rem;
-  --effect-shadow-base-elevation-7-color: #00000033;
+  --effect-shadow-base-elevation-6-color: #00000033;
+
+  /* Effect / shadow / base / elevation-7 */
   --effect-shadow-base-elevation-7-position-x: 0rem;
   --effect-shadow-base-elevation-7-position-y: 1rem;
+  --effect-shadow-base-elevation-7-blur: 2.5rem;
   --effect-shadow-base-elevation-7-spread: 0rem;
+  --effect-shadow-base-elevation-7-color: #00000033;
 
-  /* Effect / shadow / component */
-  --effect-shadow-component-app-navbar-blur: 0.75rem;
-  --effect-shadow-component-app-navbar-color: #00000033;
-  --effect-shadow-component-app-navbar-position-x: 0rem;
-  --effect-shadow-component-app-navbar-position-y: 0.1875rem;
-  --effect-shadow-component-app-navbar-spread: 0rem;
-  --effect-shadow-component-slider-handle-blur: 0.25rem;
-  --effect-shadow-component-slider-handle-color: #0000003D;
-  --effect-shadow-component-slider-handle-position-x: 0rem;
-  --effect-shadow-component-slider-handle-position-y: 0.0625rem;
-  --effect-shadow-component-slider-handle-spread: 0rem;
-  --effect-shadow-component-tooltip-blur: 0.5rem;
-  --effect-shadow-component-tooltip-color: #00000033;
+  /* Effect / shadow / component / tooltip */
   --effect-shadow-component-tooltip-position-x: 0rem;
   --effect-shadow-component-tooltip-position-y: 0.0625rem;
+  --effect-shadow-component-tooltip-blur: 0.5rem;
   --effect-shadow-component-tooltip-spread: 0rem;
+  --effect-shadow-component-tooltip-color: #00000033;
 
-  /* Effect / shadow / base */
-  --effect-shadow-base-elevation-1: 0rem 0.0625rem 0.25rem 0rem #00000024;
-  --effect-shadow-base-elevation-2: 0rem 0.125rem 0.5rem 0rem #00000024;
+  /* Effect / shadow / component / app-navbar */
+  --effect-shadow-component-app-navbar-position-x: 0rem;
+  --effect-shadow-component-app-navbar-position-y: 0.1875rem;
+  --effect-shadow-component-app-navbar-blur: 0.75rem;
+  --effect-shadow-component-app-navbar-spread: 0rem;
+  --effect-shadow-component-app-navbar-color: #00000033;
 
-  /* Effect / shadow / component */
-  --effect-shadow-component-slider-handle: 0rem 0.0625rem 0.25rem 0rem #0000003D;
+  /* Effect / shadow / component / slider-handle */
+  --effect-shadow-component-slider-handle-position-x: 0rem;
+  --effect-shadow-component-slider-handle-position-y: 0.0625rem;
+  --effect-shadow-component-slider-handle-blur: 0.25rem;
+  --effect-shadow-component-slider-handle-spread: 0rem;
+  --effect-shadow-component-slider-handle-color: #0000003d;
 
-  /* Font / family */
-  --font-family-stack: var(--font-family), system-ui, sans-serif;
-
-  /* Compatibility aliases */
-  --radius-base-sharp: var(--radius-sharp);
-  --radius-base-rounded-4: var(--radius-rounded-4);
-  --radius-base-rounded-6: var(--radius-rounded-6);
-  --radius-base-rounded-8: var(--radius-rounded-8);
-  --radius-base-rounded-12: var(--radius-rounded-12);
-  --radius-base-rounded-16: var(--radius-rounded-16);
-  --radius-base-rounded-20: var(--radius-rounded-20);
-  --radius-base-rounded-24: var(--radius-rounded-24);
-  --radius-base-pill: var(--radius-pill);
+  /* Components */
 
   /* GlobalComponentRadius */
   --component-globalcomponentradius-pill: var(--radius-pill, 62.4375rem);
@@ -647,555 +763,994 @@
 
   /* AppBarHeader */
   --component-appbarheader-text-onlight: var(--text-base-primary, #121214);
-  --component-appbarheader-text-ondark: var(--text-base-inverse-primary, #FCFCFC);
+  --component-appbarheader-text-ondark: var(
+    --text-base-inverse-primary,
+    #fcfcfc
+  );
   --component-appbarheader-icon-onlight: var(--icon-base-primary, #121214);
-  --component-appbarheader-icon-ondark: var(--icon-base-inverse-primary, #FCFCFC);
+  --component-appbarheader-icon-ondark: var(
+    --icon-base-inverse-primary,
+    #fcfcfc
+  );
 
   /* Action */
-  --component-action-text-default: var(--text-status-link-primary, #255BFF);
-  --component-action-text-destructive: var(--text-status-error-primary, #E54040);
+  --component-action-text-default: var(--text-status-link-primary, #255bff);
+  --component-action-text-destructive: var(
+    --text-status-error-primary,
+    #e54040
+  );
+  --component-action-text-inverse: var(--text-base-inverse-primary, #fcfcfc);
+  --component-action-radiuscorner: var(
+    --component-globalcomponentradius-sm,
+    0.25rem
+  );
+  --component-action-background-hoverdefault: var(--bg-surface-secondary, #f0f1f5);
+  --component-action-background-hoverinverse: var(
+    --bg-surface-inverse-primary,
+    #121214
+  );
+  --component-action-icon-default: var(--icon-status-info-primary, #255bff);
+  --component-action-icon-destructive: var(
+    --icon-status-error-primary,
+    #e54040
+  );
+  --component-action-icon-inverse: var(--icon-base-inverse-primary, #fcfcfc);
 
   /* Accordion */
-  --component-accordion-divider-default: var(--border-base-primary, #E1E2E5);
-  --component-accordion-divider-hover: var(--border-brand-primary, #6880F6);
+  --component-accordion-divider-default: var(--border-base-primary, #e1e2e5);
+  --component-accordion-divider-hover: var(--border-brand-primary, #6880f6);
   --component-accordion-icon-default: var(--icon-base-primary, #121214);
-  --component-accordion-icon-hover: var(--icon-brand-primary, #6880F6);
-  --component-accordion-content-default: var(--text-base-secondary, #4E4F57);
+  --component-accordion-icon-hover: var(--icon-brand-primary, #6880f6);
+  --component-accordion-content-default: var(--text-base-secondary, #4e4f57);
   --component-accordion-content-hover: var(--text-base-primary, #121214);
   --component-accordion-header-default: var(--text-base-primary, #121214);
-  --component-accordion-header-hover: var(--text-brand-primary, #6880F6);
-
-  /* Action */
-  --component-action-radiuscorner: var(--component-globalcomponentradius-sm, 0.25rem);
-  --component-action-text-inverse: var(--text-base-inverse-primary, #FCFCFC);
-  --component-action-background-hoverdefault: var(--bg-base-secondary, #F0F1F5);
-  --component-action-background-hoverinverse: var(--bg-base-inverse-primary, #121214);
-
-  /* Avatar */
-  --component-avatar-border: var(--border-base-pure-white, #FFFFFF);
+  --component-accordion-header-hover: var(--text-brand-primary, #6880f6);
 
   /* Badge */
-  --component-badge-background-negative: var(--bg-status-error-primary, #E54040);
-
-  /* Button */
-  --component-button-radiuscorner: var(--component-globalcomponentradius-base, 0.5rem);
-  --component-button-brand-solid-text: var(--text-base-inverse-primary, #FCFCFC);
-  --component-button-brand-solid-icon: var(--icon-base-inverse-primary, #FCFCFC);
-  --component-button-brand-solid-background-default: var(--bg-brand-primary, #6880F6);
-  --component-button-brand-solid-background-hover: var(--bg-brand-secondary, #5265C2);
-  --component-button-brand-solid-background-pressed: var(--bg-brand-tertiary, #6880F6);
-  --component-button-brand-outline-border-default: var(--border-brand-primary, #6880F6);
-  --component-button-brand-outline-border-hover: var(--border-brand-secondary, #5265C2);
-  --component-button-brand-outline-border-pressed: var(--border-brand-tertiary, #6880F6);
-  --component-button-brand-outline-text-default: var(--text-brand-primary, #6880F6);
-  --component-button-brand-outline-text-hover: var(--text-brand-secondary, #5265C2);
-  --component-button-brand-outline-text-pressed: var(--text-brand-tertiary, #6880F6);
-  --component-button-brand-outline-icon-default: var(--icon-brand-primary, #6880F6);
-  --component-button-brand-outline-icon-hover: var(--icon-brand-secondary, #5265C2);
-  --component-button-brand-outline-icon-pressed: var(--icon-brand-tertiary, #6880F6);
-  --component-button-brand-filledtonal-text: var(--text-brand-primary, #6880F6);
-  --component-button-brand-filledtonal-icon: var(--icon-brand-primary, #6880F6);
-  --component-button-brand-filledtonal-background-default: var(--bg-dim-brand-primary, #F0F2FA);
-  --component-button-brand-filledtonal-background-hover: var(--bg-dim-brand-secondary, #E2E5F6);
-  --component-button-brand-filledtonal-background-pressed: var(--bg-dim-brand-tertiary, #CAD1F6);
-  --component-button-brand-ghost-text-default: var(--text-brand-primary, #6880F6);
-  --component-button-brand-ghost-text-hover: var(--text-brand-secondary, #5265C2);
-  --component-button-brand-ghost-text-pressed: var(--text-brand-tertiary, #6880F6);
-  --component-button-brand-ghost-icon-default: var(--icon-brand-primary, #6880F6);
-  --component-button-brand-ghost-icon-hover: var(--icon-brand-secondary, #5265C2);
-  --component-button-brand-ghost-icon-pressed: var(--icon-brand-tertiary, #6880F6);
+  --component-badge-background-negative: var(
+    --bg-status-error-primary,
+    #e54040
+  );
+  --component-badge-background-positive: var(
+    --bg-status-success-primary,
+    #008f47
+  );
+  --component-badge-background-normal: var(--bg-surface-tertiary, #e1e2e5);
+  --component-badge-background-warning: var(
+    --bg-status-warning-primary,
+    #b89007
+  );
+  --component-badge-background-inprogress: var(
+    --bg-status-inprogress-primary,
+    #e0833a
+  );
+  --component-badge-background-info: var(--bg-status-info-primary, #255bff);
+  --component-badge-radiuscorner: var(--radius-pill, 62.4375rem);
+  --component-badge-border: var(--border-base-pure-white, #ffffff);
+  --component-badge-text-default: var(--text-base-primary, #121214);
+  --component-badge-text-inverse: var(--text-base-inverse-primary, #fcfcfc);
 
   /* Avatar */
+  --component-avatar-border: var(--border-base-pure-white, #ffffff);
   --component-avatar-text: var(--text-base-primary, #121214);
-
-  /* Badge */
-  --component-badge-background-positive: var(--bg-status-success-primary, #008F47);
-
-  /* Avatar */
   --component-avatar-radiuscorner-circle: var(--radius-pill, 62.4375rem);
   --component-avatar-radiuscorner-square: var(--radius-sharp, 0rem);
+  --component-avatar-background-noavatar: var(--bg-surface-tertiary, #e1e2e5);
+  --component-avatar-background-textavatar: var(
+    --bg-dim-brand-primary,
+    #f0f2fa
+  );
+  --component-avatar-background-truncated: var(--bg-surface-secondary, #f0f1f5);
+  --component-avatar-icon: var(--icon-base-secondary, #4e4f57);
 
-  /* Badge */
-  --component-badge-radiuscorner: var(--radius-pill, 62.4375rem);
-  --component-badge-border: var(--border-base-pure-white, #FFFFFF);
-  --component-badge-text-default: var(--text-base-primary, #121214);
-  --component-badge-background-normal: var(--bg-base-tertiary, #E1E2E5);
-  --component-badge-text-inverse: var(--text-base-inverse-primary, #FCFCFC);
+  /* Button */
+  --component-button-radiuscorner: var(
+    --component-globalcomponentradius-base,
+    0.5rem
+  );
+
+  /* brand / solid */
+  --component-button-brand-solid-text: var(
+    --text-base-inverse-primary,
+    #fcfcfc
+  );
+  --component-button-brand-solid-icon: var(
+    --icon-base-inverse-primary,
+    #fcfcfc
+  );
+  --component-button-brand-solid-background-default: var(
+    --bg-brand-primary,
+    #6880f6
+  );
+  --component-button-brand-solid-background-hover: var(
+    --bg-brand-secondary,
+    #5265c2
+  );
+  --component-button-brand-solid-background-pressed: var(
+    --bg-brand-tertiary,
+    #6880f6
+  );
+
+  /* brand / outline */
+  --component-button-brand-outline-border-default: var(
+    --border-brand-primary,
+    #6880f6
+  );
+  --component-button-brand-outline-border-hover: var(
+    --border-brand-secondary,
+    #5265c2
+  );
+  --component-button-brand-outline-border-pressed: var(
+    --border-brand-tertiary,
+    #6880f6
+  );
+  --component-button-brand-outline-text-default: var(
+    --text-brand-primary,
+    #6880f6
+  );
+  --component-button-brand-outline-text-hover: var(
+    --text-brand-secondary,
+    #5265c2
+  );
+  --component-button-brand-outline-text-pressed: var(
+    --text-brand-tertiary,
+    #6880f6
+  );
+  --component-button-brand-outline-icon-default: var(
+    --icon-brand-primary,
+    #6880f6
+  );
+  --component-button-brand-outline-icon-hover: var(
+    --icon-brand-secondary,
+    #5265c2
+  );
+  --component-button-brand-outline-icon-pressed: var(
+    --icon-brand-tertiary,
+    #6880f6
+  );
+
+  /* brand / filledTonal */
+  --component-button-brand-filledtonal-text: var(--text-brand-primary, #6880f6);
+  --component-button-brand-filledtonal-icon: var(--icon-brand-primary, #6880f6);
+  --component-button-brand-filledtonal-background-default: var(
+    --bg-dim-brand-primary,
+    #f0f2fa
+  );
+  --component-button-brand-filledtonal-background-hover: var(
+    --bg-dim-brand-secondary,
+    #e2e5f6
+  );
+  --component-button-brand-filledtonal-background-pressed: var(
+    --bg-dim-brand-tertiary,
+    #cad1f6
+  );
+
+  /* brand / ghost */
+  --component-button-brand-ghost-text-default: var(
+    --text-brand-primary,
+    #6880f6
+  );
+  --component-button-brand-ghost-text-hover: var(
+    --text-brand-secondary,
+    #5265c2
+  );
+  --component-button-brand-ghost-text-pressed: var(
+    --text-brand-tertiary,
+    #6880f6
+  );
+  --component-button-brand-ghost-icon-default: var(
+    --icon-brand-primary,
+    #6880f6
+  );
+  --component-button-brand-ghost-icon-hover: var(
+    --icon-brand-secondary,
+    #5265c2
+  );
+  --component-button-brand-ghost-icon-pressed: var(
+    --icon-brand-tertiary,
+    #6880f6
+  );
+
+  /* neutral / solid */
+  --component-button-neutral-solid-text: var(
+    --text-base-inverse-primary,
+    #fcfcfc
+  );
+  --component-button-neutral-solid-icon: var(
+    --icon-base-inverse-primary,
+    #fcfcfc
+  );
+  --component-button-neutral-solid-background-default: var(
+    --bg-surface-inverse-primary,
+    #121214
+  );
+  --component-button-neutral-solid-background-hover: var(
+    --bg-surface-inverse-secondary,
+    #202124
+  );
+  --component-button-neutral-solid-background-pressed: var(
+    --bg-surface-inverse-tertiary,
+    #36373d
+  );
+
+  /* neutral / outline */
+  --component-button-neutral-outline-background-hover: var(
+    --bg-surface-secondary,
+    #f0f1f5
+  );
+  --component-button-neutral-outline-background-pressed: var(
+    --bg-surface-tertiary,
+    #e1e2e5
+  );
+  --component-button-neutral-outline-text-default: var(
+    --text-base-primary,
+    #121214
+  );
+  --component-button-neutral-outline-text-hover: var(
+    --text-base-primary,
+    #121214
+  );
+  --component-button-neutral-outline-text-pressed: var(
+    --text-base-primary,
+    #121214
+  );
+  --component-button-neutral-outline-icon-default: var(
+    --icon-base-primary,
+    #121214
+  );
+  --component-button-neutral-outline-icon-hover: var(
+    --icon-base-primary,
+    #121214
+  );
+  --component-button-neutral-outline-icon-pressed: var(
+    --icon-base-primary,
+    #121214
+  );
+  --component-button-neutral-outline-border-default: var(
+    --border-base-primary,
+    #e1e2e5
+  );
+  --component-button-neutral-outline-border-hover: var(
+    --border-base-secondary,
+    #bfc1c7
+  );
+  --component-button-neutral-outline-border-pressed: var(
+    --border-base-secondary,
+    #bfc1c7
+  );
+
+  /* neutral / filledTonal */
+  --component-button-neutral-filledtonal-text: var(
+    --text-base-primary,
+    #121214
+  );
+  --component-button-neutral-filledtonal-icon: var(
+    --icon-base-primary,
+    #121214
+  );
+  --component-button-neutral-filledtonal-background-default: var(
+    --bg-surface-secondary,
+    #f0f1f5
+  );
+  --component-button-neutral-filledtonal-background-hover: var(
+    --bg-surface-tertiary,
+    #e1e2e5
+  );
+  --component-button-neutral-filledtonal-background-pressed: var(
+    --bg-surface-quaternary,
+    #bfc1c7
+  );
+
+  /* neutral / ghost */
+  --component-button-neutral-ghost-text-default: var(
+    --text-base-primary,
+    #121214
+  );
+  --component-button-neutral-ghost-text-hover: var(
+    --text-base-secondary,
+    #4e4f57
+  );
+  --component-button-neutral-ghost-text-pressed: var(
+    --text-base-primary,
+    #121214
+  );
+  --component-button-neutral-ghost-icon-default: var(
+    --icon-base-primary,
+    #121214
+  );
+  --component-button-neutral-ghost-icon-hover: var(
+    --icon-base-secondary,
+    #4e4f57
+  );
+  --component-button-neutral-ghost-icon-pressed: var(
+    --icon-base-primary,
+    #121214
+  );
+
+  /* brandInverse / solid */
+  --component-button-brandinverse-solid-background-default: var(
+    --bg-brand-inverse-primary,
+    #ffffff
+  );
+  --component-button-brandinverse-solid-background-hover: var(
+    --bg-brand-inverse-secondary,
+    #f0f1f5
+  );
+  --component-button-brandinverse-solid-background-pressed: var(
+    --bg-brand-inverse-tertiary,
+    #e1e2e5
+  );
+  --component-button-brandinverse-solid-text: var(
+    --text-brand-primary,
+    #6880f6
+  );
+  --component-button-brandinverse-solid-icon: var(
+    --icon-brand-primary,
+    #6880f6
+  );
+
+  /* brandInverse / outline */
+  --component-button-brandinverse-outline-border-default: var(
+    --border-brand-inverse-primary,
+    #ffffff
+  );
+  --component-button-brandinverse-outline-border-hover: var(
+    --border-brand-inverse-secondary,
+    #f0f1f5
+  );
+  --component-button-brandinverse-outline-border-pressed: var(
+    --border-brand-inverse-tertiary,
+    #e1e2e5
+  );
+  --component-button-brandinverse-outline-text-default: var(
+    --text-base-inverse-primary,
+    #fcfcfc
+  );
+  --component-button-brandinverse-outline-text-hover: var(
+    --text-base-inverse-primary,
+    #fcfcfc
+  );
+  --component-button-brandinverse-outline-text-pressed: var(
+    --text-base-inverse-primary,
+    #fcfcfc
+  );
+  --component-button-brandinverse-outline-icon-default: var(
+    --icon-base-inverse-primary,
+    #fcfcfc
+  );
+  --component-button-brandinverse-outline-icon-hover: var(
+    --icon-base-inverse-primary,
+    #fcfcfc
+  );
+  --component-button-brandinverse-outline-icon-pressed: var(
+    --icon-base-inverse-primary,
+    #fcfcfc
+  );
+
+  /* brandInverse / filledTonal */
+  --component-button-brandinverse-filledtonal-background-default: var(
+    --bg-dim-white-primary,
+    #ffffff1a
+  );
+  --component-button-brandinverse-filledtonal-background-hover: var(
+    --bg-dim-white-secondary,
+    #ffffff33
+  );
+  --component-button-brandinverse-filledtonal-background-pressed: var(
+    --bg-dim-white-tertiary,
+    #ffffff4d
+  );
+  --component-button-brandinverse-filledtonal-text: var(
+    --text-base-inverse-primary,
+    #fcfcfc
+  );
+  --component-button-brandinverse-filledtonal-icon: var(
+    --icon-base-inverse-primary,
+    #fcfcfc
+  );
+
+  /* brandInverse / ghost */
+  --component-button-brandinverse-ghost-text-default: var(
+    --text-base-inverse-primary,
+    #fcfcfc
+  );
+  --component-button-brandinverse-ghost-text-hover: var(
+    --text-base-inverse-primary,
+    #fcfcfc
+  );
+  --component-button-brandinverse-ghost-text-pressed: var(
+    --text-base-inverse-primary,
+    #fcfcfc
+  );
+  --component-button-brandinverse-ghost-icon-default: var(
+    --icon-base-inverse-primary,
+    #fcfcfc
+  );
+  --component-button-brandinverse-ghost-icon-hover: var(
+    --icon-base-inverse-primary,
+    #fcfcfc
+  );
+  --component-button-brandinverse-ghost-icon-pressed: var(
+    --icon-base-inverse-primary,
+    #fcfcfc
+  );
 
   /* BottomSheet */
   --component-bottomsheet-radiuscorner: var(--radius-rounded-16, 1rem);
-  --component-bottomsheet-background: var(--bg-base-primary, #FFFFFF);
+  --component-bottomsheet-background: var(--bg-surface-primary, #ffffff);
   --component-bottomsheet-text: var(--text-base-primary, #121214);
   --component-bottomsheet-icon: var(--icon-base-primary, #121214);
-  --component-bottomsheet-divider: var(--border-base-primary, #E1E2E5);
+  --component-bottomsheet-divider: var(--border-base-primary, #e1e2e5);
 
   /* Calendar */
   --component-calendar-radiuscorner-default: var(--radius-rounded-16, 1rem);
-  --component-calendar-radiuscorner-cell: var(--component-globalcomponentradius-base, 0.5rem);
-  --component-calendar-border: var(--border-brand-primary, #6880F6);
+  --component-calendar-radiuscorner-cell: var(
+    --component-globalcomponentradius-base,
+    0.5rem
+  );
+  --component-calendar-border: var(--border-brand-primary, #6880f6);
   --component-calendar-number-default: var(--text-base-primary, #121214);
+  --component-calendar-number-disable: var(
+    --text-status-disable-secondary,
+    #bfc1c7
+  );
+  --component-calendar-number-inverse: var(
+    --text-base-inverse-primary,
+    #fcfcfc
+  );
+  --component-calendar-number-selected: var(--text-brand-primary, #6880f6);
+  --component-calendar-background-range: var(--bg-dim-brand-primary, #f0f2fa);
+  --component-calendar-background-hover: var(--bg-dim-brand-primary, #f0f2fa);
+  --component-calendar-background-pressed: var(
+    --bg-dim-brand-secondary,
+    #e2e5f6
+  );
+  --component-calendar-background-selected: var(--bg-brand-primary, #6880f6);
 
   /* Checkbox */
   --component-checkbox-radiuscorner: var(--radius-rounded-4, 0.25rem);
-
-  /* Calendar */
-  --component-calendar-number-disable: var(--text-status-disable-secondary, #BFC1C7);
-  --component-calendar-number-inverse: var(--text-base-inverse-primary, #FCFCFC);
-  --component-calendar-number-selected: var(--text-brand-primary, #6880F6);
-  --component-calendar-background-range: var(--bg-dim-brand-primary, #F0F2FA);
-  --component-calendar-background-hover: var(--bg-dim-brand-primary, #F0F2FA);
-  --component-calendar-background-pressed: var(--bg-dim-brand-secondary, #E2E5F6);
-  --component-calendar-background-selected: var(--bg-brand-primary, #6880F6);
-
-  /* Checkbox */
-  --component-checkbox-border-inactive: var(--border-base-secondary, #BFC1C7);
-  --component-checkbox-border-disabled: var(--border-status-disable-secondary, #E1E2E5);
-  --component-checkbox-background-default: var(--bg-base-primary, #FFFFFF);
-  --component-checkbox-background-active: var(--bg-status-info-primary, #255BFF);
-  --component-checkbox-border-active: var(--border-status-info-primary, #255BFF);
+  --component-checkbox-border-inactive: var(--border-base-secondary, #bfc1c7);
+  --component-checkbox-border-disabled: var(
+    --border-status-disable-secondary,
+    #e1e2e5
+  );
+  --component-checkbox-border-active: var(
+    --border-status-info-primary,
+    #255bff
+  );
+  --component-checkbox-background-default: var(--bg-surface-primary, #ffffff);
+  --component-checkbox-background-active: var(
+    --bg-status-info-primary,
+    #255bff
+  );
 
   /* Inform */
-  --component-inform-background-info: var(--bg-dim-blue-primary, #EBF0FF);
-  --component-inform-background-success: var(--bg-dim-green-primary, #DCF5E8);
-  --component-inform-background-error: var(--bg-dim-red-primary, #FFE5E5);
-  --component-inform-background-warning: var(--bg-dim-yellow-primary, #FAF2D7);
+  --component-inform-background-info: var(--bg-dim-blue-primary, #ebf0ff);
+  --component-inform-background-success: var(--bg-dim-green-primary, #dcf5e8);
+  --component-inform-background-error: var(--bg-dim-red-primary, #ffe5e5);
+  --component-inform-background-warning: var(--bg-dim-yellow-primary, #faf2d7);
+  --component-inform-radiuscorner: var(
+    --component-globalcomponentradius-base,
+    0.5rem
+  );
+  --component-inform-text: var(--text-base-primary, #121214);
+  --component-inform-icon: var(--icon-base-primary, #121214);
+  --component-inform-border-info: var(--border-status-info-primary, #255bff);
+  --component-inform-border-success: var(
+    --border-status-success-primary,
+    #008f47
+  );
+  --component-inform-border-error: var(--border-status-error-primary, #e54040);
+  --component-inform-border-warning: var(
+    --border-status-warning-primary,
+    #b89007
+  );
 
   /* Input */
-  --component-input-radiuscorner-inputfield: var(--component-globalcomponentradius-base, 0.5rem);
+  --component-input-radiuscorner-inputfield: var(
+    --component-globalcomponentradius-base,
+    0.5rem
+  );
   --component-input-radiuscorner-textarea: var(--radius-rounded-8, 0.5rem);
   --component-input-text-unfill: var(--text-base-tertiary, #888994);
   --component-input-text-filled: var(--text-base-primary, #121214);
-  --component-input-text-disable: var(--text-status-disable-secondary, #BFC1C7);
-  --component-input-text-error: var(--text-status-error-primary, #E54040);
-  --component-input-text-success: var(--text-status-success-primary, #008F47);
-  --component-input-text-helper: var(--text-base-secondary, #4E4F57);
-  --component-input-background-default: var(--bg-base-secondary, #F0F1F5);
-  --component-input-background-hover: var(--bg-base-tertiary, #E1E2E5);
-  --component-input-background-disable: var(--bg-status-disable-primary, #F0F1F5);
-  --component-input-background-inverse-default: var(--bg-base-primary, #FFFFFF);
-  --component-input-background-inverse-hover: var(--bg-base-primary, #FFFFFF);
-  --component-input-background-inverse-disable: var(--bg-base-primary, #FFFFFF);
-  --component-input-border-focus: var(--border-brand-primary, #6880F6);
-  --component-input-border-error: var(--border-status-error-primary, #E54040);
-  --component-input-border-success: var(--border-status-success-primary, #008F47);
-  --component-input-icon-unfill: var(--icon-base-tertiary, #888994);
-  --component-input-border-inverse-hover: var(--border-base-primary, #E1E2E5);
-  --component-input-icon-filled: var(--icon-base-tertiary, #888994);
-  --component-input-icon-disable: var(--icon-status-disable-primary, #BFC1C7);
+  --component-input-text-disable: var(--text-status-disable-secondary, #bfc1c7);
+  --component-input-text-error: var(--text-status-error-primary, #e54040);
+  --component-input-text-success: var(--text-status-success-primary, #008f47);
+  --component-input-text-helper: var(--text-base-secondary, #4e4f57);
+  --component-input-background-default: var(--bg-surface-secondary, #f0f1f5);
+  --component-input-background-hover: var(--bg-surface-tertiary, #e1e2e5);
+  --component-input-background-disable: var(
+    --bg-status-disable-primary,
+    #f0f1f5
+  );
 
-  /* Inform */
-  --component-inform-radiuscorner: var(--component-globalcomponentradius-base, 0.5rem);
+  /* inverse */
+  --component-input-background-inverse-default: var(--bg-surface-primary, #ffffff);
+  --component-input-background-inverse-hover: var(--bg-surface-primary, #ffffff);
+  --component-input-background-inverse-disable: var(--bg-surface-primary, #ffffff);
+  --component-input-border-focus: var(--border-brand-primary, #6880f6);
+  --component-input-border-error: var(--border-status-error-primary, #e54040);
+  --component-input-border-success: var(
+    --border-status-success-primary,
+    #008f47
+  );
+  --component-input-border-inverse-hover: var(--border-base-primary, #e1e2e5);
+  --component-input-icon-unfill: var(--icon-base-tertiary, #888994);
+  --component-input-icon-filled: var(--icon-base-tertiary, #888994);
+  --component-input-icon-disable: var(--icon-status-disable-primary, #bfc1c7);
 
   /* Pagination */
-  --component-pagination-background-hover: var(--bg-dim-brand-primary, #F0F2FA);
-  --component-pagination-radiuscorner: var(--component-globalcomponentradius-base, 0.5rem);
-  --component-pagination-background-active: var(--bg-brand-primary, #6880F6);
+  --component-pagination-background-hover: var(--bg-dim-brand-primary, #f0f2fa);
+  --component-pagination-background-active: var(--bg-brand-primary, #6880f6);
+  --component-pagination-radiuscorner: var(
+    --component-globalcomponentradius-base,
+    0.5rem
+  );
   --component-pagination-icon-default: var(--icon-base-primary, #121214);
-  --component-pagination-icon-hover: var(--icon-brand-primary, #6880F6);
-  --component-pagination-icon-active: var(--icon-base-inverse-primary, #FCFCFC);
+  --component-pagination-icon-hover: var(--icon-brand-primary, #6880f6);
+  --component-pagination-icon-active: var(--icon-base-inverse-primary, #fcfcfc);
   --component-pagination-number-default: var(--text-base-primary, #121214);
-  --component-pagination-number-hover: var(--text-brand-primary, #6880F6);
-  --component-pagination-number-active: var(--text-base-inverse-primary, #FCFCFC);
-  --component-pagination-border-default: var(--border-base-primary, #E1E2E5);
-  --component-pagination-border-hover: var(--border-brand-primary, #6880F6);
-
-  /* Inform */
-  --component-inform-text: var(--text-base-primary, #121214);
-  --component-inform-icon: var(--icon-base-primary, #121214);
+  --component-pagination-number-hover: var(--text-brand-primary, #6880f6);
+  --component-pagination-number-active: var(
+    --text-base-inverse-primary,
+    #fcfcfc
+  );
+  --component-pagination-border-default: var(--border-base-primary, #e1e2e5);
+  --component-pagination-border-hover: var(--border-brand-primary, #6880f6);
 
   /* ProgressStep */
-  --component-progressstep-background-default: var(--bg-base-tertiary, #E1E2E5);
-  --component-progressstep-background-success: var(--bg-brand-primary, #6880F6);
-  --component-progressstep-line-default: var(--border-base-primary, #E1E2E5);
-  --component-progressstep-line-success: var(--border-brand-primary, #6880F6);
+  --component-progressstep-background-default: var(--bg-surface-tertiary, #e1e2e5);
+  --component-progressstep-background-success: var(--bg-brand-primary, #6880f6);
+  --component-progressstep-line-default: var(--border-base-primary, #e1e2e5);
+  --component-progressstep-line-success: var(--border-brand-primary, #6880f6);
   --component-progressstep-radiuscorner: var(--radius-pill, 62.4375rem);
-  --component-progressstep-icon: var(--icon-base-inverse-primary, #FCFCFC);
+  --component-progressstep-icon: var(--icon-base-inverse-primary, #fcfcfc);
+  --component-progressstep-number: var(--text-base-inverse-primary, #fcfcfc);
+  --component-progressstep-label-default: var(--text-base-primary, #121214);
+  --component-progressstep-label-success: var(--text-brand-primary, #6880f6);
+  --component-progressstep-description-default: var(
+    --text-base-secondary,
+    #4e4f57
+  );
+  --component-progressstep-description-success: var(
+    --text-base-primary,
+    #121214
+  );
 
   /* Radio */
-  --component-radio-border-inactive: var(--border-base-secondary, #BFC1C7);
-  --component-radio-border-disabled: var(--border-status-disable-secondary, #E1E2E5);
-  --component-radio-border-active: var(--border-status-info-primary, #255BFF);
-  --component-radio-background-default: var(--bg-base-primary, #FFFFFF);
-  --component-radio-background-active: var(--bg-status-info-primary, #255BFF);
-
-  /* ProgressStep */
-  --component-progressstep-number: var(--text-base-inverse-primary, #FCFCFC);
-
-  /* Radio */
+  --component-radio-border-inactive: var(--border-base-secondary, #bfc1c7);
+  --component-radio-border-disabled: var(
+    --border-status-disable-secondary,
+    #e1e2e5
+  );
+  --component-radio-border-active: var(--border-status-info-primary, #255bff);
+  --component-radio-background-default: var(--bg-surface-primary, #ffffff);
+  --component-radio-background-active: var(--bg-status-info-primary, #255bff);
   --component-radio-radiuscorner: var(--radius-pill, 62.4375rem);
 
   /* Sidebar */
   --component-sidebar-text-default: var(--text-base-primary, #121214);
-  --component-sidebar-text-active: var(--text-brand-primary, #6880F6);
-  --component-sidebar-icon-default: var(--icon-base-secondary, #4E4F57);
-  --component-sidebar-icon-active: var(--icon-brand-primary, #6880F6);
-  --component-sidebar-radiuscorner: var(--component-globalcomponentradius-base, 0.5rem);
-  --component-sidebar-background-hover: var(--bg-base-secondary, #F0F1F5);
-  --component-sidebar-background-active: var(--bg-dim-brand-primary, #F0F2FA);
+  --component-sidebar-text-active: var(--text-brand-primary, #6880f6);
+  --component-sidebar-icon-default: var(--icon-base-secondary, #4e4f57);
+  --component-sidebar-icon-active: var(--icon-brand-primary, #6880f6);
+  --component-sidebar-radiuscorner: var(
+    --component-globalcomponentradius-base,
+    0.5rem
+  );
+  --component-sidebar-background-hover: var(--bg-surface-secondary, #f0f1f5);
+  --component-sidebar-background-active: var(--bg-dim-brand-primary, #f0f2fa);
 
   /* Segmented */
-  --component-segmented-radiuscorner-base: var(--component-globalcomponentradius-base, 0.5rem);
-  --component-segmented-radiuscorner-item-default: var(--component-globalcomponentradius-sm, 0.25rem);
-  --component-segmented-radiuscorner-item-pill: var(--component-globalcomponentradius-pill, 62.4375rem);
+  --component-segmented-radiuscorner-base: var(
+    --component-globalcomponentradius-base,
+    0.5rem
+  );
+  --component-segmented-radiuscorner-item-default: var(
+    --component-globalcomponentradius-sm,
+    0.25rem
+  );
+  --component-segmented-radiuscorner-item-pill: var(
+    --component-globalcomponentradius-pill,
+    62.4375rem
+  );
   --component-segmented-text-default: var(--text-base-tertiary, #888994);
   --component-segmented-text-hover: var(--text-base-primary, #121214);
-  --component-segmented-text-active: var(--text-brand-primary, #6880F6);
+  --component-segmented-text-active: var(--text-brand-primary, #6880f6);
+  --component-segmented-background-base: var(--bg-surface-secondary, #f0f1f5);
+  --component-segmented-background-active: var(--bg-surface-primary, #ffffff);
 
   /* Slider */
-  --component-slider-background-base: var(--bg-base-secondary, #F0F1F5);
-  --component-slider-background-value: var(--bg-brand-primary, #6880F6);
-  --component-slider-dot-brand: var(--bg-brand-primary, #6880F6);
-  --component-slider-dot-inverse: var(--bg-base-quaternary, #BFC1C7);
-  --component-slider-handle-circle: var(--color-white-500, #FFFFFF);
-  --component-slider-handle-square: var(--bg-base-primary, #FFFFFF);
+  --component-slider-background-base: var(--bg-surface-secondary, #f0f1f5);
+  --component-slider-background-value: var(--bg-brand-primary, #6880f6);
+  --component-slider-dot-brand: var(--bg-brand-primary, #6880f6);
+  --component-slider-dot-inverse: var(--bg-surface-quaternary, #bfc1c7);
+  --component-slider-handle-circle: var(--color-white-500, #ffffff);
+  --component-slider-handle-square: var(--bg-surface-primary, #ffffff);
 
   /* Scroll */
-  --component-scroll-handle: var(--bg-base-tertiary, #E1E2E5);
+  --component-scroll-handle: var(--bg-surface-tertiary, #e1e2e5);
 
   /* Modal */
   --component-modal-radiuscorner: var(--radius-rounded-20, 1.25rem);
-
-  /* Toggle */
-  --component-toggle-icon: var(--icon-base-inverse-primary, #FCFCFC);
-  --component-toggle-handle: var(--bg-base-primary, #FFFFFF);
-  --component-toggle-background-active: var(--bg-status-success-primary, #008F47);
-  --component-toggle-background-inactive: var(--bg-base-tertiary, #E1E2E5);
-  --component-toggle-background-disabled: var(--bg-base-secondary, #F0F1F5);
-
-  /* Toast */
-  --component-toast-radiuscorner: var(--component-globalcomponentradius-base, 0.5rem);
-  --component-toast-text: var(--text-base-inverse-primary, #FCFCFC);
-  --component-toast-icon: var(--icon-base-inverse-primary, #FCFCFC);
-  --component-toast-background: var(--bg-base-inverse-secondary, #202124);
-  --component-toast-divider: var(--border-base-primary, #E1E2E5);
-
-  /* Modal */
   --component-modal-text: var(--text-base-primary, #121214);
   --component-modal-icon: var(--icon-base-primary, #121214);
-  --component-modal-background: var(--bg-base-primary, #FFFFFF);
-  --component-modal-divider: var(--border-base-primary, #E1E2E5);
+  --component-modal-background: var(--bg-surface-primary, #ffffff);
+  --component-modal-divider: var(--border-base-primary, #e1e2e5);
+
+  /* Toggle */
+  --component-toggle-icon: var(--icon-base-inverse-primary, #fcfcfc);
+  --component-toggle-handle: var(--bg-surface-primary, #ffffff);
+  --component-toggle-background-active: var(
+    --bg-status-success-primary,
+    #008f47
+  );
+  --component-toggle-background-inactive: var(--bg-surface-tertiary, #e1e2e5);
+  --component-toggle-background-disabled: var(--bg-surface-secondary, #f0f1f5);
+
+  /* Toast */
+  --component-toast-radiuscorner: var(
+    --component-globalcomponentradius-base,
+    0.5rem
+  );
+  --component-toast-text: var(--text-base-inverse-primary, #fcfcfc);
+  --component-toast-icon: var(--icon-base-inverse-primary, #fcfcfc);
+  --component-toast-background: var(--bg-surface-inverse-secondary, #202124);
+  --component-toast-divider: var(--border-base-primary, #e1e2e5);
 
   /* Table */
-  --component-table-text-header: var(--text-base-secondary, #4E4F57);
-  --component-table-background-header: var(--bg-base-secondary, #F0F1F5);
-  --component-table-background-row-default: var(--bg-base-primary, #FFFFFF);
-  --component-table-background-row-hover: var(--bg-base-secondary, #F0F1F5);
+  --component-table-text-header: var(--text-base-secondary, #4e4f57);
   --component-table-text-content: var(--text-base-primary, #121214);
-  --component-table-text-description: var(--text-base-secondary, #4E4F57);
+  --component-table-text-description: var(--text-base-secondary, #4e4f57);
+  --component-table-background-header: var(--bg-surface-secondary, #f0f1f5);
+  --component-table-background-row-default: var(--bg-surface-primary, #ffffff);
+  --component-table-background-row-hover: var(--bg-surface-secondary, #f0f1f5);
   --component-table-radiuscorner: var(--radius-rounded-12, 0.75rem);
-  --component-table-border: var(--border-base-primary, #E1E2E5);
-  --component-table-icon: var(--icon-base-secondary, #4E4F57);
-
-  /* Segmented */
-  --component-segmented-background-base: var(--bg-base-secondary, #F0F1F5);
-  --component-segmented-background-active: var(--bg-base-primary, #FFFFFF);
-
-  /* ProgressStep */
-  --component-progressstep-label-default: var(--text-base-primary, #121214);
-  --component-progressstep-label-success: var(--text-brand-primary, #6880F6);
-  --component-progressstep-description-default: var(--text-base-secondary, #4E4F57);
-  --component-progressstep-description-success: var(--text-base-primary, #121214);
+  --component-table-border: var(--border-base-primary, #e1e2e5);
+  --component-table-icon: var(--icon-base-secondary, #4e4f57);
 
   /* Tag */
-  --component-tag-radiuscorner-rounded: var(--component-globalcomponentradius-base, 0.5rem);
-  --component-tag-radiuscorner-pill: var(--component-globalcomponentradius-pill, 62.4375rem);
+  --component-tag-radiuscorner-rounded: var(
+    --component-globalcomponentradius-base,
+    0.5rem
+  );
+  --component-tag-radiuscorner-pill: var(
+    --component-globalcomponentradius-pill,
+    62.4375rem
+  );
   --component-tag-text-default: var(--text-base-primary, #121214);
   --component-tag-text-hover: var(--text-base-primary, #121214);
-  --component-tag-text-active: var(--text-brand-primary, #6880F6);
-  --component-tag-background-default: var(--bg-base-secondary, #F0F1F5);
-  --component-tag-background-inverse: var(--bg-base-primary, #FFFFFF);
-  --component-tag-background-active: var(--bg-dim-brand-primary, #F0F2FA);
+  --component-tag-text-active: var(--text-brand-primary, #6880f6);
+  --component-tag-background-default: var(--bg-surface-secondary, #f0f1f5);
+  --component-tag-background-inverse: var(--bg-surface-primary, #ffffff);
+  --component-tag-background-active: var(--bg-dim-brand-primary, #f0f2fa);
   --component-tag-border-hover: var(--border-base-tertiary, #888994);
-  --component-tag-border-active: var(--border-brand-primary, #6880F6);
-  --component-tag-icon-default: var(--icon-base-secondary, #4E4F57);
-  --component-tag-icon-hover: var(--icon-base-secondary, #4E4F57);
-  --component-tag-icon-active: var(--icon-brand-primary, #6880F6);
+  --component-tag-border-active: var(--border-brand-primary, #6880f6);
+  --component-tag-icon-default: var(--icon-base-secondary, #4e4f57);
+  --component-tag-icon-hover: var(--icon-base-secondary, #4e4f57);
+  --component-tag-icon-active: var(--icon-brand-primary, #6880f6);
 
   /* Tab */
-  --component-tab-radiuscorner: var(--component-globalcomponentradius-base, 0.5rem);
+  --component-tab-radiuscorner: var(
+    --component-globalcomponentradius-base,
+    0.5rem
+  );
 
-  /* Tooltip */
-  --component-tooltip-radiuscorner: var(--component-globalcomponentradius-base, 0.5rem);
-  --component-tooltip-text: var(--text-base-primary, #121214);
-  --component-tooltip-icon: var(--icon-base-primary, #121214);
-  --component-tooltip-background: var(--bg-base-primary, #FFFFFF);
-
-  /* Tab */
+  /* contained */
   --component-tab-contained-text-inactive: var(--text-base-primary, #121214);
   --component-tab-contained-text-hover: var(--text-base-primary, #121214);
-  --component-tab-contained-text-active: var(--text-brand-primary, #6880F6);
+  --component-tab-contained-text-active: var(--text-brand-primary, #6880f6);
   --component-tab-contained-icon-inactive: var(--icon-base-primary, #121214);
   --component-tab-contained-icon-hover: var(--icon-base-primary, #121214);
-  --component-tab-contained-icon-active: var(--icon-brand-primary, #6880F6);
-  --component-tab-contained-background-hover: var(--bg-base-secondary, #F0F1F5);
-  --component-tab-contained-background-active: var(--bg-dim-brand-primary, #F0F2FA);
+  --component-tab-contained-icon-active: var(--icon-brand-primary, #6880f6);
+  --component-tab-contained-background-hover: var(--bg-surface-secondary, #f0f1f5);
+  --component-tab-contained-background-active: var(
+    --bg-dim-brand-primary,
+    #f0f2fa
+  );
+  --component-tab-contained-border-default: var(--border-base-primary, #e1e2e5);
+  --component-tab-contained-border-active: var(--border-brand-primary, #6880f6);
+
+  /* underline */
   --component-tab-underline-text-inactive: var(--text-base-tertiary, #888994);
+  --component-tab-underline-text-hover: var(--text-base-primary, #121214);
+  --component-tab-underline-text-active: var(--text-brand-primary, #6880f6);
   --component-tab-underline-icon-inactive: var(--icon-base-tertiary, #888994);
   --component-tab-underline-icon-hover: var(--icon-base-primary, #121214);
-  --component-tab-underline-icon-active: var(--icon-brand-primary, #6880F6);
-  --component-tab-underline-text-hover: var(--text-base-primary, #121214);
-  --component-tab-underline-text-active: var(--text-brand-primary, #6880F6);
-  --component-tab-underline-border-inactive: var(--border-base-primary, #E1E2E5);
-  --component-tab-underline-border-hover: var(--border-base-pure-black, #000000);
-  --component-tab-underline-border-active: var(--border-brand-primary, #6880F6);
+  --component-tab-underline-icon-active: var(--icon-brand-primary, #6880f6);
+  --component-tab-underline-border-inactive: var(
+    --border-base-primary,
+    #e1e2e5
+  );
+  --component-tab-underline-border-hover: var(
+    --border-base-pure-black,
+    #000000
+  );
+  --component-tab-underline-border-active: var(--border-brand-primary, #6880f6);
+
+  /* browser */
+  --component-tab-browser-text: var(--text-base-primary, #121214);
+  --component-tab-browser-icon: var(--icon-base-primary, #121214);
+  --component-tab-browser-bg-hover: var(--bg-surface-tertiary, #e1e2e5);
+  --component-tab-browser-bg-active: var(--bg-surface-primary, #ffffff);
+
+  /* Tooltip */
+  --component-tooltip-radiuscorner: var(
+    --component-globalcomponentradius-base,
+    0.5rem
+  );
+  --component-tooltip-text: var(--text-base-primary, #121214);
+  --component-tooltip-icon: var(--icon-base-primary, #121214);
+  --component-tooltip-background: var(--bg-surface-primary, #ffffff);
 
   /* TreeSelect */
-  --component-treeselect-radiuscorner: var(--component-globalcomponentradius-base, 0.5rem);
+  --component-treeselect-radiuscorner: var(
+    --component-globalcomponentradius-base,
+    0.5rem
+  );
   --component-treeselect-text-parent: var(--text-base-primary, #121214);
   --component-treeselect-text-child: var(--text-base-primary, #121214);
+  --component-treeselect-background-default: #ffffff00;
+  --component-treeselect-background-hover: var(--bg-surface-secondary, #f0f1f5);
 
   /* Loading */
-  --component-loading-background: var(--bg-dim-brand-secondary, #E2E5F6);
-  --component-loading-spinner: var(--bg-brand-primary, #6880F6);
+  --component-loading-background: var(--bg-dim-brand-secondary, #e2e5f6);
+  --component-loading-spinner: var(--bg-brand-primary, #6880f6);
   --component-loading-text: var(--text-base-primary, #121214);
 
   /* Upload */
-  --component-upload-radiuscorner-outer: var(--component-globalcomponentradius-base, 0.5rem);
-  --component-upload-radiuscorner-inner: var(--component-globalcomponentradius-sm, 0.25rem);
+  --component-upload-radiuscorner-outer: var(
+    --component-globalcomponentradius-base,
+    0.5rem
+  );
+  --component-upload-radiuscorner-inner: var(
+    --component-globalcomponentradius-sm,
+    0.25rem
+  );
   --component-upload-icon-default: var(--icon-base-tertiary, #888994);
-  --component-upload-icon-error: var(--icon-status-error-primary, #E54040);
-  --component-upload-background-default: var(--bg-base-primary, #FFFFFF);
-  --component-upload-background-hover: var(--bg-base-secondary, #F0F1F5);
-  --component-upload-text-default: var(--text-base-secondary, #4E4F57);
-  --component-upload-text-error: var(--text-status-error-primary, #E54040);
-  --component-upload-border-default: var(--border-base-primary, #E1E2E5);
+  --component-upload-icon-error: var(--icon-status-error-primary, #e54040);
+  --component-upload-background-default: var(--bg-surface-primary, #ffffff);
+  --component-upload-background-hover: var(--bg-surface-secondary, #f0f1f5);
+  --component-upload-text-default: var(--text-base-secondary, #4e4f57);
+  --component-upload-text-error: var(--text-status-error-primary, #e54040);
+  --component-upload-border-default: var(--border-base-primary, #e1e2e5);
   --component-upload-border-hover: var(--border-base-tertiary, #888994);
-  --component-upload-border-error: var(--border-status-error-primary, #E54040);
-
-  /* Inform */
-  --component-inform-border-info: var(--border-status-info-primary, #255BFF);
-  --component-inform-border-success: var(--border-status-success-primary, #008F47);
-  --component-inform-border-error: var(--border-status-error-primary, #E54040);
-  --component-inform-border-warning: var(--border-status-warning-primary, #B89007);
-
-  /* Avatar */
-  --component-avatar-background-noavatar: var(--bg-base-tertiary, #E1E2E5);
-  --component-avatar-icon: var(--icon-base-secondary, #4E4F57);
-  --component-avatar-background-textavatar: var(--bg-dim-brand-primary, #F0F2FA);
-  --component-avatar-background-truncated: var(--bg-base-secondary, #F0F1F5);
-
-  /* Action */
-  --component-action-icon-default: var(--icon-status-info-primary, #255BFF);
-  --component-action-icon-destructive: var(--icon-status-error-primary, #E54040);
-  --component-action-icon-inverse: var(--icon-base-inverse-primary, #FCFCFC);
-
-  /* TreeSelect */
-  --component-treeselect-background-default: #FFFFFF00;
-  --component-treeselect-background-hover: var(--bg-base-secondary, #F0F1F5);
-
-  /* Tab */
-  --component-tab-browser-text: var(--text-base-primary, #121214);
-  --component-tab-browser-icon: var(--icon-base-primary, #121214);
-
-  /* Button */
-  --component-button-neutral-solid-text: var(--text-base-inverse-primary, #FCFCFC);
-  --component-button-neutral-solid-icon: var(--icon-base-inverse-primary, #FCFCFC);
-  --component-button-neutral-solid-background-default: var(--bg-base-inverse-primary, #121214);
-  --component-button-neutral-solid-background-hover: var(--bg-base-inverse-secondary, #202124);
-  --component-button-neutral-solid-background-pressed: var(--bg-base-inverse-tertiary, #36373D);
-  --component-button-neutral-outline-background-hover: var(--bg-base-secondary, #F0F1F5);
-  --component-button-neutral-outline-background-pressed: var(--bg-base-tertiary, #E1E2E5);
-  --component-button-neutral-outline-text-default: var(--text-base-primary, #121214);
-  --component-button-neutral-outline-text-hover: var(--text-base-primary, #121214);
-  --component-button-neutral-outline-text-pressed: var(--text-base-primary, #121214);
-  --component-button-neutral-outline-icon-default: var(--icon-base-primary, #121214);
-  --component-button-neutral-outline-icon-hover: var(--icon-base-primary, #121214);
-  --component-button-neutral-outline-icon-pressed: var(--icon-base-primary, #121214);
-  --component-button-neutral-outline-border-default: var(--border-base-primary, #E1E2E5);
-  --component-button-neutral-outline-border-hover: var(--border-base-secondary, #BFC1C7);
-  --component-button-neutral-outline-border-pressed: var(--border-base-secondary, #BFC1C7);
-  --component-button-neutral-filledtonal-text: var(--text-base-primary, #121214);
-  --component-button-neutral-filledtonal-icon: var(--icon-base-primary, #121214);
-  --component-button-neutral-filledtonal-background-default: var(--bg-base-secondary, #F0F1F5);
-  --component-button-neutral-filledtonal-background-hover: var(--bg-base-tertiary, #E1E2E5);
-  --component-button-neutral-filledtonal-background-pressed: var(--bg-base-quaternary, #BFC1C7);
-  --component-button-neutral-ghost-text-default: var(--text-base-primary, #121214);
-  --component-button-neutral-ghost-text-hover: var(--text-base-secondary, #4E4F57);
-  --component-button-neutral-ghost-text-pressed: var(--text-base-primary, #121214);
-  --component-button-neutral-ghost-icon-default: var(--icon-base-primary, #121214);
-  --component-button-neutral-ghost-icon-hover: var(--icon-base-secondary, #4E4F57);
-  --component-button-neutral-ghost-icon-pressed: var(--icon-base-primary, #121214);
-
-  /* Badge */
-  --component-badge-background-warning: var(--bg-status-warning-primary, #B89007);
-  --component-badge-background-inprogress: var(--bg-status-inprogress-primary, #E0833A);
-  --component-badge-background-info: var(--bg-status-info-primary, #255BFF);
-
-  /* Button */
-  --component-button-brandinverse-solid-background-default: var(--bg-brand-inverse-primary, #FFFFFF);
-  --component-button-brandinverse-solid-background-hover: var(--bg-brand-inverse-secondary, #F0F1F5);
-  --component-button-brandinverse-solid-background-pressed: var(--bg-brand-inverse-tertiary, #E1E2E5);
-  --component-button-brandinverse-solid-text: var(--text-brand-primary, #6880F6);
-  --component-button-brandinverse-solid-icon: var(--icon-brand-primary, #6880F6);
-  --component-button-brandinverse-outline-border-default: var(--border-brand-inverse-primary, #FFFFFF);
-  --component-button-brandinverse-outline-border-hover: var(--border-brand-inverse-secondary, #F0F1F5);
-  --component-button-brandinverse-outline-border-pressed: var(--border-brand-inverse-tertiary, #E1E2E5);
-  --component-button-brandinverse-outline-text-default: var(--text-base-inverse-primary, #FCFCFC);
-  --component-button-brandinverse-outline-text-hover: var(--text-base-inverse-primary, #FCFCFC);
-  --component-button-brandinverse-outline-text-pressed: var(--text-base-inverse-primary, #FCFCFC);
-  --component-button-brandinverse-outline-icon-default: var(--icon-base-inverse-primary, #FCFCFC);
-  --component-button-brandinverse-outline-icon-hover: var(--icon-base-inverse-primary, #FCFCFC);
-  --component-button-brandinverse-outline-icon-pressed: var(--icon-base-inverse-primary, #FCFCFC);
-  --component-button-brandinverse-filledtonal-background-default: var(--bg-dim-white-primary, #FFFFFF1A);
-  --component-button-brandinverse-filledtonal-background-hover: var(--bg-dim-white-secondary, #FFFFFF33);
-  --component-button-brandinverse-filledtonal-background-pressed: var(--bg-dim-white-tertiary, #FFFFFF4D);
-  --component-button-brandinverse-filledtonal-text: var(--text-base-inverse-primary, #FCFCFC);
-  --component-button-brandinverse-filledtonal-icon: var(--icon-base-inverse-primary, #FCFCFC);
-  --component-button-brandinverse-ghost-text-default: var(--text-base-inverse-primary, #FCFCFC);
-  --component-button-brandinverse-ghost-text-hover: var(--text-base-inverse-primary, #FCFCFC);
-  --component-button-brandinverse-ghost-text-pressed: var(--text-base-inverse-primary, #FCFCFC);
-  --component-button-brandinverse-ghost-icon-default: var(--icon-base-inverse-primary, #FCFCFC);
-  --component-button-brandinverse-ghost-icon-hover: var(--icon-base-inverse-primary, #FCFCFC);
-  --component-button-brandinverse-ghost-icon-pressed: var(--icon-base-inverse-primary, #FCFCFC);
-
-  /* Tab */
-  --component-tab-browser-bg-hover: var(--bg-base-tertiary, #E1E2E5);
-  --component-tab-browser-bg-active: var(--bg-base-primary, #FFFFFF);
-  --component-tab-contained-border-default: var(--border-base-primary, #E1E2E5);
-  --component-tab-contained-border-active: var(--border-brand-primary, #6880F6);
+  --component-upload-border-error: var(--border-status-error-primary, #e54040);
 }
 :root[data-theme="dark"] {
-  /* Bg / base */
-  --bg-base-inverse-primary: var(--color-grey-950);
-  --bg-base-inverse-secondary: var(--color-grey-900);
-  --bg-base-inverse-tertiary: var(--color-grey-950);
-  --bg-base-primary: var(--color-grey-800);
-  --bg-base-pure-black: var(--color-white-500);
-  --bg-base-pure-white: var(--color-black-100);
-  --bg-base-quaternary: var(--color-grey-500);
-  --bg-base-secondary: var(--color-grey-700);
-  --bg-base-tertiary: var(--color-grey-600);
+  /* Alias: color */
 
-  /* Bg / body */
-  --bg-body-app-grey: var(--color-grey-900);
-  --bg-body-app-white: var(--color-grey-900);
-  --bg-body-dashboard-grey: var(--color-grey-900);
+  /* Bg / body / dashboard */
   --bg-body-dashboard-white: var(--color-grey-900);
-  --bg-body-website-grey: var(--color-grey-900);
-  --bg-body-website-white: var(--color-grey-900);
+  --bg-body-dashboard-grey: var(--color-grey-900);
 
-  /* Bg / dim */
-  --bg-dim-blue-primary: var(--color-blue-dark-50);
-  --bg-dim-blue-secondary: var(--color-blue-dark-40);
-  --bg-dim-blue-tertiary: var(--color-blue-dark-30);
-  --bg-dim-brand-primary: var(--color-primary-alpha-10);
-  --bg-dim-brand-secondary: var(--color-primary-alpha-20);
-  --bg-dim-brand-tertiary: var(--color-primary-alpha-30);
+  /* Bg / body / app */
+  --bg-body-app-white: var(--color-grey-900);
+  --bg-body-app-grey: var(--color-grey-900);
+
+  /* Bg / body / website */
+  --bg-body-website-white: var(--color-grey-900);
+  --bg-body-website-grey: var(--color-grey-900);
+
+  /* Bg / surface */
+  --bg-surface-primary: var(--color-grey-800);
+  --bg-surface-secondary: var(--color-grey-700);
+  --bg-surface-tertiary: var(--color-grey-600);
+  --bg-surface-quaternary: var(--color-grey-500);
+
+  /* Bg / surface / inverse */
+  --bg-surface-inverse-primary: var(--color-grey-950);
+  --bg-surface-inverse-secondary: var(--color-grey-900);
+  --bg-surface-inverse-tertiary: var(--color-grey-950);
+
+  /* Bg / surface / pure */
+  --bg-surface-pure-black: var(--color-white-500);
+  --bg-surface-pure-white: var(--color-black-100);
+
+  /* Bg / dim / green */
   --bg-dim-green-primary: var(--color-green-dark-40);
   --bg-dim-green-secondary: var(--color-green-dark-30);
   --bg-dim-green-tertiary: var(--color-green-dark-20);
-  --bg-dim-neutral-primary: var(--color-grey-700);
-  --bg-dim-neutral-secondary: var(--color-grey-600);
-  --bg-dim-neutral-tertiary: var(--color-grey-500);
-  --bg-dim-orange-primary: var(--color-orange-dark-40);
-  --bg-dim-orange-secondary: var(--color-orange-dark-30);
-  --bg-dim-orange-tertiary: var(--color-orange-dark-20);
+
+  /* Bg / dim / red */
   --bg-dim-red-primary: var(--color-red-dark-50);
   --bg-dim-red-secondary: var(--color-red-dark-40);
   --bg-dim-red-tertiary: var(--color-red-dark-30);
-  --bg-dim-white-primary: var(--color-white-alpha-20);
-  --bg-dim-white-secondary: var(--color-white-alpha-30);
-  --bg-dim-white-tertiary: var(--color-white-alpha-40);
+
+  /* Bg / dim / yellow */
   --bg-dim-yellow-primary: var(--color-yellow-dark-40);
   --bg-dim-yellow-secondary: var(--color-yellow-dark-30);
   --bg-dim-yellow-tertiary: var(--color-yellow-dark-20);
+
+  /* Bg / dim / blue */
+  --bg-dim-blue-primary: var(--color-blue-dark-50);
+  --bg-dim-blue-secondary: var(--color-blue-dark-40);
+  --bg-dim-blue-tertiary: var(--color-blue-dark-30);
+
+  /* Bg / dim / orange */
+  --bg-dim-orange-primary: var(--color-orange-dark-40);
+  --bg-dim-orange-secondary: var(--color-orange-dark-30);
+  --bg-dim-orange-tertiary: var(--color-orange-dark-20);
+
+  /* Bg / dim / white */
+  --bg-dim-white-primary: var(--color-white-alpha-20);
+  --bg-dim-white-secondary: var(--color-white-alpha-30);
+  --bg-dim-white-tertiary: var(--color-white-alpha-40);
+
+  /* Bg / dim / neutral */
+  --bg-dim-neutral-primary: var(--color-grey-700);
+  --bg-dim-neutral-secondary: var(--color-grey-600);
+  --bg-dim-neutral-tertiary: var(--color-grey-500);
+
+  /* Bg / dim / brand */
+  --bg-dim-brand-primary: var(--color-primary-alpha-10);
+  --bg-dim-brand-secondary: var(--color-primary-alpha-20);
+  --bg-dim-brand-tertiary: var(--color-primary-alpha-30);
+
+  /* Bg / status / disable */
+  --bg-status-disable-primary: var(--support-disable-primary);
+  --bg-status-disable-secondary: var(--support-disable-secondary);
+
+  /* Bg / status / info */
+  --bg-status-info-primary: var(--support-info-primary);
+  --bg-status-info-secondary: var(--support-info-secondary);
+  --bg-status-info-tertiary: var(--support-info-tertiary);
+
+  /* Bg / status / error */
+  --bg-status-error-primary: var(--support-error-primary);
+  --bg-status-error-secondary: var(--support-error-secondary);
+  --bg-status-error-tertiary: var(--support-error-tertiary);
+
+  /* Bg / status / success */
+  --bg-status-success-primary: var(--support-success-primary);
+  --bg-status-success-secondary: var(--support-success-secondary);
+  --bg-status-success-tertiary: var(--support-success-tertiary);
+
+  /* Bg / status / warning */
+  --bg-status-warning-primary: var(--support-warning-primary);
+  --bg-status-warning-secondary: var(--support-warning-secondary);
+  --bg-status-warning-tertiary: var(--support-warning-tertiary);
+
+  /* Bg / status / inprogress */
+  --bg-status-inprogress-primary: var(--support-inprogress-primary);
+  --bg-status-inprogress-secondary: var(--support-inprogress-secondary);
+  --bg-status-inprogress-tertiary: var(--support-inprogress-tertiary);
 
   /* Bg / overlay */
   --bg-overlay-primary: var(--color-black-alpha-80);
   --bg-overlay-secondary: var(--color-black-alpha-60);
   --bg-overlay-tertiary: var(--color-black-alpha-40);
 
-  /* Bg / status */
-  --bg-status-disable-primary: var(--support-disable-primary);
-  --bg-status-disable-secondary: var(--support-disable-secondary);
-  --bg-status-error-primary: var(--support-error-primary);
-  --bg-status-error-secondary: var(--support-error-secondary);
-  --bg-status-error-tertiary: var(--support-error-tertiary);
-  --bg-status-info-primary: var(--support-info-primary);
-  --bg-status-info-secondary: var(--support-info-secondary);
-  --bg-status-info-tertiary: var(--support-info-tertiary);
-  --bg-status-inprogress-primary: var(--support-inprogress-primary);
-  --bg-status-inprogress-secondary: var(--support-inprogress-secondary);
-  --bg-status-inprogress-tertiary: var(--support-inprogress-tertiary);
-  --bg-status-success-primary: var(--support-success-primary);
-  --bg-status-success-secondary: var(--support-success-secondary);
-  --bg-status-success-tertiary: var(--support-success-tertiary);
-  --bg-status-warning-primary: var(--support-warning-primary);
-  --bg-status-warning-secondary: var(--support-warning-secondary);
-  --bg-status-warning-tertiary: var(--support-warning-tertiary);
+  /* Text / base */
+  --text-base-primary: var(--color-grey-100);
+  --text-base-secondary: var(--color-grey-300);
 
-  /* Border / base */
-  --border-base-inverse-primary: var(--color-grey-100);
-  --border-base-inverse-secondary: var(--color-grey-200);
-  --border-base-inverse-tertiary: var(--color-grey-300);
-  --border-base-primary: var(--color-grey-600);
-  --border-base-pure-black: var(--color-white-400);
-  --border-base-pure-white: var(--color-grey-900);
-  --border-base-secondary: var(--color-grey-500);
+  /* Text / base / inverse */
+  --text-base-inverse-secondary: var(--color-grey-200);
+  --text-base-inverse-tertiary: var(--color-grey-300);
 
-  /* Border / status */
-  --border-status-disable-primary: var(--support-disable-primary);
-  --border-status-disable-secondary: var(--support-disable-secondary);
-  --border-status-error-primary: var(--support-error-primary);
-  --border-status-error-secondary: var(--support-error-secondary);
-  --border-status-error-tertiary: var(--support-error-tertiary);
-  --border-status-info-primary: var(--support-info-primary);
-  --border-status-info-secondary: var(--support-info-secondary);
-  --border-status-info-tertiary: var(--support-info-tertiary);
-  --border-status-inprogress-primary: var(--support-inprogress-primary);
-  --border-status-inprogress-secondary: var(--support-inprogress-secondary);
-  --border-status-inprogress-tertiary: var(--support-inprogress-tertiary);
-  --border-status-success-primary: var(--support-success-primary);
-  --border-status-success-secondary: var(--support-success-secondary);
-  --border-status-success-tertiary: var(--support-success-tertiary);
-  --border-status-warning-primary: var(--support-warning-primary);
-  --border-status-warning-secondary: var(--support-warning-secondary);
-  --border-status-warning-tertiary: var(--support-warning-tertiary);
+  /* Text / status / disable */
+  --text-status-disable-primary: var(--color-grey-700);
+  --text-status-disable-secondary: var(--color-grey-500);
 
-  /* Icon / base */
+  /* Text / status / link */
+  --text-status-link-primary: var(--support-info-primary);
+  --text-status-link-secondary: var(--support-info-secondary);
+  --text-status-link-tertiary: var(--support-info-tertiary);
+
+  /* Text / status / error */
+  --text-status-error-primary: var(--support-error-primary);
+  --text-status-error-secondary: var(--support-error-secondary);
+  --text-status-error-tertiary: var(--support-error-tertiary);
+
+  /* Text / status / success */
+  --text-status-success-primary: var(--support-success-primary);
+  --text-status-success-secondary: var(--support-success-secondary);
+  --text-status-success-tertiary: var(--support-success-tertiary);
+
+  /* Text / status / warning */
+  --text-status-warning-primary: var(--support-warning-primary);
+  --text-status-warning-secondary: var(--support-warning-secondary);
+  --text-status-warning-tertiary: var(--support-warning-tertiary);
+
+  /* Text / status / inprogress */
+  --text-status-inprogress-primary: var(--support-inprogress-primary);
+  --text-status-inprogress-secondary: var(--support-inprogress-secondary);
+  --text-status-inprogress-tertiary: var(--support-inprogress-tertiary);
+
+  /* Icon / base / inverse */
   --icon-base-inverse-secondary: var(--color-grey-200);
   --icon-base-inverse-tertiary: var(--color-grey-300);
+
+  /* Icon / base */
   --icon-base-primary: var(--color-grey-100);
   --icon-base-secondary: var(--color-grey-400);
   --icon-base-tertiary: var(--color-grey-500);
 
-  /* Icon / status */
+  /* Icon / status / disable */
   --icon-status-disable-primary: var(--color-grey-600);
   --icon-status-disable-secondary: var(--color-grey-400);
-  --icon-status-error-primary: var(--support-error-primary);
-  --icon-status-error-secondary: var(--support-error-secondary);
-  --icon-status-error-tertiary: var(--support-error-tertiary);
+
+  /* Icon / status / info */
   --icon-status-info-primary: var(--support-info-primary);
   --icon-status-info-secondary: var(--support-info-secondary);
   --icon-status-info-tertiary: var(--support-info-tertiary);
-  --icon-status-inprogress-primary: var(--support-inprogress-primary);
-  --icon-status-inprogress-secondary: var(--support-inprogress-secondary);
-  --icon-status-inprogress-tertiary: var(--support-inprogress-tertiary);
+
+  /* Icon / status / error */
+  --icon-status-error-primary: var(--support-error-primary);
+  --icon-status-error-secondary: var(--support-error-secondary);
+  --icon-status-error-tertiary: var(--support-error-tertiary);
+
+  /* Icon / status / success */
   --icon-status-success-primary: var(--support-success-primary);
   --icon-status-success-secondary: var(--support-success-secondary);
   --icon-status-success-tertiary: var(--support-success-tertiary);
+
+  /* Icon / status / warning */
   --icon-status-warning-primary: var(--support-warning-primary);
   --icon-status-warning-secondary: var(--support-warning-secondary);
   --icon-status-warning-tertiary: var(--support-warning-tertiary);
 
+  /* Icon / status / inprogress */
+  --icon-status-inprogress-primary: var(--support-inprogress-primary);
+  --icon-status-inprogress-secondary: var(--support-inprogress-secondary);
+  --icon-status-inprogress-tertiary: var(--support-inprogress-tertiary);
+
+  /* Border / base */
+  --border-base-primary: var(--color-grey-600);
+  --border-base-secondary: var(--color-grey-500);
+
+  /* Border / base / inverse */
+  --border-base-inverse-primary: var(--color-grey-100);
+  --border-base-inverse-secondary: var(--color-grey-200);
+  --border-base-inverse-tertiary: var(--color-grey-300);
+
+  /* Border / base / pure */
+  --border-base-pure-white: var(--color-grey-900);
+  --border-base-pure-black: var(--color-white-400);
+
+  /* Border / status / disable */
+  --border-status-disable-primary: var(--support-disable-primary);
+  --border-status-disable-secondary: var(--support-disable-secondary);
+
+  /* Border / status / info */
+  --border-status-info-primary: var(--support-info-primary);
+  --border-status-info-secondary: var(--support-info-secondary);
+  --border-status-info-tertiary: var(--support-info-tertiary);
+
+  /* Border / status / error */
+  --border-status-error-primary: var(--support-error-primary);
+  --border-status-error-secondary: var(--support-error-secondary);
+  --border-status-error-tertiary: var(--support-error-tertiary);
+
+  /* Border / status / success */
+  --border-status-success-primary: var(--support-success-primary);
+  --border-status-success-secondary: var(--support-success-secondary);
+  --border-status-success-tertiary: var(--support-success-tertiary);
+
+  /* Border / status / warning */
+  --border-status-warning-primary: var(--support-warning-primary);
+  --border-status-warning-secondary: var(--support-warning-secondary);
+  --border-status-warning-tertiary: var(--support-warning-tertiary);
+
+  /* Border / status / inprogress */
+  --border-status-inprogress-primary: var(--support-inprogress-primary);
+  --border-status-inprogress-secondary: var(--support-inprogress-secondary);
+  --border-status-inprogress-tertiary: var(--support-inprogress-tertiary);
+
   /* Support / disable */
   --support-disable-primary: var(--color-grey-700);
   --support-disable-secondary: var(--color-grey-900);
-
-  /* Support / error */
-  --support-error-primary: var(--color-red-500);
-  --support-error-secondary: var(--color-red-400);
-  --support-error-tertiary: var(--color-red-300);
 
   /* Support / info */
   --support-info-primary: var(--color-blue-500);
   --support-info-secondary: var(--color-blue-400);
   --support-info-tertiary: var(--color-blue-300);
 
-  /* Support / inprogress */
-  --support-inprogress-primary: var(--color-orange-400);
-  --support-inprogress-secondary: var(--color-orange-300);
-  --support-inprogress-tertiary: var(--color-orange-200);
+  /* Support / error */
+  --support-error-primary: var(--color-red-500);
+  --support-error-secondary: var(--color-red-400);
+  --support-error-tertiary: var(--color-red-300);
 
   /* Support / success */
   --support-success-primary: var(--color-green-600);
@@ -1207,776 +1762,1211 @@
   --support-warning-secondary: var(--color-yellow-700);
   --support-warning-tertiary: var(--color-yellow-600);
 
-  /* Text / base */
-  --text-base-inverse-secondary: var(--color-grey-200);
-  --text-base-inverse-tertiary: var(--color-grey-300);
-  --text-base-primary: var(--color-grey-100);
-  --text-base-secondary: var(--color-grey-300);
+  /* Support / inprogress */
+  --support-inprogress-primary: var(--color-orange-400);
+  --support-inprogress-secondary: var(--color-orange-300);
+  --support-inprogress-tertiary: var(--color-orange-200);
 
-  /* Text / status */
-  --text-status-disable-primary: var(--color-grey-700);
-  --text-status-disable-secondary: var(--color-grey-500);
-  --text-status-error-primary: var(--support-error-primary);
-  --text-status-error-secondary: var(--support-error-secondary);
-  --text-status-error-tertiary: var(--support-error-tertiary);
-  --text-status-inprogress-primary: var(--support-inprogress-primary);
-  --text-status-inprogress-secondary: var(--support-inprogress-secondary);
-  --text-status-inprogress-tertiary: var(--support-inprogress-tertiary);
-  --text-status-link-primary: var(--support-info-primary);
-  --text-status-link-secondary: var(--support-info-secondary);
-  --text-status-link-tertiary: var(--support-info-tertiary);
-  --text-status-success-primary: var(--support-success-primary);
-  --text-status-success-secondary: var(--support-success-secondary);
-  --text-status-success-tertiary: var(--support-success-tertiary);
-  --text-status-warning-primary: var(--support-warning-primary);
-  --text-status-warning-secondary: var(--support-warning-secondary);
-  --text-status-warning-tertiary: var(--support-warning-tertiary);
+  /* Alias: effect */
 
-  /* Effect / shadow / base */
+  /* Effect / shadow / base / elevation-1 */
   --effect-shadow-base-elevation-1-color: #00000099;
+
+  /* Effect / shadow / base / elevation-2 */
   --effect-shadow-base-elevation-2-color: #00000099;
-  --effect-shadow-base-elevation-3-color: #000000A6;
-  --effect-shadow-base-elevation-4-color: #000000A6;
-  --effect-shadow-base-elevation-5-color: #000000B2;
-  --effect-shadow-base-elevation-6-color: #000000B2;
-  --effect-shadow-base-elevation-7-color: #000000BF;
 
-  /* Effect / shadow / component */
-  --effect-shadow-component-app-navbar-color: #000000CC;
-  --effect-shadow-component-tooltip-color: #000000CC;
+  /* Effect / shadow / base / elevation-3 */
+  --effect-shadow-base-elevation-3-color: #000000a6;
 
-  /* Effect / shadow / base */
-  --effect-shadow-base-elevation-1: 0rem 0.0625rem 0.25rem 0rem #00000099;
-  --effect-shadow-base-elevation-2: 0rem 0.125rem 0.5rem 0rem #00000099;
+  /* Effect / shadow / base / elevation-4 */
+  --effect-shadow-base-elevation-4-color: #000000a6;
+
+  /* Effect / shadow / base / elevation-5 */
+  --effect-shadow-base-elevation-5-color: #000000b2;
+
+  /* Effect / shadow / base / elevation-6 */
+  --effect-shadow-base-elevation-6-color: #000000b2;
+
+  /* Effect / shadow / base / elevation-7 */
+  --effect-shadow-base-elevation-7-color: #000000bf;
+
+  /* Effect / shadow / component / tooltip */
+  --effect-shadow-component-tooltip-color: #000000cc;
+
+  /* Effect / shadow / component / app-navbar */
+  --effect-shadow-component-app-navbar-color: #000000cc;
+
+  /* Components */
 
   /* AppBarHeader */
-  --component-appbarheader-text-onlight: var(--text-base-primary, #E1E2E5);
-  --component-appbarheader-icon-onlight: var(--icon-base-primary, #E1E2E5);
+  --component-appbarheader-text-onlight: var(--text-base-primary, #e1e2e5);
+  --component-appbarheader-icon-onlight: var(--icon-base-primary, #e1e2e5);
 
   /* Action */
-  --component-action-text-default: var(--text-status-link-primary, #6B90FF);
-  --component-action-text-destructive: var(--text-status-error-primary, #FF6161);
+  --component-action-text-default: var(--text-status-link-primary, #6b90ff);
+  --component-action-text-destructive: var(
+    --text-status-error-primary,
+    #ff6161
+  );
+  --component-action-background-hoverdefault: var(--bg-surface-secondary, #36373d);
+  --component-action-background-hoverinverse: var(
+    --bg-surface-inverse-primary,
+    #09090a
+  );
+  --component-action-icon-default: var(--icon-status-info-primary, #6b90ff);
+  --component-action-icon-destructive: var(
+    --icon-status-error-primary,
+    #ff6161
+  );
 
   /* Accordion */
-  --component-accordion-divider-default: var(--border-base-primary, #4E4F57);
-  --component-accordion-icon-default: var(--icon-base-primary, #E1E2E5);
-  --component-accordion-content-default: var(--text-base-secondary, #A3A5AD);
-  --component-accordion-content-hover: var(--text-base-primary, #E1E2E5);
-  --component-accordion-header-default: var(--text-base-primary, #E1E2E5);
+  --component-accordion-divider-default: var(--border-base-primary, #4e4f57);
+  --component-accordion-icon-default: var(--icon-base-primary, #e1e2e5);
+  --component-accordion-content-default: var(--text-base-secondary, #a3a5ad);
+  --component-accordion-content-hover: var(--text-base-primary, #e1e2e5);
+  --component-accordion-header-default: var(--text-base-primary, #e1e2e5);
 
-  /* Action */
-  --component-action-background-hoverdefault: var(--bg-base-secondary, #36373D);
-  --component-action-background-hoverinverse: var(--bg-base-inverse-primary, #09090A);
+  /* Badge */
+  --component-badge-background-negative: var(
+    --bg-status-error-primary,
+    #ff6161
+  );
+  --component-badge-background-positive: var(
+    --bg-status-success-primary,
+    #0eb260
+  );
+  --component-badge-background-normal: var(--bg-surface-tertiary, #4e4f57);
+  --component-badge-background-warning: var(
+    --bg-status-warning-primary,
+    #d1a200
+  );
+  --component-badge-background-inprogress: var(
+    --bg-status-inprogress-primary,
+    #eba46c
+  );
+  --component-badge-background-info: var(--bg-status-info-primary, #6b90ff);
+  --component-badge-border: var(--border-base-pure-white, #121214);
+  --component-badge-text-default: var(--text-base-primary, #e1e2e5);
 
   /* Avatar */
   --component-avatar-border: var(--border-base-pure-white, #121214);
-
-  /* Badge */
-  --component-badge-background-negative: var(--bg-status-error-primary, #FF6161);
+  --component-avatar-text: var(--text-base-primary, #e1e2e5);
+  --component-avatar-background-noavatar: var(--bg-surface-tertiary, #4e4f57);
+  --component-avatar-background-textavatar: var(
+    --bg-dim-brand-primary,
+    #6880f61a
+  );
+  --component-avatar-background-truncated: var(--bg-surface-secondary, #36373d);
+  --component-avatar-icon: var(--icon-base-secondary, #888994);
 
   /* Button */
-  --component-button-brand-filledtonal-background-default: var(--bg-dim-brand-primary, #6880F61A);
-  --component-button-brand-filledtonal-background-hover: var(--bg-dim-brand-secondary, #6880F633);
-  --component-button-brand-filledtonal-background-pressed: var(--bg-dim-brand-tertiary, #6880F64D);
 
-  /* Avatar */
-  --component-avatar-text: var(--text-base-primary, #E1E2E5);
+  /* brand / filledTonal */
+  --component-button-brand-filledtonal-background-default: var(
+    --bg-dim-brand-primary,
+    #6880f61a
+  );
+  --component-button-brand-filledtonal-background-hover: var(
+    --bg-dim-brand-secondary,
+    #6880f633
+  );
+  --component-button-brand-filledtonal-background-pressed: var(
+    --bg-dim-brand-tertiary,
+    #6880f64d
+  );
 
-  /* Badge */
-  --component-badge-background-positive: var(--bg-status-success-primary, #0EB260);
-  --component-badge-border: var(--border-base-pure-white, #121214);
-  --component-badge-text-default: var(--text-base-primary, #E1E2E5);
-  --component-badge-background-normal: var(--bg-base-tertiary, #4E4F57);
+  /* neutral / solid */
+  --component-button-neutral-solid-background-default: var(
+    --bg-surface-inverse-primary,
+    #09090a
+  );
+  --component-button-neutral-solid-background-hover: var(
+    --bg-surface-inverse-secondary,
+    #121214
+  );
+  --component-button-neutral-solid-background-pressed: var(
+    --bg-surface-inverse-tertiary,
+    #09090a
+  );
+
+  /* neutral / outline */
+  --component-button-neutral-outline-background-hover: var(
+    --bg-surface-secondary,
+    #36373d
+  );
+  --component-button-neutral-outline-background-pressed: var(
+    --bg-surface-tertiary,
+    #4e4f57
+  );
+  --component-button-neutral-outline-text-default: var(
+    --text-base-primary,
+    #e1e2e5
+  );
+  --component-button-neutral-outline-text-hover: var(
+    --text-base-primary,
+    #e1e2e5
+  );
+  --component-button-neutral-outline-text-pressed: var(
+    --text-base-primary,
+    #e1e2e5
+  );
+  --component-button-neutral-outline-icon-default: var(
+    --icon-base-primary,
+    #e1e2e5
+  );
+  --component-button-neutral-outline-icon-hover: var(
+    --icon-base-primary,
+    #e1e2e5
+  );
+  --component-button-neutral-outline-icon-pressed: var(
+    --icon-base-primary,
+    #e1e2e5
+  );
+  --component-button-neutral-outline-border-default: var(
+    --border-base-primary,
+    #4e4f57
+  );
+  --component-button-neutral-outline-border-hover: var(
+    --border-base-secondary,
+    #70717a
+  );
+  --component-button-neutral-outline-border-pressed: var(
+    --border-base-secondary,
+    #70717a
+  );
+
+  /* neutral / filledTonal */
+  --component-button-neutral-filledtonal-text: var(
+    --text-base-primary,
+    #e1e2e5
+  );
+  --component-button-neutral-filledtonal-icon: var(
+    --icon-base-primary,
+    #e1e2e5
+  );
+  --component-button-neutral-filledtonal-background-default: var(
+    --bg-surface-secondary,
+    #36373d
+  );
+  --component-button-neutral-filledtonal-background-hover: var(
+    --bg-surface-tertiary,
+    #4e4f57
+  );
+  --component-button-neutral-filledtonal-background-pressed: var(
+    --bg-surface-quaternary,
+    #70717a
+  );
+
+  /* neutral / ghost */
+  --component-button-neutral-ghost-text-default: var(
+    --text-base-primary,
+    #e1e2e5
+  );
+  --component-button-neutral-ghost-text-hover: var(
+    --text-base-secondary,
+    #a3a5ad
+  );
+  --component-button-neutral-ghost-text-pressed: var(
+    --text-base-primary,
+    #e1e2e5
+  );
+  --component-button-neutral-ghost-icon-default: var(
+    --icon-base-primary,
+    #e1e2e5
+  );
+  --component-button-neutral-ghost-icon-hover: var(
+    --icon-base-secondary,
+    #888994
+  );
+  --component-button-neutral-ghost-icon-pressed: var(
+    --icon-base-primary,
+    #e1e2e5
+  );
+
+  /* brandInverse / filledTonal */
+  --component-button-brandinverse-filledtonal-background-default: var(
+    --bg-dim-white-primary,
+    #ffffff33
+  );
+  --component-button-brandinverse-filledtonal-background-hover: var(
+    --bg-dim-white-secondary,
+    #ffffff4d
+  );
+  --component-button-brandinverse-filledtonal-background-pressed: var(
+    --bg-dim-white-tertiary,
+    #ffffff66
+  );
 
   /* BottomSheet */
-  --component-bottomsheet-background: var(--bg-base-primary, #202124);
-  --component-bottomsheet-text: var(--text-base-primary, #E1E2E5);
-  --component-bottomsheet-icon: var(--icon-base-primary, #E1E2E5);
-  --component-bottomsheet-divider: var(--border-base-primary, #4E4F57);
+  --component-bottomsheet-background: var(--bg-surface-primary, #202124);
+  --component-bottomsheet-text: var(--text-base-primary, #e1e2e5);
+  --component-bottomsheet-icon: var(--icon-base-primary, #e1e2e5);
+  --component-bottomsheet-divider: var(--border-base-primary, #4e4f57);
 
   /* Calendar */
-  --component-calendar-number-default: var(--text-base-primary, #E1E2E5);
-  --component-calendar-number-disable: var(--text-status-disable-secondary, #70717A);
-  --component-calendar-background-range: var(--bg-dim-brand-primary, #6880F61A);
-  --component-calendar-background-hover: var(--bg-dim-brand-primary, #6880F61A);
-  --component-calendar-background-pressed: var(--bg-dim-brand-secondary, #6880F633);
+  --component-calendar-number-default: var(--text-base-primary, #e1e2e5);
+  --component-calendar-number-disable: var(
+    --text-status-disable-secondary,
+    #70717a
+  );
+  --component-calendar-background-range: var(--bg-dim-brand-primary, #6880f61a);
+  --component-calendar-background-hover: var(--bg-dim-brand-primary, #6880f61a);
+  --component-calendar-background-pressed: var(
+    --bg-dim-brand-secondary,
+    #6880f633
+  );
 
   /* Checkbox */
-  --component-checkbox-border-inactive: var(--border-base-secondary, #70717A);
-  --component-checkbox-border-disabled: var(--border-status-disable-secondary, #121214);
-  --component-checkbox-background-default: var(--bg-base-primary, #202124);
-  --component-checkbox-background-active: var(--bg-status-info-primary, #6B90FF);
-  --component-checkbox-border-active: var(--border-status-info-primary, #6B90FF);
+  --component-checkbox-border-inactive: var(--border-base-secondary, #70717a);
+  --component-checkbox-border-disabled: var(
+    --border-status-disable-secondary,
+    #121214
+  );
+  --component-checkbox-border-active: var(
+    --border-status-info-primary,
+    #6b90ff
+  );
+  --component-checkbox-background-default: var(--bg-surface-primary, #202124);
+  --component-checkbox-background-active: var(
+    --bg-status-info-primary,
+    #6b90ff
+  );
 
   /* Inform */
-  --component-inform-background-info: var(--bg-dim-blue-primary, #19264D);
+  --component-inform-background-info: var(--bg-dim-blue-primary, #19264d);
   --component-inform-background-success: var(--bg-dim-green-primary, #004020);
-  --component-inform-background-error: var(--bg-dim-red-primary, #4D1515);
+  --component-inform-background-error: var(--bg-dim-red-primary, #4d1515);
   --component-inform-background-warning: var(--bg-dim-yellow-primary, #403100);
+  --component-inform-text: var(--text-base-primary, #e1e2e5);
+  --component-inform-icon: var(--icon-base-primary, #e1e2e5);
+  --component-inform-border-info: var(--border-status-info-primary, #6b90ff);
+  --component-inform-border-success: var(
+    --border-status-success-primary,
+    #0eb260
+  );
+  --component-inform-border-error: var(--border-status-error-primary, #ff6161);
+  --component-inform-border-warning: var(
+    --border-status-warning-primary,
+    #d1a200
+  );
 
   /* Input */
-  --component-input-text-filled: var(--text-base-primary, #E1E2E5);
-  --component-input-text-disable: var(--text-status-disable-secondary, #70717A);
-  --component-input-text-error: var(--text-status-error-primary, #FF6161);
-  --component-input-text-success: var(--text-status-success-primary, #0EB260);
-  --component-input-text-helper: var(--text-base-secondary, #A3A5AD);
-  --component-input-background-default: var(--bg-base-secondary, #36373D);
-  --component-input-background-hover: var(--bg-base-tertiary, #4E4F57);
-  --component-input-background-disable: var(--bg-status-disable-primary, #36373D);
-  --component-input-background-inverse-default: var(--bg-base-primary, #202124);
-  --component-input-background-inverse-hover: var(--bg-base-primary, #202124);
-  --component-input-background-inverse-disable: var(--bg-base-primary, #202124);
-  --component-input-border-error: var(--border-status-error-primary, #FF6161);
-  --component-input-border-success: var(--border-status-success-primary, #0EB260);
-  --component-input-icon-unfill: var(--icon-base-tertiary, #70717A);
-  --component-input-border-inverse-hover: var(--border-base-primary, #4E4F57);
-  --component-input-icon-filled: var(--icon-base-tertiary, #70717A);
-  --component-input-icon-disable: var(--icon-status-disable-primary, #4E4F57);
+  --component-input-text-filled: var(--text-base-primary, #e1e2e5);
+  --component-input-text-disable: var(--text-status-disable-secondary, #70717a);
+  --component-input-text-error: var(--text-status-error-primary, #ff6161);
+  --component-input-text-success: var(--text-status-success-primary, #0eb260);
+  --component-input-text-helper: var(--text-base-secondary, #a3a5ad);
+  --component-input-background-default: var(--bg-surface-secondary, #36373d);
+  --component-input-background-hover: var(--bg-surface-tertiary, #4e4f57);
+  --component-input-background-disable: var(
+    --bg-status-disable-primary,
+    #36373d
+  );
+
+  /* inverse */
+  --component-input-background-inverse-default: var(--bg-surface-primary, #202124);
+  --component-input-background-inverse-hover: var(--bg-surface-primary, #202124);
+  --component-input-background-inverse-disable: var(--bg-surface-primary, #202124);
+  --component-input-border-error: var(--border-status-error-primary, #ff6161);
+  --component-input-border-success: var(
+    --border-status-success-primary,
+    #0eb260
+  );
+  --component-input-border-inverse-hover: var(--border-base-primary, #4e4f57);
+  --component-input-icon-unfill: var(--icon-base-tertiary, #70717a);
+  --component-input-icon-filled: var(--icon-base-tertiary, #70717a);
+  --component-input-icon-disable: var(--icon-status-disable-primary, #4e4f57);
 
   /* Pagination */
-  --component-pagination-background-hover: var(--bg-dim-brand-primary, #6880F61A);
-  --component-pagination-icon-default: var(--icon-base-primary, #E1E2E5);
-  --component-pagination-number-default: var(--text-base-primary, #E1E2E5);
-  --component-pagination-border-default: var(--border-base-primary, #4E4F57);
-
-  /* Inform */
-  --component-inform-text: var(--text-base-primary, #E1E2E5);
-  --component-inform-icon: var(--icon-base-primary, #E1E2E5);
+  --component-pagination-background-hover: var(
+    --bg-dim-brand-primary,
+    #6880f61a
+  );
+  --component-pagination-icon-default: var(--icon-base-primary, #e1e2e5);
+  --component-pagination-number-default: var(--text-base-primary, #e1e2e5);
+  --component-pagination-border-default: var(--border-base-primary, #4e4f57);
 
   /* ProgressStep */
-  --component-progressstep-background-default: var(--bg-base-tertiary, #4E4F57);
-  --component-progressstep-line-default: var(--border-base-primary, #4E4F57);
+  --component-progressstep-background-default: var(--bg-surface-tertiary, #4e4f57);
+  --component-progressstep-line-default: var(--border-base-primary, #4e4f57);
+  --component-progressstep-label-default: var(--text-base-primary, #e1e2e5);
+  --component-progressstep-description-default: var(
+    --text-base-secondary,
+    #a3a5ad
+  );
+  --component-progressstep-description-success: var(
+    --text-base-primary,
+    #e1e2e5
+  );
 
   /* Radio */
-  --component-radio-border-inactive: var(--border-base-secondary, #70717A);
-  --component-radio-border-disabled: var(--border-status-disable-secondary, #121214);
-  --component-radio-border-active: var(--border-status-info-primary, #6B90FF);
-  --component-radio-background-default: var(--bg-base-primary, #202124);
-  --component-radio-background-active: var(--bg-status-info-primary, #6B90FF);
+  --component-radio-border-inactive: var(--border-base-secondary, #70717a);
+  --component-radio-border-disabled: var(
+    --border-status-disable-secondary,
+    #121214
+  );
+  --component-radio-border-active: var(--border-status-info-primary, #6b90ff);
+  --component-radio-background-default: var(--bg-surface-primary, #202124);
+  --component-radio-background-active: var(--bg-status-info-primary, #6b90ff);
 
   /* Sidebar */
-  --component-sidebar-text-default: var(--text-base-primary, #E1E2E5);
+  --component-sidebar-text-default: var(--text-base-primary, #e1e2e5);
   --component-sidebar-icon-default: var(--icon-base-secondary, #888994);
-  --component-sidebar-background-hover: var(--bg-base-secondary, #36373D);
-  --component-sidebar-background-active: var(--bg-dim-brand-primary, #6880F61A);
+  --component-sidebar-background-hover: var(--bg-surface-secondary, #36373d);
+  --component-sidebar-background-active: var(--bg-dim-brand-primary, #6880f61a);
 
   /* Segmented */
-  --component-segmented-text-hover: var(--text-base-primary, #E1E2E5);
+  --component-segmented-text-hover: var(--text-base-primary, #e1e2e5);
+  --component-segmented-background-base: var(--bg-surface-secondary, #36373d);
+  --component-segmented-background-active: var(--bg-surface-primary, #202124);
 
   /* Slider */
-  --component-slider-background-base: var(--bg-base-secondary, #36373D);
-  --component-slider-dot-inverse: var(--bg-base-quaternary, #70717A);
-  --component-slider-handle-square: var(--bg-base-primary, #202124);
+  --component-slider-background-base: var(--bg-surface-secondary, #36373d);
+  --component-slider-dot-inverse: var(--bg-surface-quaternary, #70717a);
+  --component-slider-handle-square: var(--bg-surface-primary, #202124);
 
   /* Scroll */
-  --component-scroll-handle: var(--bg-base-tertiary, #4E4F57);
-
-  /* Toggle */
-  --component-toggle-handle: var(--bg-base-primary, #202124);
-  --component-toggle-background-active: var(--bg-status-success-primary, #0EB260);
-  --component-toggle-background-inactive: var(--bg-base-tertiary, #4E4F57);
-  --component-toggle-background-disabled: var(--bg-base-secondary, #36373D);
-
-  /* Toast */
-  --component-toast-background: var(--bg-base-inverse-secondary, #121214);
-  --component-toast-divider: var(--border-base-primary, #4E4F57);
+  --component-scroll-handle: var(--bg-surface-tertiary, #4e4f57);
 
   /* Modal */
-  --component-modal-text: var(--text-base-primary, #E1E2E5);
-  --component-modal-icon: var(--icon-base-primary, #E1E2E5);
-  --component-modal-background: var(--bg-base-primary, #202124);
-  --component-modal-divider: var(--border-base-primary, #4E4F57);
+  --component-modal-text: var(--text-base-primary, #e1e2e5);
+  --component-modal-icon: var(--icon-base-primary, #e1e2e5);
+  --component-modal-background: var(--bg-surface-primary, #202124);
+  --component-modal-divider: var(--border-base-primary, #4e4f57);
+
+  /* Toggle */
+  --component-toggle-handle: var(--bg-surface-primary, #202124);
+  --component-toggle-background-active: var(
+    --bg-status-success-primary,
+    #0eb260
+  );
+  --component-toggle-background-inactive: var(--bg-surface-tertiary, #4e4f57);
+  --component-toggle-background-disabled: var(--bg-surface-secondary, #36373d);
+
+  /* Toast */
+  --component-toast-background: var(--bg-surface-inverse-secondary, #121214);
+  --component-toast-divider: var(--border-base-primary, #4e4f57);
 
   /* Table */
-  --component-table-text-header: var(--text-base-secondary, #A3A5AD);
-  --component-table-background-header: var(--bg-base-secondary, #36373D);
-  --component-table-background-row-default: var(--bg-base-primary, #202124);
-  --component-table-background-row-hover: var(--bg-base-secondary, #36373D);
-  --component-table-text-content: var(--text-base-primary, #E1E2E5);
-  --component-table-text-description: var(--text-base-secondary, #A3A5AD);
-  --component-table-border: var(--border-base-primary, #4E4F57);
+  --component-table-text-header: var(--text-base-secondary, #a3a5ad);
+  --component-table-text-content: var(--text-base-primary, #e1e2e5);
+  --component-table-text-description: var(--text-base-secondary, #a3a5ad);
+  --component-table-background-header: var(--bg-surface-secondary, #36373d);
+  --component-table-background-row-default: var(--bg-surface-primary, #202124);
+  --component-table-background-row-hover: var(--bg-surface-secondary, #36373d);
+  --component-table-border: var(--border-base-primary, #4e4f57);
   --component-table-icon: var(--icon-base-secondary, #888994);
 
-  /* Segmented */
-  --component-segmented-background-base: var(--bg-base-secondary, #36373D);
-  --component-segmented-background-active: var(--bg-base-primary, #202124);
-
-  /* ProgressStep */
-  --component-progressstep-label-default: var(--text-base-primary, #E1E2E5);
-  --component-progressstep-description-default: var(--text-base-secondary, #A3A5AD);
-  --component-progressstep-description-success: var(--text-base-primary, #E1E2E5);
-
   /* Tag */
-  --component-tag-text-default: var(--text-base-primary, #E1E2E5);
-  --component-tag-text-hover: var(--text-base-primary, #E1E2E5);
-  --component-tag-background-default: var(--bg-base-secondary, #36373D);
-  --component-tag-background-inverse: var(--bg-base-primary, #202124);
-  --component-tag-background-active: var(--bg-dim-brand-primary, #6880F61A);
+  --component-tag-text-default: var(--text-base-primary, #e1e2e5);
+  --component-tag-text-hover: var(--text-base-primary, #e1e2e5);
+  --component-tag-background-default: var(--bg-surface-secondary, #36373d);
+  --component-tag-background-inverse: var(--bg-surface-primary, #202124);
+  --component-tag-background-active: var(--bg-dim-brand-primary, #6880f61a);
   --component-tag-icon-default: var(--icon-base-secondary, #888994);
   --component-tag-icon-hover: var(--icon-base-secondary, #888994);
 
-  /* Tooltip */
-  --component-tooltip-text: var(--text-base-primary, #E1E2E5);
-  --component-tooltip-icon: var(--icon-base-primary, #E1E2E5);
-  --component-tooltip-background: var(--bg-base-primary, #202124);
-
   /* Tab */
-  --component-tab-contained-text-inactive: var(--text-base-primary, #E1E2E5);
-  --component-tab-contained-text-hover: var(--text-base-primary, #E1E2E5);
-  --component-tab-contained-icon-inactive: var(--icon-base-primary, #E1E2E5);
-  --component-tab-contained-icon-hover: var(--icon-base-primary, #E1E2E5);
-  --component-tab-contained-background-hover: var(--bg-base-secondary, #36373D);
-  --component-tab-contained-background-active: var(--bg-dim-brand-primary, #6880F61A);
-  --component-tab-underline-icon-inactive: var(--icon-base-tertiary, #70717A);
-  --component-tab-underline-icon-hover: var(--icon-base-primary, #E1E2E5);
-  --component-tab-underline-text-hover: var(--text-base-primary, #E1E2E5);
-  --component-tab-underline-border-inactive: var(--border-base-primary, #4E4F57);
-  --component-tab-underline-border-hover: var(--border-base-pure-black, #FCFCFC);
+
+  /* contained */
+  --component-tab-contained-text-inactive: var(--text-base-primary, #e1e2e5);
+  --component-tab-contained-text-hover: var(--text-base-primary, #e1e2e5);
+  --component-tab-contained-icon-inactive: var(--icon-base-primary, #e1e2e5);
+  --component-tab-contained-icon-hover: var(--icon-base-primary, #e1e2e5);
+  --component-tab-contained-background-hover: var(--bg-surface-secondary, #36373d);
+  --component-tab-contained-background-active: var(
+    --bg-dim-brand-primary,
+    #6880f61a
+  );
+  --component-tab-contained-border-default: var(--border-base-primary, #4e4f57);
+
+  /* underline */
+  --component-tab-underline-text-hover: var(--text-base-primary, #e1e2e5);
+  --component-tab-underline-icon-inactive: var(--icon-base-tertiary, #70717a);
+  --component-tab-underline-icon-hover: var(--icon-base-primary, #e1e2e5);
+  --component-tab-underline-border-inactive: var(
+    --border-base-primary,
+    #4e4f57
+  );
+  --component-tab-underline-border-hover: var(
+    --border-base-pure-black,
+    #fcfcfc
+  );
+
+  /* browser */
+  --component-tab-browser-text: var(--text-base-primary, #e1e2e5);
+  --component-tab-browser-icon: var(--icon-base-primary, #e1e2e5);
+  --component-tab-browser-bg-hover: var(--bg-surface-tertiary, #4e4f57);
+  --component-tab-browser-bg-active: var(--bg-surface-primary, #202124);
+
+  /* Tooltip */
+  --component-tooltip-text: var(--text-base-primary, #e1e2e5);
+  --component-tooltip-icon: var(--icon-base-primary, #e1e2e5);
+  --component-tooltip-background: var(--bg-surface-primary, #202124);
 
   /* TreeSelect */
-  --component-treeselect-text-parent: var(--text-base-primary, #E1E2E5);
-  --component-treeselect-text-child: var(--text-base-primary, #E1E2E5);
+  --component-treeselect-text-parent: var(--text-base-primary, #e1e2e5);
+  --component-treeselect-text-child: var(--text-base-primary, #e1e2e5);
+  --component-treeselect-background-hover: var(--bg-surface-secondary, #36373d);
 
   /* Loading */
-  --component-loading-background: var(--bg-dim-brand-secondary, #6880F633);
-  --component-loading-text: var(--text-base-primary, #E1E2E5);
+  --component-loading-background: var(--bg-dim-brand-secondary, #6880f633);
+  --component-loading-text: var(--text-base-primary, #e1e2e5);
 
   /* Upload */
-  --component-upload-icon-default: var(--icon-base-tertiary, #70717A);
-  --component-upload-icon-error: var(--icon-status-error-primary, #FF6161);
-  --component-upload-background-default: var(--bg-base-primary, #202124);
-  --component-upload-background-hover: var(--bg-base-secondary, #36373D);
-  --component-upload-text-default: var(--text-base-secondary, #A3A5AD);
-  --component-upload-text-error: var(--text-status-error-primary, #FF6161);
-  --component-upload-border-default: var(--border-base-primary, #4E4F57);
-  --component-upload-border-error: var(--border-status-error-primary, #FF6161);
-
-  /* Inform */
-  --component-inform-border-info: var(--border-status-info-primary, #6B90FF);
-  --component-inform-border-success: var(--border-status-success-primary, #0EB260);
-  --component-inform-border-error: var(--border-status-error-primary, #FF6161);
-  --component-inform-border-warning: var(--border-status-warning-primary, #D1A200);
-
-  /* Avatar */
-  --component-avatar-background-noavatar: var(--bg-base-tertiary, #4E4F57);
-  --component-avatar-icon: var(--icon-base-secondary, #888994);
-  --component-avatar-background-textavatar: var(--bg-dim-brand-primary, #6880F61A);
-  --component-avatar-background-truncated: var(--bg-base-secondary, #36373D);
-
-  /* Action */
-  --component-action-icon-default: var(--icon-status-info-primary, #6B90FF);
-  --component-action-icon-destructive: var(--icon-status-error-primary, #FF6161);
-
-  /* TreeSelect */
-  --component-treeselect-background-hover: var(--bg-base-secondary, #36373D);
-
-  /* Tab */
-  --component-tab-browser-text: var(--text-base-primary, #E1E2E5);
-  --component-tab-browser-icon: var(--icon-base-primary, #E1E2E5);
-
-  /* Button */
-  --component-button-neutral-solid-background-default: var(--bg-base-inverse-primary, #09090A);
-  --component-button-neutral-solid-background-hover: var(--bg-base-inverse-secondary, #121214);
-  --component-button-neutral-solid-background-pressed: var(--bg-base-inverse-tertiary, #09090A);
-  --component-button-neutral-outline-background-hover: var(--bg-base-secondary, #36373D);
-  --component-button-neutral-outline-background-pressed: var(--bg-base-tertiary, #4E4F57);
-  --component-button-neutral-outline-text-default: var(--text-base-primary, #E1E2E5);
-  --component-button-neutral-outline-text-hover: var(--text-base-primary, #E1E2E5);
-  --component-button-neutral-outline-text-pressed: var(--text-base-primary, #E1E2E5);
-  --component-button-neutral-outline-icon-default: var(--icon-base-primary, #E1E2E5);
-  --component-button-neutral-outline-icon-hover: var(--icon-base-primary, #E1E2E5);
-  --component-button-neutral-outline-icon-pressed: var(--icon-base-primary, #E1E2E5);
-  --component-button-neutral-outline-border-default: var(--border-base-primary, #4E4F57);
-  --component-button-neutral-outline-border-hover: var(--border-base-secondary, #70717A);
-  --component-button-neutral-outline-border-pressed: var(--border-base-secondary, #70717A);
-  --component-button-neutral-filledtonal-text: var(--text-base-primary, #E1E2E5);
-  --component-button-neutral-filledtonal-icon: var(--icon-base-primary, #E1E2E5);
-  --component-button-neutral-filledtonal-background-default: var(--bg-base-secondary, #36373D);
-  --component-button-neutral-filledtonal-background-hover: var(--bg-base-tertiary, #4E4F57);
-  --component-button-neutral-filledtonal-background-pressed: var(--bg-base-quaternary, #70717A);
-  --component-button-neutral-ghost-text-default: var(--text-base-primary, #E1E2E5);
-  --component-button-neutral-ghost-text-hover: var(--text-base-secondary, #A3A5AD);
-  --component-button-neutral-ghost-text-pressed: var(--text-base-primary, #E1E2E5);
-  --component-button-neutral-ghost-icon-default: var(--icon-base-primary, #E1E2E5);
-  --component-button-neutral-ghost-icon-hover: var(--icon-base-secondary, #888994);
-  --component-button-neutral-ghost-icon-pressed: var(--icon-base-primary, #E1E2E5);
-
-  /* Badge */
-  --component-badge-background-warning: var(--bg-status-warning-primary, #D1A200);
-  --component-badge-background-inprogress: var(--bg-status-inprogress-primary, #EBA46C);
-  --component-badge-background-info: var(--bg-status-info-primary, #6B90FF);
-
-  /* Button */
-  --component-button-brandinverse-filledtonal-background-default: var(--bg-dim-white-primary, #FFFFFF33);
-  --component-button-brandinverse-filledtonal-background-hover: var(--bg-dim-white-secondary, #FFFFFF4D);
-  --component-button-brandinverse-filledtonal-background-pressed: var(--bg-dim-white-tertiary, #FFFFFF66);
-
-  /* Tab */
-  --component-tab-browser-bg-hover: var(--bg-base-tertiary, #4E4F57);
-  --component-tab-browser-bg-active: var(--bg-base-primary, #202124);
-  --component-tab-contained-border-default: var(--border-base-primary, #4E4F57);
+  --component-upload-icon-default: var(--icon-base-tertiary, #70717a);
+  --component-upload-icon-error: var(--icon-status-error-primary, #ff6161);
+  --component-upload-background-default: var(--bg-surface-primary, #202124);
+  --component-upload-background-hover: var(--bg-surface-secondary, #36373d);
+  --component-upload-text-default: var(--text-base-secondary, #a3a5ad);
+  --component-upload-text-error: var(--text-status-error-primary, #ff6161);
+  --component-upload-border-default: var(--border-base-primary, #4e4f57);
+  --component-upload-border-error: var(--border-status-error-primary, #ff6161);
 }
 @media (prefers-color-scheme: dark) {
-:root:not([data-theme]) {
-  /* Bg / base */
-  --bg-base-inverse-primary: var(--color-grey-950);
-  --bg-base-inverse-secondary: var(--color-grey-900);
-  --bg-base-inverse-tertiary: var(--color-grey-950);
-  --bg-base-primary: var(--color-grey-800);
-  --bg-base-pure-black: var(--color-white-500);
-  --bg-base-pure-white: var(--color-black-100);
-  --bg-base-quaternary: var(--color-grey-500);
-  --bg-base-secondary: var(--color-grey-700);
-  --bg-base-tertiary: var(--color-grey-600);
+  :root:not([data-theme]) {
+    /* Alias: color */
 
-  /* Bg / body */
-  --bg-body-app-grey: var(--color-grey-900);
-  --bg-body-app-white: var(--color-grey-900);
-  --bg-body-dashboard-grey: var(--color-grey-900);
-  --bg-body-dashboard-white: var(--color-grey-900);
-  --bg-body-website-grey: var(--color-grey-900);
-  --bg-body-website-white: var(--color-grey-900);
+    /* Bg / body / dashboard */
+    --bg-body-dashboard-white: var(--color-grey-900);
+    --bg-body-dashboard-grey: var(--color-grey-900);
 
-  /* Bg / dim */
-  --bg-dim-blue-primary: var(--color-blue-dark-50);
-  --bg-dim-blue-secondary: var(--color-blue-dark-40);
-  --bg-dim-blue-tertiary: var(--color-blue-dark-30);
-  --bg-dim-brand-primary: var(--color-primary-alpha-10);
-  --bg-dim-brand-secondary: var(--color-primary-alpha-20);
-  --bg-dim-brand-tertiary: var(--color-primary-alpha-30);
-  --bg-dim-green-primary: var(--color-green-dark-40);
-  --bg-dim-green-secondary: var(--color-green-dark-30);
-  --bg-dim-green-tertiary: var(--color-green-dark-20);
-  --bg-dim-neutral-primary: var(--color-grey-700);
-  --bg-dim-neutral-secondary: var(--color-grey-600);
-  --bg-dim-neutral-tertiary: var(--color-grey-500);
-  --bg-dim-orange-primary: var(--color-orange-dark-40);
-  --bg-dim-orange-secondary: var(--color-orange-dark-30);
-  --bg-dim-orange-tertiary: var(--color-orange-dark-20);
-  --bg-dim-red-primary: var(--color-red-dark-50);
-  --bg-dim-red-secondary: var(--color-red-dark-40);
-  --bg-dim-red-tertiary: var(--color-red-dark-30);
-  --bg-dim-white-primary: var(--color-white-alpha-20);
-  --bg-dim-white-secondary: var(--color-white-alpha-30);
-  --bg-dim-white-tertiary: var(--color-white-alpha-40);
-  --bg-dim-yellow-primary: var(--color-yellow-dark-40);
-  --bg-dim-yellow-secondary: var(--color-yellow-dark-30);
-  --bg-dim-yellow-tertiary: var(--color-yellow-dark-20);
+    /* Bg / body / app */
+    --bg-body-app-white: var(--color-grey-900);
+    --bg-body-app-grey: var(--color-grey-900);
 
-  /* Bg / overlay */
-  --bg-overlay-primary: var(--color-black-alpha-80);
-  --bg-overlay-secondary: var(--color-black-alpha-60);
-  --bg-overlay-tertiary: var(--color-black-alpha-40);
+    /* Bg / body / website */
+    --bg-body-website-white: var(--color-grey-900);
+    --bg-body-website-grey: var(--color-grey-900);
 
-  /* Bg / status */
-  --bg-status-disable-primary: var(--support-disable-primary);
-  --bg-status-disable-secondary: var(--support-disable-secondary);
-  --bg-status-error-primary: var(--support-error-primary);
-  --bg-status-error-secondary: var(--support-error-secondary);
-  --bg-status-error-tertiary: var(--support-error-tertiary);
-  --bg-status-info-primary: var(--support-info-primary);
-  --bg-status-info-secondary: var(--support-info-secondary);
-  --bg-status-info-tertiary: var(--support-info-tertiary);
-  --bg-status-inprogress-primary: var(--support-inprogress-primary);
-  --bg-status-inprogress-secondary: var(--support-inprogress-secondary);
-  --bg-status-inprogress-tertiary: var(--support-inprogress-tertiary);
-  --bg-status-success-primary: var(--support-success-primary);
-  --bg-status-success-secondary: var(--support-success-secondary);
-  --bg-status-success-tertiary: var(--support-success-tertiary);
-  --bg-status-warning-primary: var(--support-warning-primary);
-  --bg-status-warning-secondary: var(--support-warning-secondary);
-  --bg-status-warning-tertiary: var(--support-warning-tertiary);
+    /* Bg / surface */
+    --bg-surface-primary: var(--color-grey-800);
+    --bg-surface-secondary: var(--color-grey-700);
+    --bg-surface-tertiary: var(--color-grey-600);
+    --bg-surface-quaternary: var(--color-grey-500);
 
-  /* Border / base */
-  --border-base-inverse-primary: var(--color-grey-100);
-  --border-base-inverse-secondary: var(--color-grey-200);
-  --border-base-inverse-tertiary: var(--color-grey-300);
-  --border-base-primary: var(--color-grey-600);
-  --border-base-pure-black: var(--color-white-400);
-  --border-base-pure-white: var(--color-grey-900);
-  --border-base-secondary: var(--color-grey-500);
+    /* Bg / surface / inverse */
+    --bg-surface-inverse-primary: var(--color-grey-950);
+    --bg-surface-inverse-secondary: var(--color-grey-900);
+    --bg-surface-inverse-tertiary: var(--color-grey-950);
 
-  /* Border / status */
-  --border-status-disable-primary: var(--support-disable-primary);
-  --border-status-disable-secondary: var(--support-disable-secondary);
-  --border-status-error-primary: var(--support-error-primary);
-  --border-status-error-secondary: var(--support-error-secondary);
-  --border-status-error-tertiary: var(--support-error-tertiary);
-  --border-status-info-primary: var(--support-info-primary);
-  --border-status-info-secondary: var(--support-info-secondary);
-  --border-status-info-tertiary: var(--support-info-tertiary);
-  --border-status-inprogress-primary: var(--support-inprogress-primary);
-  --border-status-inprogress-secondary: var(--support-inprogress-secondary);
-  --border-status-inprogress-tertiary: var(--support-inprogress-tertiary);
-  --border-status-success-primary: var(--support-success-primary);
-  --border-status-success-secondary: var(--support-success-secondary);
-  --border-status-success-tertiary: var(--support-success-tertiary);
-  --border-status-warning-primary: var(--support-warning-primary);
-  --border-status-warning-secondary: var(--support-warning-secondary);
-  --border-status-warning-tertiary: var(--support-warning-tertiary);
+    /* Bg / surface / pure */
+    --bg-surface-pure-black: var(--color-white-500);
+    --bg-surface-pure-white: var(--color-black-100);
 
-  /* Icon / base */
-  --icon-base-inverse-secondary: var(--color-grey-200);
-  --icon-base-inverse-tertiary: var(--color-grey-300);
-  --icon-base-primary: var(--color-grey-100);
-  --icon-base-secondary: var(--color-grey-400);
-  --icon-base-tertiary: var(--color-grey-500);
+    /* Bg / dim / green */
+    --bg-dim-green-primary: var(--color-green-dark-40);
+    --bg-dim-green-secondary: var(--color-green-dark-30);
+    --bg-dim-green-tertiary: var(--color-green-dark-20);
 
-  /* Icon / status */
-  --icon-status-disable-primary: var(--color-grey-600);
-  --icon-status-disable-secondary: var(--color-grey-400);
-  --icon-status-error-primary: var(--support-error-primary);
-  --icon-status-error-secondary: var(--support-error-secondary);
-  --icon-status-error-tertiary: var(--support-error-tertiary);
-  --icon-status-info-primary: var(--support-info-primary);
-  --icon-status-info-secondary: var(--support-info-secondary);
-  --icon-status-info-tertiary: var(--support-info-tertiary);
-  --icon-status-inprogress-primary: var(--support-inprogress-primary);
-  --icon-status-inprogress-secondary: var(--support-inprogress-secondary);
-  --icon-status-inprogress-tertiary: var(--support-inprogress-tertiary);
-  --icon-status-success-primary: var(--support-success-primary);
-  --icon-status-success-secondary: var(--support-success-secondary);
-  --icon-status-success-tertiary: var(--support-success-tertiary);
-  --icon-status-warning-primary: var(--support-warning-primary);
-  --icon-status-warning-secondary: var(--support-warning-secondary);
-  --icon-status-warning-tertiary: var(--support-warning-tertiary);
+    /* Bg / dim / red */
+    --bg-dim-red-primary: var(--color-red-dark-50);
+    --bg-dim-red-secondary: var(--color-red-dark-40);
+    --bg-dim-red-tertiary: var(--color-red-dark-30);
 
-  /* Support / disable */
-  --support-disable-primary: var(--color-grey-700);
-  --support-disable-secondary: var(--color-grey-900);
+    /* Bg / dim / yellow */
+    --bg-dim-yellow-primary: var(--color-yellow-dark-40);
+    --bg-dim-yellow-secondary: var(--color-yellow-dark-30);
+    --bg-dim-yellow-tertiary: var(--color-yellow-dark-20);
 
-  /* Support / error */
-  --support-error-primary: var(--color-red-500);
-  --support-error-secondary: var(--color-red-400);
-  --support-error-tertiary: var(--color-red-300);
+    /* Bg / dim / blue */
+    --bg-dim-blue-primary: var(--color-blue-dark-50);
+    --bg-dim-blue-secondary: var(--color-blue-dark-40);
+    --bg-dim-blue-tertiary: var(--color-blue-dark-30);
 
-  /* Support / info */
-  --support-info-primary: var(--color-blue-500);
-  --support-info-secondary: var(--color-blue-400);
-  --support-info-tertiary: var(--color-blue-300);
+    /* Bg / dim / orange */
+    --bg-dim-orange-primary: var(--color-orange-dark-40);
+    --bg-dim-orange-secondary: var(--color-orange-dark-30);
+    --bg-dim-orange-tertiary: var(--color-orange-dark-20);
 
-  /* Support / inprogress */
-  --support-inprogress-primary: var(--color-orange-400);
-  --support-inprogress-secondary: var(--color-orange-300);
-  --support-inprogress-tertiary: var(--color-orange-200);
+    /* Bg / dim / white */
+    --bg-dim-white-primary: var(--color-white-alpha-20);
+    --bg-dim-white-secondary: var(--color-white-alpha-30);
+    --bg-dim-white-tertiary: var(--color-white-alpha-40);
 
-  /* Support / success */
-  --support-success-primary: var(--color-green-600);
-  --support-success-secondary: var(--color-green-500);
-  --support-success-tertiary: var(--color-green-400);
+    /* Bg / dim / neutral */
+    --bg-dim-neutral-primary: var(--color-grey-700);
+    --bg-dim-neutral-secondary: var(--color-grey-600);
+    --bg-dim-neutral-tertiary: var(--color-grey-500);
 
-  /* Support / warning */
-  --support-warning-primary: var(--color-yellow-800);
-  --support-warning-secondary: var(--color-yellow-700);
-  --support-warning-tertiary: var(--color-yellow-600);
+    /* Bg / dim / brand */
+    --bg-dim-brand-primary: var(--color-primary-alpha-10);
+    --bg-dim-brand-secondary: var(--color-primary-alpha-20);
+    --bg-dim-brand-tertiary: var(--color-primary-alpha-30);
 
-  /* Text / base */
-  --text-base-inverse-secondary: var(--color-grey-200);
-  --text-base-inverse-tertiary: var(--color-grey-300);
-  --text-base-primary: var(--color-grey-100);
-  --text-base-secondary: var(--color-grey-300);
+    /* Bg / status / disable */
+    --bg-status-disable-primary: var(--support-disable-primary);
+    --bg-status-disable-secondary: var(--support-disable-secondary);
 
-  /* Text / status */
-  --text-status-disable-primary: var(--color-grey-700);
-  --text-status-disable-secondary: var(--color-grey-500);
-  --text-status-error-primary: var(--support-error-primary);
-  --text-status-error-secondary: var(--support-error-secondary);
-  --text-status-error-tertiary: var(--support-error-tertiary);
-  --text-status-inprogress-primary: var(--support-inprogress-primary);
-  --text-status-inprogress-secondary: var(--support-inprogress-secondary);
-  --text-status-inprogress-tertiary: var(--support-inprogress-tertiary);
-  --text-status-link-primary: var(--support-info-primary);
-  --text-status-link-secondary: var(--support-info-secondary);
-  --text-status-link-tertiary: var(--support-info-tertiary);
-  --text-status-success-primary: var(--support-success-primary);
-  --text-status-success-secondary: var(--support-success-secondary);
-  --text-status-success-tertiary: var(--support-success-tertiary);
-  --text-status-warning-primary: var(--support-warning-primary);
-  --text-status-warning-secondary: var(--support-warning-secondary);
-  --text-status-warning-tertiary: var(--support-warning-tertiary);
+    /* Bg / status / info */
+    --bg-status-info-primary: var(--support-info-primary);
+    --bg-status-info-secondary: var(--support-info-secondary);
+    --bg-status-info-tertiary: var(--support-info-tertiary);
 
-  /* Effect / shadow / base */
-  --effect-shadow-base-elevation-1-color: #00000099;
-  --effect-shadow-base-elevation-2-color: #00000099;
-  --effect-shadow-base-elevation-3-color: #000000A6;
-  --effect-shadow-base-elevation-4-color: #000000A6;
-  --effect-shadow-base-elevation-5-color: #000000B2;
-  --effect-shadow-base-elevation-6-color: #000000B2;
-  --effect-shadow-base-elevation-7-color: #000000BF;
+    /* Bg / status / error */
+    --bg-status-error-primary: var(--support-error-primary);
+    --bg-status-error-secondary: var(--support-error-secondary);
+    --bg-status-error-tertiary: var(--support-error-tertiary);
 
-  /* Effect / shadow / component */
-  --effect-shadow-component-app-navbar-color: #000000CC;
-  --effect-shadow-component-tooltip-color: #000000CC;
+    /* Bg / status / success */
+    --bg-status-success-primary: var(--support-success-primary);
+    --bg-status-success-secondary: var(--support-success-secondary);
+    --bg-status-success-tertiary: var(--support-success-tertiary);
 
-  /* Effect / shadow / base */
-  --effect-shadow-base-elevation-1: 0rem 0.0625rem 0.25rem 0rem #00000099;
-  --effect-shadow-base-elevation-2: 0rem 0.125rem 0.5rem 0rem #00000099;
+    /* Bg / status / warning */
+    --bg-status-warning-primary: var(--support-warning-primary);
+    --bg-status-warning-secondary: var(--support-warning-secondary);
+    --bg-status-warning-tertiary: var(--support-warning-tertiary);
 
-  /* AppBarHeader */
-  --component-appbarheader-text-onlight: var(--text-base-primary, #E1E2E5);
-  --component-appbarheader-icon-onlight: var(--icon-base-primary, #E1E2E5);
+    /* Bg / status / inprogress */
+    --bg-status-inprogress-primary: var(--support-inprogress-primary);
+    --bg-status-inprogress-secondary: var(--support-inprogress-secondary);
+    --bg-status-inprogress-tertiary: var(--support-inprogress-tertiary);
 
-  /* Action */
-  --component-action-text-default: var(--text-status-link-primary, #6B90FF);
-  --component-action-text-destructive: var(--text-status-error-primary, #FF6161);
+    /* Bg / overlay */
+    --bg-overlay-primary: var(--color-black-alpha-80);
+    --bg-overlay-secondary: var(--color-black-alpha-60);
+    --bg-overlay-tertiary: var(--color-black-alpha-40);
 
-  /* Accordion */
-  --component-accordion-divider-default: var(--border-base-primary, #4E4F57);
-  --component-accordion-icon-default: var(--icon-base-primary, #E1E2E5);
-  --component-accordion-content-default: var(--text-base-secondary, #A3A5AD);
-  --component-accordion-content-hover: var(--text-base-primary, #E1E2E5);
-  --component-accordion-header-default: var(--text-base-primary, #E1E2E5);
+    /* Text / base */
+    --text-base-primary: var(--color-grey-100);
+    --text-base-secondary: var(--color-grey-300);
 
-  /* Action */
-  --component-action-background-hoverdefault: var(--bg-base-secondary, #36373D);
-  --component-action-background-hoverinverse: var(--bg-base-inverse-primary, #09090A);
+    /* Text / base / inverse */
+    --text-base-inverse-secondary: var(--color-grey-200);
+    --text-base-inverse-tertiary: var(--color-grey-300);
 
-  /* Avatar */
-  --component-avatar-border: var(--border-base-pure-white, #121214);
+    /* Text / status / disable */
+    --text-status-disable-primary: var(--color-grey-700);
+    --text-status-disable-secondary: var(--color-grey-500);
 
-  /* Badge */
-  --component-badge-background-negative: var(--bg-status-error-primary, #FF6161);
+    /* Text / status / link */
+    --text-status-link-primary: var(--support-info-primary);
+    --text-status-link-secondary: var(--support-info-secondary);
+    --text-status-link-tertiary: var(--support-info-tertiary);
 
-  /* Button */
-  --component-button-brand-filledtonal-background-default: var(--bg-dim-brand-primary, #6880F61A);
-  --component-button-brand-filledtonal-background-hover: var(--bg-dim-brand-secondary, #6880F633);
-  --component-button-brand-filledtonal-background-pressed: var(--bg-dim-brand-tertiary, #6880F64D);
+    /* Text / status / error */
+    --text-status-error-primary: var(--support-error-primary);
+    --text-status-error-secondary: var(--support-error-secondary);
+    --text-status-error-tertiary: var(--support-error-tertiary);
 
-  /* Avatar */
-  --component-avatar-text: var(--text-base-primary, #E1E2E5);
+    /* Text / status / success */
+    --text-status-success-primary: var(--support-success-primary);
+    --text-status-success-secondary: var(--support-success-secondary);
+    --text-status-success-tertiary: var(--support-success-tertiary);
 
-  /* Badge */
-  --component-badge-background-positive: var(--bg-status-success-primary, #0EB260);
-  --component-badge-border: var(--border-base-pure-white, #121214);
-  --component-badge-text-default: var(--text-base-primary, #E1E2E5);
-  --component-badge-background-normal: var(--bg-base-tertiary, #4E4F57);
+    /* Text / status / warning */
+    --text-status-warning-primary: var(--support-warning-primary);
+    --text-status-warning-secondary: var(--support-warning-secondary);
+    --text-status-warning-tertiary: var(--support-warning-tertiary);
 
-  /* BottomSheet */
-  --component-bottomsheet-background: var(--bg-base-primary, #202124);
-  --component-bottomsheet-text: var(--text-base-primary, #E1E2E5);
-  --component-bottomsheet-icon: var(--icon-base-primary, #E1E2E5);
-  --component-bottomsheet-divider: var(--border-base-primary, #4E4F57);
+    /* Text / status / inprogress */
+    --text-status-inprogress-primary: var(--support-inprogress-primary);
+    --text-status-inprogress-secondary: var(--support-inprogress-secondary);
+    --text-status-inprogress-tertiary: var(--support-inprogress-tertiary);
 
-  /* Calendar */
-  --component-calendar-number-default: var(--text-base-primary, #E1E2E5);
-  --component-calendar-number-disable: var(--text-status-disable-secondary, #70717A);
-  --component-calendar-background-range: var(--bg-dim-brand-primary, #6880F61A);
-  --component-calendar-background-hover: var(--bg-dim-brand-primary, #6880F61A);
-  --component-calendar-background-pressed: var(--bg-dim-brand-secondary, #6880F633);
+    /* Icon / base / inverse */
+    --icon-base-inverse-secondary: var(--color-grey-200);
+    --icon-base-inverse-tertiary: var(--color-grey-300);
 
-  /* Checkbox */
-  --component-checkbox-border-inactive: var(--border-base-secondary, #70717A);
-  --component-checkbox-border-disabled: var(--border-status-disable-secondary, #121214);
-  --component-checkbox-background-default: var(--bg-base-primary, #202124);
-  --component-checkbox-background-active: var(--bg-status-info-primary, #6B90FF);
-  --component-checkbox-border-active: var(--border-status-info-primary, #6B90FF);
+    /* Icon / base */
+    --icon-base-primary: var(--color-grey-100);
+    --icon-base-secondary: var(--color-grey-400);
+    --icon-base-tertiary: var(--color-grey-500);
 
-  /* Inform */
-  --component-inform-background-info: var(--bg-dim-blue-primary, #19264D);
-  --component-inform-background-success: var(--bg-dim-green-primary, #004020);
-  --component-inform-background-error: var(--bg-dim-red-primary, #4D1515);
-  --component-inform-background-warning: var(--bg-dim-yellow-primary, #403100);
+    /* Icon / status / disable */
+    --icon-status-disable-primary: var(--color-grey-600);
+    --icon-status-disable-secondary: var(--color-grey-400);
 
-  /* Input */
-  --component-input-text-filled: var(--text-base-primary, #E1E2E5);
-  --component-input-text-disable: var(--text-status-disable-secondary, #70717A);
-  --component-input-text-error: var(--text-status-error-primary, #FF6161);
-  --component-input-text-success: var(--text-status-success-primary, #0EB260);
-  --component-input-text-helper: var(--text-base-secondary, #A3A5AD);
-  --component-input-background-default: var(--bg-base-secondary, #36373D);
-  --component-input-background-hover: var(--bg-base-tertiary, #4E4F57);
-  --component-input-background-disable: var(--bg-status-disable-primary, #36373D);
-  --component-input-background-inverse-default: var(--bg-base-primary, #202124);
-  --component-input-background-inverse-hover: var(--bg-base-primary, #202124);
-  --component-input-background-inverse-disable: var(--bg-base-primary, #202124);
-  --component-input-border-error: var(--border-status-error-primary, #FF6161);
-  --component-input-border-success: var(--border-status-success-primary, #0EB260);
-  --component-input-icon-unfill: var(--icon-base-tertiary, #70717A);
-  --component-input-border-inverse-hover: var(--border-base-primary, #4E4F57);
-  --component-input-icon-filled: var(--icon-base-tertiary, #70717A);
-  --component-input-icon-disable: var(--icon-status-disable-primary, #4E4F57);
+    /* Icon / status / info */
+    --icon-status-info-primary: var(--support-info-primary);
+    --icon-status-info-secondary: var(--support-info-secondary);
+    --icon-status-info-tertiary: var(--support-info-tertiary);
 
-  /* Pagination */
-  --component-pagination-background-hover: var(--bg-dim-brand-primary, #6880F61A);
-  --component-pagination-icon-default: var(--icon-base-primary, #E1E2E5);
-  --component-pagination-number-default: var(--text-base-primary, #E1E2E5);
-  --component-pagination-border-default: var(--border-base-primary, #4E4F57);
+    /* Icon / status / error */
+    --icon-status-error-primary: var(--support-error-primary);
+    --icon-status-error-secondary: var(--support-error-secondary);
+    --icon-status-error-tertiary: var(--support-error-tertiary);
 
-  /* Inform */
-  --component-inform-text: var(--text-base-primary, #E1E2E5);
-  --component-inform-icon: var(--icon-base-primary, #E1E2E5);
+    /* Icon / status / success */
+    --icon-status-success-primary: var(--support-success-primary);
+    --icon-status-success-secondary: var(--support-success-secondary);
+    --icon-status-success-tertiary: var(--support-success-tertiary);
 
-  /* ProgressStep */
-  --component-progressstep-background-default: var(--bg-base-tertiary, #4E4F57);
-  --component-progressstep-line-default: var(--border-base-primary, #4E4F57);
+    /* Icon / status / warning */
+    --icon-status-warning-primary: var(--support-warning-primary);
+    --icon-status-warning-secondary: var(--support-warning-secondary);
+    --icon-status-warning-tertiary: var(--support-warning-tertiary);
 
-  /* Radio */
-  --component-radio-border-inactive: var(--border-base-secondary, #70717A);
-  --component-radio-border-disabled: var(--border-status-disable-secondary, #121214);
-  --component-radio-border-active: var(--border-status-info-primary, #6B90FF);
-  --component-radio-background-default: var(--bg-base-primary, #202124);
-  --component-radio-background-active: var(--bg-status-info-primary, #6B90FF);
+    /* Icon / status / inprogress */
+    --icon-status-inprogress-primary: var(--support-inprogress-primary);
+    --icon-status-inprogress-secondary: var(--support-inprogress-secondary);
+    --icon-status-inprogress-tertiary: var(--support-inprogress-tertiary);
 
-  /* Sidebar */
-  --component-sidebar-text-default: var(--text-base-primary, #E1E2E5);
-  --component-sidebar-icon-default: var(--icon-base-secondary, #888994);
-  --component-sidebar-background-hover: var(--bg-base-secondary, #36373D);
-  --component-sidebar-background-active: var(--bg-dim-brand-primary, #6880F61A);
+    /* Border / base */
+    --border-base-primary: var(--color-grey-600);
+    --border-base-secondary: var(--color-grey-500);
 
-  /* Segmented */
-  --component-segmented-text-hover: var(--text-base-primary, #E1E2E5);
+    /* Border / base / inverse */
+    --border-base-inverse-primary: var(--color-grey-100);
+    --border-base-inverse-secondary: var(--color-grey-200);
+    --border-base-inverse-tertiary: var(--color-grey-300);
 
-  /* Slider */
-  --component-slider-background-base: var(--bg-base-secondary, #36373D);
-  --component-slider-dot-inverse: var(--bg-base-quaternary, #70717A);
-  --component-slider-handle-square: var(--bg-base-primary, #202124);
+    /* Border / base / pure */
+    --border-base-pure-white: var(--color-grey-900);
+    --border-base-pure-black: var(--color-white-400);
 
-  /* Scroll */
-  --component-scroll-handle: var(--bg-base-tertiary, #4E4F57);
+    /* Border / status / disable */
+    --border-status-disable-primary: var(--support-disable-primary);
+    --border-status-disable-secondary: var(--support-disable-secondary);
 
-  /* Toggle */
-  --component-toggle-handle: var(--bg-base-primary, #202124);
-  --component-toggle-background-active: var(--bg-status-success-primary, #0EB260);
-  --component-toggle-background-inactive: var(--bg-base-tertiary, #4E4F57);
-  --component-toggle-background-disabled: var(--bg-base-secondary, #36373D);
+    /* Border / status / info */
+    --border-status-info-primary: var(--support-info-primary);
+    --border-status-info-secondary: var(--support-info-secondary);
+    --border-status-info-tertiary: var(--support-info-tertiary);
 
-  /* Toast */
-  --component-toast-background: var(--bg-base-inverse-secondary, #121214);
-  --component-toast-divider: var(--border-base-primary, #4E4F57);
+    /* Border / status / error */
+    --border-status-error-primary: var(--support-error-primary);
+    --border-status-error-secondary: var(--support-error-secondary);
+    --border-status-error-tertiary: var(--support-error-tertiary);
 
-  /* Modal */
-  --component-modal-text: var(--text-base-primary, #E1E2E5);
-  --component-modal-icon: var(--icon-base-primary, #E1E2E5);
-  --component-modal-background: var(--bg-base-primary, #202124);
-  --component-modal-divider: var(--border-base-primary, #4E4F57);
+    /* Border / status / success */
+    --border-status-success-primary: var(--support-success-primary);
+    --border-status-success-secondary: var(--support-success-secondary);
+    --border-status-success-tertiary: var(--support-success-tertiary);
 
-  /* Table */
-  --component-table-text-header: var(--text-base-secondary, #A3A5AD);
-  --component-table-background-header: var(--bg-base-secondary, #36373D);
-  --component-table-background-row-default: var(--bg-base-primary, #202124);
-  --component-table-background-row-hover: var(--bg-base-secondary, #36373D);
-  --component-table-text-content: var(--text-base-primary, #E1E2E5);
-  --component-table-text-description: var(--text-base-secondary, #A3A5AD);
-  --component-table-border: var(--border-base-primary, #4E4F57);
-  --component-table-icon: var(--icon-base-secondary, #888994);
+    /* Border / status / warning */
+    --border-status-warning-primary: var(--support-warning-primary);
+    --border-status-warning-secondary: var(--support-warning-secondary);
+    --border-status-warning-tertiary: var(--support-warning-tertiary);
 
-  /* Segmented */
-  --component-segmented-background-base: var(--bg-base-secondary, #36373D);
-  --component-segmented-background-active: var(--bg-base-primary, #202124);
+    /* Border / status / inprogress */
+    --border-status-inprogress-primary: var(--support-inprogress-primary);
+    --border-status-inprogress-secondary: var(--support-inprogress-secondary);
+    --border-status-inprogress-tertiary: var(--support-inprogress-tertiary);
 
-  /* ProgressStep */
-  --component-progressstep-label-default: var(--text-base-primary, #E1E2E5);
-  --component-progressstep-description-default: var(--text-base-secondary, #A3A5AD);
-  --component-progressstep-description-success: var(--text-base-primary, #E1E2E5);
+    /* Support / disable */
+    --support-disable-primary: var(--color-grey-700);
+    --support-disable-secondary: var(--color-grey-900);
 
-  /* Tag */
-  --component-tag-text-default: var(--text-base-primary, #E1E2E5);
-  --component-tag-text-hover: var(--text-base-primary, #E1E2E5);
-  --component-tag-background-default: var(--bg-base-secondary, #36373D);
-  --component-tag-background-inverse: var(--bg-base-primary, #202124);
-  --component-tag-background-active: var(--bg-dim-brand-primary, #6880F61A);
-  --component-tag-icon-default: var(--icon-base-secondary, #888994);
-  --component-tag-icon-hover: var(--icon-base-secondary, #888994);
+    /* Support / info */
+    --support-info-primary: var(--color-blue-500);
+    --support-info-secondary: var(--color-blue-400);
+    --support-info-tertiary: var(--color-blue-300);
 
-  /* Tooltip */
-  --component-tooltip-text: var(--text-base-primary, #E1E2E5);
-  --component-tooltip-icon: var(--icon-base-primary, #E1E2E5);
-  --component-tooltip-background: var(--bg-base-primary, #202124);
+    /* Support / error */
+    --support-error-primary: var(--color-red-500);
+    --support-error-secondary: var(--color-red-400);
+    --support-error-tertiary: var(--color-red-300);
 
-  /* Tab */
-  --component-tab-contained-text-inactive: var(--text-base-primary, #E1E2E5);
-  --component-tab-contained-text-hover: var(--text-base-primary, #E1E2E5);
-  --component-tab-contained-icon-inactive: var(--icon-base-primary, #E1E2E5);
-  --component-tab-contained-icon-hover: var(--icon-base-primary, #E1E2E5);
-  --component-tab-contained-background-hover: var(--bg-base-secondary, #36373D);
-  --component-tab-contained-background-active: var(--bg-dim-brand-primary, #6880F61A);
-  --component-tab-underline-icon-inactive: var(--icon-base-tertiary, #70717A);
-  --component-tab-underline-icon-hover: var(--icon-base-primary, #E1E2E5);
-  --component-tab-underline-text-hover: var(--text-base-primary, #E1E2E5);
-  --component-tab-underline-border-inactive: var(--border-base-primary, #4E4F57);
-  --component-tab-underline-border-hover: var(--border-base-pure-black, #FCFCFC);
+    /* Support / success */
+    --support-success-primary: var(--color-green-600);
+    --support-success-secondary: var(--color-green-500);
+    --support-success-tertiary: var(--color-green-400);
 
-  /* TreeSelect */
-  --component-treeselect-text-parent: var(--text-base-primary, #E1E2E5);
-  --component-treeselect-text-child: var(--text-base-primary, #E1E2E5);
+    /* Support / warning */
+    --support-warning-primary: var(--color-yellow-800);
+    --support-warning-secondary: var(--color-yellow-700);
+    --support-warning-tertiary: var(--color-yellow-600);
 
-  /* Loading */
-  --component-loading-background: var(--bg-dim-brand-secondary, #6880F633);
-  --component-loading-text: var(--text-base-primary, #E1E2E5);
+    /* Support / inprogress */
+    --support-inprogress-primary: var(--color-orange-400);
+    --support-inprogress-secondary: var(--color-orange-300);
+    --support-inprogress-tertiary: var(--color-orange-200);
 
-  /* Upload */
-  --component-upload-icon-default: var(--icon-base-tertiary, #70717A);
-  --component-upload-icon-error: var(--icon-status-error-primary, #FF6161);
-  --component-upload-background-default: var(--bg-base-primary, #202124);
-  --component-upload-background-hover: var(--bg-base-secondary, #36373D);
-  --component-upload-text-default: var(--text-base-secondary, #A3A5AD);
-  --component-upload-text-error: var(--text-status-error-primary, #FF6161);
-  --component-upload-border-default: var(--border-base-primary, #4E4F57);
-  --component-upload-border-error: var(--border-status-error-primary, #FF6161);
+    /* Alias: effect */
 
-  /* Inform */
-  --component-inform-border-info: var(--border-status-info-primary, #6B90FF);
-  --component-inform-border-success: var(--border-status-success-primary, #0EB260);
-  --component-inform-border-error: var(--border-status-error-primary, #FF6161);
-  --component-inform-border-warning: var(--border-status-warning-primary, #D1A200);
+    /* Effect / shadow / base / elevation-1 */
+    --effect-shadow-base-elevation-1-color: #00000099;
 
-  /* Avatar */
-  --component-avatar-background-noavatar: var(--bg-base-tertiary, #4E4F57);
-  --component-avatar-icon: var(--icon-base-secondary, #888994);
-  --component-avatar-background-textavatar: var(--bg-dim-brand-primary, #6880F61A);
-  --component-avatar-background-truncated: var(--bg-base-secondary, #36373D);
+    /* Effect / shadow / base / elevation-2 */
+    --effect-shadow-base-elevation-2-color: #00000099;
 
-  /* Action */
-  --component-action-icon-default: var(--icon-status-info-primary, #6B90FF);
-  --component-action-icon-destructive: var(--icon-status-error-primary, #FF6161);
+    /* Effect / shadow / base / elevation-3 */
+    --effect-shadow-base-elevation-3-color: #000000a6;
 
-  /* TreeSelect */
-  --component-treeselect-background-hover: var(--bg-base-secondary, #36373D);
+    /* Effect / shadow / base / elevation-4 */
+    --effect-shadow-base-elevation-4-color: #000000a6;
 
-  /* Tab */
-  --component-tab-browser-text: var(--text-base-primary, #E1E2E5);
-  --component-tab-browser-icon: var(--icon-base-primary, #E1E2E5);
+    /* Effect / shadow / base / elevation-5 */
+    --effect-shadow-base-elevation-5-color: #000000b2;
 
-  /* Button */
-  --component-button-neutral-solid-background-default: var(--bg-base-inverse-primary, #09090A);
-  --component-button-neutral-solid-background-hover: var(--bg-base-inverse-secondary, #121214);
-  --component-button-neutral-solid-background-pressed: var(--bg-base-inverse-tertiary, #09090A);
-  --component-button-neutral-outline-background-hover: var(--bg-base-secondary, #36373D);
-  --component-button-neutral-outline-background-pressed: var(--bg-base-tertiary, #4E4F57);
-  --component-button-neutral-outline-text-default: var(--text-base-primary, #E1E2E5);
-  --component-button-neutral-outline-text-hover: var(--text-base-primary, #E1E2E5);
-  --component-button-neutral-outline-text-pressed: var(--text-base-primary, #E1E2E5);
-  --component-button-neutral-outline-icon-default: var(--icon-base-primary, #E1E2E5);
-  --component-button-neutral-outline-icon-hover: var(--icon-base-primary, #E1E2E5);
-  --component-button-neutral-outline-icon-pressed: var(--icon-base-primary, #E1E2E5);
-  --component-button-neutral-outline-border-default: var(--border-base-primary, #4E4F57);
-  --component-button-neutral-outline-border-hover: var(--border-base-secondary, #70717A);
-  --component-button-neutral-outline-border-pressed: var(--border-base-secondary, #70717A);
-  --component-button-neutral-filledtonal-text: var(--text-base-primary, #E1E2E5);
-  --component-button-neutral-filledtonal-icon: var(--icon-base-primary, #E1E2E5);
-  --component-button-neutral-filledtonal-background-default: var(--bg-base-secondary, #36373D);
-  --component-button-neutral-filledtonal-background-hover: var(--bg-base-tertiary, #4E4F57);
-  --component-button-neutral-filledtonal-background-pressed: var(--bg-base-quaternary, #70717A);
-  --component-button-neutral-ghost-text-default: var(--text-base-primary, #E1E2E5);
-  --component-button-neutral-ghost-text-hover: var(--text-base-secondary, #A3A5AD);
-  --component-button-neutral-ghost-text-pressed: var(--text-base-primary, #E1E2E5);
-  --component-button-neutral-ghost-icon-default: var(--icon-base-primary, #E1E2E5);
-  --component-button-neutral-ghost-icon-hover: var(--icon-base-secondary, #888994);
-  --component-button-neutral-ghost-icon-pressed: var(--icon-base-primary, #E1E2E5);
+    /* Effect / shadow / base / elevation-6 */
+    --effect-shadow-base-elevation-6-color: #000000b2;
 
-  /* Badge */
-  --component-badge-background-warning: var(--bg-status-warning-primary, #D1A200);
-  --component-badge-background-inprogress: var(--bg-status-inprogress-primary, #EBA46C);
-  --component-badge-background-info: var(--bg-status-info-primary, #6B90FF);
+    /* Effect / shadow / base / elevation-7 */
+    --effect-shadow-base-elevation-7-color: #000000bf;
 
-  /* Button */
-  --component-button-brandinverse-filledtonal-background-default: var(--bg-dim-white-primary, #FFFFFF33);
-  --component-button-brandinverse-filledtonal-background-hover: var(--bg-dim-white-secondary, #FFFFFF4D);
-  --component-button-brandinverse-filledtonal-background-pressed: var(--bg-dim-white-tertiary, #FFFFFF66);
+    /* Effect / shadow / component / tooltip */
+    --effect-shadow-component-tooltip-color: #000000cc;
 
-  /* Tab */
-  --component-tab-browser-bg-hover: var(--bg-base-tertiary, #4E4F57);
-  --component-tab-browser-bg-active: var(--bg-base-primary, #202124);
-  --component-tab-contained-border-default: var(--border-base-primary, #4E4F57);
-}
+    /* Effect / shadow / component / app-navbar */
+    --effect-shadow-component-app-navbar-color: #000000cc;
+
+    /* Components */
+
+    /* AppBarHeader */
+    --component-appbarheader-text-onlight: var(--text-base-primary, #e1e2e5);
+    --component-appbarheader-icon-onlight: var(--icon-base-primary, #e1e2e5);
+
+    /* Action */
+    --component-action-text-default: var(--text-status-link-primary, #6b90ff);
+    --component-action-text-destructive: var(
+      --text-status-error-primary,
+      #ff6161
+    );
+    --component-action-background-hoverdefault: var(
+      --bg-surface-secondary,
+      #36373d
+    );
+    --component-action-background-hoverinverse: var(
+      --bg-surface-inverse-primary,
+      #09090a
+    );
+    --component-action-icon-default: var(--icon-status-info-primary, #6b90ff);
+    --component-action-icon-destructive: var(
+      --icon-status-error-primary,
+      #ff6161
+    );
+
+    /* Accordion */
+    --component-accordion-divider-default: var(--border-base-primary, #4e4f57);
+    --component-accordion-icon-default: var(--icon-base-primary, #e1e2e5);
+    --component-accordion-content-default: var(--text-base-secondary, #a3a5ad);
+    --component-accordion-content-hover: var(--text-base-primary, #e1e2e5);
+    --component-accordion-header-default: var(--text-base-primary, #e1e2e5);
+
+    /* Badge */
+    --component-badge-background-negative: var(
+      --bg-status-error-primary,
+      #ff6161
+    );
+    --component-badge-background-positive: var(
+      --bg-status-success-primary,
+      #0eb260
+    );
+    --component-badge-background-normal: var(--bg-surface-tertiary, #4e4f57);
+    --component-badge-background-warning: var(
+      --bg-status-warning-primary,
+      #d1a200
+    );
+    --component-badge-background-inprogress: var(
+      --bg-status-inprogress-primary,
+      #eba46c
+    );
+    --component-badge-background-info: var(--bg-status-info-primary, #6b90ff);
+    --component-badge-border: var(--border-base-pure-white, #121214);
+    --component-badge-text-default: var(--text-base-primary, #e1e2e5);
+
+    /* Avatar */
+    --component-avatar-border: var(--border-base-pure-white, #121214);
+    --component-avatar-text: var(--text-base-primary, #e1e2e5);
+    --component-avatar-background-noavatar: var(--bg-surface-tertiary, #4e4f57);
+    --component-avatar-background-textavatar: var(
+      --bg-dim-brand-primary,
+      #6880f61a
+    );
+    --component-avatar-background-truncated: var(--bg-surface-secondary, #36373d);
+    --component-avatar-icon: var(--icon-base-secondary, #888994);
+
+    /* Button */
+
+    /* brand / filledTonal */
+    --component-button-brand-filledtonal-background-default: var(
+      --bg-dim-brand-primary,
+      #6880f61a
+    );
+    --component-button-brand-filledtonal-background-hover: var(
+      --bg-dim-brand-secondary,
+      #6880f633
+    );
+    --component-button-brand-filledtonal-background-pressed: var(
+      --bg-dim-brand-tertiary,
+      #6880f64d
+    );
+
+    /* neutral / solid */
+    --component-button-neutral-solid-background-default: var(
+      --bg-surface-inverse-primary,
+      #09090a
+    );
+    --component-button-neutral-solid-background-hover: var(
+      --bg-surface-inverse-secondary,
+      #121214
+    );
+    --component-button-neutral-solid-background-pressed: var(
+      --bg-surface-inverse-tertiary,
+      #09090a
+    );
+
+    /* neutral / outline */
+    --component-button-neutral-outline-background-hover: var(
+      --bg-surface-secondary,
+      #36373d
+    );
+    --component-button-neutral-outline-background-pressed: var(
+      --bg-surface-tertiary,
+      #4e4f57
+    );
+    --component-button-neutral-outline-text-default: var(
+      --text-base-primary,
+      #e1e2e5
+    );
+    --component-button-neutral-outline-text-hover: var(
+      --text-base-primary,
+      #e1e2e5
+    );
+    --component-button-neutral-outline-text-pressed: var(
+      --text-base-primary,
+      #e1e2e5
+    );
+    --component-button-neutral-outline-icon-default: var(
+      --icon-base-primary,
+      #e1e2e5
+    );
+    --component-button-neutral-outline-icon-hover: var(
+      --icon-base-primary,
+      #e1e2e5
+    );
+    --component-button-neutral-outline-icon-pressed: var(
+      --icon-base-primary,
+      #e1e2e5
+    );
+    --component-button-neutral-outline-border-default: var(
+      --border-base-primary,
+      #4e4f57
+    );
+    --component-button-neutral-outline-border-hover: var(
+      --border-base-secondary,
+      #70717a
+    );
+    --component-button-neutral-outline-border-pressed: var(
+      --border-base-secondary,
+      #70717a
+    );
+
+    /* neutral / filledTonal */
+    --component-button-neutral-filledtonal-text: var(
+      --text-base-primary,
+      #e1e2e5
+    );
+    --component-button-neutral-filledtonal-icon: var(
+      --icon-base-primary,
+      #e1e2e5
+    );
+    --component-button-neutral-filledtonal-background-default: var(
+      --bg-surface-secondary,
+      #36373d
+    );
+    --component-button-neutral-filledtonal-background-hover: var(
+      --bg-surface-tertiary,
+      #4e4f57
+    );
+    --component-button-neutral-filledtonal-background-pressed: var(
+      --bg-surface-quaternary,
+      #70717a
+    );
+
+    /* neutral / ghost */
+    --component-button-neutral-ghost-text-default: var(
+      --text-base-primary,
+      #e1e2e5
+    );
+    --component-button-neutral-ghost-text-hover: var(
+      --text-base-secondary,
+      #a3a5ad
+    );
+    --component-button-neutral-ghost-text-pressed: var(
+      --text-base-primary,
+      #e1e2e5
+    );
+    --component-button-neutral-ghost-icon-default: var(
+      --icon-base-primary,
+      #e1e2e5
+    );
+    --component-button-neutral-ghost-icon-hover: var(
+      --icon-base-secondary,
+      #888994
+    );
+    --component-button-neutral-ghost-icon-pressed: var(
+      --icon-base-primary,
+      #e1e2e5
+    );
+
+    /* brandInverse / filledTonal */
+    --component-button-brandinverse-filledtonal-background-default: var(
+      --bg-dim-white-primary,
+      #ffffff33
+    );
+    --component-button-brandinverse-filledtonal-background-hover: var(
+      --bg-dim-white-secondary,
+      #ffffff4d
+    );
+    --component-button-brandinverse-filledtonal-background-pressed: var(
+      --bg-dim-white-tertiary,
+      #ffffff66
+    );
+
+    /* BottomSheet */
+    --component-bottomsheet-background: var(--bg-surface-primary, #202124);
+    --component-bottomsheet-text: var(--text-base-primary, #e1e2e5);
+    --component-bottomsheet-icon: var(--icon-base-primary, #e1e2e5);
+    --component-bottomsheet-divider: var(--border-base-primary, #4e4f57);
+
+    /* Calendar */
+    --component-calendar-number-default: var(--text-base-primary, #e1e2e5);
+    --component-calendar-number-disable: var(
+      --text-status-disable-secondary,
+      #70717a
+    );
+    --component-calendar-background-range: var(
+      --bg-dim-brand-primary,
+      #6880f61a
+    );
+    --component-calendar-background-hover: var(
+      --bg-dim-brand-primary,
+      #6880f61a
+    );
+    --component-calendar-background-pressed: var(
+      --bg-dim-brand-secondary,
+      #6880f633
+    );
+
+    /* Checkbox */
+    --component-checkbox-border-inactive: var(--border-base-secondary, #70717a);
+    --component-checkbox-border-disabled: var(
+      --border-status-disable-secondary,
+      #121214
+    );
+    --component-checkbox-border-active: var(
+      --border-status-info-primary,
+      #6b90ff
+    );
+    --component-checkbox-background-default: var(--bg-surface-primary, #202124);
+    --component-checkbox-background-active: var(
+      --bg-status-info-primary,
+      #6b90ff
+    );
+
+    /* Inform */
+    --component-inform-background-info: var(--bg-dim-blue-primary, #19264d);
+    --component-inform-background-success: var(--bg-dim-green-primary, #004020);
+    --component-inform-background-error: var(--bg-dim-red-primary, #4d1515);
+    --component-inform-background-warning: var(
+      --bg-dim-yellow-primary,
+      #403100
+    );
+    --component-inform-text: var(--text-base-primary, #e1e2e5);
+    --component-inform-icon: var(--icon-base-primary, #e1e2e5);
+    --component-inform-border-info: var(--border-status-info-primary, #6b90ff);
+    --component-inform-border-success: var(
+      --border-status-success-primary,
+      #0eb260
+    );
+    --component-inform-border-error: var(
+      --border-status-error-primary,
+      #ff6161
+    );
+    --component-inform-border-warning: var(
+      --border-status-warning-primary,
+      #d1a200
+    );
+
+    /* Input */
+    --component-input-text-filled: var(--text-base-primary, #e1e2e5);
+    --component-input-text-disable: var(
+      --text-status-disable-secondary,
+      #70717a
+    );
+    --component-input-text-error: var(--text-status-error-primary, #ff6161);
+    --component-input-text-success: var(--text-status-success-primary, #0eb260);
+    --component-input-text-helper: var(--text-base-secondary, #a3a5ad);
+    --component-input-background-default: var(--bg-surface-secondary, #36373d);
+    --component-input-background-hover: var(--bg-surface-tertiary, #4e4f57);
+    --component-input-background-disable: var(
+      --bg-status-disable-primary,
+      #36373d
+    );
+
+    /* inverse */
+    --component-input-background-inverse-default: var(
+      --bg-surface-primary,
+      #202124
+    );
+    --component-input-background-inverse-hover: var(--bg-surface-primary, #202124);
+    --component-input-background-inverse-disable: var(
+      --bg-surface-primary,
+      #202124
+    );
+    --component-input-border-error: var(--border-status-error-primary, #ff6161);
+    --component-input-border-success: var(
+      --border-status-success-primary,
+      #0eb260
+    );
+    --component-input-border-inverse-hover: var(--border-base-primary, #4e4f57);
+    --component-input-icon-unfill: var(--icon-base-tertiary, #70717a);
+    --component-input-icon-filled: var(--icon-base-tertiary, #70717a);
+    --component-input-icon-disable: var(--icon-status-disable-primary, #4e4f57);
+
+    /* Pagination */
+    --component-pagination-background-hover: var(
+      --bg-dim-brand-primary,
+      #6880f61a
+    );
+    --component-pagination-icon-default: var(--icon-base-primary, #e1e2e5);
+    --component-pagination-number-default: var(--text-base-primary, #e1e2e5);
+    --component-pagination-border-default: var(--border-base-primary, #4e4f57);
+
+    /* ProgressStep */
+    --component-progressstep-background-default: var(
+      --bg-surface-tertiary,
+      #4e4f57
+    );
+    --component-progressstep-line-default: var(--border-base-primary, #4e4f57);
+    --component-progressstep-label-default: var(--text-base-primary, #e1e2e5);
+    --component-progressstep-description-default: var(
+      --text-base-secondary,
+      #a3a5ad
+    );
+    --component-progressstep-description-success: var(
+      --text-base-primary,
+      #e1e2e5
+    );
+
+    /* Radio */
+    --component-radio-border-inactive: var(--border-base-secondary, #70717a);
+    --component-radio-border-disabled: var(
+      --border-status-disable-secondary,
+      #121214
+    );
+    --component-radio-border-active: var(--border-status-info-primary, #6b90ff);
+    --component-radio-background-default: var(--bg-surface-primary, #202124);
+    --component-radio-background-active: var(--bg-status-info-primary, #6b90ff);
+
+    /* Sidebar */
+    --component-sidebar-text-default: var(--text-base-primary, #e1e2e5);
+    --component-sidebar-icon-default: var(--icon-base-secondary, #888994);
+    --component-sidebar-background-hover: var(--bg-surface-secondary, #36373d);
+    --component-sidebar-background-active: var(
+      --bg-dim-brand-primary,
+      #6880f61a
+    );
+
+    /* Segmented */
+    --component-segmented-text-hover: var(--text-base-primary, #e1e2e5);
+    --component-segmented-background-base: var(--bg-surface-secondary, #36373d);
+    --component-segmented-background-active: var(--bg-surface-primary, #202124);
+
+    /* Slider */
+    --component-slider-background-base: var(--bg-surface-secondary, #36373d);
+    --component-slider-dot-inverse: var(--bg-surface-quaternary, #70717a);
+    --component-slider-handle-square: var(--bg-surface-primary, #202124);
+
+    /* Scroll */
+    --component-scroll-handle: var(--bg-surface-tertiary, #4e4f57);
+
+    /* Modal */
+    --component-modal-text: var(--text-base-primary, #e1e2e5);
+    --component-modal-icon: var(--icon-base-primary, #e1e2e5);
+    --component-modal-background: var(--bg-surface-primary, #202124);
+    --component-modal-divider: var(--border-base-primary, #4e4f57);
+
+    /* Toggle */
+    --component-toggle-handle: var(--bg-surface-primary, #202124);
+    --component-toggle-background-active: var(
+      --bg-status-success-primary,
+      #0eb260
+    );
+    --component-toggle-background-inactive: var(--bg-surface-tertiary, #4e4f57);
+    --component-toggle-background-disabled: var(--bg-surface-secondary, #36373d);
+
+    /* Toast */
+    --component-toast-background: var(--bg-surface-inverse-secondary, #121214);
+    --component-toast-divider: var(--border-base-primary, #4e4f57);
+
+    /* Table */
+    --component-table-text-header: var(--text-base-secondary, #a3a5ad);
+    --component-table-text-content: var(--text-base-primary, #e1e2e5);
+    --component-table-text-description: var(--text-base-secondary, #a3a5ad);
+    --component-table-background-header: var(--bg-surface-secondary, #36373d);
+    --component-table-background-row-default: var(--bg-surface-primary, #202124);
+    --component-table-background-row-hover: var(--bg-surface-secondary, #36373d);
+    --component-table-border: var(--border-base-primary, #4e4f57);
+    --component-table-icon: var(--icon-base-secondary, #888994);
+
+    /* Tag */
+    --component-tag-text-default: var(--text-base-primary, #e1e2e5);
+    --component-tag-text-hover: var(--text-base-primary, #e1e2e5);
+    --component-tag-background-default: var(--bg-surface-secondary, #36373d);
+    --component-tag-background-inverse: var(--bg-surface-primary, #202124);
+    --component-tag-background-active: var(--bg-dim-brand-primary, #6880f61a);
+    --component-tag-icon-default: var(--icon-base-secondary, #888994);
+    --component-tag-icon-hover: var(--icon-base-secondary, #888994);
+
+    /* Tab */
+
+    /* contained */
+    --component-tab-contained-text-inactive: var(--text-base-primary, #e1e2e5);
+    --component-tab-contained-text-hover: var(--text-base-primary, #e1e2e5);
+    --component-tab-contained-icon-inactive: var(--icon-base-primary, #e1e2e5);
+    --component-tab-contained-icon-hover: var(--icon-base-primary, #e1e2e5);
+    --component-tab-contained-background-hover: var(
+      --bg-surface-secondary,
+      #36373d
+    );
+    --component-tab-contained-background-active: var(
+      --bg-dim-brand-primary,
+      #6880f61a
+    );
+    --component-tab-contained-border-default: var(
+      --border-base-primary,
+      #4e4f57
+    );
+
+    /* underline */
+    --component-tab-underline-text-hover: var(--text-base-primary, #e1e2e5);
+    --component-tab-underline-icon-inactive: var(--icon-base-tertiary, #70717a);
+    --component-tab-underline-icon-hover: var(--icon-base-primary, #e1e2e5);
+    --component-tab-underline-border-inactive: var(
+      --border-base-primary,
+      #4e4f57
+    );
+    --component-tab-underline-border-hover: var(
+      --border-base-pure-black,
+      #fcfcfc
+    );
+
+    /* browser */
+    --component-tab-browser-text: var(--text-base-primary, #e1e2e5);
+    --component-tab-browser-icon: var(--icon-base-primary, #e1e2e5);
+    --component-tab-browser-bg-hover: var(--bg-surface-tertiary, #4e4f57);
+    --component-tab-browser-bg-active: var(--bg-surface-primary, #202124);
+
+    /* Tooltip */
+    --component-tooltip-text: var(--text-base-primary, #e1e2e5);
+    --component-tooltip-icon: var(--icon-base-primary, #e1e2e5);
+    --component-tooltip-background: var(--bg-surface-primary, #202124);
+
+    /* TreeSelect */
+    --component-treeselect-text-parent: var(--text-base-primary, #e1e2e5);
+    --component-treeselect-text-child: var(--text-base-primary, #e1e2e5);
+    --component-treeselect-background-hover: var(--bg-surface-secondary, #36373d);
+
+    /* Loading */
+    --component-loading-background: var(--bg-dim-brand-secondary, #6880f633);
+    --component-loading-text: var(--text-base-primary, #e1e2e5);
+
+    /* Upload */
+    --component-upload-icon-default: var(--icon-base-tertiary, #70717a);
+    --component-upload-icon-error: var(--icon-status-error-primary, #ff6161);
+    --component-upload-background-default: var(--bg-surface-primary, #202124);
+    --component-upload-background-hover: var(--bg-surface-secondary, #36373d);
+    --component-upload-text-default: var(--text-base-secondary, #a3a5ad);
+    --component-upload-text-error: var(--text-status-error-primary, #ff6161);
+    --component-upload-border-default: var(--border-base-primary, #4e4f57);
+    --component-upload-border-error: var(
+      --border-status-error-primary,
+      #ff6161
+    );
+  }
 }

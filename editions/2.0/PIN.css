@@ -1,5 +1,5 @@
 /* PIN styles. Load Inter in the consuming app. */
-.z-pin { display:inline-flex; flex-direction:column; align-items:center; gap:0.5rem; font:var(--font-weight-regular) var(--font-size-web-body-lg)/var(--font-line-height-web-body-body-lg) var(--font-family-stack); color:var(--component-input-text-filled); }
+.z-pin { display:inline-flex; flex-direction:column; align-items:center; gap:0.5rem; font:var(--font-weight-regular) var(--font-size-web-body-lg)/var(--font-line-height-web-body-body-lg) var(--font-family), system-ui, sans-serif; color:var(--component-input-text-filled); }
 .z-pin-inputs { display:flex; gap:1rem; }
 .z-pin input { box-sizing:border-box; width:2.5rem; height:2.5rem; min-width:0; border:0; padding:0; border-radius:var(--component-input-radiuscorner-inputfield,var(--component-input-radiuscorner-inputfield)); background:var(--component-input-background-default,var(--component-input-background-default)); color:var(--component-input-text-filled,var(--component-input-text-filled)); text-align:center; font:inherit; outline:none; }
 .z-pin input[data-current],
@@ -7,7 +7,7 @@
 .z-pin[data-status="success"] input { box-shadow:inset 0 0 0 0.0625rem var(--component-input-border-success,var(--border-status-success-primary)); }
 .z-pin[data-status="error"] input { box-shadow:inset 0 0 0 0.0625rem var(--component-input-border-error,var(--border-status-error-primary)); }
 .z-pin input:disabled { color:#bfc1c7; }
-.z-pin-help { font:var(--font-weight-regular) var(--font-size-web-body-sm)/var(--font-line-height-web-body-body-sm) var(--font-family-stack); color:var(--text-base-secondary); }
+.z-pin-help { font:var(--font-weight-regular) var(--font-size-web-body-sm)/var(--font-line-height-web-body-body-sm) var(--font-family), system-ui, sans-serif; color:var(--text-base-secondary); }
 .z-pin[data-status="success"] .z-pin-help { color:var(--component-input-text-success,var(--component-input-text-success)); }
 .z-pin[data-status="error"] .z-pin-help { color:var(--component-input-text-error,var(--component-input-text-error)); }
 .z-pin input { caret-color:auto; background-image:none; border-radius: var(--component-input-radiuscorner-inputfield,var(--component-input-radiuscorner-inputfield)); background: var(--component-input-background-default,var(--component-input-background-default)); color: var(--component-input-text-filled,var(--component-input-text-filled)); }

@@ -1,6 +1,6 @@
 /* Accordion styles. Load Inter in the consuming app. */
 .z-accordion {
-  box-sizing: border-box; font-family: var(--font-family-stack); font-size: var(--font-size-web-body-md); line-height: var(--font-line-height-web-body-body-md);
+  box-sizing: border-box; font-family: var(--font-family), system-ui, sans-serif; font-size: var(--font-size-web-body-md); line-height: var(--font-line-height-web-body-body-md);
 }
 .z-accordion * { box-sizing: border-box; }
 .z-accordion { border:0;box-shadow:inset 0 -0.0625rem var(--border-base-primary);padding-bottom:1.5rem;color:var(--component-accordion-header-default); }

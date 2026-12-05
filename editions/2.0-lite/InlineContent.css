@@ -1,5 +1,5 @@
 /* InlineContent styles. Load Inter in the consuming app. */
-.z-inline-content { display:flex; align-items:flex-start; gap:0.5rem; color:var(--text-base-primary); font:var(--font-weight-regular) var(--font-size-web-body-lg)/var(--font-line-height-web-body-body-lg) var(--font-family-stack); }
+.z-inline-content { display:flex; align-items:flex-start; gap:0.5rem; color:var(--text-base-primary); font:var(--font-weight-regular) var(--font-size-web-body-lg)/var(--font-line-height-web-body-body-lg) var(--font-family), system-ui, sans-serif; }
 .z-inline-content[data-with-label] { gap:0.25rem; }
 .z-inline-content[data-size="small"] { font-size:var(--font-size-web-body-sm); line-height:var(--font-line-height-web-body-body-sm); }
 .z-inline-content[data-size="medium"] { font-size:var(--font-size-web-body-md); line-height:var(--font-line-height-web-body-body-md); }

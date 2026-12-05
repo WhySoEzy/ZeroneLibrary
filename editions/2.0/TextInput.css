@@ -1,5 +1,5 @@
 /* TextInput styles. Load Inter in the consuming app. */
-.z-text-input { display:flex; flex-direction:column; gap:0.25rem; width:21.4375rem; max-width:100%; color:var(--component-input-text-filled); font:var(--font-weight-regular) var(--font-size-web-component-input-sm)/var(--font-line-height-web-component-input) var(--font-family-stack); }
+.z-text-input { display:flex; flex-direction:column; gap:0.25rem; width:21.4375rem; max-width:100%; color:var(--component-input-text-filled); font:var(--font-weight-regular) var(--font-size-web-component-input-sm)/var(--font-line-height-web-component-input) var(--font-family), system-ui, sans-serif; }
 .z-text-input {
   --text-input-icon-size:1.25rem;
   --text-input-icon-color:var(--component-input-icon-unfill,var(--icon-base-tertiary));
@@ -12,12 +12,13 @@
 .z-text-input-control input { flex:1; min-width:0; width:100%; border:0; padding:0; outline:0; background:transparent; color:inherit; font:inherit; text-overflow:ellipsis; }
 .z-text-input-control input::placeholder { color:var(--component-input-text-unfill); opacity:1; }
 .z-text-input-control > :not(input) { flex:none; }
+.z-text-input-success path { fill:var(--color-green-700); }
 .z-text-input-control > :is(svg,img,.z-text-input-password-toggle),
 .z-text-input-password-toggle > :is(svg,img) { width:var(--text-input-icon-size); height:var(--text-input-icon-size); color:var(--text-input-icon-color); }
 .z-text-input-password-toggle { display:inline-flex; align-items:center; justify-content:center; border:0; padding:0; background:transparent; cursor:pointer; }
 .z-text-input-password-toggle:focus-visible { outline:0.125rem solid var(--component-input-border-focus,var(--border-brand-primary)); outline-offset:0.125rem; }
 .z-text-input-password-toggle:disabled { cursor:default; }
-.z-text-input-help { font:var(--font-weight-regular) var(--font-size-web-body-sm)/var(--font-line-height-web-body-body-sm) var(--font-family-stack); color:var(--component-input-text-helper); }
+.z-text-input-help { font:var(--font-weight-regular) var(--font-size-web-body-sm)/var(--font-line-height-web-body-body-sm) var(--font-family), system-ui, sans-serif; color:var(--component-input-text-helper); }
 .z-text-input[data-size="small"] .z-text-input-control { height:2rem; min-height:2rem; padding:0.25rem 0.5rem; }
 .z-text-input-help { color:var(--component-input-text-helper); }
 .z-text-input[data-size="large"] .z-text-input-control { min-height:3rem; padding:0.75rem; }
@@ -37,10 +38,10 @@
 .z-text-input input:focus { caret-color:var(--text-base-primary); }
 .z-text-input-control { box-sizing:border-box; height:2.5rem; min-height:2.5rem; }
 .z-text-input[data-inverse] {
-  --text-input-bg:var(--component-input-background-inverse-default,var(--bg-base-primary));
-  --text-input-hover-bg:var(--component-input-background-inverse-hover,var(--bg-base-primary));
+  --text-input-bg:var(--component-input-background-inverse-default,var(--bg-surface-primary));
+  --text-input-hover-bg:var(--component-input-background-inverse-hover,var(--bg-surface-primary));
 }
-.z-text-input[data-inverse][data-disabled] { --text-input-bg:var(--component-input-background-inverse-disable,var(--bg-base-primary)); }
+.z-text-input[data-inverse][data-disabled] { --text-input-bg:var(--component-input-background-inverse-disable,var(--bg-surface-primary)); }
 .z-text-input[data-inverse]:not([data-disabled],[data-status="error"],[data-status="success"]) .z-text-input-control:not(:focus-within):is(:has(input[data-demo-state="hover"]),:not(:has(input[data-demo-state]:not([data-demo-state="default"],[data-demo-state="unfill"]))):hover) {
   outline:0.0625rem solid var(--component-input-border-inverse-hover,var(--border-base-primary));
   outline-offset:0;

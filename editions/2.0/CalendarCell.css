@@ -1,5 +1,5 @@
 /* CalendarCell styles. Load Inter in the consuming app. */
-.z-calendar-cell { box-sizing:border-box; width:2.75rem; height:2.75rem; border:0; border-radius:var(--component-calendar-radiuscorner-cell,var(--radius-base-rounded-8)); padding:0; background:transparent; color:var(--component-calendar-number-default,var(--text-base-primary)); font:var(--font-weight-regular) var(--font-size-web-body-lg)/var(--font-line-height-web-body-body-lg) var(--font-family-stack); cursor:pointer; }
+.z-calendar-cell { box-sizing:border-box; width:2.75rem; height:2.75rem; border:0; border-radius:var(--component-calendar-radiuscorner-cell,var(--radius-rounded-8)); padding:0; background:transparent; color:var(--component-calendar-number-default,var(--text-base-primary)); font:var(--font-weight-regular) var(--font-size-web-body-lg)/var(--font-line-height-web-body-body-lg) var(--font-family), system-ui, sans-serif; cursor:pointer; }
 .z-calendar-cell[data-outside],
 .z-calendar-cell:disabled { color:var(--component-calendar-number-disable,var(--text-status-disable-secondary)); }
 .z-calendar-cell:not(:disabled):not([data-range-edge], [aria-current="date"]):is(:hover,[data-demo-state="hover"]) { background:var(--component-calendar-background-hover,var(--bg-dim-brand-primary)); }
@@ -10,8 +10,8 @@
 .z-calendar-cell:not(:disabled):not([data-range-edge], [aria-current="date"]):is(:active,[data-demo-state="pressed"]),
 .z-calendar-cell[data-in-range]:not(:disabled):not([data-range-edge]):is(:active,[data-demo-state="pressed"]) { background:var(--component-calendar-background-pressed,var(--bg-dim-brand-secondary)); }
 .z-calendar-cell[aria-current="date"]:not([data-in-range],[data-range-edge],:disabled) { background:var(--component-calendar-background-selected,var(--bg-brand-primary)); color:var(--component-calendar-number-inverse,var(--text-base-inverse-primary)); box-shadow:none; }
-.z-calendar-cell[data-in-range][data-range-edge="start"] { border-radius:var(--component-calendar-radiuscorner-cell,var(--radius-base-rounded-8)) 0 0 var(--component-calendar-radiuscorner-cell,var(--radius-base-rounded-8)); }
-.z-calendar-cell[data-in-range][data-range-edge="end"] { border-radius:0 var(--component-calendar-radiuscorner-cell,var(--radius-base-rounded-8)) var(--component-calendar-radiuscorner-cell,var(--radius-base-rounded-8)) 0; }
-.z-calendar-range-endpoint { display:grid; place-items:center; width:100%; height:100%; border-radius:var(--component-calendar-radiuscorner-cell,var(--radius-base-rounded-8)); }
+.z-calendar-cell[data-in-range][data-range-edge="start"] { border-radius:var(--component-calendar-radiuscorner-cell,var(--radius-rounded-8)) 0 0 var(--component-calendar-radiuscorner-cell,var(--radius-rounded-8)); }
+.z-calendar-cell[data-in-range][data-range-edge="end"] { border-radius:0 var(--component-calendar-radiuscorner-cell,var(--radius-rounded-8)) var(--component-calendar-radiuscorner-cell,var(--radius-rounded-8)) 0; }
+.z-calendar-range-endpoint { display:grid; place-items:center; width:100%; height:100%; border-radius:var(--component-calendar-radiuscorner-cell,var(--radius-rounded-8)); }
 .z-calendar-cell[aria-pressed="true"] > .z-calendar-range-endpoint { background:var(--component-calendar-background-selected,var(--bg-brand-primary)); color:var(--component-calendar-number-inverse,var(--text-base-inverse-primary)); }
 .z-calendar-cell:focus-visible { outline:0.125rem solid var(--component-calendar-border,var(--border-brand-primary)); outline-offset:-0.125rem; }

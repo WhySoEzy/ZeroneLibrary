@@ -1,6 +1,6 @@
 /* TextArea styles. Load Inter in the consuming app. */
-.z-text-area { display:flex; flex-direction:column; gap:0.25rem; width:21.4375rem; max-width:100%; color:var(--component-input-text-filled); font:var(--font-weight-regular) var(--font-size-web-component-input-sm)/var(--font-line-height-web-component-input) var(--font-family-stack); }
-.z-text-area-help { font:var(--font-weight-regular) var(--font-size-web-body-sm)/var(--font-line-height-web-body-body-sm) var(--font-family-stack); color:var(--component-input-text-helper); }
+.z-text-area { display:flex; flex-direction:column; gap:0.25rem; width:21.4375rem; max-width:100%; color:var(--component-input-text-filled); font:var(--font-weight-regular) var(--font-size-web-component-input-sm)/var(--font-line-height-web-component-input) var(--font-family), system-ui, sans-serif; }
+.z-text-area-help { font:var(--font-weight-regular) var(--font-size-web-body-sm)/var(--font-line-height-web-body-body-sm) var(--font-family), system-ui, sans-serif; color:var(--component-input-text-helper); }
 .z-text-area[data-status="error"] .z-text-area-help { color:var(--component-input-text-error,var(--component-input-text-error)); }
 .z-text-area[data-disabled] { opacity:.4; }
 .z-text-area-control { position:relative; display:flex; width:100%; border-radius:0.5rem; }

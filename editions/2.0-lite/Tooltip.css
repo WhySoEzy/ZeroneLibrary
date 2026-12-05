@@ -1,7 +1,7 @@
 /* Tooltip styles. Load Inter in the consuming app. */
-.z-tooltip { display:inline-flex; position:relative; max-width:100%; --tooltip-arrow-depth:0.5rem; filter:drop-shadow(0 0.0625rem 0.125rem #0003); font:var(--font-weight-regular) var(--font-size-web-body-md)/var(--font-line-height-web-body-body-md) var(--font-family-stack); color:var(--text-base-primary,var(--text-base-primary)); }
+.z-tooltip { display:inline-flex; position:relative; max-width:100%; --tooltip-arrow-depth:0.5rem; filter:drop-shadow(0 0.0625rem 0.125rem #0003); font:var(--font-weight-regular) var(--font-size-web-body-md)/var(--font-line-height-web-body-body-md) var(--font-family), system-ui, sans-serif; color:var(--text-base-primary,var(--text-base-primary)); }
 .z-tooltip[hidden] { display:none; }
-.z-tooltip-body { display:flex; align-items:flex-start; border-radius:var(--radius-base-rounded-8,var(--radius-base-rounded-8)); background:var(--bg-base-primary,var(--bg-base-primary)); }
+.z-tooltip-body { display:flex; align-items:flex-start; border-radius:var(--radius-base-rounded-8,var(--radius-base-rounded-8)); background:var(--bg-surface-primary,var(--bg-surface-primary)); }
 .z-tooltip-body > span { padding:var(--space-inset-8); }
 .z-tooltip-body > button { margin:var(--space-inset-8); }
 .z-tooltip[data-rich] { width:15rem; }

@@ -204,15 +204,15 @@
 
 | Variable | Light | Dark |
 | --- | --- | --- |
-| `Bg/base/inverse/primary` | `Color/grey/900` (#121214) | `Color/grey/900` (#121214) |
-| `Bg/base/inverse/secondary` | `Color/grey/800` (#202124) | `Color/grey/950` (#09090A) |
-| `Bg/base/inverse/tertiary` | `Color/grey/700` (#36373D) | `Color/grey/900` (#121214) |
-| `Bg/base/primary` | `Color/white/500` (#FFFFFF) | `Color/grey/800` (#202124) |
-| `Bg/base/pure/black` | `Color/black/100` (#000000) | `Color/white/500` (#FFFFFF) |
-| `Bg/base/pure/white` | `Color/white/500` (#FFFFFF) | `Color/black/100` (#000000) |
-| `Bg/base/quaternary` | `Color/grey/200` (#BFC1C7) | `Color/grey/500` (#70717A) |
-| `Bg/base/secondary` | `Color/grey/50` (#F0F1F5) | `Color/grey/700` (#36373D) |
-| `Bg/base/tertiary` | `Color/grey/100` (#E1E2E5) | `Color/grey/600` (#4E4F57) |
+| `Bg/surface/inverse/primary` | `Color/grey/900` (#121214) | `Color/grey/900` (#121214) |
+| `Bg/surface/inverse/secondary` | `Color/grey/800` (#202124) | `Color/grey/950` (#09090A) |
+| `Bg/surface/inverse/tertiary` | `Color/grey/700` (#36373D) | `Color/grey/900` (#121214) |
+| `Bg/surface/primary` | `Color/white/500` (#FFFFFF) | `Color/grey/800` (#202124) |
+| `Bg/surface/pure/black` | `Color/black/100` (#000000) | `Color/white/500` (#FFFFFF) |
+| `Bg/surface/pure/white` | `Color/white/500` (#FFFFFF) | `Color/black/100` (#000000) |
+| `Bg/surface/quaternary` | `Color/grey/200` (#BFC1C7) | `Color/grey/500` (#70717A) |
+| `Bg/surface/secondary` | `Color/grey/50` (#F0F1F5) | `Color/grey/700` (#36373D) |
+| `Bg/surface/tertiary` | `Color/grey/100` (#E1E2E5) | `Color/grey/600` (#4E4F57) |
 | `Bg/body/app/grey` | `Color/grey/50` (#F0F1F5) | `Color/grey/900` (#121214) |
 | `Bg/body/app/white` | `Color/white/500` (#FFFFFF) | `Color/grey/900` (#121214) |
 | `Bg/body/dashboard/grey` | `Color/grey/50` (#F0F1F5) | `Color/grey/900` (#121214) |

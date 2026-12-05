@@ -1,12 +1,12 @@
 /* Badge styles. Load Inter in the consuming app. */
 .z-badge {
-  box-sizing: border-box; font-family: var(--font-family-stack); font-size: var(--font-size-web-body-md); line-height: var(--font-line-height-web-body-body-md);
+  box-sizing: border-box; font-family: var(--font-family), system-ui, sans-serif; font-size: var(--font-size-web-body-md); line-height: var(--font-line-height-web-body-body-md);
 }
 .z-badge * { box-sizing: border-box; }
 .z-badge { display:inline-flex;flex:none;align-items:center;justify-content:center;padding:0.125rem 0.5rem;border:0.0625rem solid white;border-radius:var(--radius-base-pill,var(--radius-base-pill));background:var(--bg-status-error-primary,var(--bg-status-error-primary));color:var(--text-base-inverse-primary,var(--text-base-inverse-primary));font-size:var(--font-size-web-body-sm);font-weight:var(--font-weight-semibold);line-height:var(--font-line-height-web-body-body-sm);border-color: var(--border-base-pure-white,var(--border-base-pure-white)); }
 .z-badge[data-variant="dot"] { width:0.5rem;height:0.5rem;padding:0; }
 .z-badge[data-tone="positive"] { background: var(--bg-status-success-primary,var(--bg-status-success-primary)); }
-.z-badge[data-tone="normal"] { background: var(--bg-base-tertiary,var(--bg-base-tertiary)); color: var(--text-base-primary,var(--text-base-primary)); }
+.z-badge[data-tone="normal"] { background: var(--bg-surface-tertiary,var(--bg-surface-tertiary)); color: var(--text-base-primary,var(--text-base-primary)); }
 .z-badge[data-tone="warning"] { background: var(--bg-status-warning-primary); }
 .z-badge[data-tone="inprogress"] { background: var(--bg-status-inprogress-primary,var(--bg-status-inprogress-primary)); }
 .z-badge[data-tone="info"] { background: var(--bg-status-info-primary,var(--bg-status-info-primary)); }

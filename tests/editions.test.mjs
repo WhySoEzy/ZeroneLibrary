@@ -22,9 +22,13 @@ for (const version of versions) {
     const tokens = await readFile(join(root, 'zerone-tokens.css'), 'utf8');
     assert.match(tokens, /\[data-theme="dark"\]/);
     assert.match(tokens, /prefers-color-scheme:\s*dark/);
+    assert.match(tokens, /--font-family:\s*Inter;/);
+    assert.doesNotMatch(tokens, /^\s*\/\* Font \/ family \*\/\s*(?=\/\*|})/m);
+    assert.doesNotMatch(tokens, /\/\* Radius \/ (?:sharp|rounded-\d+|pill) \*\//);
 
     for (const name of entries.filter(name => name.endsWith('.css'))) {
       const css = name === 'zerone-tokens.css' ? tokens : await readFile(join(root, name), 'utf8');
+      assert.doesNotMatch(css, /--(?:docs-)?font-family-stack\b/, name);
       if (name !== 'zerone-tokens.css') assert.doesNotMatch(css, globalTokenRule, name);
       if (version === '2.0-lite') {
         assert.doesNotMatch(css, componentToken, name);

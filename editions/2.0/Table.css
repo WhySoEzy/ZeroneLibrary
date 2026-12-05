@@ -1,5 +1,5 @@
 /* Table styles. Load Inter in the consuming app. */
-.z-table { width:62.5rem; max-width:100%; overflow:auto; box-sizing:border-box; border:0.0625rem solid var(--component-table-border); border-radius:0.75rem; font:var(--font-weight-regular) var(--font-size-web-body-md)/var(--font-line-height-web-body-body-md) var(--font-family-stack); color:var(--component-table-text-content); }
+.z-table { width:62.5rem; max-width:100%; overflow:auto; box-sizing:border-box; border:0.0625rem solid var(--component-table-border); border-radius:0.75rem; font:var(--font-weight-regular) var(--font-size-web-body-md)/var(--font-line-height-web-body-body-md) var(--font-family), system-ui, sans-serif; color:var(--component-table-text-content); }
 .z-table table { width:100%; border-collapse:collapse; table-layout:fixed; }
 .z-table caption { position:absolute; width:0.0625rem; height:0.0625rem; padding:0; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
 .z-table th { height:3rem; padding:0.5rem 1rem; box-sizing:border-box; background:var(--component-table-background-header); color:var(--text-base-secondary); font-weight:var(--font-weight-semibold); }

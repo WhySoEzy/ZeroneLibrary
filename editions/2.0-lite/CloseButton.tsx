@@ -4,7 +4,7 @@ import { Icon } from './Icon';
 import './CloseButton.css';
 
 export interface CloseButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
-  size?: 20 | 24 | 28 | 32;
+  size?: 16 | 20 | 24 | 28 | 32;
   fill?: boolean;
   glyph?: 'x';
   decorative?: boolean;

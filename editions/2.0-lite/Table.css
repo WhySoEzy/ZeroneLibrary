@@ -1,14 +1,14 @@
 /* Table styles. Load Inter in the consuming app. */
-.z-table { width:62.5rem; max-width:100%; overflow:auto; box-sizing:border-box; border:0.0625rem solid var(--border-base-primary); border-radius:0.75rem; font:var(--font-weight-regular) var(--font-size-web-body-md)/var(--font-line-height-web-body-body-md) var(--font-family-stack); color:var(--text-base-primary); }
+.z-table { width:62.5rem; max-width:100%; overflow:auto; box-sizing:border-box; border:0.0625rem solid var(--border-base-primary); border-radius:0.75rem; font:var(--font-weight-regular) var(--font-size-web-body-md)/var(--font-line-height-web-body-body-md) var(--font-family), system-ui, sans-serif; color:var(--text-base-primary); }
 .z-table table { width:100%; border-collapse:collapse; table-layout:fixed; }
 .z-table caption { position:absolute; width:0.0625rem; height:0.0625rem; padding:0; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
-.z-table th { height:3rem; padding:0.5rem 1rem; box-sizing:border-box; background:var(--bg-base-secondary); color:var(--text-base-secondary); font-weight:var(--font-weight-semibold); }
+.z-table th { height:3rem; padding:0.5rem 1rem; box-sizing:border-box; background:var(--bg-surface-secondary); color:var(--text-base-secondary); font-weight:var(--font-weight-semibold); }
 .z-table td { height:4rem; padding:0.5rem 1rem; border-top:0.0625rem solid var(--border-base-primary); box-sizing:border-box; }
 .z-table th.z-table-check,
 .z-table td.z-table-check { width:4rem; text-align:left; padding:0.5rem 1.25rem; }
 .z-table th button { border:0; padding:0; background:transparent; font:inherit; color:inherit; cursor:pointer; }
-.z-table tr[data-selected] td { background:var(--bg-base-secondary); }
+.z-table tr[data-selected] td { background:var(--bg-surface-secondary); }
 .z-table tbody tr:hover td,
-.z-table[data-demo-state="hover"] tbody td { background:var(--bg-base-secondary); }
+.z-table[data-demo-state="hover"] tbody td { background:var(--bg-surface-secondary); }
 .z-table td > img { display:inline-block; object-fit:cover; border-radius:50%; vertical-align:middle; }
-.z-table[data-demo-state="hover"] tbody tr { background:var(--bg-base-secondary); }
+.z-table[data-demo-state="hover"] tbody tr { background:var(--bg-surface-secondary); }

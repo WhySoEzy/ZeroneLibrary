@@ -1,9 +1,9 @@
 /* AppBarHeader styles. Load Inter in the consuming app. */
 .z-app-header {
-  box-sizing: border-box; font-family: var(--font-family-stack); font-size: var(--font-size-web-body-md); line-height: var(--font-line-height-web-body-body-md);
+  box-sizing: border-box; font-family: var(--font-family), system-ui, sans-serif; font-size: var(--font-size-web-body-md); line-height: var(--font-line-height-web-body-body-md);
 }
 .z-app-header * { box-sizing: border-box; }
-.z-app-header { display:flex;align-items:center;justify-content:center;width:21.4375rem;max-width:100%;height:2.75rem;background:var(--bg-base-primary);color:var(--component-appbarheader-text-onlight,var(--text-base-primary)); }
+.z-app-header { display:flex;align-items:center;justify-content:center;width:21.4375rem;max-width:100%;height:2.75rem;background:var(--bg-surface-primary);color:var(--component-appbarheader-text-onlight,var(--text-base-primary)); }
 .z-app-header[data-inverse="true"] { background:transparent; color:var(--component-appbarheader-text-ondark,var(--text-base-inverse-primary)); }
 .z-app-header :is(.z-header-leading,.z-header-trailing) { color:var(--component-appbarheader-icon-onlight,var(--icon-base-primary)); }
 .z-app-header[data-inverse="true"] :is(.z-header-leading,.z-header-trailing) { color:var(--component-appbarheader-icon-ondark,var(--icon-base-inverse-primary)); }

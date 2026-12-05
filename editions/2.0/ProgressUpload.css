@@ -1,8 +1,8 @@
 /* ProgressUpload styles. Load Inter in the consuming app. */
-.z-progress-upload { display:flex; align-items:center; gap:1rem; width:27rem; max-width:100%; color:var(--text-base-primary); font:var(--font-weight-regular) var(--font-size-web-body-md)/var(--font-line-height-web-body-body-md) var(--font-family-stack); }
+.z-progress-upload { display:flex; align-items:center; gap:1rem; width:27rem; max-width:100%; color:var(--text-base-primary); font:var(--font-weight-regular) var(--font-size-web-body-md)/var(--font-line-height-web-body-body-md) var(--font-family), system-ui, sans-serif; }
 .z-upload-content { display:flex; flex:1; min-width:0; flex-direction:column; gap:0.5rem; }
 .z-upload-content > [role="progressbar"] { width:100%; }
-.z-upload-heading { display:flex; align-items:center; justify-content:space-between; font:var(--font-weight-regular) var(--font-size-web-body-md)/var(--font-line-height-web-body-body-md) var(--font-family-stack); color:var(--text-base-secondary); }
+.z-upload-heading { display:flex; align-items:center; justify-content:space-between; font:var(--font-weight-regular) var(--font-size-web-body-md)/var(--font-line-height-web-body-body-md) var(--font-family), system-ui, sans-serif; color:var(--text-base-secondary); }
 .z-upload-heading strong { font-weight:var(--font-weight-bold); color:var(--text-base-primary); }
 .z-upload-subtext { margin:0; color:var(--text-base-secondary); }
 .z-progress-upload[data-status="error"] .z-upload-subtext { color:var(--support-error-primary); }

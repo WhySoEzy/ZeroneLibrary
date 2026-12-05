@@ -1,5 +1,5 @@
 /* CalendarCell styles. Load Inter in the consuming app. */
-.z-calendar-cell { box-sizing:border-box; width:2.75rem; height:2.75rem; border:0; border-radius:var(--radius-base-rounded-8,var(--radius-base-rounded-8)); padding:0; background:transparent; color:var(--text-base-primary,var(--text-base-primary)); font:var(--font-weight-regular) var(--font-size-web-body-lg)/var(--font-line-height-web-body-body-lg) var(--font-family-stack); cursor:pointer; }
+.z-calendar-cell { box-sizing:border-box; width:2.75rem; height:2.75rem; border:0; border-radius:var(--radius-base-rounded-8,var(--radius-base-rounded-8)); padding:0; background:transparent; color:var(--text-base-primary,var(--text-base-primary)); font:var(--font-weight-regular) var(--font-size-web-body-lg)/var(--font-line-height-web-body-body-lg) var(--font-family), system-ui, sans-serif; cursor:pointer; }
 .z-calendar-cell[data-outside],
 .z-calendar-cell:disabled { color:var(--text-status-disable-secondary,var(--text-status-disable-secondary)); }
 .z-calendar-cell:not(:disabled):not([data-range-edge], [aria-current="date"]):is(:hover,[data-demo-state="hover"]) { background:var(--bg-dim-brand-primary,var(--bg-dim-brand-primary)); }

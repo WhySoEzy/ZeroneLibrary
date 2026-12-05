@@ -1,6 +1,8 @@
 /** @jsxImportSource react */
-import { useId, type InputHTMLAttributes, type ReactNode } from 'react';
+import { useId, useRef, useState, type InputHTMLAttributes, type ReactNode } from 'react';
 import './ComboField.css';
+import { clearTextControl } from './ClearTextControl';
+import { CloseButton } from './CloseButton';
 import { fieldDefaults } from './FieldDefaults';
 import { Divider } from './Divider';
 import { Label } from './Label';
@@ -14,16 +16,20 @@ export interface ComboFieldProps extends Omit<InputHTMLAttributes<HTMLInputEleme
   prefixLabel?: string;
   onPrefixClick?: () => void;
   helperText?: string;
+  clearable?: boolean;
   size?: 'small' | 'medium' | 'large';
   status?: 'default' | 'error' | 'success';
 }
 
 export function ComboField({ placeholder=fieldDefaults.placeholder, label,labelIcon, prefix, prefixIcon, prefixLabel = 'Choose prefix', onPrefixClick,
-  helperText, size = 'medium', status = 'default', id, disabled, required,
+  helperText, clearable = true, size = 'medium', status = 'default', id, disabled, required,
   className = '', 'aria-describedby': describedBy, ...props }: ComboFieldProps) {
   const generatedId = useId();
   const inputId = id || generatedId;
   const helperId = `${inputId}-help`;
+  const inputRef = useRef<HTMLInputElement>(null);
+  const [hasInput, setHasInput] = useState(Boolean(String(props.defaultValue ?? '')));
+  const hasValue = props.value === undefined ? hasInput : String(props.value).length > 0;
   return <div className={`z-combo ${className}`} data-size={size} data-status={status}>
     {label&&<Label icon={labelIcon} htmlFor={inputId} size="small" disabled={disabled} required={required}>{label}</Label>}
     <div className="z-combo-control" data-disabled={disabled || undefined}>
@@ -31,9 +37,23 @@ export function ComboField({ placeholder=fieldDefaults.placeholder, label,labelI
         {prefixIcon}{prefix}<Icon name="comboCaret" size={16} style={{color:'#888994'}} />
       </button>
       <Divider className="z-combo-divider" orientation="vertical" weight="thin" length={20} />
-      <input placeholder={placeholder} {...props} id={inputId} disabled={disabled} required={required}
+      <input placeholder={placeholder} {...props} id={inputId} ref={inputRef} disabled={disabled} required={required}
+        onInput={event => {
+          setHasInput(event.currentTarget.value !== '');
+          props.onInput?.(event);
+        }}
         aria-invalid={status === 'error' || props['aria-invalid'] || undefined}
         aria-describedby={[describedBy, helperText ? helperId : ''].filter(Boolean).join(' ') || undefined} />
+      {status === 'success' && !disabled && (
+        <span className="z-combo-success" role="img" aria-label="Success">
+          <Icon name="success" size={20} />
+        </span>
+      )}
+      {status !== 'success' && clearable && hasValue && !disabled && !props.readOnly && (
+        <CloseButton size={16} aria-label="Clear input" onClick={() => {
+          if (inputRef.current) clearTextControl(inputRef.current);
+        }} />
+      )}
     </div>
     {helperText && <p id={helperId} className="z-combo-help">{helperText}</p>}
   </div>;

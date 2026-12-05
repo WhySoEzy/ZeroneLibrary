@@ -1,0 +1,775 @@
+/* Zerone 2.0 Text styles. Import zerone-tokens.css before this file. */
+
+/* Web scale */
+
+.text-web-display-1-regular,
+.text-web-display-1-medium,
+.text-web-display-1-semibold,
+.text-web-display-1-bold {
+  font-family: var(--font-type-display), system-ui, sans-serif;
+  font-size: var(--font-size-web-display-d1);
+  line-height: var(--font-line-height-web-display-d1);
+  letter-spacing: var(--font-letter-spacing-web-display);
+}
+
+.text-web-display-2-regular,
+.text-web-display-2-medium,
+.text-web-display-2-semibold,
+.text-web-display-2-bold {
+  font-family: var(--font-type-display), system-ui, sans-serif;
+  font-size: var(--font-size-web-display-d2);
+  line-height: var(--font-line-height-web-display-d2);
+  letter-spacing: var(--font-letter-spacing-web-display);
+}
+
+.text-web-h1-regular,
+.text-web-h1-medium,
+.text-web-h1-semibold,
+.text-web-h1-bold {
+  font-family: var(--font-type-heading), system-ui, sans-serif;
+  font-size: var(--font-size-web-heading-h1);
+  line-height: var(--font-line-height-web-heading-h1);
+  letter-spacing: var(--font-letter-spacing-web-heading);
+}
+
+.text-web-h2-regular,
+.text-web-h2-medium,
+.text-web-h2-semibold,
+.text-web-h2-bold {
+  font-family: var(--font-type-heading), system-ui, sans-serif;
+  font-size: var(--font-size-web-heading-h2);
+  line-height: var(--font-line-height-web-heading-h2);
+  letter-spacing: var(--font-letter-spacing-web-heading);
+}
+
+.text-web-h3-regular,
+.text-web-h3-medium,
+.text-web-h3-semibold,
+.text-web-h3-bold {
+  font-family: var(--font-type-heading), system-ui, sans-serif;
+  font-size: var(--font-size-web-heading-h3);
+  line-height: var(--font-line-height-web-heading-h3);
+  letter-spacing: var(--font-letter-spacing-web-heading);
+}
+
+.text-web-h4-regular,
+.text-web-h4-medium,
+.text-web-h4-semibold,
+.text-web-h4-bold {
+  font-family: var(--font-type-heading), system-ui, sans-serif;
+  font-size: var(--font-size-web-heading-h4);
+  line-height: var(--font-line-height-web-heading-h4);
+  letter-spacing: var(--font-letter-spacing-web-heading);
+}
+
+.text-web-h5-regular,
+.text-web-h5-medium,
+.text-web-h5-semibold,
+.text-web-h5-bold {
+  font-family: var(--font-type-heading), system-ui, sans-serif;
+  font-size: var(--font-size-web-heading-h5);
+  line-height: var(--font-line-height-web-heading-h5);
+  letter-spacing: var(--font-letter-spacing-web-heading);
+}
+
+.text-web-body-xl-regular,
+.text-web-body-xl-medium,
+.text-web-body-xl-semibold,
+.text-web-body-xl-bold,
+.text-web-body-xl-all-caps-regular,
+.text-web-body-xl-all-caps-medium,
+.text-web-body-xl-all-caps-semibold,
+.text-web-body-xl-all-caps-bold,
+.text-web-body-xl-underline-regular,
+.text-web-body-xl-underline-medium,
+.text-web-body-xl-underline-semibold,
+.text-web-body-xl-underline-bold,
+.text-web-body-xl-strikethrough-regular,
+.text-web-body-xl-strikethrough-medium,
+.text-web-body-xl-strikethrough-semibold,
+.text-web-body-xl-strikethrough-bold,
+.text-web-body-xl-italic-regular,
+.text-web-body-xl-italic-medium,
+.text-web-body-xl-italic-semibold,
+.text-web-body-xl-italic-bold {
+  font-family: var(--font-type-body), system-ui, sans-serif;
+  font-size: var(--font-size-web-body-xl);
+  line-height: var(--font-line-height-web-body-body-xl);
+  letter-spacing: var(--font-letter-spacing-web-body);
+}
+
+.text-web-body-lg-regular,
+.text-web-body-lg-medium,
+.text-web-body-lg-semibold,
+.text-web-body-lg-bold,
+.text-web-body-lg-underline-regular,
+.text-web-body-lg-underline-medium,
+.text-web-body-lg-underline-semibold,
+.text-web-body-lg-underline-bold,
+.text-web-body-lg-all-caps-regular,
+.text-web-body-lg-all-caps-medium,
+.text-web-body-lg-all-caps-semibold,
+.text-web-body-lg-all-caps-bold,
+.text-web-body-lg-strikethrough-regular,
+.text-web-body-lg-strikethrough-medium,
+.text-web-body-lg-strikethrough-semibold,
+.text-web-body-lg-strikethrough-bold,
+.text-web-body-lg-italic-regular,
+.text-web-body-lg-italic-medium,
+.text-web-body-lg-italic-semibold,
+.text-web-body-lg-italic-bold {
+  font-family: var(--font-type-body), system-ui, sans-serif;
+  font-size: var(--font-size-web-body-lg);
+  line-height: var(--font-line-height-web-body-body-lg);
+  letter-spacing: var(--font-letter-spacing-web-body);
+}
+
+.text-web-body-md-regular,
+.text-web-body-md-medium,
+.text-web-body-md-semibold,
+.text-web-body-md-bold,
+.text-web-body-md-underline-regular,
+.text-web-body-md-underline-medium,
+.text-web-body-md-underline-semibold,
+.text-web-body-md-underline-bold,
+.text-web-body-md-all-caps-regular,
+.text-web-body-md-all-caps-medium,
+.text-web-body-md-all-caps-semibold,
+.text-web-body-md-all-caps-bold,
+.text-web-body-md-strikethrough-regular,
+.text-web-body-md-strikethrough-medium,
+.text-web-body-md-strikethrough-semibold,
+.text-web-body-md-strikethrough-bold,
+.text-web-body-md-italic-regular,
+.text-web-body-md-italic-medium,
+.text-web-body-md-italic-semibold,
+.text-web-body-md-italic-bold {
+  font-family: var(--font-type-body), system-ui, sans-serif;
+  font-size: var(--font-size-web-body-md);
+  line-height: var(--font-line-height-web-body-body-md);
+  letter-spacing: var(--font-letter-spacing-web-body);
+}
+
+.text-web-body-md-extend-regular,
+.text-web-body-md-extend-medium,
+.text-web-body-md-extend-semibold,
+.text-web-body-md-extend-bold {
+  font-family: var(--font-type-body), system-ui, sans-serif;
+  font-size: var(--font-size-web-body-md);
+  line-height: var(--font-line-height-web-body-body-lg);
+  letter-spacing: var(--font-letter-spacing-web-body);
+}
+
+.text-web-body-sm-regular,
+.text-web-body-sm-medium,
+.text-web-body-sm-semibold,
+.text-web-body-sm-bold,
+.text-web-body-sm-underline-regular,
+.text-web-body-sm-underline-medium,
+.text-web-body-sm-underline-semibold,
+.text-web-body-sm-underline-bold,
+.text-web-body-sm-all-caps-regular,
+.text-web-body-sm-all-caps-medium,
+.text-web-body-sm-all-caps-semibold,
+.text-web-body-sm-all-caps-bold,
+.text-web-body-sm-strikethrough-regular,
+.text-web-body-sm-strikethrough-medium,
+.text-web-body-sm-strikethrough-semibold,
+.text-web-body-sm-strikethrough-bold,
+.text-web-body-sm-italic-regular,
+.text-web-body-sm-italic-medium,
+.text-web-body-sm-italic-semibold,
+.text-web-body-sm-italic-bold {
+  font-family: var(--font-type-body), system-ui, sans-serif;
+  font-size: var(--font-size-web-body-sm);
+  line-height: var(--font-line-height-web-body-body-sm);
+  letter-spacing: var(--font-letter-spacing-web-body);
+}
+
+/* App scale */
+
+.text-app-h1-regular,
+.text-app-h1-medium,
+.text-app-h1-semibold,
+.text-app-h1-bold {
+  font-family: var(--font-type-heading), system-ui, sans-serif;
+  font-size: var(--font-size-app-heading-h1);
+  line-height: var(--font-line-height-app-heading-h1);
+  letter-spacing: var(--font-letter-spacing-app-heading);
+}
+
+.text-app-h2-regular,
+.text-app-h2-medium,
+.text-app-h2-semibold,
+.text-app-h2-bold {
+  font-family: var(--font-type-heading), system-ui, sans-serif;
+  font-size: var(--font-size-app-heading-h2);
+  line-height: var(--font-line-height-app-heading-h2);
+  letter-spacing: var(--font-letter-spacing-app-heading);
+}
+
+.text-app-h3-regular,
+.text-app-h3-medium,
+.text-app-h3-semibold,
+.text-app-h3-bold {
+  font-family: var(--font-type-heading), system-ui, sans-serif;
+  font-size: var(--font-size-app-heading-h3);
+  line-height: var(--font-line-height-app-heading-h3);
+  letter-spacing: var(--font-letter-spacing-app-heading);
+}
+
+.text-app-h4-regular,
+.text-app-h4-medium,
+.text-app-h4-semibold,
+.text-app-h4-bold {
+  font-family: var(--font-type-heading), system-ui, sans-serif;
+  font-size: var(--font-size-app-heading-h4);
+  line-height: var(--font-line-height-app-heading-h4);
+  letter-spacing: var(--font-letter-spacing-app-heading);
+}
+
+.text-app-body-xl-regular,
+.text-app-body-xl-medium,
+.text-app-body-xl-semibold,
+.text-app-body-xl-bold,
+.text-app-body-xl-all-caps-regular,
+.text-app-body-xl-all-caps-medium,
+.text-app-body-xl-all-caps-semibold,
+.text-app-body-xl-all-caps-bold,
+.text-app-body-xl-underline-regular,
+.text-app-body-xl-underline-medium,
+.text-app-body-xl-underline-semibold,
+.text-app-body-xl-underline-bold,
+.text-app-body-xl-strikethrough-regular,
+.text-app-body-xl-strikethrough-medium,
+.text-app-body-xl-strikethrough-semibold,
+.text-app-body-xl-strikethrough-bold,
+.text-app-body-xl-italic-regular,
+.text-app-body-xl-italic-medium,
+.text-app-body-xl-italic-semibold,
+.text-app-body-xl-italic-bold {
+  font-family: var(--font-type-body), system-ui, sans-serif;
+  font-size: var(--font-size-app-body-xl);
+  line-height: var(--font-line-height-app-body-body-xl);
+  letter-spacing: var(--font-letter-spacing-app-body);
+}
+
+.text-app-body-lg-regular,
+.text-app-body-lg-medium,
+.text-app-body-lg-semibold,
+.text-app-body-lg-bold,
+.text-app-body-lg-all-caps-regular,
+.text-app-body-lg-all-caps-medium,
+.text-app-body-lg-all-caps-semibold,
+.text-app-body-lg-all-caps-bold,
+.text-app-body-lg-underline-regular,
+.text-app-body-lg-underline-medium,
+.text-app-body-lg-underline-semibold,
+.text-app-body-lg-underline-bold,
+.text-app-body-lg-strikethrough-regular,
+.text-app-body-lg-strikethrough-medium,
+.text-app-body-lg-strikethrough-semibold,
+.text-app-body-lg-strikethrough-bold,
+.text-app-body-lg-italic-regular,
+.text-app-body-lg-italic-medium,
+.text-app-body-lg-italic-semibold,
+.text-app-body-lg-italic-bold {
+  font-family: var(--font-type-body), system-ui, sans-serif;
+  font-size: var(--font-size-app-body-lg);
+  line-height: var(--font-line-height-app-body-body-lg);
+  letter-spacing: var(--font-letter-spacing-app-body);
+}
+
+.text-app-body-md-regular,
+.text-app-body-md-medium,
+.text-app-body-md-semibold,
+.text-app-body-md-bold,
+.text-app-body-md-all-caps-regular,
+.text-app-body-md-all-caps-medium,
+.text-app-body-md-all-caps-semibold,
+.text-app-body-md-all-caps-bold,
+.text-app-body-md-underline-regular,
+.text-app-body-md-underline-medium,
+.text-app-body-md-underline-semibold,
+.text-app-body-md-underline-bold,
+.text-app-body-md-strikethrough-regular,
+.text-app-body-md-strikethrough-medium,
+.text-app-body-md-strikethrough-semibold,
+.text-app-body-md-strikethrough-bold,
+.text-app-body-md-italic-regular,
+.text-app-body-md-italic-medium,
+.text-app-body-md-italic-semibold,
+.text-app-body-md-italic-bold {
+  font-family: var(--font-type-body), system-ui, sans-serif;
+  font-size: var(--font-size-app-body-md);
+  line-height: var(--font-line-height-app-body-body-md);
+  letter-spacing: var(--font-letter-spacing-app-body);
+}
+
+.text-app-body-sm-regular,
+.text-app-body-sm-medium,
+.text-app-body-sm-semibold,
+.text-app-body-sm-bold,
+.text-app-body-sm-all-caps-regular,
+.text-app-body-sm-all-caps-medium,
+.text-app-body-sm-all-caps-semibold,
+.text-app-body-sm-all-caps-bold,
+.text-app-body-sm-underline-regular,
+.text-app-body-sm-underline-medium,
+.text-app-body-sm-underline-semibold,
+.text-app-body-sm-underline-bold,
+.text-app-body-sm-strikethrough-regular,
+.text-app-body-sm-strikethrough-medium,
+.text-app-body-sm-strikethrough-semibold,
+.text-app-body-sm-strikethrough-bold,
+.text-app-body-sm-italic-regular,
+.text-app-body-sm-italic-medium,
+.text-app-body-sm-italic-semibold,
+.text-app-body-sm-italic-bold {
+  font-family: var(--font-type-body), system-ui, sans-serif;
+  font-size: var(--font-size-app-body-sm);
+  line-height: var(--font-line-height-app-body-body-sm);
+  letter-spacing: var(--font-letter-spacing-app-body);
+}
+
+.text-app-body-xs-regular,
+.text-app-body-xs-medium,
+.text-app-body-xs-semibold,
+.text-app-body-xs-bold,
+.text-app-body-xs-all-caps-regular,
+.text-app-body-xs-all-caps-medium,
+.text-app-body-xs-all-caps-semibold,
+.text-app-body-xs-all-caps-bold,
+.text-app-body-xs-underline-regular,
+.text-app-body-xs-underline-medium,
+.text-app-body-xs-underline-semibold,
+.text-app-body-xs-underline-bold,
+.text-app-body-xs-strikethrough-regular,
+.text-app-body-xs-strikethrough-medium,
+.text-app-body-xs-strikethrough-semibold,
+.text-app-body-xs-strikethrough-bold,
+.text-app-body-xs-italic-regular,
+.text-app-body-xs-italic-medium,
+.text-app-body-xs-italic-semibold,
+.text-app-body-xs-italic-bold {
+  font-family: var(--font-type-body), system-ui, sans-serif;
+  font-size: var(--font-size-app-body-xs);
+  line-height: var(--font-line-height-app-body-body-xs);
+  letter-spacing: var(--font-letter-spacing-app-body);
+}
+
+/* Component text styles */
+
+.text-component-app-button-small {
+  font-family: var(--font-type-body), system-ui, sans-serif;
+  font-size: var(--font-size-app-component-button-sm);
+  line-height: var(--font-line-height-app-component-button);
+  letter-spacing: var(--font-letter-spacing-app-body);
+}
+
+.text-component-app-button-base {
+  font-family: var(--font-type-body), system-ui, sans-serif;
+  font-size: var(--font-size-app-component-button-base);
+  line-height: var(--font-line-height-app-component-button);
+  letter-spacing: var(--font-letter-spacing-app-body);
+}
+
+.text-component-app-input-small {
+  font-family: var(--font-type-body), system-ui, sans-serif;
+  font-size: var(--font-size-app-component-input-sm);
+  line-height: var(--font-line-height-app-component-input);
+  letter-spacing: var(--font-letter-spacing-app-body);
+}
+
+.text-component-app-input-base {
+  font-family: var(--font-type-body), system-ui, sans-serif;
+  font-size: var(--font-size-app-component-input-base);
+  line-height: var(--font-line-height-app-component-input);
+  letter-spacing: var(--font-letter-spacing-app-body);
+}
+
+.text-component-web-button-small {
+  font-family: var(--font-type-body), system-ui, sans-serif;
+  font-size: var(--font-size-web-component-button-sm);
+  line-height: var(--font-line-height-web-component-button);
+  letter-spacing: var(--font-letter-spacing-web-body);
+}
+
+.text-component-web-button-base {
+  font-family: var(--font-type-body), system-ui, sans-serif;
+  font-size: var(--font-size-web-component-button-base);
+  line-height: var(--font-line-height-web-component-button);
+  letter-spacing: var(--font-letter-spacing-web-body);
+}
+
+.text-component-web-input-small {
+  font-family: var(--font-type-body), system-ui, sans-serif;
+  font-size: var(--font-size-web-component-input-sm);
+  line-height: var(--font-line-height-web-component-input);
+  letter-spacing: var(--font-letter-spacing-web-body);
+}
+
+.text-component-web-input-base {
+  font-family: var(--font-type-body), system-ui, sans-serif;
+  font-size: var(--font-size-web-component-input-base);
+  line-height: var(--font-line-height-web-component-input);
+  letter-spacing: var(--font-letter-spacing-web-body);
+}
+
+/* Weights and text variants */
+
+.text-web-display-1-regular,
+.text-web-display-2-regular,
+.text-web-h1-regular,
+.text-web-h2-regular,
+.text-web-h3-regular,
+.text-web-h4-regular,
+.text-web-h5-regular,
+.text-web-body-xl-regular,
+.text-web-body-lg-regular,
+.text-web-body-md-regular,
+.text-web-body-md-extend-regular,
+.text-web-body-sm-regular,
+.text-app-h1-regular,
+.text-app-h2-regular,
+.text-app-h3-regular,
+.text-app-h4-regular,
+.text-app-body-xl-regular,
+.text-app-body-lg-regular,
+.text-app-body-md-regular,
+.text-app-body-sm-regular,
+.text-app-body-xs-regular,
+.text-component-app-input-small,
+.text-component-app-input-base,
+.text-component-web-input-small,
+.text-component-web-input-base {
+  font-weight: var(--font-weight-regular);
+  font-style: normal;
+  text-transform: none;
+  text-decoration-line: none;
+}
+
+.text-web-display-1-medium,
+.text-web-display-2-medium,
+.text-web-h1-medium,
+.text-web-h2-medium,
+.text-web-h3-medium,
+.text-web-h4-medium,
+.text-web-h5-medium,
+.text-web-body-xl-medium,
+.text-web-body-lg-medium,
+.text-web-body-md-medium,
+.text-web-body-md-extend-medium,
+.text-web-body-sm-medium,
+.text-app-h1-medium,
+.text-app-h2-medium,
+.text-app-h3-medium,
+.text-app-h4-medium,
+.text-app-body-xl-medium,
+.text-app-body-lg-medium,
+.text-app-body-md-medium,
+.text-app-body-sm-medium,
+.text-app-body-xs-medium,
+.text-component-app-button-small,
+.text-component-app-button-base,
+.text-component-web-button-small,
+.text-component-web-button-base {
+  font-weight: var(--font-weight-medium);
+  font-style: normal;
+  text-transform: none;
+  text-decoration-line: none;
+}
+
+.text-web-display-1-semibold,
+.text-web-display-2-semibold,
+.text-web-h1-semibold,
+.text-web-h2-semibold,
+.text-web-h3-semibold,
+.text-web-h4-semibold,
+.text-web-h5-semibold,
+.text-web-body-xl-semibold,
+.text-web-body-lg-semibold,
+.text-web-body-md-semibold,
+.text-web-body-md-extend-semibold,
+.text-web-body-sm-semibold,
+.text-app-h1-semibold,
+.text-app-h2-semibold,
+.text-app-h3-semibold,
+.text-app-h4-semibold,
+.text-app-body-xl-semibold,
+.text-app-body-lg-semibold,
+.text-app-body-md-semibold,
+.text-app-body-sm-semibold,
+.text-app-body-xs-semibold {
+  font-weight: var(--font-weight-semibold);
+  font-style: normal;
+  text-transform: none;
+  text-decoration-line: none;
+}
+
+.text-web-display-1-bold,
+.text-web-display-2-bold,
+.text-web-h1-bold,
+.text-web-h2-bold,
+.text-web-h3-bold,
+.text-web-h4-bold,
+.text-web-h5-bold,
+.text-web-body-xl-bold,
+.text-web-body-lg-bold,
+.text-web-body-md-bold,
+.text-web-body-md-extend-bold,
+.text-web-body-sm-bold,
+.text-app-h1-bold,
+.text-app-h2-bold,
+.text-app-h3-bold,
+.text-app-h4-bold,
+.text-app-body-xl-bold,
+.text-app-body-lg-bold,
+.text-app-body-md-bold,
+.text-app-body-sm-bold,
+.text-app-body-xs-bold {
+  font-weight: var(--font-weight-bold);
+  font-style: normal;
+  text-transform: none;
+  text-decoration-line: none;
+}
+
+.text-web-body-md-underline-regular,
+.text-web-body-sm-underline-regular,
+.text-app-body-lg-underline-regular,
+.text-app-body-md-underline-regular,
+.text-app-body-sm-underline-regular,
+.text-app-body-xs-underline-regular,
+.text-web-body-lg-underline-regular,
+.text-web-body-xl-underline-regular,
+.text-app-body-xl-underline-regular {
+  font-weight: var(--font-weight-regular);
+  font-style: normal;
+  text-transform: none;
+  text-decoration-line: underline;
+}
+
+.text-web-body-md-underline-medium,
+.text-web-body-sm-underline-medium,
+.text-app-body-lg-underline-medium,
+.text-app-body-md-underline-medium,
+.text-app-body-sm-underline-medium,
+.text-app-body-xs-underline-medium,
+.text-web-body-lg-underline-medium,
+.text-web-body-xl-underline-medium,
+.text-app-body-xl-underline-medium {
+  font-weight: var(--font-weight-medium);
+  font-style: normal;
+  text-transform: none;
+  text-decoration-line: underline;
+}
+
+.text-web-body-md-underline-semibold,
+.text-web-body-sm-underline-semibold,
+.text-app-body-lg-underline-semibold,
+.text-app-body-md-underline-semibold,
+.text-app-body-sm-underline-semibold,
+.text-app-body-xs-underline-semibold,
+.text-web-body-lg-underline-semibold,
+.text-web-body-xl-underline-semibold,
+.text-app-body-xl-underline-semibold {
+  font-weight: var(--font-weight-semibold);
+  font-style: normal;
+  text-transform: none;
+  text-decoration-line: underline;
+}
+
+.text-web-body-md-underline-bold,
+.text-web-body-sm-underline-bold,
+.text-app-body-lg-underline-bold,
+.text-app-body-md-underline-bold,
+.text-app-body-sm-underline-bold,
+.text-app-body-xs-underline-bold,
+.text-web-body-lg-underline-bold,
+.text-web-body-xl-underline-bold,
+.text-app-body-xl-underline-bold {
+  font-weight: var(--font-weight-bold);
+  font-style: normal;
+  text-transform: none;
+  text-decoration-line: underline;
+}
+
+.text-web-body-md-all-caps-regular,
+.text-web-body-sm-all-caps-regular,
+.text-app-body-lg-all-caps-regular,
+.text-app-body-md-all-caps-regular,
+.text-app-body-sm-all-caps-regular,
+.text-app-body-xs-all-caps-regular,
+.text-web-body-lg-all-caps-regular,
+.text-web-body-xl-all-caps-regular,
+.text-app-body-xl-all-caps-regular {
+  font-weight: var(--font-weight-regular);
+  font-style: normal;
+  text-transform: uppercase;
+  text-decoration-line: none;
+}
+
+.text-web-body-md-all-caps-medium,
+.text-web-body-sm-all-caps-medium,
+.text-app-body-lg-all-caps-medium,
+.text-app-body-md-all-caps-medium,
+.text-app-body-sm-all-caps-medium,
+.text-app-body-xs-all-caps-medium,
+.text-web-body-lg-all-caps-medium,
+.text-web-body-xl-all-caps-medium,
+.text-app-body-xl-all-caps-medium {
+  font-weight: var(--font-weight-medium);
+  font-style: normal;
+  text-transform: uppercase;
+  text-decoration-line: none;
+}
+
+.text-web-body-md-all-caps-semibold,
+.text-web-body-sm-all-caps-semibold,
+.text-app-body-lg-all-caps-semibold,
+.text-app-body-md-all-caps-semibold,
+.text-app-body-sm-all-caps-semibold,
+.text-app-body-xs-all-caps-semibold,
+.text-web-body-lg-all-caps-semibold,
+.text-web-body-xl-all-caps-semibold,
+.text-app-body-xl-all-caps-semibold {
+  font-weight: var(--font-weight-semibold);
+  font-style: normal;
+  text-transform: uppercase;
+  text-decoration-line: none;
+}
+
+.text-web-body-md-all-caps-bold,
+.text-web-body-sm-all-caps-bold,
+.text-app-body-lg-all-caps-bold,
+.text-app-body-md-all-caps-bold,
+.text-app-body-sm-all-caps-bold,
+.text-app-body-xs-all-caps-bold,
+.text-web-body-lg-all-caps-bold,
+.text-web-body-xl-all-caps-bold,
+.text-app-body-xl-all-caps-bold {
+  font-weight: var(--font-weight-bold);
+  font-style: normal;
+  text-transform: uppercase;
+  text-decoration-line: none;
+}
+
+.text-web-body-md-strikethrough-regular,
+.text-web-body-sm-strikethrough-regular,
+.text-app-body-lg-strikethrough-regular,
+.text-app-body-md-strikethrough-regular,
+.text-app-body-sm-strikethrough-regular,
+.text-app-body-xs-strikethrough-regular,
+.text-web-body-lg-strikethrough-regular,
+.text-web-body-xl-strikethrough-regular,
+.text-app-body-xl-strikethrough-regular {
+  font-weight: var(--font-weight-regular);
+  font-style: normal;
+  text-transform: none;
+  text-decoration-line: line-through;
+}
+
+.text-web-body-md-strikethrough-medium,
+.text-web-body-sm-strikethrough-medium,
+.text-app-body-lg-strikethrough-medium,
+.text-app-body-md-strikethrough-medium,
+.text-app-body-sm-strikethrough-medium,
+.text-app-body-xs-strikethrough-medium,
+.text-web-body-lg-strikethrough-medium,
+.text-web-body-xl-strikethrough-medium,
+.text-app-body-xl-strikethrough-medium {
+  font-weight: var(--font-weight-medium);
+  font-style: normal;
+  text-transform: none;
+  text-decoration-line: line-through;
+}
+
+.text-web-body-md-strikethrough-semibold,
+.text-web-body-sm-strikethrough-semibold,
+.text-app-body-lg-strikethrough-semibold,
+.text-app-body-md-strikethrough-semibold,
+.text-app-body-sm-strikethrough-semibold,
+.text-app-body-xs-strikethrough-semibold,
+.text-web-body-lg-strikethrough-semibold,
+.text-web-body-xl-strikethrough-semibold,
+.text-app-body-xl-strikethrough-semibold {
+  font-weight: var(--font-weight-semibold);
+  font-style: normal;
+  text-transform: none;
+  text-decoration-line: line-through;
+}
+
+.text-web-body-md-strikethrough-bold,
+.text-web-body-sm-strikethrough-bold,
+.text-app-body-lg-strikethrough-bold,
+.text-app-body-md-strikethrough-bold,
+.text-app-body-sm-strikethrough-bold,
+.text-app-body-xs-strikethrough-bold,
+.text-web-body-lg-strikethrough-bold,
+.text-web-body-xl-strikethrough-bold,
+.text-app-body-xl-strikethrough-bold {
+  font-weight: var(--font-weight-bold);
+  font-style: normal;
+  text-transform: none;
+  text-decoration-line: line-through;
+}
+
+.text-web-body-md-italic-regular,
+.text-web-body-sm-italic-regular,
+.text-web-body-lg-italic-regular,
+.text-web-body-xl-italic-regular,
+.text-app-body-xl-italic-regular,
+.text-app-body-lg-italic-regular,
+.text-app-body-md-italic-regular,
+.text-app-body-sm-italic-regular,
+.text-app-body-xs-italic-regular {
+  font-weight: var(--font-weight-regular);
+  font-style: italic;
+  text-transform: none;
+  text-decoration-line: none;
+}
+
+.text-web-body-md-italic-medium,
+.text-web-body-sm-italic-medium,
+.text-web-body-lg-italic-medium,
+.text-web-body-xl-italic-medium,
+.text-app-body-xl-italic-medium,
+.text-app-body-lg-italic-medium,
+.text-app-body-md-italic-medium,
+.text-app-body-sm-italic-medium,
+.text-app-body-xs-italic-medium {
+  font-weight: var(--font-weight-medium);
+  font-style: italic;
+  text-transform: none;
+  text-decoration-line: none;
+}
+
+.text-web-body-md-italic-semibold,
+.text-web-body-sm-italic-semibold,
+.text-web-body-lg-italic-semibold,
+.text-web-body-xl-italic-semibold,
+.text-app-body-xl-italic-semibold,
+.text-app-body-lg-italic-semibold,
+.text-app-body-md-italic-semibold,
+.text-app-body-sm-italic-semibold,
+.text-app-body-xs-italic-semibold {
+  font-weight: var(--font-weight-semibold);
+  font-style: italic;
+  text-transform: none;
+  text-decoration-line: none;
+}
+
+.text-web-body-md-italic-bold,
+.text-web-body-sm-italic-bold,
+.text-web-body-lg-italic-bold,
+.text-web-body-xl-italic-bold,
+.text-app-body-xl-italic-bold,
+.text-app-body-lg-italic-bold,
+.text-app-body-md-italic-bold,
+.text-app-body-sm-italic-bold,
+.text-app-body-xs-italic-bold {
+  font-weight: var(--font-weight-bold);
+  font-style: italic;
+  text-transform: none;
+  text-decoration-line: none;
+}

@@ -25,10 +25,10 @@ Read [Component usage](component-usage.md) for anatomy, selection, patterns, and
 | `CalendarCell.tsx` | CalendarCell | — |
 | `Chart.tsx` | Chart | — |
 | `CloseButton.tsx` | CloseButton | Icon |
-| `ComboField.tsx` | ComboField | Divider, FieldDefaults, Icon, Label |
+| `ComboField.tsx` | ComboField | ClearTextControl, CloseButton, Divider, FieldDefaults, Icon, Label |
 | `DateField.tsx` | DateField | Icon, Label |
 | `DatePicker.tsx` | DatePicker | Calendar, CalendarModel, DateField |
-| `Divider.tsx` | Divider | Icon |
+| `Divider.tsx` | Divider | LucideIcon |
 | `Drawer.tsx` | Drawer | CloseButton, SkeletonContent |
 | `Dropdown.tsx` | DropdownOptionItem, DropdownDynamicContent, Dropdown | ActionButton, CloseButton, EmbeddedSvg, Icon, InlineContent, Label, LucideIcon, SearchBar, SelectionControls, Tag |
 | `Dropzone.tsx` | Dropzone | Button, FileAttachment, Icon, ProgressBar |
@@ -86,10 +86,10 @@ Read [Component usage](component-usage.md) for anatomy, selection, patterns, and
 | `CalendarCell.tsx` | CalendarCell | — |
 | `Chart.tsx` | Chart | — |
 | `CloseButton.tsx` | CloseButton | Icon |
-| `ComboField.tsx` | ComboField | Divider, FieldDefaults, Icon, Label |
+| `ComboField.tsx` | ComboField | ClearTextControl, CloseButton, Divider, FieldDefaults, Icon, Label |
 | `DateField.tsx` | DateField | Icon, Label |
 | `DatePicker.tsx` | DatePicker | Calendar, CalendarModel, DateField |
-| `Divider.tsx` | Divider | Icon |
+| `Divider.tsx` | Divider | LucideIcon |
 | `Drawer.tsx` | Drawer | CloseButton, SkeletonContent |
 | `Dropdown.tsx` | DropdownOptionItem, DropdownDynamicContent, Dropdown | ActionButton, CloseButton, EmbeddedSvg, Icon, InlineContent, Label, LucideIcon, SearchBar, SelectionControls, Tag |
 | `Dropzone.tsx` | Dropzone | Button, FileAttachment, Icon, ProgressBar |

@@ -1,6 +1,6 @@
 /* DatePicker styles. Load Inter in the consuming app. */
 .z-date-picker {
-  box-sizing: border-box; font-family: var(--font-family-stack); font-size: var(--font-size-web-body-md); line-height: var(--font-line-height-web-body-body-md);
+  box-sizing: border-box; font-family: var(--font-family), system-ui, sans-serif; font-size: var(--font-size-web-body-md); line-height: var(--font-line-height-web-body-body-md);
 }
 .z-date-picker * { box-sizing: border-box; }
 .z-date-picker {position:relative;width:21.4375rem;max-width:100%;}

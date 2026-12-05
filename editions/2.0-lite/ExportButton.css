@@ -3,10 +3,10 @@
   display:inline-flex;align-items:center;justify-content:center;gap:0.25rem;box-sizing:border-box;
   block-size:2rem;max-inline-size:100%;padding:0.25rem 0.5rem;
   border:0.0625rem solid var(--border-base-primary);border-radius:var(--radius-base-rounded-8);
-  background:var(--bg-base-primary);color:var(--text-base-secondary);
-  font:var(--font-weight-regular) var(--font-size-web-body-md)/var(--font-line-height-web-body-body-lg) var(--font-family-stack);letter-spacing:0;white-space:nowrap;cursor:pointer;
+  background:var(--bg-surface-primary);color:var(--text-base-secondary);
+  font:var(--font-weight-regular) var(--font-size-web-body-md)/var(--font-line-height-web-body-body-lg) var(--font-family), system-ui, sans-serif;letter-spacing:0;white-space:nowrap;cursor:pointer;
 }
-.z-export-button:is(:hover,[data-state="hover"]) { background:var(--bg-base-secondary); }
+.z-export-button:is(:hover,[data-state="hover"]) { background:var(--bg-surface-secondary); }
 .z-export-button:focus-visible { outline:0.125rem solid currentColor;outline-offset:0.125rem; }
 .z-export-button:disabled { cursor:not-allowed;opacity:0.5; }
 .z-export-button-icon { display:block;inline-size:1.25rem;block-size:1.25rem;flex:none;object-fit:contain; }

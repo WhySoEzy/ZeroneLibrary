@@ -9,7 +9,7 @@
   border-radius:var(--component-tag-radiuscorner-rounded,var(--component-tag-radiuscorner-rounded));
   background:var(--component-tag-background-default,var(--component-tag-background-default));
   color:var(--component-tag-text-default,var(--component-tag-text-default));
-  font:var(--font-weight-medium) var(--font-size-web-body-md)/var(--font-line-height-web-body-body-md) var(--font-family-stack);
+  font:var(--font-weight-medium) var(--font-size-web-body-md)/var(--font-line-height-web-body-body-md) var(--font-family), system-ui, sans-serif;
   white-space:nowrap;
 }
 .z-tag[data-pill] { border-radius:var(--component-tag-radiuscorner-pill,var(--component-tag-radiuscorner-pill)); }
@@ -32,7 +32,7 @@
 .z-tag-label { border:0; padding:0; margin:0; color:inherit; background:transparent; font:inherit; }
 .z-tag button { cursor:pointer; }
 .z-tag > .z-tag-image { box-sizing:border-box; margin:0; border:0; }
-.z-tag:not([data-pill]) > .z-tag-image { border-radius:var(--radius-base-rounded-4); }
+.z-tag:not([data-pill]) > .z-tag-image { border-radius:var(--radius-rounded-4); }
 .z-tag[data-pill] > .z-tag-image { border-radius:var(--component-tag-radiuscorner-pill); }
 .z-tag:not([data-tone],[data-selected]):is([data-demo-state="hover"], :has(.z-tag-label[type="button"]):hover) {
   color:var(--component-tag-text-hover,var(--component-tag-text-hover));

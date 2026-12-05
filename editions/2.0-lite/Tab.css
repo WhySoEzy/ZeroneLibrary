@@ -1,5 +1,5 @@
 /* Tab styles. Load Inter in the consuming app. */
-.z-tabs { font:var(--font-weight-medium) var(--font-size-web-body-md)/var(--font-line-height-web-body-body-md) var(--font-family-stack); }
+.z-tabs { font:var(--font-weight-medium) var(--font-size-web-body-md)/var(--font-line-height-web-body-body-md) var(--font-family), system-ui, sans-serif; }
 .z-tabs-list { display:flex; align-items:stretch; gap:0.5rem; }
 .z-tabs-list > button { display:flex; align-items:center; justify-content:center; gap:0.5rem; padding:0.25rem 1rem; box-sizing:border-box; border:0; border-radius:var(--radius-base-rounded-8,var(--radius-base-rounded-8)); color:inherit; background:transparent; font:inherit; white-space:nowrap; cursor:pointer; }
 .z-tabs[data-variant="contained"] .z-tabs-list > button { border:0.0625rem solid var(--border-base-primary,var(--border-base-primary)); color:var(--text-base-primary,var(--text-base-primary)); }
@@ -15,18 +15,18 @@
 .z-tabs[data-variant="contained"][data-size="40"] .z-tabs-list > button { height:2.5rem; }
 .z-tabs[data-variant="underline"] .z-tabs-list > button { height:1.75rem; padding-bottom:0.375rem; }
 .z-tabs-list > button:disabled { opacity:.4; cursor:not-allowed; }
-.z-tabs[data-variant="browser"] .z-tabs-list { padding:0.25rem 0.25rem 0; background:var(--bg-base-secondary); gap:0; }
+.z-tabs[data-variant="browser"] .z-tabs-list { padding:0.25rem 0.25rem 0; background:var(--bg-surface-secondary); gap:0; }
 .z-tabs[data-variant="browser"][data-item-only] .z-tabs-list { padding:0; background:transparent; }
 .z-tabs[data-variant="browser"] .z-tabs-list > button { position:relative; padding:0.25rem 0.75rem; gap:1rem; border-end-start-radius:0; border-end-end-radius:0; color:var(--text-base-primary,var(--text-base-primary)); }
 .z-tabs[data-variant="browser"] .z-tabs-list > button > svg { color:var(--icon-base-primary,var(--icon-base-primary)); }
-.z-tabs[data-variant="browser"] .z-tabs-list > button[aria-selected="true"] { background:var(--bg-base-primary,var(--bg-base-primary)); }
+.z-tabs[data-variant="browser"] .z-tabs-list > button[aria-selected="true"] { background:var(--bg-surface-primary,var(--bg-surface-primary)); }
 .z-tabs[data-variant="browser"] .z-tabs-list > button:not([aria-selected="true"])::after { content:""; position:absolute; right:0; top:50%; transform:translateY(-50%); height:0.875rem; width:0.0625rem; background:var(--border-base-primary); }
 .z-tabs[data-variant="contained"] .z-tabs-list > button:not(:disabled):not([aria-selected="true"]):hover,
-.z-tabs[data-variant="contained"][data-demo-state="hover"] .z-tabs-list > button:not(:disabled):not([aria-selected="true"]) { background:var(--bg-base-secondary,var(--bg-base-secondary)); color:var(--text-base-primary,var(--text-base-primary)); border-color:transparent; }
+.z-tabs[data-variant="contained"][data-demo-state="hover"] .z-tabs-list > button:not(:disabled):not([aria-selected="true"]) { background:var(--bg-surface-secondary,var(--bg-surface-secondary)); color:var(--text-base-primary,var(--text-base-primary)); border-color:transparent; }
 .z-tabs[data-variant="underline"] .z-tabs-list > button:not(:disabled):not([aria-selected="true"]):hover,
 .z-tabs[data-variant="underline"][data-demo-state="hover"] .z-tabs-list > button:not(:disabled):not([aria-selected="true"]) { border-bottom-color:var(--border-base-pure-black,var(--border-base-pure-black)); color:var(--text-base-primary,var(--text-base-primary)); }
 .z-tabs[data-variant="browser"] .z-tabs-list > button:not(:disabled):not([aria-selected="true"]):hover,
-.z-tabs[data-variant="browser"][data-demo-state="hover"] .z-tabs-list > button:not(:disabled):not([aria-selected="true"]) { background:var(--bg-base-tertiary,var(--bg-base-tertiary)); }
+.z-tabs[data-variant="browser"][data-demo-state="hover"] .z-tabs-list > button:not(:disabled):not([aria-selected="true"]) { background:var(--bg-surface-tertiary,var(--bg-surface-tertiary)); }
 .z-tabs[data-variant="browser"] .z-tabs-list > button:not(:disabled):hover::after,
 .z-tabs[data-variant="browser"][data-demo-state="hover"] .z-tabs-list > button::after { display:none; }
 .z-tabs-list > button > :is(svg, img) {

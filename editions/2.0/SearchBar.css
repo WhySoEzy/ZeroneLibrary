@@ -14,7 +14,7 @@
   border-radius:var(--component-input-radiuscorner-inputfield,var(--component-input-radiuscorner-inputfield));
   background:var(--search-background);
   color:var(--component-input-icon-unfill,var(--icon-base-tertiary));
-  font:var(--font-weight-regular) var(--font-size-web-body-md)/var(--font-line-height-web-body-body-lg) var(--font-family-stack);
+  font:var(--font-weight-regular) var(--font-size-web-body-md)/var(--font-line-height-web-body-body-lg) var(--font-family), system-ui, sans-serif;
 }
 .z-search-bar[data-inverse] {
   --search-background:var(--component-input-background-inverse-default,var(--component-input-background-inverse-default));

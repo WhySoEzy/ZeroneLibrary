@@ -303,7 +303,7 @@
 }
 
 :root .z-button[data-tone="neutral"]:not([data-inverse])[data-variant="solid"] {
-  background: var(--bg-base-inverse-primary);
+  background: var(--bg-surface-inverse-primary);
   color: var(--text-base-inverse-primary);
   border-radius: var(--radius-component-button);
 }
@@ -313,7 +313,7 @@
 }
 
 :root .z-button[data-tone="neutral"]:not([data-inverse])[data-variant="solid"]:not(:disabled):not(:is(:active,[data-demo-state="pressed"])):is(:hover,[data-demo-state="hover"]) {
-  background: var(--bg-base-inverse-secondary);
+  background: var(--bg-surface-inverse-secondary);
   color: var(--text-base-inverse-primary);
 }
 
@@ -322,7 +322,7 @@
 }
 
 :root .z-button[data-tone="neutral"]:not([data-inverse])[data-variant="solid"]:not(:disabled):is(:active,[data-demo-state="pressed"]) {
-  background: var(--bg-base-inverse-tertiary);
+  background: var(--bg-surface-inverse-tertiary);
   color: var(--text-base-inverse-primary);
 }
 
@@ -346,7 +346,7 @@
 }
 
 :root .z-button[data-tone="neutral"]:not([data-inverse])[data-variant="outline"]:not(:disabled):not(:is(:active,[data-demo-state="pressed"])):is(:hover,[data-demo-state="hover"]) {
-  background: var(--bg-base-secondary);
+  background: var(--bg-surface-secondary);
   color: var(--text-base-primary);
   border-color: var(--border-base-primary);
 }
@@ -356,7 +356,7 @@
 }
 
 :root .z-button[data-tone="neutral"]:not([data-inverse])[data-variant="outline"]:not(:disabled):is(:active,[data-demo-state="pressed"]) {
-  background: var(--bg-base-tertiary);
+  background: var(--bg-surface-tertiary);
   color: var(--text-base-primary);
   border-color: var(--border-base-primary);
 }
@@ -370,7 +370,7 @@
 }
 
 :root .z-button[data-tone="neutral"]:not([data-inverse])[data-variant="tonal"] {
-  background: var(--bg-base-secondary);
+  background: var(--bg-surface-secondary);
   color: var(--text-base-primary);
   border-radius: var(--radius-component-button);
 }
@@ -380,7 +380,7 @@
 }
 
 :root .z-button[data-tone="neutral"]:not([data-inverse])[data-variant="tonal"]:not(:disabled):not(:is(:active,[data-demo-state="pressed"])):is(:hover,[data-demo-state="hover"]) {
-  background: var(--bg-base-tertiary);
+  background: var(--bg-surface-tertiary);
   color: var(--text-base-primary);
 }
 
@@ -389,7 +389,7 @@
 }
 
 :root .z-button[data-tone="neutral"]:not([data-inverse])[data-variant="tonal"]:not(:disabled):is(:active,[data-demo-state="pressed"]) {
-  background: var(--bg-base-quaternary);
+  background: var(--bg-surface-quaternary);
   color: var(--text-base-primary);
 }
 

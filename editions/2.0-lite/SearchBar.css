@@ -1,7 +1,7 @@
 /* SearchBar styles. Load Inter in the consuming app. */
 .z-search-bar {
-  --search-background:var(--bg-base-secondary,var(--bg-base-secondary));
-  --search-background-hover:var(--bg-base-tertiary,var(--bg-base-tertiary));
+  --search-background:var(--bg-surface-secondary,var(--bg-surface-secondary));
+  --search-background-hover:var(--bg-surface-tertiary,var(--bg-surface-tertiary));
   --search-background-disabled:var(--bg-status-disable-primary,var(--bg-status-disable-primary));
   display:flex;
   box-sizing:border-box;
@@ -14,12 +14,12 @@
   border-radius:var(--radius-component-input,var(--radius-component-input));
   background:var(--search-background);
   color:var(--icon-base-tertiary,var(--icon-base-tertiary));
-  font:var(--font-weight-regular) var(--font-size-web-body-md)/var(--font-line-height-web-body-body-lg) var(--font-family-stack);
+  font:var(--font-weight-regular) var(--font-size-web-body-md)/var(--font-line-height-web-body-body-lg) var(--font-family), system-ui, sans-serif;
 }
 .z-search-bar[data-inverse] {
-  --search-background:var(--bg-base-primary,var(--bg-base-primary));
-  --search-background-hover:var(--bg-base-primary,var(--bg-base-primary));
-  --search-background-disabled:var(--bg-base-primary,var(--bg-base-primary));
+  --search-background:var(--bg-surface-primary,var(--bg-surface-primary));
+  --search-background-hover:var(--bg-surface-primary,var(--bg-surface-primary));
+  --search-background-disabled:var(--bg-surface-primary,var(--bg-surface-primary));
 }
 .z-search-bar[data-filled] { color:var(--icon-base-tertiary,var(--icon-base-tertiary)); }
 .z-search-bar input { min-width:0; width:100%; flex:1; border:0; outline:0; padding:0; background:transparent; font:inherit; color:var(--text-base-primary,var(--text-base-primary)); text-overflow:ellipsis; }

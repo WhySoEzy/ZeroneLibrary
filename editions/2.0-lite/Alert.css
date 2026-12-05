@@ -1,6 +1,6 @@
 /* Alert styles. Load Inter in the consuming app. */
 .z-alert {
-  box-sizing: border-box; font-family: var(--font-family-stack); font-size: var(--font-size-web-body-md); line-height: var(--font-line-height-web-body-body-md);
+  box-sizing: border-box; font-family: var(--font-family), system-ui, sans-serif; font-size: var(--font-size-web-body-md); line-height: var(--font-line-height-web-body-body-md);
 }
 .z-alert * { box-sizing: border-box; }
 .z-alert { width:21.4375rem;max-width:100%;display:flex;align-items:center;gap:0.5rem;padding:0.5rem 0.5rem 0.5rem 0.75rem;border:0;outline:0.03125rem solid var(--alert-border-color);outline-offset:-0.03125rem;border-radius:var(--radius-base-rounded-8,var(--radius-base-rounded-8));background:var(--bg-dim-blue-primary,var(--bg-dim-blue-primary));color:var(--text-base-primary,var(--text-base-primary));--alert-border-color: var(--border-status-info-primary,var(--border-status-info-primary)); }

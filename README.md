@@ -26,6 +26,26 @@ export default function App() {
 
 Set `data-theme="light"` or `data-theme="dark"` on the root `<html>` element. Omit the attribute to follow the system color preference. Components import their own CSS and can import sibling modules. React and React DOM 19 are used by this repository's verification.
 
+## Text styles
+
+Import `zerone-typography.css` from the same edition as your tokens to apply a Figma Text style with one CSS class.
+
+```tsx
+import './zerone/zerone-tokens.css';
+import './zerone/zerone-typography.css';
+
+export function PageHeading() {
+  return (
+    <header>
+      <h1 className="text-web-h1-bold">Account settings</h1>
+      <p className="text-web-body-md-extend-regular">Manage your profile and preferences.</p>
+    </header>
+  );
+}
+```
+
+Use `text-web-` for the Web scale, `text-app-` for the App scale, and `text-component-` for component text styles. Class names follow the Figma style path in lowercase with hyphens. For example, `App/Body-lg/Italic/Medium` maps to `text-app-body-lg-italic-medium`, and `Component/Web/Button/Small` maps to `text-component-web-button-small`. Load Inter’s italic face if you use italic presets.
+
 ## For AI agents
 
 The [Zerone Agent Skill](skills/zerone/SKILL.md) guides coding agents through finding an app's edition, reading component APIs, and using the tokens the app already ships. Add the `skills/zerone` folder to a skill directory supported by your agent. For Codex, use `.agents/skills/zerone/` in your application repository. Keep `references/` with `SKILL.md`.

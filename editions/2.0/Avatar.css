@@ -1,13 +1,13 @@
 /* Avatar styles. Load Inter in the consuming app. */
 .z-avatar {
-  box-sizing: border-box; font-family: var(--font-family-stack); font-size: var(--font-size-web-body-md); line-height: var(--font-line-height-web-body-body-md);
+  box-sizing: border-box; font-family: var(--font-family), system-ui, sans-serif; font-size: var(--font-size-web-body-md); line-height: var(--font-line-height-web-body-body-md);
 }
 .z-avatar * { box-sizing: border-box; }
-.z-avatar { display:inline-flex;position:relative;flex:none;align-items:center;justify-content:center;width:var(--avatar-size,2.5rem);height:var(--avatar-size,2.5rem);border:0.0625rem solid var(--component-avatar-border,var(--border-base-pure-white));border-radius:var(--component-avatar-radiuscorner-circle,var(--radius-base-pill));background:var(--bg-base-secondary);color:var(--component-avatar-text,var(--text-base-primary));font-weight:var(--font-weight-medium); }
-.z-avatar[data-shape="square"] { border-radius:var(--component-avatar-radiuscorner-square,var(--radius-base-sharp)); }
+.z-avatar { display:inline-flex;position:relative;flex:none;align-items:center;justify-content:center;width:var(--avatar-size,2.5rem);height:var(--avatar-size,2.5rem);border:0.0625rem solid var(--component-avatar-border,var(--border-base-pure-white));border-radius:var(--component-avatar-radiuscorner-circle,var(--radius-pill));background:var(--bg-surface-secondary);color:var(--component-avatar-text,var(--text-base-primary));font-weight:var(--font-weight-medium); }
+.z-avatar[data-shape="square"] { border-radius:var(--component-avatar-radiuscorner-square,var(--radius-sharp)); }
 .z-avatar[data-content="text"] { background:var(--component-avatar-background-textavatar,var(--bg-dim-brand-primary)); }
-.z-avatar[data-content="icon"] { background:var(--component-avatar-background-noavatar,var(--bg-base-tertiary)); color:var(--component-avatar-icon,var(--icon-base-secondary)); }
-.z-avatar[data-truncated] { background:var(--component-avatar-background-truncated,var(--bg-base-secondary)); }
+.z-avatar[data-content="icon"] { background:var(--component-avatar-background-noavatar,var(--bg-surface-tertiary)); color:var(--component-avatar-icon,var(--icon-base-secondary)); }
+.z-avatar[data-truncated] { background:var(--component-avatar-background-truncated,var(--bg-surface-secondary)); }
 .z-avatar > img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
 .z-avatar-status { position:absolute; right:0; bottom:0; }
 .z-avatar-group { display: inline-flex; align-items: center; padding-left: 0.5rem; }

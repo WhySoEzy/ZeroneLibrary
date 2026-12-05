@@ -1,14 +1,14 @@
 /* Drawer styles. Load Inter in the consuming app. */
 .z-drawer {
-  box-sizing: border-box; font-family: var(--font-family-stack); font-size: var(--font-size-web-body-md); line-height: var(--font-line-height-web-body-body-md);
+  box-sizing: border-box; font-family: var(--font-family), system-ui, sans-serif; font-size: var(--font-size-web-body-md); line-height: var(--font-line-height-web-body-body-md);
 }
 .z-drawer * { box-sizing: border-box; }
-.z-drawer {display:flex;flex-direction:column;width:17.5rem;max-width:100%;height:48rem;background:var(--bg-base-primary);color:var(--text-base-primary);}
+.z-drawer {display:flex;flex-direction:column;width:17.5rem;max-width:100%;height:48rem;background:var(--bg-surface-primary);color:var(--text-base-primary);}
 .z-drawer > header {display:flex;flex:none;align-items:center;gap:1rem;padding:1.5rem 1.5rem 0;}
 .z-drawer h2 {flex:1;min-width:0;margin:0;font-size:var(--font-size-web-heading-h4);line-height:var(--font-line-height-web-heading-h4);font-weight:var(--font-weight-bold);}
 .z-drawer > header button {flex:none;}
 .z-drawer-body {display:flex;flex:1;min-height:0;padding:1.5rem;}
-.z-drawer-placeholder {display:flex;flex:1;align-items:center;justify-content:center;font:var(--font-weight-bold) var(--font-size-web-body-xl)/var(--font-line-height-web-body-body-xl) var(--font-family-stack);}
+.z-drawer-placeholder {display:flex;flex:1;align-items:center;justify-content:center;font:var(--font-weight-bold) var(--font-size-web-body-xl)/var(--font-line-height-web-body-body-xl) var(--font-family), system-ui, sans-serif;}
 .z-drawer > footer {flex:none;padding:0 1.5rem 1.5rem;}
 .z-drawer > footer > * {width:100%;}
 .z-drawer-skeleton { display:flex; flex-direction:column; gap:1.5rem; width:100%; }

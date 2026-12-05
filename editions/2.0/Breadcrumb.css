@@ -1,6 +1,6 @@
 /* Breadcrumb styles. Load Inter in the consuming app. */
 .z-breadcrumb {
-  box-sizing: border-box; font-family: var(--font-family-stack); font-size: var(--font-size-web-body-md); line-height: var(--font-line-height-web-body-body-md);
+  box-sizing: border-box; font-family: var(--font-family), system-ui, sans-serif; font-size: var(--font-size-web-body-md); line-height: var(--font-line-height-web-body-body-md);
 }
 .z-breadcrumb * { box-sizing: border-box; }
 .z-breadcrumb ol { display: flex; align-items: center; flex-wrap: wrap; gap: 0.5rem; padding: 0; margin: 0; list-style: none; }

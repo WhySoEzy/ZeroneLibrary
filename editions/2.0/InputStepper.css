@@ -1,8 +1,8 @@
 /* InputStepper styles. Load Inter in the consuming app. */
-.z-stepper { box-sizing:border-box; display:flex; align-items:center; gap:0.5rem; width:8.5rem; max-width:100%; font:var(--font-weight-regular) var(--font-size-web-component-input-sm)/var(--font-line-height-web-component-input) var(--font-family-stack); color:var(--component-input-text-filled); }
+.z-stepper { box-sizing:border-box; display:flex; align-items:center; gap:0.5rem; width:8.5rem; max-width:100%; font:var(--font-weight-regular) var(--font-size-web-component-input-sm)/var(--font-line-height-web-component-input) var(--font-family), system-ui, sans-serif; color:var(--component-input-text-filled); }
 .z-stepper[data-unit-input] { width:var(--number-40px); }
 .z-stepper * { box-sizing:border-box; }
-.z-stepper .z-stepper-button[data-variant="outline"] { display:flex; align-items:center; justify-content:center; flex:0 0 2.5rem; width:2.5rem; height:2.5rem; min-height:2.5rem; padding:0; border:0.09375rem solid var(--border-base-primary); border-radius:0.5rem; color:var(--text-base-secondary); background:var(--bg-base-primary); }
+.z-stepper .z-stepper-button[data-variant="outline"] { display:flex; align-items:center; justify-content:center; flex:0 0 2.5rem; width:2.5rem; height:2.5rem; min-height:2.5rem; padding:0; border:0.09375rem solid var(--border-base-primary); border-radius:0.5rem; color:var(--text-base-secondary); background:var(--bg-surface-primary); }
 .z-stepper .z-stepper-button:disabled { opacity:.4; cursor:default; }
 .z-stepper input { flex:1; width:0; min-width:0; height:var(--number-40px); padding:0.5rem 0; border:0; border-radius:0.5rem; background:var(--component-input-background-default); color:inherit; font:inherit; text-align:center; appearance:textfield; }
 .z-stepper input[data-background="false"] { background:transparent; }
