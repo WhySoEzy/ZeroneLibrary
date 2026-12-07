@@ -13,9 +13,21 @@ Both editions use the same React source and have their own stylesheets. Choose o
 
 Use an existing React + TypeScript app that supports CSS imports. Your app keeps its own dependencies and build commands.
 
+### Create a test app (optional)
+
+If you already have a React + TypeScript app, open its folder and go straight to [Install with the CLI](#install-with-the-cli). If you're starting from an empty folder, use these commands to create a test app with [Vite](https://vite.dev/guide/#scaffolding-your-first-vite-project).
+
+```sh
+npm create vite@latest zerone-test -- --template react-ts --no-interactive
+cd zerone-test
+npm install
+```
+
+In VS Code, open `zerone-test` with **File → Open Folder**. The Explorer should show `package.json` alongside `src/`.
+
 ### Install with the CLI
 
-Run the command for your edition from the folder containing your app's `package.json`.
+Run the command for your edition from the folder containing your app's `package.json`. If the CLI reports that `package.json` is missing, check that your terminal is open in the app folder.
 
 **Zerone 2.0**
 
