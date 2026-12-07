@@ -45,6 +45,8 @@ If you already cloned ZeroneLibrary, run `node <path-to-ZeroneLibrary>/scripts/z
 
 The CLI copies the selected edition's React, CSS and token files into `src/zerone/` and merges bundled assets into `public/assets/`. Rerunning it skips identical files. If an existing file differs, the CLI lists the conflicting paths before copying anything. Continue at [Render your first component](#3-render-your-first-component) to add the CSS import and try `Button`.
 
+The CLI also adds the [Zerone Agent Skill](#for-ai-agents) at `skills/zerone/`. On a rerun, it replaces the old `src/zerone/zerone-library.md` if the file matches the original CLI copy. Your edits to that file are preserved.
+
 ### 1. Download one edition
 
 - **From a ZIP** — Open [Zerone Develop](https://zerone-design-system-site.vercel.app/develop/) or [GitHub Releases](https://github.com/WhySoEzy/ZeroneLibrary/releases). Download the file named for **2.0** or **2.0 Lite**. GitHub lists the individual editions under **Assets**. Check the release tag if you need a particular revision.
