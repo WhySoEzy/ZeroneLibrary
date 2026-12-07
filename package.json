@@ -1,8 +1,13 @@
 {
   "name": "zerone-library-source",
+  "version": "0.1.0",
   "private": true,
   "type": "module",
   "license": "MIT",
+  "bin": {
+    "zerone": "scripts/zerone.mjs"
+  },
+  "files": ["scripts/zerone.mjs", "editions/", "THIRD_PARTY_NOTICES.md"],
   "scripts": {
     "check": "tsc --noEmit",
     "generate:skill": "node scripts/generate-skill-references.mjs",

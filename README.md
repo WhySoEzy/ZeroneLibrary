@@ -11,20 +11,70 @@ Both editions use the same React source and have their own stylesheets. Choose o
 
 ## Quick start
 
-1. Get an edition from [GitHub Releases](https://github.com/WhySoEzy/ZeroneLibrary/releases) or clone this repository.
-2. Copy its root `.tsx` and `.css` files into `src/zerone` in your React + TypeScript app. Merge its `public/assets` into your app's public directory so those files are served at `/assets/`.
-3. Import the selected `zerone-tokens.css` once in your app entry point. All component styles rely on this shared stylesheet. Load Inter in your application or use the system font fallback.
+Use an existing React + TypeScript app that supports CSS imports. Your app keeps its own dependencies and build commands.
+
+### Install with the CLI
+
+Run the command for your edition from the folder containing your app's `package.json`.
+
+**Zerone 2.0**
+
+```sh
+npm exec --yes --package=git+https://github.com/WhySoEzy/ZeroneLibrary.git -- zerone init --edition 2.0
+```
+
+**Zerone 2.0 Lite**
+
+```sh
+npm exec --yes --package=git+https://github.com/WhySoEzy/ZeroneLibrary.git -- zerone init --edition 2.0-lite
+```
+
+If you already cloned ZeroneLibrary, run `node <path-to-ZeroneLibrary>/scripts/zerone.mjs init --edition <2.0|2.0-lite>` from your app using the edition you want.
+
+The CLI copies the selected edition's React, CSS and token files into `src/zerone/` and merges bundled assets into `public/assets/`. Rerunning it skips identical files. If an existing file differs, the CLI lists the conflicting paths before copying anything. Continue at [Render your first component](#3-render-your-first-component) to add the CSS import and try `Button`.
+
+### 1. Download one edition
+
+- **From a ZIP** — Open [Zerone Develop](https://zerone-design-system-site.vercel.app/develop/) or [GitHub Releases](https://github.com/WhySoEzy/ZeroneLibrary/releases). Download the file named for **2.0** or **2.0 Lite**. GitHub lists the individual editions under **Assets**. Check the release tag if you need a particular revision.
+- **From a Git checkout** — Open [`editions/2.0/`](editions/2.0) or [`editions/2.0-lite/`](editions/2.0-lite) and use only that folder in your app. You can leave the other edition and the repo's tests and scripts in the checkout.
+
+### 2. Copy the source and assets
+
+Copy the chosen edition's `.tsx` and `.css` files into `src/zerone/`. Keep them together so relative imports between components and stylesheets resolve. Copy the contents of the edition's `public/assets/` into your app's `public/assets/`, preserving subfolders. Some components load assets from `/assets/` at runtime.
+
+```text
+your-app/
+├── public/
+│   └── assets/
+└── src/
+    ├── App.tsx
+    └── zerone/
+        ├── Button.tsx
+        ├── Button.css
+        ├── zerone-tokens.css
+        └── …
+```
+
+### 3. Render your first component
+
+In a simple React app, this can go in `src/App.tsx`. Import the edition's `zerone-tokens.css` once in your app. If your framework has a global CSS entry point, put the token import there. Each component loads its own stylesheet.
 
 ```tsx
 import './zerone/zerone-tokens.css';
 import { Button } from './zerone/Button';
 
 export default function App() {
-  return <Button variant="outline">Continue</Button>;
+  return <Button variant="outline" onClick={() => window.alert('Zerone is ready')}>Continue</Button>;
 }
 ```
 
-Set `data-theme="light"` or `data-theme="dark"` on the root `<html>` element. Omit the attribute to follow the system color preference. Components import their own CSS and can import sibling modules. React and React DOM 19 are used by this repository's verification.
+Run your app's usual dev command and click **Continue**. For more examples and supported props, see the component's **Preview** and **API reference** on the [Zerone docs site](https://zerone-design-system-site.vercel.app/button/).
+
+### Theme and common setup issues
+
+- Set `data-theme="light"` or `data-theme="dark"` on the root `<html>` element to force a theme. Omit the attribute to follow the system color preference. Load Inter in the app to match Zerone's default typography, or use the system font fallback.
+- If components appear unstyled, check that `zerone-tokens.css` is loaded globally and that each `.css` file sits next to its `.tsx` file.
+- If icons or images are missing, check that the browser can load the requested `/assets/…` URL and that the edition's asset subfolders are intact.
 
 ## Text styles
 
