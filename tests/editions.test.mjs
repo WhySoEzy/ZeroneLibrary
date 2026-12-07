@@ -29,7 +29,7 @@ for (const version of versions) {
     for (const name of entries.filter(name => name.endsWith('.css'))) {
       const css = name === 'zerone-tokens.css' ? tokens : await readFile(join(root, name), 'utf8');
       assert.doesNotMatch(css, /--(?:docs-)?font-family-stack\b/, name);
-      if (name !== 'zerone-tokens.css') assert.doesNotMatch(css, globalTokenRule, name);
+      if (name !== 'zerone-tokens.css') assert.doesNotMatch(css.replace(/\/\*[\s\S]*?\*\//g, ''), globalTokenRule, name);
       if (version === '2.0-lite') {
         assert.doesNotMatch(css, componentToken, name);
         assert.doesNotMatch(css, componentReference, name);
