@@ -1,33 +1,33 @@
 /* DateField styles. Load Inter in the consuming app. */
-.z-date-field {
+.date-field {
   box-sizing: border-box; font-family: var(--font-family), system-ui, sans-serif; font-size: var(--font-size-web-body-md); line-height: var(--font-line-height-web-body-body-md);
 }
-.z-date-field * { box-sizing: border-box; }
-.z-required { color: var(--support-error-primary); }
-.z-date-field {display:flex;flex-direction:column;gap:0.25rem;width:21.4375rem;max-width:100%;color:var(--text-base-primary);}
-.z-date-field > label {font-weight:var(--font-weight-bold);font-size:var(--font-size-web-body-md);line-height:var(--font-line-height-web-body-body-md);}
-.z-date-control {display:flex;align-items:center;gap:0.5rem;padding:0.5rem 0.75rem;border-radius:var(--radius-component-input,var(--radius-component-input));background:var(--bg-surface-secondary,var(--bg-surface-secondary));}
-.z-date-control input {flex:1;min-width:0;width:0;height:1.5rem;padding:0;border:0;outline:none;background:transparent;color:var(--text-base-secondary);font:var(--font-weight-regular) var(--font-size-web-component-input-sm)/var(--font-line-height-web-component-input) var(--font-family), system-ui, sans-serif;text-overflow:ellipsis;}
-.z-date-control input::placeholder {color:var(--text-base-tertiary);opacity:1;}
-.z-date-control > button {display:inline-flex;flex:none;align-items:center;justify-content:center;width:1.25rem;height:1.25rem;padding:0;border:0;background:transparent;cursor:pointer;}
-.z-date-control:focus-within {box-shadow:inset 0 0 0 0.125rem var(--border-brand-primary,var(--border-brand-primary));}
-.z-date-field[data-size="small"] .z-date-control {padding:0.25rem 0.5rem;}
-.z-date-field[data-size="large"] .z-date-control {padding:0.75rem;}
-.z-date-field[data-disabled] input,
-.z-date-field[data-disabled] button {color:var(--text-base-tertiary);cursor:not-allowed;}
-.z-date-range-arrow {display:inline-flex;flex:none;align-items:center;justify-content:center;width:1.25rem;height:1.25rem;color:var(--icon-base-tertiary);}
-.z-date-help {margin:0;font-size:var(--font-size-web-body-sm);line-height:var(--font-line-height-web-body-body-sm);color:var(--text-base-secondary);}
-.z-date-field[data-size="large"] input {font-size:var(--font-size-web-component-input-sm);}
-.z-date-control input:focus { caret-color:var(--text-base-primary); }
-.z-date-control { box-sizing:border-box; height:2.5rem; min-height:2.5rem; }
-.z-date-field[data-status="error"] .z-date-control { box-shadow:inset 0 0 0 0.0625rem var(--border-status-error-primary,var(--border-status-error-primary)); }
-.z-date-field[data-status="success"] .z-date-control { box-shadow:inset 0 0 0 0.125rem var(--border-status-success-primary,var(--border-status-success-primary)); }
-.z-date-control:not(:focus-within):has(input[data-demo-state="hover"]) { background:var(--bg-surface-tertiary,var(--bg-surface-tertiary)); }
-.z-date-control:has(input[data-demo-state="typing"]) { outline:0.125rem solid var(--border-brand-primary,var(--border-brand-primary)); outline-offset:-0.125rem; }
-.z-date-field:not([data-disabled]) .z-date-control:not(:focus-within):not(:has(input[data-demo-state]:not([data-demo-state="default"]):not([data-demo-state="unfill"]))):hover { background:var(--bg-surface-tertiary,var(--bg-surface-tertiary)); }
-.z-date-field[data-status="error"] .z-date-control { outline:0.0625rem solid var(--border-status-error-primary,var(--border-status-error-primary)); outline-offset:-0.0625rem; box-shadow:none; }
-.z-date-control button > :is(svg, img),
-.z-date-range-arrow > svg {
+.date-field * { box-sizing: border-box; }
+.required { color: var(--support-error-primary); }
+.date-field {display:flex;flex-direction:column;gap:0.25rem;width:21.4375rem;max-width:100%;color:var(--text-base-primary);}
+.date-field > label {font-weight:var(--font-weight-bold);font-size:var(--font-size-web-body-md);line-height:var(--font-line-height-web-body-body-md);}
+.date-control {display:flex;align-items:center;gap:0.5rem;padding:0.5rem 0.75rem;border-radius:var(--radius-component-input,var(--radius-component-input));background:var(--bg-surface-secondary,var(--bg-surface-secondary));}
+.date-control input {flex:1;min-width:0;width:0;height:1.5rem;padding:0;border:0;outline:none;background:transparent;color:var(--text-base-secondary);font:var(--font-weight-regular) var(--font-size-web-component-input-sm)/var(--font-line-height-web-component-input) var(--font-family), system-ui, sans-serif;text-overflow:ellipsis;}
+.date-control input::placeholder {color:var(--text-base-tertiary);opacity:1;}
+.date-control > button {display:inline-flex;flex:none;align-items:center;justify-content:center;width:1.25rem;height:1.25rem;padding:0;border:0;background:transparent;cursor:pointer;}
+.date-control:focus-within {box-shadow:inset 0 0 0 0.125rem var(--border-brand-primary,var(--border-brand-primary));}
+.date-field[data-size="small"] .date-control {padding:0.25rem 0.5rem;}
+.date-field[data-size="large"] .date-control {padding:0.75rem;}
+.date-field[data-disabled] input,
+.date-field[data-disabled] button {color:var(--text-base-tertiary);cursor:not-allowed;}
+.date-range-arrow {display:inline-flex;flex:none;align-items:center;justify-content:center;width:1.25rem;height:1.25rem;color:var(--icon-base-tertiary);}
+.date-help {margin:0;font-size:var(--font-size-web-body-sm);line-height:var(--font-line-height-web-body-body-sm);color:var(--text-base-secondary);}
+.date-field[data-size="large"] input {font-size:var(--font-size-web-component-input-sm);}
+.date-control input:focus { caret-color:var(--text-base-primary); }
+.date-control { box-sizing:border-box; height:2.5rem; min-height:2.5rem; }
+.date-field[data-status="error"] .date-control { box-shadow:inset 0 0 0 0.0625rem var(--border-status-error-primary,var(--border-status-error-primary)); }
+.date-field[data-status="success"] .date-control { box-shadow:inset 0 0 0 0.125rem var(--border-status-success-primary,var(--border-status-success-primary)); }
+.date-control:not(:focus-within):has(input[data-demo-state="hover"]) { background:var(--bg-surface-tertiary,var(--bg-surface-tertiary)); }
+.date-control:has(input[data-demo-state="typing"]) { outline:0.125rem solid var(--border-brand-primary,var(--border-brand-primary)); outline-offset:-0.125rem; }
+.date-field:not([data-disabled]) .date-control:not(:focus-within):not(:has(input[data-demo-state]:not([data-demo-state="default"]):not([data-demo-state="unfill"]))):hover { background:var(--bg-surface-tertiary,var(--bg-surface-tertiary)); }
+.date-field[data-status="error"] .date-control { outline:0.0625rem solid var(--border-status-error-primary,var(--border-status-error-primary)); outline-offset:-0.0625rem; box-shadow:none; }
+.date-control button > :is(svg, img),
+.date-range-arrow > svg {
   width:1.25rem;
   height:1.25rem;
   flex-shrink:0;

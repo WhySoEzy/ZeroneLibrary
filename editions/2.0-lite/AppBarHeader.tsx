@@ -12,9 +12,9 @@ export interface AppBarHeaderProps extends Omit<HTMLAttributes<HTMLElement>, 'ti
 
 export function AppBarHeader({ title, leading = <Icon name="caretLeft" />, trailing, inverse = false,
   className = '', ...props }: AppBarHeaderProps) {
-  return <header {...props} data-inverse={inverse} className={`z-app-header ${className}`}>
-    <div className="z-header-leading">{leading}</div>
-    <div className="z-header-title">{title}</div>
-    <div className="z-header-trailing">{trailing}</div>
+  return <header {...props} data-inverse={inverse} className={`app-header ${className}`}>
+    <div className="header-leading">{leading}</div>
+    <div className="header-title">{title}</div>
+    <div className="header-trailing">{trailing}</div>
   </header>;
 }

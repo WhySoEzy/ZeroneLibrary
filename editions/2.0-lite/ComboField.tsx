@@ -30,13 +30,13 @@ export function ComboField({ placeholder=fieldDefaults.placeholder, label,labelI
   const inputRef = useRef<HTMLInputElement>(null);
   const [hasInput, setHasInput] = useState(Boolean(String(props.defaultValue ?? '')));
   const hasValue = props.value === undefined ? hasInput : String(props.value).length > 0;
-  return <div className={`z-combo ${className}`} data-size={size} data-status={status}>
+  return <div className={`combo ${className}`} data-size={size} data-status={status}>
     {label&&<Label icon={labelIcon} htmlFor={inputId} size="small" disabled={disabled} required={required}>{label}</Label>}
-    <div className="z-combo-control" data-disabled={disabled || undefined}>
+    <div className="combo-control" data-disabled={disabled || undefined}>
       <button type="button" aria-label={prefixLabel} onClick={onPrefixClick} disabled={disabled}>
         {prefixIcon}{prefix}<Icon name="comboCaret" size={16} style={{color:'#888994'}} />
       </button>
-      <Divider className="z-combo-divider" orientation="vertical" weight="thin" length={20} />
+      <Divider className="combo-divider" orientation="vertical" weight="thin" length={20} />
       <input placeholder={placeholder} {...props} id={inputId} ref={inputRef} disabled={disabled} required={required}
         onInput={event => {
           setHasInput(event.currentTarget.value !== '');
@@ -45,7 +45,7 @@ export function ComboField({ placeholder=fieldDefaults.placeholder, label,labelI
         aria-invalid={status === 'error' || props['aria-invalid'] || undefined}
         aria-describedby={[describedBy, helperText ? helperId : ''].filter(Boolean).join(' ') || undefined} />
       {status === 'success' && !disabled && (
-        <span className="z-combo-success" role="img" aria-label="Success">
+        <span className="combo-success" role="img" aria-label="Success">
           <Icon name="success" size={20} />
         </span>
       )}
@@ -55,6 +55,6 @@ export function ComboField({ placeholder=fieldDefaults.placeholder, label,labelI
         }} />
       )}
     </div>
-    {helperText && <p id={helperId} className="z-combo-help">{helperText}</p>}
+    {helperText && <p id={helperId} className="combo-help">{helperText}</p>}
   </div>;
 }

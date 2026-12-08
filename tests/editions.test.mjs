@@ -88,7 +88,7 @@ for (const version of versions) {
     await access(join(root, 'public', 'assets', 'components-lm', 'loading-xl.svg'));
     assert.match(renderToStaticMarkup(createElement(Button, { disabled: true }, 'Continue')), /<button[^>]*disabled[^>]*>Continue<\/button>/);
     assert.match(renderToStaticMarkup(createElement(TextInput, { label: 'Email' })), /<label[^>]*>.*Email.*<\/label>/);
-    assert.match(renderToStaticMarkup(createElement(Dropdown, { options: [] })), /z-dropdown/);
+    assert.match(renderToStaticMarkup(createElement(Dropdown, { options: [] })), /class="dropdown[\s"]/);
     assert.match(renderToStaticMarkup(createElement(Dropzone, { device: 'mobile' })), /data-device="mobile"/);
     assert.doesNotMatch(renderToStaticMarkup(createElement(Dropzone, { zoneType: '2', device: 'mobile' })), /data-device=/);
     const dropzoneStyles = await readFile(join(root, 'Dropzone.css'), 'utf8');

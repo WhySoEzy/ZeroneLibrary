@@ -11,13 +11,13 @@ export interface AccordionProps extends Omit<DetailsHTMLAttributes<HTMLDetailsEl
 }
 
 export function Accordion({ title, icon='caretDown', readOnly=false, onOpenChange, onToggle, children, className = '', ...props }: AccordionProps) {
-  return <details {...props} className={`z-accordion ${className}`} data-icon={icon} data-readonly={readOnly||undefined} onToggle={event=>{
+  return <details {...props} className={`accordion ${className}`} data-icon={icon} data-readonly={readOnly||undefined} onToggle={event=>{
     if(readOnly)return;
     const current=event.currentTarget;
-    if(current.open)current.parentElement?.closest('.z-accordion-list')?.querySelectorAll<HTMLDetailsElement>(':scope > .z-accordion[open]').forEach(item=>{if(item!==current)item.open=false;});
+    if(current.open)current.parentElement?.closest('.accordion-list')?.querySelectorAll<HTMLDetailsElement>(':scope > .accordion[open]').forEach(item=>{if(item!==current)item.open=false;});
     onToggle?.(event);onOpenChange?.(current.open);
   }}>
-    <summary aria-disabled={readOnly||undefined} tabIndex={readOnly?-1:undefined} onClick={event=>{if(readOnly)event.preventDefault();}}>{title}<span className="z-accordion-icon"><Icon name={icon} size={20} /></span></summary>
-    <div className="z-accordion-content">{children}</div>
+    <summary aria-disabled={readOnly||undefined} tabIndex={readOnly?-1:undefined} onClick={event=>{if(readOnly)event.preventDefault();}}>{title}<span className="accordion-icon"><Icon name={icon} size={20} /></span></summary>
+    <div className="accordion-content">{children}</div>
   </details>;
 }

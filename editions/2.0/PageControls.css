@@ -1,4 +1,4 @@
 /* PageControls styles. Load Inter in the consuming app. */
-.z-page-controls { display:flex; align-items:center; gap:2.5rem; font:var(--font-weight-regular) var(--font-size-web-body-lg)/var(--font-line-height-web-body-body-lg) var(--font-family), system-ui, sans-serif; }
-.z-page-controls > .z-page-controls-button { display:flex; justify-content:center; align-items:center; box-sizing:border-box; flex:0 0 2.5rem; width:2.5rem; height:2.5rem; min-height:2.5rem; padding:0; border:0.09375rem solid var(--border-base-primary); border-radius:0.5rem; color:var(--text-base-secondary); background:var(--bg-surface-primary); }
-.z-page-controls[data-compact] { gap:1.5rem; }
+.page-controls { display:flex; align-items:center; gap:2.5rem; font:var(--font-weight-regular) var(--font-size-web-body-lg)/var(--font-line-height-web-body-body-lg) var(--font-family), system-ui, sans-serif; }
+.page-controls > .page-controls-button { display:flex; justify-content:center; align-items:center; box-sizing:border-box; flex:0 0 2.5rem; width:2.5rem; height:2.5rem; min-height:2.5rem; padding:0; border:0.09375rem solid var(--border-base-primary); border-radius:0.5rem; color:var(--text-base-secondary); background:var(--bg-surface-primary); }
+.page-controls[data-compact] { gap:1.5rem; }

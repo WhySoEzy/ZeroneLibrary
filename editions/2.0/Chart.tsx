@@ -45,11 +45,11 @@ function sector(start: number, end: number, outer: number, inner: number, inset 
 
 function ChartTooltip({ data, title }: { data: readonly ChartDatum[]; title?: string }) {
   return (
-    <div className="z-chart-tooltip">
+    <div className="chart-tooltip">
       {title && <strong>{title}</strong>}
       {data.map(({ label, value, valueLabel, color }, index) => (
-        <div className="z-chart-tooltip-row" key={index}>
-          <span className="z-chart-swatch" data-series={index % 5} style={{ backgroundColor: color }} />
+        <div className="chart-tooltip-row" key={index}>
+          <span className="chart-swatch" data-series={index % 5} style={{ backgroundColor: color }} />
           <span>{label}</span><strong>{valueLabel ?? value}</strong>
         </div>
       ))}
@@ -81,7 +81,7 @@ export function Chart({
 }: ChartProps) {
   const [hovered, setHovered] = useState<HoveredDatum | null>(null);
   const series = data ?? (variant === 'tooltip' ? tooltipDefaults : variant === 'bar' || variant === 'bar-item' ? barDefaults : defaults);
-  const classNames = ['z-chart', className].filter(Boolean).join(' ');
+  const classNames = ['chart', className].filter(Boolean).join(' ');
   if (variant === 'tooltip') {
     return <div {...props} className={classNames} data-variant={variant}><ChartTooltip data={series} title={tooltipTitle} /></div>;
   }
@@ -107,7 +107,7 @@ export function Chart({
     onPointerCancel: () => setHovered(null),
   });
   const tooltip = hovered && (
-    <div className="z-chart-hover-tooltip" aria-hidden="true"
+    <div className="chart-hover-tooltip" aria-hidden="true"
       ref={element => { if (element) positionTooltip(element, hovered.x, hovered.y); }}>
       <ChartTooltip data={[hovered.item]} title={tooltipTitle} />
     </div>
@@ -118,20 +118,20 @@ export function Chart({
     const showsValue = variant === 'bar' && barType === 'with-value';
     return (
       <div {...props} className={classNames} data-variant={variant} data-bar-type={barType} role="img" aria-label={describe}>
-        {showsValue && <strong className="z-chart-bar-value">{valueLabel ?? percent(items[0]?.value ?? 0)+'%'}</strong>}
-        <div className="z-chart-bars" aria-hidden="true">
+        {showsValue && <strong className="chart-bar-value">{valueLabel ?? percent(items[0]?.value ?? 0)+'%'}</strong>}
+        <div className="chart-bars" aria-hidden="true">
           {items.map((item, index) => {
             const details = showsValue ? { ...item, valueLabel: valueLabel ?? item.valueLabel ?? percent(item.value)+'%' } : item;
             return (
-              <div className="z-chart-bar-track" key={index} {...(showsValue ? tooltipEvents(details, 'backgroundColor', true) : {})}>
-                <div className="z-chart-bar-fill" data-series={index % 5} data-state={barState}
+              <div className="chart-bar-track" key={index} {...(showsValue ? tooltipEvents(details, 'backgroundColor', true) : {})}>
+                <div className="chart-bar-fill" data-series={index % 5} data-state={barState}
                   {...(showsValue ? {} : tooltipEvents(details, 'backgroundColor'))}
                   style={{ height: percent(item.value)+'%', backgroundColor: item.color }} />
               </div>
             );
           })}
         </div>
-        {variant === 'bar' && <span className="z-chart-bar-label">{barLabel ?? items[0]?.label}</span>}
+        {variant === 'bar' && <span className="chart-bar-label">{barLabel ?? items[0]?.label}</span>}
         {tooltip}
       </div>
     );
@@ -146,20 +146,20 @@ export function Chart({
   const circumference = Math.PI * 180;
   const centerText = valueLabel ?? (variant === 'radial' ? radial+'%' : undefined);
   const valueText = centerText !== undefined || valueDescription ? (
-    <span className="z-chart-value" data-position={valuePosition}>
+    <span className="chart-value" data-position={valuePosition}>
       {centerText !== undefined && <strong>{centerText}</strong>}
       {valueDescription && <span>{valueDescription}</span>}
     </span>
   ) : null;
   return (
     <div {...props} className={classNames} data-variant={variant} role="img" aria-label={describe}>
-      <div className="z-chart-plot" aria-hidden="true">
+      <div className="chart-plot" aria-hidden="true">
         <svg viewBox="0 0 200 200">
           {variant === 'radial' ? (
             <>
-              <circle className="z-chart-track" cx="100" cy="100" r="90" fill="none" strokeWidth="20"
+              <circle className="chart-track" cx="100" cy="100" r="90" fill="none" strokeWidth="20"
                 {...tooltipEvents({ label: 'Remaining', value: 100 - radial, valueLabel: (100 - radial)+'%' }, 'stroke')} />
-              {radial > 0 && <circle className="z-chart-progress" cx="100" cy="100" r="90" fill="none" strokeWidth="20"
+              {radial > 0 && <circle className="chart-progress" cx="100" cy="100" r="90" fill="none" strokeWidth="20"
                 strokeLinecap="round" strokeDasharray={radial === 100 ? undefined : (circumference * radial / 100)+' '+circumference}
                 {...tooltipEvents({ label: valueDescription || 'Progress', value: radial, valueLabel: centerText }, 'stroke')}
                 transform="rotate(-84 100 100)" />}
@@ -173,10 +173,10 @@ export function Chart({
             const inset = rounded ? Math.min(4, roundedInner * Math.sin(span / 4)) : 0;
             const full = positive.length === 1 || span >= fullTurn - 1e-8;
             return full
-              ? <circle className="z-chart-slice" key={index} data-series={index % 5} cx="100" cy="100" r={inner ? 80 : 100}
+              ? <circle className="chart-slice" key={index} data-series={index % 5} cx="100" cy="100" r={inner ? 80 : 100}
                   {...tooltipEvents(part, inner ? 'stroke' : 'fill')}
                   style={inner ? { stroke: part.color ?? 'var(--chart-series)', fill: 'none' } : { fill: part.color }} strokeWidth={inner ? 40 : undefined} />
-              : <path className="z-chart-slice" key={index} data-series={index % 5} d={sector(start, angle, rounded ? 96 : 100, rounded ? roundedInner : inner, inset)}
+              : <path className="chart-slice" key={index} data-series={index % 5} d={sector(start, angle, rounded ? 96 : 100, rounded ? roundedInner : inner, inset)}
                   {...tooltipEvents(part, 'fill')}
                   style={{ fill: part.color, stroke: rounded ? part.color ?? 'var(--chart-series)' : undefined }}
                   strokeWidth={rounded ? inset : undefined} strokeLinejoin={rounded ? 'round' : undefined} />;

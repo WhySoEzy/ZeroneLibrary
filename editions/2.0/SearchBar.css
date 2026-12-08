@@ -1,5 +1,5 @@
 /* SearchBar styles. Load Inter in the consuming app. */
-.z-search-bar {
+.search-bar {
   --search-background:var(--component-input-background-default,var(--component-input-background-default));
   --search-background-hover:var(--component-input-background-hover,var(--component-input-background-hover));
   --search-background-disabled:var(--component-input-background-disable,var(--component-input-background-disable));
@@ -16,33 +16,33 @@
   color:var(--component-input-icon-unfill,var(--icon-base-tertiary));
   font:var(--font-weight-regular) var(--font-size-web-body-md)/var(--font-line-height-web-body-body-lg) var(--font-family), system-ui, sans-serif;
 }
-.z-search-bar[data-inverse] {
+.search-bar[data-inverse] {
   --search-background:var(--component-input-background-inverse-default,var(--component-input-background-inverse-default));
   --search-background-hover:var(--component-input-background-inverse-hover,var(--component-input-background-inverse-hover));
   --search-background-disabled:var(--component-input-background-inverse-disable,var(--component-input-background-inverse-disable));
 }
-.z-search-bar[data-filled] { color:var(--component-input-icon-filled,var(--icon-base-tertiary)); }
-.z-search-bar input { min-width:0; width:100%; flex:1; border:0; outline:0; padding:0; background:transparent; font:inherit; color:var(--component-input-text-filled,var(--component-input-text-filled)); text-overflow:ellipsis; }
-.z-search-bar input::placeholder { color:var(--component-input-text-unfill,var(--component-input-text-unfill)); opacity:1; }
-.z-search-bar input::-webkit-search-cancel-button { appearance:none; }
-.z-search-bar[data-disabled] {
+.search-bar[data-filled] { color:var(--component-input-icon-filled,var(--icon-base-tertiary)); }
+.search-bar input { min-width:0; width:100%; flex:1; border:0; outline:0; padding:0; background:transparent; font:inherit; color:var(--component-input-text-filled,var(--component-input-text-filled)); text-overflow:ellipsis; }
+.search-bar input::placeholder { color:var(--component-input-text-unfill,var(--component-input-text-unfill)); opacity:1; }
+.search-bar input::-webkit-search-cancel-button { appearance:none; }
+.search-bar[data-disabled] {
   background:var(--search-background-disabled);
   color:var(--component-input-icon-disable,var(--icon-status-disable-primary));
 }
-.z-search-bar[data-disabled] input,
-.z-search-bar[data-disabled] input::placeholder { color:var(--component-input-text-disable,var(--component-input-text-disable)); }
-.z-search-bar[data-disabled] input { cursor:not-allowed; }
-.z-search-bar:not([data-disabled]):is(:focus-within,:has(input[data-demo-state="typing"])) {
+.search-bar[data-disabled] input,
+.search-bar[data-disabled] input::placeholder { color:var(--component-input-text-disable,var(--component-input-text-disable)); }
+.search-bar[data-disabled] input { cursor:not-allowed; }
+.search-bar:not([data-disabled]):is(:focus-within,:has(input[data-demo-state="typing"])) {
   outline:0.125rem solid var(--component-input-border-focus,var(--border-brand-primary));
 }
-.z-search-bar:not([data-disabled],:focus-within):is(:has(input[data-demo-state="hover"]), :not([data-filled],:has(input[data-demo-state="typing"],input[data-demo-state="filled"])):hover) {
+.search-bar:not([data-disabled],:focus-within):is(:has(input[data-demo-state="hover"]), :not([data-filled],:has(input[data-demo-state="typing"],input[data-demo-state="filled"])):hover) {
   background:var(--search-background-hover);
 }
-.z-search-bar[data-inverse]:not([data-disabled],:focus-within):is(:has(input[data-demo-state="hover"]), :not([data-filled],:has(input[data-demo-state="typing"],input[data-demo-state="filled"])):hover) {
+.search-bar[data-inverse]:not([data-disabled],:focus-within):is(:has(input[data-demo-state="hover"]), :not([data-filled],:has(input[data-demo-state="typing"],input[data-demo-state="filled"])):hover) {
   outline:0.0625rem solid var(--component-input-border-inverse-hover,var(--border-base-primary));
 }
-.z-search-bar input:focus { caret-color:var(--text-base-primary); }
-.z-search-bar > :is(svg, img) {
+.search-bar input:focus { caret-color:var(--text-base-primary); }
+.search-bar > :is(svg, img) {
   width:1.25rem;
   height:1.25rem;
   flex-shrink:0;

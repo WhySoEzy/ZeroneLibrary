@@ -15,12 +15,12 @@ export function CloseButton({
   type = 'button', 'aria-label': label = 'Close', ...props
 }: CloseButtonProps) {
   const attributes = {
-    className: `z-close-md ${className}`,
+    className: `close-md ${className}`,
     'data-close-size': size,
     'data-close-fill': fill,
     'data-close-glyph': fill ? undefined : glyph,
   };
-  const icon = <span className="z-close-md-glyph" aria-hidden="true"><Icon name="close" size={size} /></span>;
+  const icon = <span className="close-md-glyph" aria-hidden="true"><Icon name="close" size={size} /></span>;
   if (decorative) return <span {...attributes} aria-hidden="true">{icon}</span>;
   return <button {...props} {...attributes} type={type} aria-label={label}>{icon}</button>;
 }

@@ -1,17 +1,17 @@
 /* Alert styles. Load Inter in the consuming app. */
-.z-alert {
+.alert {
   box-sizing: border-box; font-family: var(--font-family), system-ui, sans-serif; font-size: var(--font-size-web-body-md); line-height: var(--font-line-height-web-body-body-md);
 }
-.z-alert * { box-sizing: border-box; }
-.z-alert { width:21.4375rem;max-width:100%;display:flex;align-items:center;gap:0.5rem;padding:0.5rem 0.5rem 0.5rem 0.75rem;border:0;outline:0.03125rem solid var(--alert-border-color);outline-offset:-0.03125rem;border-radius:var(--component-inform-radiuscorner,var(--component-inform-radiuscorner));background:var(--component-inform-background-info,var(--component-inform-background-info));color:var(--component-inform-text,var(--component-inform-text));--alert-border-color: var(--component-inform-border-info,var(--component-inform-border-info)); }
-.z-alert[data-tone="error"] { background: var(--component-inform-background-error,var(--component-inform-background-error)); --alert-border-color: var(--component-inform-border-error,var(--component-inform-border-error)); }
-.z-alert[data-tone="success"] { background: var(--component-inform-background-success,var(--component-inform-background-success)); --alert-border-color: var(--component-inform-border-success,var(--component-inform-border-success)); }
-.z-alert[data-tone="warning"] { background: var(--component-inform-background-warning,var(--component-inform-background-warning)); --alert-border-color: var(--component-inform-border-warning,var(--component-inform-border-warning)); }
-.z-alert-icon { display:inline-flex;flex:none;align-self:flex-start;color:var(--text-status-link-primary); }
-.z-alert[data-tone="error"] .z-alert-icon { color: var(--support-error-primary); }
-.z-alert[data-tone="success"] .z-alert-icon { color: var(--support-success-primary); }
-.z-alert[data-tone="warning"] .z-alert-icon { color: var(--icon-status-warning-primary); }
-.z-alert-content { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 0.25rem; }
-.z-alert-content strong { font-size: var(--font-size-web-body-md); font-weight: var(--font-weight-bold); }
-.z-alert-wrapper {display:flex;flex:1;align-items:center;gap:0.5rem;min-width:0;padding:0.5rem 0.25rem 0.5rem 0;}
-.z-alert .z-alert-close { align-self:stretch; height:auto; padding:0.5rem; box-sizing:content-box; }
+.alert * { box-sizing: border-box; }
+.alert { width:21.4375rem;max-width:100%;display:flex;align-items:center;gap:0.5rem;padding:0.5rem 0.5rem 0.5rem 0.75rem;border:0;outline:0.03125rem solid var(--alert-border-color);outline-offset:-0.03125rem;border-radius:var(--component-inform-radiuscorner,var(--component-inform-radiuscorner));background:var(--component-inform-background-info,var(--component-inform-background-info));color:var(--component-inform-text,var(--component-inform-text));--alert-border-color: var(--component-inform-border-info,var(--component-inform-border-info)); }
+.alert[data-tone="error"] { background: var(--component-inform-background-error,var(--component-inform-background-error)); --alert-border-color: var(--component-inform-border-error,var(--component-inform-border-error)); }
+.alert[data-tone="success"] { background: var(--component-inform-background-success,var(--component-inform-background-success)); --alert-border-color: var(--component-inform-border-success,var(--component-inform-border-success)); }
+.alert[data-tone="warning"] { background: var(--component-inform-background-warning,var(--component-inform-background-warning)); --alert-border-color: var(--component-inform-border-warning,var(--component-inform-border-warning)); }
+.alert-icon { display:inline-flex;flex:none;align-self:flex-start;color:var(--text-status-link-primary); }
+.alert[data-tone="error"] .alert-icon { color: var(--support-error-primary); }
+.alert[data-tone="success"] .alert-icon { color: var(--support-success-primary); }
+.alert[data-tone="warning"] .alert-icon { color: var(--icon-status-warning-primary); }
+.alert-content { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 0.25rem; }
+.alert-content strong { font-size: var(--font-size-web-body-md); font-weight: var(--font-weight-bold); }
+.alert-wrapper {display:flex;flex:1;align-items:center;gap:0.5rem;min-width:0;padding:0.5rem 0.25rem 0.5rem 0;}
+.alert .alert-close { align-self:stretch; height:auto; padding:0.5rem; box-sizing:content-box; }

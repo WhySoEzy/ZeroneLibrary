@@ -11,5 +11,5 @@ export interface ActionButtonProps extends ButtonHTMLAttributes<HTMLButtonElemen
 export function ActionButton({ tone = 'brand', iconOnly = false, children, className = '',
   type = 'button', ...props }: ActionButtonProps) {
   return <button {...props} type={type} data-tone={tone} data-icon-only={iconOnly || undefined}
-    className={`z-action ${className}`}>{children}</button>;
+    className={`action ${className}`}>{children}</button>;
 }

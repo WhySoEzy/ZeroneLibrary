@@ -10,9 +10,9 @@ export interface InlineContentProps extends HTMLAttributes<HTMLDivElement> {
   size?: 'large' | 'medium' | 'small';
 }
 export function InlineContent({as:Element='div',icon,label,children,tone='primary',size='large',className='',...props}:InlineContentProps) {
-  return <Element {...props} className={`z-inline-content ${className}`} data-tone={tone} data-size={size} data-with-label={label!==undefined||undefined}>
-    {icon&&<span className="z-inline-icon" aria-hidden="true">{icon}</span>}
-    {label!==undefined&&<span className="z-inline-label">{label}:</span>}
+  return <Element {...props} className={`inline-content ${className}`} data-tone={tone} data-size={size} data-with-label={label!==undefined||undefined}>
+    {icon&&<span className="inline-icon" aria-hidden="true">{icon}</span>}
+    {label!==undefined&&<span className="inline-label">{label}:</span>}
     <span>{children}</span>
   </Element>;
 }

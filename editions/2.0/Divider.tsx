@@ -12,9 +12,9 @@ export interface DividerProps extends HTMLAttributes<HTMLDivElement> {
 
 export function Divider({ orientation = 'horizontal', weight = 'thick', length = 240, symbol,
   className = '', style, ...props }: DividerProps) {
-  if(symbol) return <span className="z-separator" aria-hidden="true">
+  if(symbol) return <span className="separator" aria-hidden="true">
     {symbol === 'arrow' ? <LucideIcon name="ChevronRight" size={16} /> : symbol === 'slash' ? '/' : '•'}
   </span>;
   return <div {...props} role="separator" aria-orientation={orientation} data-orientation={orientation} data-weight={weight}
-    className={`z-divider ${className}`} style={{'--divider-length':typeof length==='number'?`${length / 16}rem`:length,...style} as CSSProperties} />;
+    className={`divider ${className}`} style={{'--divider-length':typeof length==='number'?`${length / 16}rem`:length,...style} as CSSProperties} />;
 }

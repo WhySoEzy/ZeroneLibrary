@@ -12,16 +12,16 @@ export function Toast({
 }: ToastProps) {
   const iconSize = variant === 'small' ? 20 : 24;
   return (
-    <div {...props} className={`z-toast ${className}`} data-variant={variant} data-tone={tone} role={tone === 'error' ? 'alert' : 'status'}>
-      <div className="z-toast-content">
+    <div {...props} className={`toast ${className}`} data-variant={variant} data-tone={tone} role={tone === 'error' ? 'alert' : 'status'}>
+      <div className="toast-content">
         {icon ?? ((variant === 'small' || tone !== 'normal') && (
           <img src={tuAssets[tone === 'normal' ? 'info' : tone]} width={iconSize} height={iconSize} alt="" />
         ))}
-        <span className="z-toast-message">{message}</span>
+        <span className="toast-message">{message}</span>
       </div>
-      {variant === 'default' && divider && <Divider orientation="vertical" weight="thin" length={24} className="z-toast-divider" />}
-      {action && <ActionButton className="z-toast-action" tone={variant === 'small' ? 'brand' : 'inverse'} onClick={onAction}>{action}</ActionButton>}
-      {closable && <CloseButton size={20} fill={false} glyph="x" className="z-toast-close" aria-label="Close notification" onClick={onClose} />}
+      {variant === 'default' && divider && <Divider orientation="vertical" weight="thin" length={24} className="toast-divider" />}
+      {action && <ActionButton className="toast-action" tone={variant === 'small' ? 'brand' : 'inverse'} onClick={onAction}>{action}</ActionButton>}
+      {closable && <CloseButton size={20} fill={false} glyph="x" className="toast-close" aria-label="Close notification" onClick={onClose} />}
     </div>
   );
 }

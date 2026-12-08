@@ -17,10 +17,10 @@ export interface ProgressUploadProps extends HTMLAttributes<HTMLDivElement> {
 }
 export function ProgressUpload({value=40,label,subtext,showValue=true,status='loading',cancelable=false,retryable=true,onCancel,onRetry,className='',...props}:ProgressUploadProps) {
   const percent=status==='success'?100:progressPercent(value);
-  return <div {...props} className={`z-progress-upload ${className}`} data-status={status}>
-    <div className="z-upload-content">{label&&<div className="z-upload-heading"><strong>{label}</strong>{showValue&&<span>{percent}%</span>}</div>}
+  return <div {...props} className={`progress-upload ${className}`} data-status={status}>
+    <div className="upload-content">{label&&<div className="upload-heading"><strong>{label}</strong>{showValue&&<span>{percent}%</span>}</div>}
       <ProgressBar value={percent} status={status==='error'?'error':status==='success'?'success':'normal'} label={label||'Upload progress'}/>
-      {subtext&&<p className="z-upload-subtext">{subtext}</p>}
+      {subtext&&<p className="upload-subtext">{subtext}</p>}
     </div>
     {!label&&showValue&&<span className="z-upload-value">{percent}%</span>}
     {status==='error'||status==='success'?<Icon name={status==='error'?'uploadError':'uploadSuccess'} size={24}/>:null}

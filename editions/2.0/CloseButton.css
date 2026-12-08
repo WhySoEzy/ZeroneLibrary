@@ -1,5 +1,5 @@
 /* CloseButton styles. Load Inter in the consuming app. */
-.z-close-md {
+.close-md {
   --close-size:1.75rem;
   --close-icon-scale:0.66;
   box-sizing:border-box;
@@ -17,23 +17,23 @@
   background:transparent;
   color:inherit;
 }
-.z-close-md[data-close-size="16"] { --close-size:1rem; }
-.z-close-md[data-close-size="20"] { --close-size:1.25rem; }
-.z-close-md[data-close-size="32"] { --close-size:2rem; }
-.z-close-md[data-close-fill="true"] {
+.close-md[data-close-size="16"] { --close-size:1rem; }
+.close-md[data-close-size="20"] { --close-size:1.25rem; }
+.close-md[data-close-size="32"] { --close-size:2rem; }
+.close-md[data-close-fill="true"] {
   --close-inset:0;
   --close-icon-scale:0.695;
   --close-background:var(--bg-surface-tertiary);
   color:var(--icon-base-primary);
 }
-.z-close-md[data-close-fill="true"]:is([data-close-size="20"],[data-close-size="24"]) {
+.close-md[data-close-fill="true"]:is([data-close-size="20"],[data-close-size="24"]) {
   --close-inset:5%;
 }
-.z-close-md[data-close-fill="true"][data-close-size="20"] {
+.close-md[data-close-fill="true"][data-close-size="20"] {
   --close-icon-scale:0.593;
 }
-.z-close-md[data-close-size="24"] { --close-size:1.5rem; --close-icon-scale:0.64; }
-.z-close-md[data-close-fill="true"]::before {
+.close-md[data-close-size="24"] { --close-size:1.5rem; --close-icon-scale:0.64; }
+.close-md[data-close-fill="true"]::before {
   content:"";
   position:absolute;
   inset:var(--close-inset);
@@ -41,9 +41,9 @@
   background:var(--close-background);
   pointer-events:none;
 }
-button.z-close-md[data-close-fill="true"]:not(:disabled):hover { --close-background:var(--bg-surface-quaternary); }
-.z-close-md[data-close-glyph="x"] { --close-icon-scale:1; }
-.z-close-md-glyph {
+button.close-md[data-close-fill="true"]:not(:disabled):hover { --close-background:var(--bg-surface-quaternary); }
+.close-md[data-close-glyph="x"] { --close-icon-scale:1; }
+.close-md-glyph {
   position:relative;
   display:block;
   flex:none;
@@ -51,7 +51,7 @@ button.z-close-md[data-close-fill="true"]:not(:disabled):hover { --close-backgro
   height:calc(var(--close-size) * var(--close-icon-scale));
   pointer-events:none;
 }
-.z-close-md-glyph > svg { width:100%; height:100%; }
-button.z-close-md:not(:disabled) { cursor:pointer; }
-.z-close-md:focus-visible { outline:0.125rem solid var(--brand-primary); outline-offset:0.125rem; }
-.z-close-md:disabled { cursor:default; }
+.close-md-glyph > svg { width:100%; height:100%; }
+button.close-md:not(:disabled) { cursor:pointer; }
+.close-md:focus-visible { outline:0.125rem solid var(--brand-primary); outline-offset:0.125rem; }
+.close-md:disabled { cursor:default; }

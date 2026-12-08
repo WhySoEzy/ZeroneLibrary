@@ -26,7 +26,7 @@ export function TreeSelectSupportItem({
   const caret = type === 'arrow-down' || type === 'arrow-right';
 
   return (
-    <span {...props} className={`z-tree-support-item ${className}`} data-type={type} aria-hidden={checkbox ? undefined : true}>
+    <span {...props} className={`tree-support-item ${className}`} data-type={type} aria-hidden={checkbox ? undefined : true}>
       {checkbox && <SelectionControls type="checkbox" checked={checked} defaultChecked={defaultChecked} disabled={disabled} onCheckedChange={onCheckedChange} aria-label={label} />}
       {caret && <Icon name={type === 'arrow-down' ? 'caretDown' : 'caretRight'} size={12} />}
       {type === 'icon' && <Icon name="circle" size={20} />}

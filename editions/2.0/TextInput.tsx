@@ -23,7 +23,7 @@ export function TextInput({
 
   return (
     <div
-      className={`z-text-input ${className}`}
+      className={`text-input ${className}`}
       data-filled={filled || undefined}
       data-status={status}
       data-inverse={inverse || undefined}
@@ -35,7 +35,7 @@ export function TextInput({
           {label}
         </Label>
       )}
-      <div className="z-text-input-control">
+      <div className="text-input-control">
         {startIcon}
         <input
           placeholder={placeholder}
@@ -67,7 +67,7 @@ export function TextInput({
         {password && showPasswordToggle ? (
           <button
             type="button"
-            className="z-text-input-password-toggle"
+            className="text-input-password-toggle"
             aria-controls={inputId}
             aria-label={revealed ? 'Hide password' : 'Show password'}
             disabled={disabled}
@@ -77,12 +77,12 @@ export function TextInput({
           </button>
         ) : endIcon}
         {status === 'success' && !disabled && (
-          <span className="z-text-input-success" role="img" aria-label="Success">
+          <span className="text-input-success" role="img" aria-label="Success">
             <Icon name="success" size={20} />
           </span>
         )}
       </div>
-      {helperText && <span className="z-text-input-help" id={inputId + '-help'}>{helperText}</span>}
+      {helperText && <span className="text-input-help" id={inputId + '-help'}>{helperText}</span>}
     </div>
   );
 }

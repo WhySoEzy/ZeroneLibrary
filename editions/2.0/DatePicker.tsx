@@ -53,12 +53,12 @@ export function DatePicker({ value, defaultValue = '', endValue, defaultEndValue
     document.addEventListener('pointerdown',close,true);return()=>document.removeEventListener('pointerdown',close,true);
   },[open, keepOpenOnPointerDownWithin]);
   useEffect(()=>{const date=parseDate(selected);if(date)setVisibleMonth({year:date.getFullYear(),month:date.getMonth()+1});},[selected]);
-  return <div ref={root} className={`z-date-picker ${className}`} data-calendar-layout={calendarLayout} data-open={open || undefined} data-calendar-current={year===undefined&&month===undefined?'':undefined}
+  return <div ref={root} className={`date-picker ${className}`} data-calendar-layout={calendarLayout} data-open={open || undefined} data-calendar-current={year===undefined&&month===undefined?'':undefined}
     onClick={event=>{if(!props.disabled&&event.target instanceof HTMLInputElement)setOpen(true);}}
-    onKeyDown={event => { if(event.key === 'Escape') {setOpen(false);root.current?.querySelector('input')?.focus();} if(!props.disabled&&event.key==='ArrowDown'&&event.target instanceof HTMLInputElement){event.preventDefault();setOpen(true);requestAnimationFrame(()=>root.current?.querySelector<HTMLButtonElement>('.z-calendar [data-date][tabindex="0"]')?.focus());} }}>
+    onKeyDown={event => { if(event.key === 'Escape') {setOpen(false);root.current?.querySelector('input')?.focus();} if(!props.disabled&&event.key==='ArrowDown'&&event.target instanceof HTMLInputElement){event.preventDefault();setOpen(true);requestAnimationFrame(()=>root.current?.querySelector<HTMLButtonElement>('.calendar [data-date][tabindex="0"]')?.focus());} }}>
     <DateField {...props} range={range} value={displayDate(selected)} endValue={range?displayDate(selectedEnd):undefined} onCalendarClick={() => setOpen(!open)}
       onChange={event => select(parseText(event.target.value))} onEndChange={event=>{selectEnd(parseText(event.target.value));onEndChange?.(event);}} />
-    <div className="z-date-picker-popup" hidden={!open}><Calendar {...visibleMonth} value={selected} min={min} max={max} locale={locale} firstWeekday={firstWeekday} showToday
+    <div className="date-picker-popup" hidden={!open}><Calendar {...visibleMonth} value={selected} min={min} max={max} locale={locale} firstWeekday={firstWeekday} showToday
       selectionMode={range?'range':'single'} range={range?{start:selected,end:selectedEnd}:undefined}
       onRangeChange={next=>{select(next.start);selectEnd(next.end);onRangeChange?.(next);if(next.end){setOpen(false);root.current?.querySelector('input')?.focus();}}}
       onMonthChange={(year,month) => setVisibleMonth({year,month})} onValueChange={next => {if(range)return;select(next);setOpen(false);root.current?.querySelector('input')?.focus();}} /></div>

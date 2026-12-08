@@ -1,36 +1,36 @@
 /* ComboField styles. Load Inter in the consuming app. */
-.z-combo {
+.combo {
   box-sizing: border-box; font-family: var(--font-family), system-ui, sans-serif; font-size: var(--font-size-web-body-md); line-height: var(--font-line-height-web-body-body-md);
 }
-.z-combo * { box-sizing: border-box; }
-.z-chevron { display: inline-block; flex: none; width: 0.5rem; height: 0.5rem; border-right: 0.0625rem solid currentColor; border-bottom: 0.0625rem solid currentColor; transform: translateY(-0.125rem) rotate(45deg); }
-.z-combo { display: flex; flex-direction: column; gap: 0.25rem; width:21.4375rem; max-width:100%; color: var(--component-input-text-filled); }
-.z-required { color: var(--support-error-primary); }
-.z-combo-control { display: flex; align-items: center; gap: 0.75rem; min-height: 2.5rem; padding: 0.5rem 0.75rem; border-radius: var(--component-input-radiuscorner-inputfield,var(--component-input-radiuscorner-inputfield)); background: var(--component-input-background-default,var(--component-input-background-default)); }
-.z-combo-control > button:first-child { display: flex; align-items: center; flex: none; gap: 0.5rem; border: 0; padding: 0; background: transparent; color: var(--text-base-secondary); font: inherit; cursor: pointer; }
-.z-combo-control > input { flex: 1; min-width: 0; width: 0; border: 0; padding: 0; outline: none; background: transparent; color: var(--component-input-text-filled); font: var(--font-weight-regular) var(--font-size-web-component-input-sm)/var(--font-line-height-web-component-input) var(--font-family), system-ui, sans-serif; text-overflow: ellipsis; }
-.z-combo-divider { flex:none; }
-.z-combo-success { flex: none; }
-.z-combo-success path { fill: var(--color-green-700); }
-.z-combo[data-size="small"] .z-combo-control { min-height: 2rem; padding: 0.25rem 0.5rem; }
-.z-combo[data-size="large"] .z-combo-control { min-height: 3rem; padding: 0.75rem; }
-.z-combo-control:not([data-disabled]):not(:focus-within):not(:has(input[data-demo-state]:not([data-demo-state="default"]):not([data-demo-state="unfill"]))):hover { background:var(--component-input-background-hover,var(--component-input-background-hover)); }
-.z-combo-control:focus-within { box-shadow: inset 0 0 0 0.125rem var(--component-input-border-focus,var(--border-brand-primary)); }
-.z-combo[data-status="error"] .z-combo-control { box-shadow: inset 0 0 0 0.0625rem var(--component-input-border-error,var(--border-status-error-primary)); }
-.z-combo[data-status="success"] .z-combo-control { box-shadow: inset 0 0 0 0.0625rem var(--component-input-border-success,var(--border-status-success-primary)); }
-.z-combo-control[data-disabled] { color: var(--component-input-text-unfill); }
-.z-combo-control[data-disabled] input,
-.z-combo-control[data-disabled] button { color: var(--component-input-text-unfill); cursor: not-allowed; }
-.z-combo-help { margin: 0; color: var(--text-base-secondary); font-size: var(--font-size-web-body-sm); line-height: var(--font-line-height-web-body-body-sm); }
-.z-combo[data-status="error"] .z-combo-help { color: var(--component-input-text-error,var(--component-input-text-error)); }
-.z-combo button:focus-visible { outline: 0.125rem solid var(--component-input-border-focus,var(--border-brand-primary)); outline-offset: 0.125rem; }
-.z-combo input:focus { caret-color:var(--text-base-primary); }
-.z-combo-control { box-sizing:border-box; height:2.5rem; min-height:2.5rem; }
-.z-combo-control:not(:focus-within):has(input[data-demo-state="hover"]) { background:var(--component-input-background-hover,var(--component-input-background-hover)); }
-.z-combo-control:has(input[data-demo-state="typing"]) { outline:0.125rem solid var(--component-input-border-focus,var(--border-brand-primary)); outline-offset:-0.125rem; }
-.z-combo-control > input::placeholder { color:var(--component-input-text-unfill); opacity:1; }
-.z-combo[data-status="error"] .z-combo-control { outline:0.0625rem solid var(--component-input-border-error,var(--border-status-error-primary)); outline-offset:-0.0625rem; box-shadow:none; }
-.z-combo-control > button:first-child > :is(svg, img):not([data-combo-flag]) {
+.combo * { box-sizing: border-box; }
+.chevron { display: inline-block; flex: none; width: 0.5rem; height: 0.5rem; border-right: 0.0625rem solid currentColor; border-bottom: 0.0625rem solid currentColor; transform: translateY(-0.125rem) rotate(45deg); }
+.combo { display: flex; flex-direction: column; gap: 0.25rem; width:21.4375rem; max-width:100%; color: var(--component-input-text-filled); }
+.required { color: var(--support-error-primary); }
+.combo-control { display: flex; align-items: center; gap: 0.75rem; min-height: 2.5rem; padding: 0.5rem 0.75rem; border-radius: var(--component-input-radiuscorner-inputfield,var(--component-input-radiuscorner-inputfield)); background: var(--component-input-background-default,var(--component-input-background-default)); }
+.combo-control > button:first-child { display: flex; align-items: center; flex: none; gap: 0.5rem; border: 0; padding: 0; background: transparent; color: var(--text-base-secondary); font: inherit; cursor: pointer; }
+.combo-control > input { flex: 1; min-width: 0; width: 0; border: 0; padding: 0; outline: none; background: transparent; color: var(--component-input-text-filled); font: var(--font-weight-regular) var(--font-size-web-component-input-sm)/var(--font-line-height-web-component-input) var(--font-family), system-ui, sans-serif; text-overflow: ellipsis; }
+.combo-divider { flex:none; }
+.combo-success { flex: none; }
+.combo-success path { fill: var(--color-green-700); }
+.combo[data-size="small"] .combo-control { min-height: 2rem; padding: 0.25rem 0.5rem; }
+.combo[data-size="large"] .combo-control { min-height: 3rem; padding: 0.75rem; }
+.combo-control:not([data-disabled]):not(:focus-within):not(:has(input[data-demo-state]:not([data-demo-state="default"]):not([data-demo-state="unfill"]))):hover { background:var(--component-input-background-hover,var(--component-input-background-hover)); }
+.combo-control:focus-within { box-shadow: inset 0 0 0 0.125rem var(--component-input-border-focus,var(--border-brand-primary)); }
+.combo[data-status="error"] .combo-control { box-shadow: inset 0 0 0 0.0625rem var(--component-input-border-error,var(--border-status-error-primary)); }
+.combo[data-status="success"] .combo-control { box-shadow: inset 0 0 0 0.0625rem var(--component-input-border-success,var(--border-status-success-primary)); }
+.combo-control[data-disabled] { color: var(--component-input-text-unfill); }
+.combo-control[data-disabled] input,
+.combo-control[data-disabled] button { color: var(--component-input-text-unfill); cursor: not-allowed; }
+.combo-help { margin: 0; color: var(--text-base-secondary); font-size: var(--font-size-web-body-sm); line-height: var(--font-line-height-web-body-body-sm); }
+.combo[data-status="error"] .combo-help { color: var(--component-input-text-error,var(--component-input-text-error)); }
+.combo button:focus-visible { outline: 0.125rem solid var(--component-input-border-focus,var(--border-brand-primary)); outline-offset: 0.125rem; }
+.combo input:focus { caret-color:var(--text-base-primary); }
+.combo-control { box-sizing:border-box; height:2.5rem; min-height:2.5rem; }
+.combo-control:not(:focus-within):has(input[data-demo-state="hover"]) { background:var(--component-input-background-hover,var(--component-input-background-hover)); }
+.combo-control:has(input[data-demo-state="typing"]) { outline:0.125rem solid var(--component-input-border-focus,var(--border-brand-primary)); outline-offset:-0.125rem; }
+.combo-control > input::placeholder { color:var(--component-input-text-unfill); opacity:1; }
+.combo[data-status="error"] .combo-control { outline:0.0625rem solid var(--component-input-border-error,var(--border-status-error-primary)); outline-offset:-0.0625rem; box-shadow:none; }
+.combo-control > button:first-child > :is(svg, img):not([data-combo-flag]) {
   width:1.25rem;
   height:1.25rem;
   flex-shrink:0;

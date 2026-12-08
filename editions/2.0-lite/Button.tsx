@@ -23,7 +23,7 @@ export interface ButtonLinkProps extends ButtonAppearance, AnchorHTMLAttributes<
 export function Button({ variant = 'solid', tone = 'brand', inverse = false, size = 'medium',
   startIcon, endIcon, children, iconOnly = !children && Boolean(startIcon || endIcon), className = '', ...props }: ButtonProps | ButtonLinkProps) {
   const appearance = {
-    className: `z-button ${className}`,
+    className: `button ${className}`,
     'data-variant': variant,
     'data-tone': tone,
     'data-inverse': inverse || undefined,

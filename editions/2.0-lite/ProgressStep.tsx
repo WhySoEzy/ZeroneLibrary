@@ -15,10 +15,10 @@ export interface ProgressStepProps extends Omit<HTMLAttributes<HTMLOListElement>
 }
 export function ProgressStep({items,orientation='horizontal',value,defaultValue=-1,gap=0,position,className='',style,...props}:ProgressStepProps) {
   const selected=value??defaultValue;
-  return <ol {...props} className={`z-progress-steps ${className}`} data-orientation={orientation} style={{gap,...style}} aria-label="Progress steps">
-    {items.map((item,index)=>{const completed=item.completed||selected>index;return <li key={index} className="z-step" data-completed={completed||undefined} data-current={selected===index||undefined} aria-current={selected===index?'step':undefined}>
-      <span className="z-step-marker"><span className="z-step-line" data-hidden={(position?position==='start':index===0)||undefined}/><span className="z-step-circle">{completed?<Icon name="progressCheck" size={16}/>:item.number??index+1}</span><span className="z-step-line" data-hidden={(item.showConnector===false||(position?position==='end':index===items.length-1))||undefined}/></span>
-      <span className="z-step-text"><span className="z-step-label">{item.label}</span>{item.description&&<span className="z-step-description">{item.description}</span>}</span>
+  return <ol {...props} className={`progress-steps ${className}`} data-orientation={orientation} style={{gap,...style}} aria-label="Progress steps">
+    {items.map((item,index)=>{const completed=item.completed||selected>index;return <li key={index} className="step" data-completed={completed||undefined} data-current={selected===index||undefined} aria-current={selected===index?'step':undefined}>
+      <span className="step-marker"><span className="step-line" data-hidden={(position?position==='start':index===0)||undefined}/><span className="step-circle">{completed?<Icon name="progressCheck" size={16}/>:item.number??index+1}</span><span className="step-line" data-hidden={(item.showConnector===false||(position?position==='end':index===items.length-1))||undefined}/></span>
+      <span className="step-text"><span className="step-label">{item.label}</span>{item.description&&<span className="step-description">{item.description}</span>}</span>
     </li>;})}
   </ol>;
 }

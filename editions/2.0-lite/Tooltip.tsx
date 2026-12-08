@@ -12,13 +12,13 @@ export function Tooltip({content='This is tooltip',rich=false,side='left',closab
   const generatedId=useId(), tooltipId=id||generatedId;
   const [internal,setInternal]=useState(defaultOpen??!trigger),visible=!disabled&&(open??internal);
   const change=(next:boolean)=>{if(disabled)return;setInternal(next);onOpenChange?.(next);};
-  const bubble=<div {...props} id={tooltipId} className={`z-tooltip ${className}`} role="tooltip" data-rich={rich||undefined} data-side={side} hidden={!visible}>
-    <div className="z-tooltip-body"><span>{content}</span>{closable&&<CloseButton size={20} fill={false} glyph="x" aria-label="Close tooltip" onClick={onClose} />}</div>
-    <span className="z-tooltip-arrow" aria-hidden="true"><img src={tuAssets.tooltipArrow} width="14" height="8" alt=""/></span>
+  const bubble=<div {...props} id={tooltipId} className={`tooltip ${className}`} role="tooltip" data-rich={rich||undefined} data-side={side} hidden={!visible}>
+    <div className="tooltip-body"><span>{content}</span>{closable&&<CloseButton size={20} fill={false} glyph="x" aria-label="Close tooltip" onClick={onClose} />}</div>
+    <span className="tooltip-arrow" aria-hidden="true"><img src={tuAssets.tooltipArrow} width="14" height="8" alt=""/></span>
   </div>;
   if(!trigger)return bubble;
   const element=isValidElement<HTMLAttributes<HTMLElement>>(trigger)?cloneElement(trigger,{'aria-describedby':[trigger.props['aria-describedby'],!disabled?tooltipId:undefined].filter(Boolean).join(' ')||undefined}):trigger;
-  return <span className={`z-tooltip-trigger ${triggerClassName}`} data-z-tooltip-trigger="" data-tooltip-disabled={disabled||undefined} tabIndex={isValidElement(trigger)?undefined:0}
+  return <span className={`tooltip-trigger ${triggerClassName}`} data-z-tooltip-trigger="" data-tooltip-disabled={disabled||undefined} tabIndex={isValidElement(trigger)?undefined:0}
     onMouseEnter={()=>change(true)} onMouseLeave={()=>change(false)} onFocus={()=>change(true)}
     onBlur={e=>{if(!e.currentTarget.contains(e.relatedTarget))change(false);}}
     onKeyDown={e=>{if(e.key==='Escape')change(false);}}>{element}{bubble}</span>;

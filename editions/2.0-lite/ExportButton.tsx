@@ -26,9 +26,9 @@ export function ExportButton({
   ...props
 }: ExportButtonProps) {
   return (
-    <button {...props} type={type} className={`z-export-button ${className}`} data-state={state}>
-      <img className="z-export-button-icon" src={embeddedSvg(fileIcons[fileIcon])} alt="" draggable={false} />
-      <span className="z-export-button-label">{children}</span>
+    <button {...props} type={type} className={`export-button ${className}`} data-state={state}>
+      <img className="export-button-icon" src={embeddedSvg(fileIcons[fileIcon])} alt="" draggable={false} />
+      <span className="export-button-label">{children}</span>
     </button>
   );
 }

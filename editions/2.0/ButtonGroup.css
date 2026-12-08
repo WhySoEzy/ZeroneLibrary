@@ -1,18 +1,18 @@
 /* ButtonGroup styles. Load Inter in the consuming app. */
-.z-button-group {
+.button-group {
   box-sizing: border-box; font-family: var(--font-family), system-ui, sans-serif; font-size: var(--font-size-web-body-md); line-height: var(--font-line-height-web-body-body-md);
 }
-.z-button-group * { box-sizing: border-box; }
-.z-button-group { display:inline-flex;width:13rem;max-width:100%;gap:0.75rem; }
-.z-button-group > * { flex: 1; }
-.z-button-group[data-direction="vertical"] { flex-direction: column; }
-.z-button-group[data-direction="horizontal"]:not([data-joined]):has(> button[data-variant="ghost"]):not(:has(> button[data-icon-only])) {
+.button-group * { box-sizing: border-box; }
+.button-group { display:inline-flex;width:13rem;max-width:100%;gap:0.75rem; }
+.button-group > * { flex: 1; }
+.button-group[data-direction="vertical"] { flex-direction: column; }
+.button-group[data-direction="horizontal"]:not([data-joined]):has(> button[data-variant="ghost"]):not(:has(> button[data-icon-only])) {
   display: inline-grid;
   grid-auto-flow: column;
   grid-auto-columns: minmax(0, 1fr);
   align-items: center;
 }
-.z-button-group:not([data-joined]):not(:has(> button[data-icon-only])) > button[data-variant="ghost"] {
+.button-group:not([data-joined]):not(:has(> button[data-icon-only])) > button[data-variant="ghost"] {
   width: 100%;
 }
-.z-button-group[data-joined] { gap:0.0625rem; overflow:hidden; border-radius:0.5rem; }
+.button-group[data-joined] { gap:0.0625rem; overflow:hidden; border-radius:0.5rem; }

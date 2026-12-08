@@ -1,13 +1,13 @@
 /* Upload styles. Load Inter in the consuming app. */
-.z-upload { display:inline-flex; flex-wrap:wrap; align-items:center; gap:1rem; color:var(--text-base-secondary); font:var(--font-weight-regular) var(--font-size-web-body-md)/var(--font-line-height-web-body-body-md) var(--font-family), system-ui, sans-serif; }
-.z-upload-image { display:flex; position:relative; box-sizing:border-box; width:6rem; height:6rem; padding:calc(var(--space-inset-4,0.25rem) - 0.0625rem); background:var(--component-upload-background-default,var(--bg-surface-primary)); border:0.0625rem solid var(--component-upload-border-default,var(--border-base-primary)); border-radius:var(--component-upload-radiuscorner-outer,var(--radius-rounded-8)); }
-.z-upload-image > img { display:block; border-radius:var(--component-upload-radiuscorner-inner,var(--radius-rounded-4)); object-fit:cover; }
-.z-upload-image button { position:absolute; right:0.4375rem; bottom:0.4375rem; display:flex; justify-content:center; align-items:center; width:1.5rem; height:1.5rem; border:0; border-radius:50%; padding:0.25rem; background:var(--bg-surface-primary); color:var(--text-base-primary); cursor:pointer; }
-.z-upload-add { display:flex; box-sizing:border-box; flex-direction:column; justify-content:center; align-items:center; gap:var(--space-gap-8,0.5rem); width:6rem; height:6rem; padding:var(--space-inset-8,0.5rem); border:0.0625rem solid var(--component-upload-border-default,var(--border-base-primary)); border-radius:var(--component-upload-radiuscorner-outer,var(--radius-rounded-8)); color:var(--component-upload-text-default,var(--text-base-secondary)); font:inherit; background:var(--component-upload-background-default,var(--bg-surface-primary)); cursor:pointer; }
-.z-upload-add > svg { color:var(--component-upload-icon-default,var(--icon-base-tertiary)); }
-.z-upload-add:not(:disabled):hover { background:var(--component-upload-background-hover,var(--bg-surface-secondary)); }
-.z-upload-add:focus-visible { outline:0.125rem solid var(--brand-primary); outline-offset:0.125rem; }
-.z-upload[data-variant="file"] .z-upload-add { flex-direction:row; width:auto; min-width:6.625rem; height:auto; min-height:1.75rem; padding:calc(var(--space-inset-4,0.25rem) - 0.0625rem) calc(var(--space-inset-16,1rem) - 0.0625rem); }
-.z-upload input[type="file"] { display:none; }
-.z-upload[data-disabled] { opacity:.4; }
-.z-upload small { color:var(--text-base-secondary); font:var(--font-weight-regular) var(--font-size-web-body-sm)/var(--font-line-height-web-body-body-sm) var(--font-family), system-ui, sans-serif; }
+.upload { display:inline-flex; flex-wrap:wrap; align-items:center; gap:1rem; color:var(--text-base-secondary); font:var(--font-weight-regular) var(--font-size-web-body-md)/var(--font-line-height-web-body-body-md) var(--font-family), system-ui, sans-serif; }
+.upload-image { display:flex; position:relative; box-sizing:border-box; width:6rem; height:6rem; padding:calc(var(--space-inset-4,0.25rem) - 0.0625rem); background:var(--component-upload-background-default,var(--bg-surface-primary)); border:0.0625rem solid var(--component-upload-border-default,var(--border-base-primary)); border-radius:var(--component-upload-radiuscorner-outer,var(--radius-rounded-8)); }
+.upload-image > img { display:block; border-radius:var(--component-upload-radiuscorner-inner,var(--radius-rounded-4)); object-fit:cover; }
+.upload-image button { position:absolute; right:0.4375rem; bottom:0.4375rem; display:flex; justify-content:center; align-items:center; width:1.5rem; height:1.5rem; border:0; border-radius:50%; padding:0.25rem; background:var(--bg-surface-primary); color:var(--text-base-primary); cursor:pointer; }
+.upload-add { display:flex; box-sizing:border-box; flex-direction:column; justify-content:center; align-items:center; gap:var(--space-gap-8,0.5rem); width:6rem; height:6rem; padding:var(--space-inset-8,0.5rem); border:0.0625rem solid var(--component-upload-border-default,var(--border-base-primary)); border-radius:var(--component-upload-radiuscorner-outer,var(--radius-rounded-8)); color:var(--component-upload-text-default,var(--text-base-secondary)); font:inherit; background:var(--component-upload-background-default,var(--bg-surface-primary)); cursor:pointer; }
+.upload-add > svg { color:var(--component-upload-icon-default,var(--icon-base-tertiary)); }
+.upload-add:not(:disabled):hover { background:var(--component-upload-background-hover,var(--bg-surface-secondary)); }
+.upload-add:focus-visible { outline:0.125rem solid var(--brand-primary); outline-offset:0.125rem; }
+.upload[data-variant="file"] .upload-add { flex-direction:row; width:auto; min-width:6.625rem; height:auto; min-height:1.75rem; padding:calc(var(--space-inset-4,0.25rem) - 0.0625rem) calc(var(--space-inset-16,1rem) - 0.0625rem); }
+.upload input[type="file"] { display:none; }
+.upload[data-disabled] { opacity:.4; }
+.upload small { color:var(--text-base-secondary); font:var(--font-weight-regular) var(--font-size-web-body-sm)/var(--font-line-height-web-body-body-sm) var(--font-family), system-ui, sans-serif; }

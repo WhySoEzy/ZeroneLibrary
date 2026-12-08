@@ -16,10 +16,10 @@ export interface AvatarProps extends HTMLAttributes<HTMLSpanElement> {
 export function Avatar({ src, alt, initials = 'A', icon, size = 40, shape = 'circle',
   online = false, className = '', style, ...props }: AvatarProps) {
   return <span {...props} role="img" aria-label={online ? `${alt}, online` : alt}
-    className={`z-avatar ${className}`} data-shape={shape} data-content={src ? 'photo' : icon ? 'icon' : 'text'}
+    className={`avatar ${className}`} data-shape={shape} data-content={src ? 'photo' : icon ? 'icon' : 'text'}
     style={{ '--avatar-size': `${size / 16}rem`, ...style } as CSSProperties}>
     {src ? <img src={src} alt="" width={size} height={size} /> : <span aria-hidden="true">{icon??initials}</span>}
-    {online && <Badge variant="dot" tone="positive" className="z-avatar-status" style={{width:'24%',height:'24%'}} aria-hidden="true" />}
+    {online && <Badge variant="dot" tone="positive" className="avatar-status" style={{width:'24%',height:'24%'}} aria-hidden="true" />}
   </span>;
 }
 
@@ -35,7 +35,7 @@ export interface AvatarGroupProps extends HTMLAttributes<HTMLDivElement> {
 export function AvatarGroup({ people, max = 5, overflowCount, size = 40, stacked = true, className = '', ...props }: AvatarGroupProps) {
   const limit = Math.max(1, max);
   const extra = overflowCount ?? Math.max(0, people.length - limit);
-  return <div {...props} role="group" aria-label="People" data-stacked={stacked} className={`z-avatar-group ${className}`}>
+  return <div {...props} role="group" aria-label="People" data-stacked={stacked} className={`avatar-group ${className}`}>
     {people.slice(0, limit).map((person, index) => <Avatar key={index} {...person} size={size} />)}
     {extra > 0 && <Avatar alt={`${extra} more people`} initials={`${extra}+`} data-truncated="" size={size} />}
   </div>;

@@ -21,14 +21,14 @@ export function Tag({
   }
 
   return (
-    <span {...props} className={`z-tag ${className}`} data-pill={pill || undefined}
+    <span {...props} className={`tag ${className}`} data-pill={pill || undefined}
       data-inverse={inverse || undefined} data-tone={tone} data-selected={active || undefined}>
-      {image && <Avatar className="z-tag-image" src={image} alt="Tag avatar" size={20} shape={pill ? 'circle' : 'square'} />}
-      <span className="z-tag-content">
+      {image && <Avatar className="tag-image" src={image} alt="Tag avatar" size={20} shape={pill ? 'circle' : 'square'} />}
+      <span className="tag-content">
         {startIcon}
         {selectable || onSelectedChange
-          ? <button type="button" className="z-tag-label" aria-pressed={active} onClick={toggleSelection}>{children}</button>
-          : <span className="z-tag-label">{children}</span>}
+          ? <button type="button" className="tag-label" aria-pressed={active} onClick={toggleSelection}>{children}</button>
+          : <span className="tag-label">{children}</span>}
         {endIcon}
       </span>
       {removable && <CloseButton size={20} fill={false} aria-label="Remove tag" onClick={onRemove} />}

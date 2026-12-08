@@ -21,9 +21,9 @@ export function InputStepper({value,defaultValue=1,min=0,max=10,step=1,disabled=
   const [empty,setEmpty]=useState(false);
   const selected=value??internal;
   const update=(next:number)=>{if(!Number.isFinite(next))return;setEmpty(false);const clamped=Math.max(min,Math.min(max,Number(next.toFixed(10))));setInternal(clamped);onValueChange?.(clamped);};
-  return <div {...props} className={`z-stepper ${className}`} data-demo-state={demoState} data-unit-input={!showControls || undefined} data-i-stepper="" data-i-min={min} data-i-max={max} data-i-step-size={step}>
-    {showControls&&<Button variant="outline" tone="neutral" className="z-stepper-button" aria-label="Decrease value" data-i-step="-1" disabled={disabled||(selected<=min&&demoState!=='typing')} onClick={()=>update(selected-step)}><Icon name="stepperMinus" size={24}/></Button>}
+  return <div {...props} className={`stepper ${className}`} data-demo-state={demoState} data-unit-input={!showControls || undefined} data-i-stepper="" data-i-min={min} data-i-max={max} data-i-step-size={step}>
+    {showControls&&<Button variant="outline" tone="neutral" className="stepper-button" aria-label="Decrease value" data-i-step="-1" disabled={disabled||(selected<=min&&demoState!=='typing')} onClick={()=>update(selected-step)}><Icon name="stepperMinus" size={24}/></Button>}
     <input type="number" aria-label={label} value={empty?'':selected} min={min} max={max} step={step} disabled={disabled} data-background={inputBackground} onBlur={()=>setEmpty(false)} onChange={e=>{if(e.target.value==='')setEmpty(true);else update(e.target.valueAsNumber);}}/>
-    {showControls&&<Button variant="outline" tone="neutral" className="z-stepper-button" aria-label="Increase value" data-i-step="1" disabled={disabled||selected>=max} onClick={()=>update(selected+step)}><Icon name="stepperPlus" size={24}/></Button>}
+    {showControls&&<Button variant="outline" tone="neutral" className="stepper-button" aria-label="Increase value" data-i-step="1" disabled={disabled||selected>=max} onClick={()=>update(selected+step)}><Icon name="stepperPlus" size={24}/></Button>}
   </div>;
 }

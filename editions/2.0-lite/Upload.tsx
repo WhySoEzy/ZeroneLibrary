@@ -30,9 +30,9 @@ export function Upload({variant='image',subtext,children,accept,multiple=true,di
     event.currentTarget.value = '';
   }
 
-  const content=<>{children}{images.map((src,i)=><span className="z-upload-image" key={src+i}><img src={src} width="88" height="88" alt={`Uploaded image ${i+1}`}/><button type="button" aria-label={`Remove image ${i+1}`} disabled={disabled} onClick={() => removeImage(i)}><Icon name="tableTrash" size={16} /></button></span>)}</>;
+  const content=<>{children}{images.map((src,i)=><span className="upload-image" key={src+i}><img src={src} width="88" height="88" alt={`Uploaded image ${i+1}`}/><button type="button" aria-label={`Remove image ${i+1}`} disabled={disabled} onClick={() => removeImage(i)}><Icon name="tableTrash" size={16} /></button></span>)}</>;
   if(variant==='dropzone')return <Dropzone {...props} {...{subtext,accept,multiple,disabled,showAdd,status,progress,onFilesChange,className}} showAttachments={false}>{content}</Dropzone>;
-  return <div {...props} className={`z-upload ${className}`} data-variant={variant} data-tu-upload="" data-disabled={disabled||undefined}>{content}{showAdd&&<button type="button" className="z-upload-add" data-status={status} disabled={disabled} onClick={event=>{
+  return <div {...props} className={`upload ${className}`} data-variant={variant} data-tu-upload="" data-disabled={disabled||undefined}>{content}{showAdd&&<button type="button" className="upload-add" data-status={status} disabled={disabled} onClick={event=>{
   event.stopPropagation();
   input.current?.click();
 }}>{status==='uploading'?<><span>Uploading</span><ProgressBar value={progress} style={{width:80,height:2}}/></>:<><Icon name={variant==='image'?'plus':'upload'} size={variant==='image'?20:18} /><span>Upload</span>{subtext&&<small>{subtext}</small>}</>}</button>}<input ref={input} type="file" aria-label={variant==='image'?'Choose images':'Choose files'} accept={accept||(variant==='image'?'image/*':undefined)} multiple={multiple} disabled={disabled} onChange={handleFileChange}/></div>;}

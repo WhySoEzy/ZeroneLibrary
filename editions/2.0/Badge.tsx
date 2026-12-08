@@ -13,5 +13,5 @@ export function Badge({ variant = 'label', tone = 'negative', count, max = 999,
   children, className = '', ...props }: BadgeProps) {
   const label = count === undefined ? children : count > max ? `${max}+` : count;
   return <span {...props} data-variant={variant} data-tone={tone}
-    className={`z-badge ${className}`}>{variant !== 'dot' && label}</span>;
+    className={`badge ${className}`}>{variant !== 'dot' && label}</span>;
 }

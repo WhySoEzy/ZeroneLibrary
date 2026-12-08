@@ -4,5 +4,5 @@ import './CalendarCell.css';
 export interface CalendarCellProps extends ButtonHTMLAttributes<HTMLButtonElement>{selected?:boolean;defaultSelected?:boolean;outside?:boolean;inRange?:boolean;rangeEdge?:'start'|'end';}
 export function CalendarCell({selected,defaultSelected=false,outside,inRange,rangeEdge,className='',onClick,children,...props}:CalendarCellProps){
  const [active,setActive]=useState(defaultSelected);
- return <button {...props} type="button" className={`z-calendar-cell ${className}`} data-outside={outside||undefined} data-in-range={inRange||undefined} data-range-edge={rangeEdge} aria-pressed={selected??active} onClick={event=>{if(selected===undefined)setActive(!active);onClick?.(event);}}>{rangeEdge?<span className="z-calendar-range-endpoint">{children}</span>:children}</button>;
+ return <button {...props} type="button" className={`calendar-cell ${className}`} data-outside={outside||undefined} data-in-range={inRange||undefined} data-range-edge={rangeEdge} aria-pressed={selected??active} onClick={event=>{if(selected===undefined)setActive(!active);onClick?.(event);}}>{rangeEdge?<span className="calendar-range-endpoint">{children}</span>:children}</button>;
 }

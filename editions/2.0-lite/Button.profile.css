@@ -1,774 +1,774 @@
-:root .z-button {
+:root .button {
   border-radius: var(--radius-component-button);
 }
 
-:root .z-button[data-tone="brand"]:not([data-inverse])[data-variant="solid"] {
+:root .button[data-tone="brand"]:not([data-inverse])[data-variant="solid"] {
   background: var(--bg-brand-primary);
   color: var(--text-base-inverse-primary);
 }
 
-:root .z-button[data-tone="brand"]:not([data-inverse])[data-variant="solid"] > [aria-hidden="true"] {
+:root .button[data-tone="brand"]:not([data-inverse])[data-variant="solid"] > [aria-hidden="true"] {
   color: var(--icon-base-inverse-primary);
 }
 
-:root .z-button[data-tone="brand"]:not([data-inverse])[data-variant="solid"]:not(:disabled):not(:is(:active,[data-demo-state="pressed"])):is(:hover,[data-demo-state="hover"]) {
+:root .button[data-tone="brand"]:not([data-inverse])[data-variant="solid"]:not(:disabled):not(:is(:active,[data-demo-state="pressed"])):is(:hover,[data-demo-state="hover"]) {
   background: var(--bg-brand-secondary);
   color: var(--text-base-inverse-primary);
 }
 
-:root .z-button[data-tone="brand"]:not([data-inverse])[data-variant="solid"]:not(:disabled):not(:is(:active,[data-demo-state="pressed"])):is(:hover,[data-demo-state="hover"]) > [aria-hidden="true"] {
+:root .button[data-tone="brand"]:not([data-inverse])[data-variant="solid"]:not(:disabled):not(:is(:active,[data-demo-state="pressed"])):is(:hover,[data-demo-state="hover"]) > [aria-hidden="true"] {
   color: var(--icon-base-inverse-primary);
 }
 
-:root .z-button[data-tone="brand"]:not([data-inverse])[data-variant="solid"]:not(:disabled):is(:active,[data-demo-state="pressed"]) {
+:root .button[data-tone="brand"]:not([data-inverse])[data-variant="solid"]:not(:disabled):is(:active,[data-demo-state="pressed"]) {
   background: var(--bg-brand-tertiary);
   color: var(--text-base-inverse-primary);
 }
 
-:root .z-button[data-tone="brand"]:not([data-inverse])[data-variant="solid"]:not(:disabled):is(:active,[data-demo-state="pressed"]) > [aria-hidden="true"] {
+:root .button[data-tone="brand"]:not([data-inverse])[data-variant="solid"]:not(:disabled):is(:active,[data-demo-state="pressed"]) > [aria-hidden="true"] {
   color: var(--icon-base-inverse-primary);
 }
 
-:root .z-button[data-tone="brand"]:not([data-inverse])[data-variant="solid"]:disabled {
+:root .button[data-tone="brand"]:not([data-inverse])[data-variant="solid"]:disabled {
   opacity: 1;
   color: var(--text-status-disable-secondary);
   background: var(--bg-status-disable-primary);
 }
 
-:root .z-button[data-tone="brand"]:not([data-inverse])[data-variant="solid"]:disabled > [aria-hidden="true"] {
+:root .button[data-tone="brand"]:not([data-inverse])[data-variant="solid"]:disabled > [aria-hidden="true"] {
   color: var(--icon-status-disable-primary);
 }
 
-:root .z-button[data-tone="brand"]:not([data-inverse])[data-variant="outline"] {
+:root .button[data-tone="brand"]:not([data-inverse])[data-variant="outline"] {
   background: transparent;
   color: var(--text-brand-primary);
   border-color: var(--border-brand-primary);
 }
 
-:root .z-button[data-tone="brand"]:not([data-inverse])[data-variant="outline"] > [aria-hidden="true"] {
+:root .button[data-tone="brand"]:not([data-inverse])[data-variant="outline"] > [aria-hidden="true"] {
   color: var(--icon-brand-primary);
 }
 
-:root .z-button[data-tone="brand"]:not([data-inverse])[data-variant="outline"]:not(:disabled):not(:is(:active,[data-demo-state="pressed"])):is(:hover,[data-demo-state="hover"]) {
+:root .button[data-tone="brand"]:not([data-inverse])[data-variant="outline"]:not(:disabled):not(:is(:active,[data-demo-state="pressed"])):is(:hover,[data-demo-state="hover"]) {
   background: transparent;
   color: var(--text-brand-primary);
   border-color: var(--border-brand-primary);
 }
 
-:root .z-button[data-tone="brand"]:not([data-inverse])[data-variant="outline"]:not(:disabled):not(:is(:active,[data-demo-state="pressed"])):is(:hover,[data-demo-state="hover"]) > [aria-hidden="true"] {
+:root .button[data-tone="brand"]:not([data-inverse])[data-variant="outline"]:not(:disabled):not(:is(:active,[data-demo-state="pressed"])):is(:hover,[data-demo-state="hover"]) > [aria-hidden="true"] {
   color: var(--icon-brand-secondary);
 }
 
-:root .z-button[data-tone="brand"]:not([data-inverse])[data-variant="outline"]:not(:disabled):is(:active,[data-demo-state="pressed"]) {
+:root .button[data-tone="brand"]:not([data-inverse])[data-variant="outline"]:not(:disabled):is(:active,[data-demo-state="pressed"]) {
   background: transparent;
   color: var(--text-brand-primary);
   border-color: var(--border-brand-tertiary);
 }
 
-:root .z-button[data-tone="brand"]:not([data-inverse])[data-variant="outline"]:not(:disabled):is(:active,[data-demo-state="pressed"]) > [aria-hidden="true"] {
+:root .button[data-tone="brand"]:not([data-inverse])[data-variant="outline"]:not(:disabled):is(:active,[data-demo-state="pressed"]) > [aria-hidden="true"] {
   color: var(--icon-brand-tertiary);
 }
 
-:root .z-button[data-tone="brand"]:not([data-inverse])[data-variant="outline"]:disabled {
+:root .button[data-tone="brand"]:not([data-inverse])[data-variant="outline"]:disabled {
   opacity: 1;
   color: var(--text-status-disable-secondary);
   border-color: var(--border-status-disable-primary);
 }
 
-:root .z-button[data-tone="brand"]:not([data-inverse])[data-variant="outline"]:disabled > [aria-hidden="true"] {
+:root .button[data-tone="brand"]:not([data-inverse])[data-variant="outline"]:disabled > [aria-hidden="true"] {
   color: var(--icon-status-disable-primary);
 }
 
-:root .z-button[data-tone="brand"]:not([data-inverse])[data-variant="tonal"] {
+:root .button[data-tone="brand"]:not([data-inverse])[data-variant="tonal"] {
   background: var(--bg-dim-brand-primary);
   color: var(--text-brand-primary);
 }
 
-:root .z-button[data-tone="brand"]:not([data-inverse])[data-variant="tonal"] > [aria-hidden="true"] {
+:root .button[data-tone="brand"]:not([data-inverse])[data-variant="tonal"] > [aria-hidden="true"] {
   color: var(--icon-brand-primary);
 }
 
-:root .z-button[data-tone="brand"]:not([data-inverse])[data-variant="tonal"]:not(:disabled):not(:is(:active,[data-demo-state="pressed"])):is(:hover,[data-demo-state="hover"]) {
+:root .button[data-tone="brand"]:not([data-inverse])[data-variant="tonal"]:not(:disabled):not(:is(:active,[data-demo-state="pressed"])):is(:hover,[data-demo-state="hover"]) {
   background: var(--bg-dim-brand-secondary);
   color: var(--text-brand-primary);
 }
 
-:root .z-button[data-tone="brand"]:not([data-inverse])[data-variant="tonal"]:not(:disabled):not(:is(:active,[data-demo-state="pressed"])):is(:hover,[data-demo-state="hover"]) > [aria-hidden="true"] {
+:root .button[data-tone="brand"]:not([data-inverse])[data-variant="tonal"]:not(:disabled):not(:is(:active,[data-demo-state="pressed"])):is(:hover,[data-demo-state="hover"]) > [aria-hidden="true"] {
   color: var(--icon-brand-primary);
 }
 
-:root .z-button[data-tone="brand"]:not([data-inverse])[data-variant="tonal"]:not(:disabled):is(:active,[data-demo-state="pressed"]) {
+:root .button[data-tone="brand"]:not([data-inverse])[data-variant="tonal"]:not(:disabled):is(:active,[data-demo-state="pressed"]) {
   background: var(--bg-dim-brand-tertiary);
   color: var(--text-brand-primary);
 }
 
-:root .z-button[data-tone="brand"]:not([data-inverse])[data-variant="tonal"]:not(:disabled):is(:active,[data-demo-state="pressed"]) > [aria-hidden="true"] {
+:root .button[data-tone="brand"]:not([data-inverse])[data-variant="tonal"]:not(:disabled):is(:active,[data-demo-state="pressed"]) > [aria-hidden="true"] {
   color: var(--icon-brand-primary);
 }
 
-:root .z-button[data-tone="brand"]:not([data-inverse])[data-variant="tonal"]:disabled {
+:root .button[data-tone="brand"]:not([data-inverse])[data-variant="tonal"]:disabled {
   opacity: 1;
   color: var(--text-status-disable-secondary);
   background: var(--bg-status-disable-primary);
 }
 
-:root .z-button[data-tone="brand"]:not([data-inverse])[data-variant="tonal"]:disabled > [aria-hidden="true"] {
+:root .button[data-tone="brand"]:not([data-inverse])[data-variant="tonal"]:disabled > [aria-hidden="true"] {
   color: var(--icon-status-disable-primary);
 }
 
-:root .z-button[data-tone="brand"]:not([data-inverse])[data-variant="ghost"] {
+:root .button[data-tone="brand"]:not([data-inverse])[data-variant="ghost"] {
   background: transparent;
   color: var(--text-brand-primary);
 }
 
-:root .z-button[data-tone="brand"]:not([data-inverse])[data-variant="ghost"] > [aria-hidden="true"] {
+:root .button[data-tone="brand"]:not([data-inverse])[data-variant="ghost"] > [aria-hidden="true"] {
   color: var(--icon-brand-primary);
 }
 
-:root .z-button[data-tone="brand"]:not([data-inverse])[data-variant="ghost"]:not(:disabled):not(:is(:active,[data-demo-state="pressed"])):is(:hover,[data-demo-state="hover"]) {
+:root .button[data-tone="brand"]:not([data-inverse])[data-variant="ghost"]:not(:disabled):not(:is(:active,[data-demo-state="pressed"])):is(:hover,[data-demo-state="hover"]) {
   background: transparent;
   color: var(--text-brand-secondary);
 }
 
-:root .z-button[data-tone="brand"]:not([data-inverse])[data-variant="ghost"]:not(:disabled):not(:is(:active,[data-demo-state="pressed"])):is(:hover,[data-demo-state="hover"]) > [aria-hidden="true"] {
+:root .button[data-tone="brand"]:not([data-inverse])[data-variant="ghost"]:not(:disabled):not(:is(:active,[data-demo-state="pressed"])):is(:hover,[data-demo-state="hover"]) > [aria-hidden="true"] {
   color: var(--icon-brand-secondary);
 }
 
-:root .z-button[data-tone="brand"]:not([data-inverse])[data-variant="ghost"]:not(:disabled):is(:active,[data-demo-state="pressed"]) {
+:root .button[data-tone="brand"]:not([data-inverse])[data-variant="ghost"]:not(:disabled):is(:active,[data-demo-state="pressed"]) {
   background: transparent;
   color: var(--text-brand-tertiary);
 }
 
-:root .z-button[data-tone="brand"]:not([data-inverse])[data-variant="ghost"]:not(:disabled):is(:active,[data-demo-state="pressed"]) > [aria-hidden="true"] {
+:root .button[data-tone="brand"]:not([data-inverse])[data-variant="ghost"]:not(:disabled):is(:active,[data-demo-state="pressed"]) > [aria-hidden="true"] {
   color: var(--icon-brand-tertiary);
 }
 
-:root .z-button[data-tone="brand"]:not([data-inverse])[data-variant="ghost"]:disabled {
+:root .button[data-tone="brand"]:not([data-inverse])[data-variant="ghost"]:disabled {
   opacity: 1;
   color: var(--text-status-disable-secondary);
 }
 
-:root .z-button[data-tone="brand"]:not([data-inverse])[data-variant="ghost"]:disabled > [aria-hidden="true"] {
+:root .button[data-tone="brand"]:not([data-inverse])[data-variant="ghost"]:disabled > [aria-hidden="true"] {
   color: var(--icon-status-disable-primary);
 }
 
-:root .z-button[data-tone="brand"][data-inverse][data-variant="solid"] {
+:root .button[data-tone="brand"][data-inverse][data-variant="solid"] {
   background: var(--bg-brand-inverse-primary);
   color: var(--text-brand-primary);
 }
 
-:root .z-button[data-tone="brand"][data-inverse][data-variant="solid"] > [aria-hidden="true"] {
+:root .button[data-tone="brand"][data-inverse][data-variant="solid"] > [aria-hidden="true"] {
   color: var(--icon-brand-primary);
 }
 
-:root .z-button[data-tone="brand"][data-inverse][data-variant="solid"]:not(:disabled):not(:is(:active,[data-demo-state="pressed"])):is(:hover,[data-demo-state="hover"]) {
+:root .button[data-tone="brand"][data-inverse][data-variant="solid"]:not(:disabled):not(:is(:active,[data-demo-state="pressed"])):is(:hover,[data-demo-state="hover"]) {
   background: var(--bg-brand-inverse-secondary);
   color: var(--text-brand-primary);
 }
 
-:root .z-button[data-tone="brand"][data-inverse][data-variant="solid"]:not(:disabled):not(:is(:active,[data-demo-state="pressed"])):is(:hover,[data-demo-state="hover"]) > [aria-hidden="true"] {
+:root .button[data-tone="brand"][data-inverse][data-variant="solid"]:not(:disabled):not(:is(:active,[data-demo-state="pressed"])):is(:hover,[data-demo-state="hover"]) > [aria-hidden="true"] {
   color: var(--icon-brand-primary);
 }
 
-:root .z-button[data-tone="brand"][data-inverse][data-variant="solid"]:not(:disabled):is(:active,[data-demo-state="pressed"]) {
+:root .button[data-tone="brand"][data-inverse][data-variant="solid"]:not(:disabled):is(:active,[data-demo-state="pressed"]) {
   background: var(--bg-brand-inverse-tertiary);
   color: var(--text-brand-primary);
 }
 
-:root .z-button[data-tone="brand"][data-inverse][data-variant="solid"]:not(:disabled):is(:active,[data-demo-state="pressed"]) > [aria-hidden="true"] {
+:root .button[data-tone="brand"][data-inverse][data-variant="solid"]:not(:disabled):is(:active,[data-demo-state="pressed"]) > [aria-hidden="true"] {
   color: var(--icon-brand-primary);
 }
 
-:root .z-button[data-tone="brand"][data-inverse][data-variant="solid"]:disabled {
+:root .button[data-tone="brand"][data-inverse][data-variant="solid"]:disabled {
   opacity: 1;
   color: var(--text-status-disable-secondary);
   background: var(--bg-status-disable-primary);
 }
 
-:root .z-button[data-tone="brand"][data-inverse][data-variant="solid"]:disabled > [aria-hidden="true"] {
+:root .button[data-tone="brand"][data-inverse][data-variant="solid"]:disabled > [aria-hidden="true"] {
   color: var(--icon-status-disable-primary);
 }
 
-:root .z-button[data-tone="brand"][data-inverse][data-variant="outline"] {
+:root .button[data-tone="brand"][data-inverse][data-variant="outline"] {
   background: transparent;
   color: var(--text-base-inverse-primary);
   border-color: var(--border-brand-inverse-primary);
 }
 
-:root .z-button[data-tone="brand"][data-inverse][data-variant="outline"] > [aria-hidden="true"] {
+:root .button[data-tone="brand"][data-inverse][data-variant="outline"] > [aria-hidden="true"] {
   color: var(--icon-base-inverse-primary);
 }
 
-:root .z-button[data-tone="brand"][data-inverse][data-variant="outline"]:not(:disabled):not(:is(:active,[data-demo-state="pressed"])):is(:hover,[data-demo-state="hover"]) {
+:root .button[data-tone="brand"][data-inverse][data-variant="outline"]:not(:disabled):not(:is(:active,[data-demo-state="pressed"])):is(:hover,[data-demo-state="hover"]) {
   background: transparent;
   color: var(--text-base-inverse-primary);
   border-color: var(--border-brand-inverse-secondary);
 }
 
-:root .z-button[data-tone="brand"][data-inverse][data-variant="outline"]:not(:disabled):not(:is(:active,[data-demo-state="pressed"])):is(:hover,[data-demo-state="hover"]) > [aria-hidden="true"] {
+:root .button[data-tone="brand"][data-inverse][data-variant="outline"]:not(:disabled):not(:is(:active,[data-demo-state="pressed"])):is(:hover,[data-demo-state="hover"]) > [aria-hidden="true"] {
   color: var(--icon-base-inverse-primary);
 }
 
-:root .z-button[data-tone="brand"][data-inverse][data-variant="outline"]:not(:disabled):is(:active,[data-demo-state="pressed"]) {
+:root .button[data-tone="brand"][data-inverse][data-variant="outline"]:not(:disabled):is(:active,[data-demo-state="pressed"]) {
   background: transparent;
   color: var(--text-base-inverse-primary);
   border-color: var(--border-brand-inverse-tertiary);
 }
 
-:root .z-button[data-tone="brand"][data-inverse][data-variant="outline"]:not(:disabled):is(:active,[data-demo-state="pressed"]) > [aria-hidden="true"] {
+:root .button[data-tone="brand"][data-inverse][data-variant="outline"]:not(:disabled):is(:active,[data-demo-state="pressed"]) > [aria-hidden="true"] {
   color: var(--icon-base-inverse-primary);
 }
 
-:root .z-button[data-tone="brand"][data-inverse][data-variant="outline"]:disabled {
+:root .button[data-tone="brand"][data-inverse][data-variant="outline"]:disabled {
   opacity: 1;
   color: var(--text-status-disable-secondary);
   border-color: var(--border-status-disable-primary);
 }
 
-:root .z-button[data-tone="brand"][data-inverse][data-variant="outline"]:disabled > [aria-hidden="true"] {
+:root .button[data-tone="brand"][data-inverse][data-variant="outline"]:disabled > [aria-hidden="true"] {
   color: var(--icon-status-disable-primary);
 }
 
-:root .z-button[data-tone="brand"][data-inverse][data-variant="tonal"] {
+:root .button[data-tone="brand"][data-inverse][data-variant="tonal"] {
   background: var(--bg-dim-white-primary);
   color: var(--text-base-inverse-primary);
 }
 
-:root .z-button[data-tone="brand"][data-inverse][data-variant="tonal"] > [aria-hidden="true"] {
+:root .button[data-tone="brand"][data-inverse][data-variant="tonal"] > [aria-hidden="true"] {
   color: var(--icon-base-inverse-primary);
 }
 
-:root .z-button[data-tone="brand"][data-inverse][data-variant="tonal"]:not(:disabled):not(:is(:active,[data-demo-state="pressed"])):is(:hover,[data-demo-state="hover"]) {
+:root .button[data-tone="brand"][data-inverse][data-variant="tonal"]:not(:disabled):not(:is(:active,[data-demo-state="pressed"])):is(:hover,[data-demo-state="hover"]) {
   background: var(--bg-dim-white-secondary);
   color: var(--text-base-inverse-primary);
 }
 
-:root .z-button[data-tone="brand"][data-inverse][data-variant="tonal"]:not(:disabled):not(:is(:active,[data-demo-state="pressed"])):is(:hover,[data-demo-state="hover"]) > [aria-hidden="true"] {
+:root .button[data-tone="brand"][data-inverse][data-variant="tonal"]:not(:disabled):not(:is(:active,[data-demo-state="pressed"])):is(:hover,[data-demo-state="hover"]) > [aria-hidden="true"] {
   color: var(--icon-base-inverse-primary);
 }
 
-:root .z-button[data-tone="brand"][data-inverse][data-variant="tonal"]:not(:disabled):is(:active,[data-demo-state="pressed"]) {
+:root .button[data-tone="brand"][data-inverse][data-variant="tonal"]:not(:disabled):is(:active,[data-demo-state="pressed"]) {
   background: var(--bg-dim-white-tertiary);
   color: var(--text-base-inverse-primary);
 }
 
-:root .z-button[data-tone="brand"][data-inverse][data-variant="tonal"]:not(:disabled):is(:active,[data-demo-state="pressed"]) > [aria-hidden="true"] {
+:root .button[data-tone="brand"][data-inverse][data-variant="tonal"]:not(:disabled):is(:active,[data-demo-state="pressed"]) > [aria-hidden="true"] {
   color: var(--icon-base-inverse-primary);
 }
 
-:root .z-button[data-tone="brand"][data-inverse][data-variant="tonal"]:disabled {
+:root .button[data-tone="brand"][data-inverse][data-variant="tonal"]:disabled {
   opacity: 1;
   color: var(--text-status-disable-secondary);
   background: var(--bg-status-disable-primary);
 }
 
-:root .z-button[data-tone="brand"][data-inverse][data-variant="tonal"]:disabled > [aria-hidden="true"] {
+:root .button[data-tone="brand"][data-inverse][data-variant="tonal"]:disabled > [aria-hidden="true"] {
   color: var(--icon-status-disable-primary);
 }
 
-:root .z-button[data-tone="brand"][data-inverse][data-variant="ghost"] {
+:root .button[data-tone="brand"][data-inverse][data-variant="ghost"] {
   background: transparent;
   color: var(--text-base-inverse-primary);
 }
 
-:root .z-button[data-tone="brand"][data-inverse][data-variant="ghost"] > [aria-hidden="true"] {
+:root .button[data-tone="brand"][data-inverse][data-variant="ghost"] > [aria-hidden="true"] {
   color: var(--icon-base-inverse-primary);
 }
 
-:root .z-button[data-tone="brand"][data-inverse][data-variant="ghost"]:not(:disabled):not(:is(:active,[data-demo-state="pressed"])):is(:hover,[data-demo-state="hover"]) {
+:root .button[data-tone="brand"][data-inverse][data-variant="ghost"]:not(:disabled):not(:is(:active,[data-demo-state="pressed"])):is(:hover,[data-demo-state="hover"]) {
   background: transparent;
   color: var(--text-base-inverse-primary);
 }
 
-:root .z-button[data-tone="brand"][data-inverse][data-variant="ghost"]:not(:disabled):not(:is(:active,[data-demo-state="pressed"])):is(:hover,[data-demo-state="hover"]) > [aria-hidden="true"] {
+:root .button[data-tone="brand"][data-inverse][data-variant="ghost"]:not(:disabled):not(:is(:active,[data-demo-state="pressed"])):is(:hover,[data-demo-state="hover"]) > [aria-hidden="true"] {
   color: var(--icon-base-inverse-primary);
 }
 
-:root .z-button[data-tone="brand"][data-inverse][data-variant="ghost"]:not(:disabled):is(:active,[data-demo-state="pressed"]) {
+:root .button[data-tone="brand"][data-inverse][data-variant="ghost"]:not(:disabled):is(:active,[data-demo-state="pressed"]) {
   background: transparent;
   color: var(--text-base-inverse-primary);
 }
 
-:root .z-button[data-tone="brand"][data-inverse][data-variant="ghost"]:not(:disabled):is(:active,[data-demo-state="pressed"]) > [aria-hidden="true"] {
+:root .button[data-tone="brand"][data-inverse][data-variant="ghost"]:not(:disabled):is(:active,[data-demo-state="pressed"]) > [aria-hidden="true"] {
   color: var(--icon-base-inverse-primary);
 }
 
-:root .z-button[data-tone="brand"][data-inverse][data-variant="ghost"]:disabled {
+:root .button[data-tone="brand"][data-inverse][data-variant="ghost"]:disabled {
   opacity: 1;
   color: var(--text-status-disable-secondary);
 }
 
-:root .z-button[data-tone="brand"][data-inverse][data-variant="ghost"]:disabled > [aria-hidden="true"] {
+:root .button[data-tone="brand"][data-inverse][data-variant="ghost"]:disabled > [aria-hidden="true"] {
   color: var(--icon-status-disable-primary);
 }
 
-:root .z-button[data-tone="neutral"]:not([data-inverse])[data-variant="solid"] {
+:root .button[data-tone="neutral"]:not([data-inverse])[data-variant="solid"] {
   background: var(--bg-surface-inverse-primary);
   color: var(--text-base-inverse-primary);
   border-radius: var(--radius-component-button);
 }
 
-:root .z-button[data-tone="neutral"]:not([data-inverse])[data-variant="solid"] > [aria-hidden="true"] {
+:root .button[data-tone="neutral"]:not([data-inverse])[data-variant="solid"] > [aria-hidden="true"] {
   color: var(--icon-base-inverse-primary);
 }
 
-:root .z-button[data-tone="neutral"]:not([data-inverse])[data-variant="solid"]:not(:disabled):not(:is(:active,[data-demo-state="pressed"])):is(:hover,[data-demo-state="hover"]) {
+:root .button[data-tone="neutral"]:not([data-inverse])[data-variant="solid"]:not(:disabled):not(:is(:active,[data-demo-state="pressed"])):is(:hover,[data-demo-state="hover"]) {
   background: var(--bg-surface-inverse-secondary);
   color: var(--text-base-inverse-primary);
 }
 
-:root .z-button[data-tone="neutral"]:not([data-inverse])[data-variant="solid"]:not(:disabled):not(:is(:active,[data-demo-state="pressed"])):is(:hover,[data-demo-state="hover"]) > [aria-hidden="true"] {
+:root .button[data-tone="neutral"]:not([data-inverse])[data-variant="solid"]:not(:disabled):not(:is(:active,[data-demo-state="pressed"])):is(:hover,[data-demo-state="hover"]) > [aria-hidden="true"] {
   color: var(--icon-base-inverse-primary);
 }
 
-:root .z-button[data-tone="neutral"]:not([data-inverse])[data-variant="solid"]:not(:disabled):is(:active,[data-demo-state="pressed"]) {
+:root .button[data-tone="neutral"]:not([data-inverse])[data-variant="solid"]:not(:disabled):is(:active,[data-demo-state="pressed"]) {
   background: var(--bg-surface-inverse-tertiary);
   color: var(--text-base-inverse-primary);
 }
 
-:root .z-button[data-tone="neutral"]:not([data-inverse])[data-variant="solid"]:not(:disabled):is(:active,[data-demo-state="pressed"]) > [aria-hidden="true"] {
+:root .button[data-tone="neutral"]:not([data-inverse])[data-variant="solid"]:not(:disabled):is(:active,[data-demo-state="pressed"]) > [aria-hidden="true"] {
   color: var(--icon-base-inverse-primary);
 }
 
-:root .z-button[data-tone="neutral"]:not([data-inverse])[data-variant="solid"]:disabled {
+:root .button[data-tone="neutral"]:not([data-inverse])[data-variant="solid"]:disabled {
   opacity: 0.4;
 }
 
-:root .z-button[data-tone="neutral"]:not([data-inverse])[data-variant="outline"] {
+:root .button[data-tone="neutral"]:not([data-inverse])[data-variant="outline"] {
   background: transparent;
   color: var(--text-base-primary);
   border-color: var(--border-base-primary);
   border-radius: var(--radius-component-button);
 }
 
-:root .z-button[data-tone="neutral"]:not([data-inverse])[data-variant="outline"] > [aria-hidden="true"] {
+:root .button[data-tone="neutral"]:not([data-inverse])[data-variant="outline"] > [aria-hidden="true"] {
   color: var(--icon-base-primary);
 }
 
-:root .z-button[data-tone="neutral"]:not([data-inverse])[data-variant="outline"]:not(:disabled):not(:is(:active,[data-demo-state="pressed"])):is(:hover,[data-demo-state="hover"]) {
+:root .button[data-tone="neutral"]:not([data-inverse])[data-variant="outline"]:not(:disabled):not(:is(:active,[data-demo-state="pressed"])):is(:hover,[data-demo-state="hover"]) {
   background: var(--bg-surface-secondary);
   color: var(--text-base-primary);
   border-color: var(--border-base-primary);
 }
 
-:root .z-button[data-tone="neutral"]:not([data-inverse])[data-variant="outline"]:not(:disabled):not(:is(:active,[data-demo-state="pressed"])):is(:hover,[data-demo-state="hover"]) > [aria-hidden="true"] {
+:root .button[data-tone="neutral"]:not([data-inverse])[data-variant="outline"]:not(:disabled):not(:is(:active,[data-demo-state="pressed"])):is(:hover,[data-demo-state="hover"]) > [aria-hidden="true"] {
   color: var(--icon-base-primary);
 }
 
-:root .z-button[data-tone="neutral"]:not([data-inverse])[data-variant="outline"]:not(:disabled):is(:active,[data-demo-state="pressed"]) {
+:root .button[data-tone="neutral"]:not([data-inverse])[data-variant="outline"]:not(:disabled):is(:active,[data-demo-state="pressed"]) {
   background: var(--bg-surface-tertiary);
   color: var(--text-base-primary);
   border-color: var(--border-base-primary);
 }
 
-:root .z-button[data-tone="neutral"]:not([data-inverse])[data-variant="outline"]:not(:disabled):is(:active,[data-demo-state="pressed"]) > [aria-hidden="true"] {
+:root .button[data-tone="neutral"]:not([data-inverse])[data-variant="outline"]:not(:disabled):is(:active,[data-demo-state="pressed"]) > [aria-hidden="true"] {
   color: var(--icon-base-primary);
 }
 
-:root .z-button[data-tone="neutral"]:not([data-inverse])[data-variant="outline"]:disabled {
+:root .button[data-tone="neutral"]:not([data-inverse])[data-variant="outline"]:disabled {
   opacity: 0.4;
 }
 
-:root .z-button[data-tone="neutral"]:not([data-inverse])[data-variant="tonal"] {
+:root .button[data-tone="neutral"]:not([data-inverse])[data-variant="tonal"] {
   background: var(--bg-surface-secondary);
   color: var(--text-base-primary);
   border-radius: var(--radius-component-button);
 }
 
-:root .z-button[data-tone="neutral"]:not([data-inverse])[data-variant="tonal"] > [aria-hidden="true"] {
+:root .button[data-tone="neutral"]:not([data-inverse])[data-variant="tonal"] > [aria-hidden="true"] {
   color: var(--icon-base-primary);
 }
 
-:root .z-button[data-tone="neutral"]:not([data-inverse])[data-variant="tonal"]:not(:disabled):not(:is(:active,[data-demo-state="pressed"])):is(:hover,[data-demo-state="hover"]) {
+:root .button[data-tone="neutral"]:not([data-inverse])[data-variant="tonal"]:not(:disabled):not(:is(:active,[data-demo-state="pressed"])):is(:hover,[data-demo-state="hover"]) {
   background: var(--bg-surface-tertiary);
   color: var(--text-base-primary);
 }
 
-:root .z-button[data-tone="neutral"]:not([data-inverse])[data-variant="tonal"]:not(:disabled):not(:is(:active,[data-demo-state="pressed"])):is(:hover,[data-demo-state="hover"]) > [aria-hidden="true"] {
+:root .button[data-tone="neutral"]:not([data-inverse])[data-variant="tonal"]:not(:disabled):not(:is(:active,[data-demo-state="pressed"])):is(:hover,[data-demo-state="hover"]) > [aria-hidden="true"] {
   color: var(--icon-base-primary);
 }
 
-:root .z-button[data-tone="neutral"]:not([data-inverse])[data-variant="tonal"]:not(:disabled):is(:active,[data-demo-state="pressed"]) {
+:root .button[data-tone="neutral"]:not([data-inverse])[data-variant="tonal"]:not(:disabled):is(:active,[data-demo-state="pressed"]) {
   background: var(--bg-surface-quaternary);
   color: var(--text-base-primary);
 }
 
-:root .z-button[data-tone="neutral"]:not([data-inverse])[data-variant="tonal"]:not(:disabled):is(:active,[data-demo-state="pressed"]) > [aria-hidden="true"] {
+:root .button[data-tone="neutral"]:not([data-inverse])[data-variant="tonal"]:not(:disabled):is(:active,[data-demo-state="pressed"]) > [aria-hidden="true"] {
   color: var(--icon-base-primary);
 }
 
-:root .z-button[data-tone="neutral"]:not([data-inverse])[data-variant="tonal"]:disabled {
+:root .button[data-tone="neutral"]:not([data-inverse])[data-variant="tonal"]:disabled {
   opacity: 0.4;
 }
 
-:root .z-button[data-tone="neutral"]:not([data-inverse])[data-variant="ghost"] {
+:root .button[data-tone="neutral"]:not([data-inverse])[data-variant="ghost"] {
   background: transparent;
   color: var(--text-base-primary);
   border-radius: var(--radius-base-rounded-8);
 }
 
-:root .z-button[data-tone="neutral"]:not([data-inverse])[data-variant="ghost"] > [aria-hidden="true"] {
+:root .button[data-tone="neutral"]:not([data-inverse])[data-variant="ghost"] > [aria-hidden="true"] {
   color: var(--icon-base-primary);
 }
 
-:root .z-button[data-tone="neutral"]:not([data-inverse])[data-variant="ghost"]:not(:disabled):not(:is(:active,[data-demo-state="pressed"])):is(:hover,[data-demo-state="hover"]) {
+:root .button[data-tone="neutral"]:not([data-inverse])[data-variant="ghost"]:not(:disabled):not(:is(:active,[data-demo-state="pressed"])):is(:hover,[data-demo-state="hover"]) {
   background: transparent;
   color: var(--text-base-secondary);
 }
 
-:root .z-button[data-tone="neutral"]:not([data-inverse])[data-variant="ghost"]:not(:disabled):not(:is(:active,[data-demo-state="pressed"])):is(:hover,[data-demo-state="hover"]) > [aria-hidden="true"] {
+:root .button[data-tone="neutral"]:not([data-inverse])[data-variant="ghost"]:not(:disabled):not(:is(:active,[data-demo-state="pressed"])):is(:hover,[data-demo-state="hover"]) > [aria-hidden="true"] {
   color: var(--icon-base-primary);
 }
 
-:root .z-button[data-tone="neutral"]:not([data-inverse])[data-variant="ghost"]:not(:disabled):is(:active,[data-demo-state="pressed"]) {
+:root .button[data-tone="neutral"]:not([data-inverse])[data-variant="ghost"]:not(:disabled):is(:active,[data-demo-state="pressed"]) {
   background: transparent;
   color: var(--text-base-primary);
 }
 
-:root .z-button[data-tone="neutral"]:not([data-inverse])[data-variant="ghost"]:not(:disabled):is(:active,[data-demo-state="pressed"]) > [aria-hidden="true"] {
+:root .button[data-tone="neutral"]:not([data-inverse])[data-variant="ghost"]:not(:disabled):is(:active,[data-demo-state="pressed"]) > [aria-hidden="true"] {
   color: var(--icon-base-primary);
 }
 
-:root .z-button[data-tone="neutral"]:not([data-inverse])[data-variant="ghost"]:disabled {
+:root .button[data-tone="neutral"]:not([data-inverse])[data-variant="ghost"]:disabled {
   opacity: 0.4;
 }
 
-:root .z-button[data-tone="negative"]:not([data-inverse])[data-variant="solid"] {
+:root .button[data-tone="negative"]:not([data-inverse])[data-variant="solid"] {
   background: var(--bg-status-error-primary);
   color: var(--text-base-inverse-primary);
 }
 
-:root .z-button[data-tone="negative"]:not([data-inverse])[data-variant="solid"] > [aria-hidden="true"] {
+:root .button[data-tone="negative"]:not([data-inverse])[data-variant="solid"] > [aria-hidden="true"] {
   color: var(--icon-base-inverse-primary);
 }
 
-:root .z-button[data-tone="negative"]:not([data-inverse])[data-variant="solid"]:not(:disabled):not(:is(:active,[data-demo-state="pressed"])):is(:hover,[data-demo-state="hover"]) {
+:root .button[data-tone="negative"]:not([data-inverse])[data-variant="solid"]:not(:disabled):not(:is(:active,[data-demo-state="pressed"])):is(:hover,[data-demo-state="hover"]) {
   background: var(--bg-status-error-secondary);
   color: var(--text-base-inverse-primary);
 }
 
-:root .z-button[data-tone="negative"]:not([data-inverse])[data-variant="solid"]:not(:disabled):not(:is(:active,[data-demo-state="pressed"])):is(:hover,[data-demo-state="hover"]) > [aria-hidden="true"] {
+:root .button[data-tone="negative"]:not([data-inverse])[data-variant="solid"]:not(:disabled):not(:is(:active,[data-demo-state="pressed"])):is(:hover,[data-demo-state="hover"]) > [aria-hidden="true"] {
   color: var(--icon-base-inverse-primary);
 }
 
-:root .z-button[data-tone="negative"]:not([data-inverse])[data-variant="solid"]:not(:disabled):is(:active,[data-demo-state="pressed"]) {
+:root .button[data-tone="negative"]:not([data-inverse])[data-variant="solid"]:not(:disabled):is(:active,[data-demo-state="pressed"]) {
   background: var(--bg-status-error-tertiary);
   color: var(--text-base-inverse-primary);
 }
 
-:root .z-button[data-tone="negative"]:not([data-inverse])[data-variant="solid"]:not(:disabled):is(:active,[data-demo-state="pressed"]) > [aria-hidden="true"] {
+:root .button[data-tone="negative"]:not([data-inverse])[data-variant="solid"]:not(:disabled):is(:active,[data-demo-state="pressed"]) > [aria-hidden="true"] {
   color: var(--icon-base-inverse-primary);
 }
 
-:root .z-button[data-tone="negative"]:not([data-inverse])[data-variant="solid"]:disabled {
+:root .button[data-tone="negative"]:not([data-inverse])[data-variant="solid"]:disabled {
   opacity: 1;
   color: var(--text-status-disable-secondary);
   background: var(--bg-status-disable-primary);
 }
 
-:root .z-button[data-tone="negative"]:not([data-inverse])[data-variant="solid"]:disabled > [aria-hidden="true"] {
+:root .button[data-tone="negative"]:not([data-inverse])[data-variant="solid"]:disabled > [aria-hidden="true"] {
   color: var(--icon-status-disable-primary);
 }
 
-:root .z-button[data-tone="negative"]:not([data-inverse])[data-variant="outline"] {
+:root .button[data-tone="negative"]:not([data-inverse])[data-variant="outline"] {
   background: transparent;
   color: var(--text-status-error-primary);
   border-color: var(--border-status-error-primary);
 }
 
-:root .z-button[data-tone="negative"]:not([data-inverse])[data-variant="outline"] > [aria-hidden="true"] {
+:root .button[data-tone="negative"]:not([data-inverse])[data-variant="outline"] > [aria-hidden="true"] {
   color: var(--icon-status-error-primary);
 }
 
-:root .z-button[data-tone="negative"]:not([data-inverse])[data-variant="outline"]:not(:disabled):not(:is(:active,[data-demo-state="pressed"])):is(:hover,[data-demo-state="hover"]) {
+:root .button[data-tone="negative"]:not([data-inverse])[data-variant="outline"]:not(:disabled):not(:is(:active,[data-demo-state="pressed"])):is(:hover,[data-demo-state="hover"]) {
   background: transparent;
   color: var(--text-status-error-secondary);
   border-color: var(--border-status-error-secondary);
 }
 
-:root .z-button[data-tone="negative"]:not([data-inverse])[data-variant="outline"]:not(:disabled):not(:is(:active,[data-demo-state="pressed"])):is(:hover,[data-demo-state="hover"]) > [aria-hidden="true"] {
+:root .button[data-tone="negative"]:not([data-inverse])[data-variant="outline"]:not(:disabled):not(:is(:active,[data-demo-state="pressed"])):is(:hover,[data-demo-state="hover"]) > [aria-hidden="true"] {
   color: var(--icon-status-error-secondary);
 }
 
-:root .z-button[data-tone="negative"]:not([data-inverse])[data-variant="outline"]:not(:disabled):is(:active,[data-demo-state="pressed"]) {
+:root .button[data-tone="negative"]:not([data-inverse])[data-variant="outline"]:not(:disabled):is(:active,[data-demo-state="pressed"]) {
   background: transparent;
   color: var(--text-status-error-tertiary);
   border-color: var(--border-status-error-tertiary);
 }
 
-:root .z-button[data-tone="negative"]:not([data-inverse])[data-variant="outline"]:not(:disabled):is(:active,[data-demo-state="pressed"]) > [aria-hidden="true"] {
+:root .button[data-tone="negative"]:not([data-inverse])[data-variant="outline"]:not(:disabled):is(:active,[data-demo-state="pressed"]) > [aria-hidden="true"] {
   color: var(--icon-status-error-tertiary);
 }
 
-:root .z-button[data-tone="negative"]:not([data-inverse])[data-variant="outline"]:disabled {
+:root .button[data-tone="negative"]:not([data-inverse])[data-variant="outline"]:disabled {
   opacity: 1;
   color: var(--text-status-disable-secondary);
   border-color: var(--border-status-disable-primary);
 }
 
-:root .z-button[data-tone="negative"]:not([data-inverse])[data-variant="outline"]:disabled > [aria-hidden="true"] {
+:root .button[data-tone="negative"]:not([data-inverse])[data-variant="outline"]:disabled > [aria-hidden="true"] {
   color: var(--icon-status-disable-primary);
 }
 
-:root .z-button[data-tone="negative"]:not([data-inverse])[data-variant="tonal"] {
+:root .button[data-tone="negative"]:not([data-inverse])[data-variant="tonal"] {
   background: var(--bg-dim-red-primary);
   color: var(--text-status-error-primary);
 }
 
-:root .z-button[data-tone="negative"]:not([data-inverse])[data-variant="tonal"] > [aria-hidden="true"] {
+:root .button[data-tone="negative"]:not([data-inverse])[data-variant="tonal"] > [aria-hidden="true"] {
   color: var(--icon-status-error-primary);
 }
 
-:root .z-button[data-tone="negative"]:not([data-inverse])[data-variant="tonal"]:not(:disabled):not(:is(:active,[data-demo-state="pressed"])):is(:hover,[data-demo-state="hover"]) {
+:root .button[data-tone="negative"]:not([data-inverse])[data-variant="tonal"]:not(:disabled):not(:is(:active,[data-demo-state="pressed"])):is(:hover,[data-demo-state="hover"]) {
   background: var(--bg-dim-red-secondary);
   color: var(--text-status-error-primary);
 }
 
-:root .z-button[data-tone="negative"]:not([data-inverse])[data-variant="tonal"]:not(:disabled):not(:is(:active,[data-demo-state="pressed"])):is(:hover,[data-demo-state="hover"]) > [aria-hidden="true"] {
+:root .button[data-tone="negative"]:not([data-inverse])[data-variant="tonal"]:not(:disabled):not(:is(:active,[data-demo-state="pressed"])):is(:hover,[data-demo-state="hover"]) > [aria-hidden="true"] {
   color: var(--icon-status-error-primary);
 }
 
-:root .z-button[data-tone="negative"]:not([data-inverse])[data-variant="tonal"]:not(:disabled):is(:active,[data-demo-state="pressed"]) {
+:root .button[data-tone="negative"]:not([data-inverse])[data-variant="tonal"]:not(:disabled):is(:active,[data-demo-state="pressed"]) {
   background: var(--bg-dim-red-tertiary);
   color: var(--text-status-error-primary);
 }
 
-:root .z-button[data-tone="negative"]:not([data-inverse])[data-variant="tonal"]:not(:disabled):is(:active,[data-demo-state="pressed"]) > [aria-hidden="true"] {
+:root .button[data-tone="negative"]:not([data-inverse])[data-variant="tonal"]:not(:disabled):is(:active,[data-demo-state="pressed"]) > [aria-hidden="true"] {
   color: var(--icon-status-error-primary);
 }
 
-:root .z-button[data-tone="negative"]:not([data-inverse])[data-variant="tonal"]:disabled {
+:root .button[data-tone="negative"]:not([data-inverse])[data-variant="tonal"]:disabled {
   opacity: 1;
   color: var(--text-status-disable-secondary);
   background: var(--bg-status-disable-primary);
 }
 
-:root .z-button[data-tone="negative"]:not([data-inverse])[data-variant="tonal"]:disabled > [aria-hidden="true"] {
+:root .button[data-tone="negative"]:not([data-inverse])[data-variant="tonal"]:disabled > [aria-hidden="true"] {
   color: var(--icon-status-disable-primary);
 }
 
-:root .z-button[data-tone="negative"]:not([data-inverse])[data-variant="ghost"] {
+:root .button[data-tone="negative"]:not([data-inverse])[data-variant="ghost"] {
   background: transparent;
   color: var(--text-status-error-primary);
 }
 
-:root .z-button[data-tone="negative"]:not([data-inverse])[data-variant="ghost"] > [aria-hidden="true"] {
+:root .button[data-tone="negative"]:not([data-inverse])[data-variant="ghost"] > [aria-hidden="true"] {
   color: var(--icon-status-error-primary);
 }
 
-:root .z-button[data-tone="negative"]:not([data-inverse])[data-variant="ghost"]:not(:disabled):not(:is(:active,[data-demo-state="pressed"])):is(:hover,[data-demo-state="hover"]) {
+:root .button[data-tone="negative"]:not([data-inverse])[data-variant="ghost"]:not(:disabled):not(:is(:active,[data-demo-state="pressed"])):is(:hover,[data-demo-state="hover"]) {
   background: transparent;
   color: var(--text-status-error-secondary);
 }
 
-:root .z-button[data-tone="negative"]:not([data-inverse])[data-variant="ghost"]:not(:disabled):not(:is(:active,[data-demo-state="pressed"])):is(:hover,[data-demo-state="hover"]) > [aria-hidden="true"] {
+:root .button[data-tone="negative"]:not([data-inverse])[data-variant="ghost"]:not(:disabled):not(:is(:active,[data-demo-state="pressed"])):is(:hover,[data-demo-state="hover"]) > [aria-hidden="true"] {
   color: var(--icon-status-error-secondary);
 }
 
-:root .z-button[data-tone="negative"]:not([data-inverse])[data-variant="ghost"]:not(:disabled):is(:active,[data-demo-state="pressed"]) {
+:root .button[data-tone="negative"]:not([data-inverse])[data-variant="ghost"]:not(:disabled):is(:active,[data-demo-state="pressed"]) {
   background: transparent;
   color: var(--text-status-error-tertiary);
 }
 
-:root .z-button[data-tone="negative"]:not([data-inverse])[data-variant="ghost"]:not(:disabled):is(:active,[data-demo-state="pressed"]) > [aria-hidden="true"] {
+:root .button[data-tone="negative"]:not([data-inverse])[data-variant="ghost"]:not(:disabled):is(:active,[data-demo-state="pressed"]) > [aria-hidden="true"] {
   color: var(--icon-status-error-tertiary);
 }
 
-:root .z-button[data-tone="negative"]:not([data-inverse])[data-variant="ghost"]:disabled {
+:root .button[data-tone="negative"]:not([data-inverse])[data-variant="ghost"]:disabled {
   opacity: 1;
   color: var(--text-status-disable-secondary);
 }
 
-:root .z-button[data-tone="negative"]:not([data-inverse])[data-variant="ghost"]:disabled > [aria-hidden="true"] {
+:root .button[data-tone="negative"]:not([data-inverse])[data-variant="ghost"]:disabled > [aria-hidden="true"] {
   color: var(--icon-status-disable-primary);
 }
 
-:root .z-button[data-tone="positive"]:not([data-inverse])[data-variant="solid"] {
+:root .button[data-tone="positive"]:not([data-inverse])[data-variant="solid"] {
   background: var(--bg-status-success-primary);
   color: var(--text-base-inverse-primary);
 }
 
-:root .z-button[data-tone="positive"]:not([data-inverse])[data-variant="solid"] > [aria-hidden="true"] {
+:root .button[data-tone="positive"]:not([data-inverse])[data-variant="solid"] > [aria-hidden="true"] {
   color: var(--icon-base-inverse-primary);
 }
 
-:root .z-button[data-tone="positive"]:not([data-inverse])[data-variant="solid"]:not(:disabled):not(:is(:active,[data-demo-state="pressed"])):is(:hover,[data-demo-state="hover"]) {
+:root .button[data-tone="positive"]:not([data-inverse])[data-variant="solid"]:not(:disabled):not(:is(:active,[data-demo-state="pressed"])):is(:hover,[data-demo-state="hover"]) {
   background: var(--bg-status-success-secondary);
   color: var(--text-base-inverse-primary);
 }
 
-:root .z-button[data-tone="positive"]:not([data-inverse])[data-variant="solid"]:not(:disabled):not(:is(:active,[data-demo-state="pressed"])):is(:hover,[data-demo-state="hover"]) > [aria-hidden="true"] {
+:root .button[data-tone="positive"]:not([data-inverse])[data-variant="solid"]:not(:disabled):not(:is(:active,[data-demo-state="pressed"])):is(:hover,[data-demo-state="hover"]) > [aria-hidden="true"] {
   color: var(--icon-base-inverse-primary);
 }
 
-:root .z-button[data-tone="positive"]:not([data-inverse])[data-variant="solid"]:not(:disabled):is(:active,[data-demo-state="pressed"]) {
+:root .button[data-tone="positive"]:not([data-inverse])[data-variant="solid"]:not(:disabled):is(:active,[data-demo-state="pressed"]) {
   background: var(--bg-status-success-tertiary);
   color: var(--text-base-inverse-primary);
 }
 
-:root .z-button[data-tone="positive"]:not([data-inverse])[data-variant="solid"]:not(:disabled):is(:active,[data-demo-state="pressed"]) > [aria-hidden="true"] {
+:root .button[data-tone="positive"]:not([data-inverse])[data-variant="solid"]:not(:disabled):is(:active,[data-demo-state="pressed"]) > [aria-hidden="true"] {
   color: var(--icon-base-inverse-primary);
 }
 
-:root .z-button[data-tone="positive"]:not([data-inverse])[data-variant="solid"]:disabled {
+:root .button[data-tone="positive"]:not([data-inverse])[data-variant="solid"]:disabled {
   opacity: 1;
   color: var(--text-status-disable-secondary);
   background: var(--bg-status-disable-primary);
 }
 
-:root .z-button[data-tone="positive"]:not([data-inverse])[data-variant="solid"]:disabled > [aria-hidden="true"] {
+:root .button[data-tone="positive"]:not([data-inverse])[data-variant="solid"]:disabled > [aria-hidden="true"] {
   color: var(--icon-status-disable-primary);
 }
 
-:root .z-button[data-tone="positive"]:not([data-inverse])[data-variant="outline"] {
+:root .button[data-tone="positive"]:not([data-inverse])[data-variant="outline"] {
   background: transparent;
   color: var(--text-status-success-primary);
   border-color: var(--border-status-success-primary);
 }
 
-:root .z-button[data-tone="positive"]:not([data-inverse])[data-variant="outline"] > [aria-hidden="true"] {
+:root .button[data-tone="positive"]:not([data-inverse])[data-variant="outline"] > [aria-hidden="true"] {
   color: var(--icon-status-success-primary);
 }
 
-:root .z-button[data-tone="positive"]:not([data-inverse])[data-variant="outline"]:not(:disabled):not(:is(:active,[data-demo-state="pressed"])):is(:hover,[data-demo-state="hover"]) {
+:root .button[data-tone="positive"]:not([data-inverse])[data-variant="outline"]:not(:disabled):not(:is(:active,[data-demo-state="pressed"])):is(:hover,[data-demo-state="hover"]) {
   background: transparent;
   color: var(--text-status-success-secondary);
   border-color: var(--border-status-success-secondary);
 }
 
-:root .z-button[data-tone="positive"]:not([data-inverse])[data-variant="outline"]:not(:disabled):not(:is(:active,[data-demo-state="pressed"])):is(:hover,[data-demo-state="hover"]) > [aria-hidden="true"] {
+:root .button[data-tone="positive"]:not([data-inverse])[data-variant="outline"]:not(:disabled):not(:is(:active,[data-demo-state="pressed"])):is(:hover,[data-demo-state="hover"]) > [aria-hidden="true"] {
   color: var(--icon-status-success-secondary);
 }
 
-:root .z-button[data-tone="positive"]:not([data-inverse])[data-variant="outline"]:not(:disabled):is(:active,[data-demo-state="pressed"]) {
+:root .button[data-tone="positive"]:not([data-inverse])[data-variant="outline"]:not(:disabled):is(:active,[data-demo-state="pressed"]) {
   background: transparent;
   color: var(--text-status-success-tertiary);
   border-color: var(--border-status-success-tertiary);
 }
 
-:root .z-button[data-tone="positive"]:not([data-inverse])[data-variant="outline"]:not(:disabled):is(:active,[data-demo-state="pressed"]) > [aria-hidden="true"] {
+:root .button[data-tone="positive"]:not([data-inverse])[data-variant="outline"]:not(:disabled):is(:active,[data-demo-state="pressed"]) > [aria-hidden="true"] {
   color: var(--icon-status-success-tertiary);
 }
 
-:root .z-button[data-tone="positive"]:not([data-inverse])[data-variant="outline"]:disabled {
+:root .button[data-tone="positive"]:not([data-inverse])[data-variant="outline"]:disabled {
   opacity: 1;
   color: var(--text-status-disable-secondary);
   border-color: var(--border-status-disable-primary);
 }
 
-:root .z-button[data-tone="positive"]:not([data-inverse])[data-variant="outline"]:disabled > [aria-hidden="true"] {
+:root .button[data-tone="positive"]:not([data-inverse])[data-variant="outline"]:disabled > [aria-hidden="true"] {
   color: var(--icon-status-disable-primary);
 }
 
-:root .z-button[data-tone="positive"]:not([data-inverse])[data-variant="tonal"] {
+:root .button[data-tone="positive"]:not([data-inverse])[data-variant="tonal"] {
   background: var(--bg-dim-green-primary);
   color: var(--text-status-success-primary);
 }
 
-:root .z-button[data-tone="positive"]:not([data-inverse])[data-variant="tonal"] > [aria-hidden="true"] {
+:root .button[data-tone="positive"]:not([data-inverse])[data-variant="tonal"] > [aria-hidden="true"] {
   color: var(--icon-status-success-primary);
 }
 
-:root .z-button[data-tone="positive"]:not([data-inverse])[data-variant="tonal"]:not(:disabled):not(:is(:active,[data-demo-state="pressed"])):is(:hover,[data-demo-state="hover"]) {
+:root .button[data-tone="positive"]:not([data-inverse])[data-variant="tonal"]:not(:disabled):not(:is(:active,[data-demo-state="pressed"])):is(:hover,[data-demo-state="hover"]) {
   background: var(--bg-dim-green-secondary);
   color: var(--text-status-success-primary);
 }
 
-:root .z-button[data-tone="positive"]:not([data-inverse])[data-variant="tonal"]:not(:disabled):not(:is(:active,[data-demo-state="pressed"])):is(:hover,[data-demo-state="hover"]) > [aria-hidden="true"] {
+:root .button[data-tone="positive"]:not([data-inverse])[data-variant="tonal"]:not(:disabled):not(:is(:active,[data-demo-state="pressed"])):is(:hover,[data-demo-state="hover"]) > [aria-hidden="true"] {
   color: var(--icon-status-success-primary);
 }
 
-:root .z-button[data-tone="positive"]:not([data-inverse])[data-variant="tonal"]:not(:disabled):is(:active,[data-demo-state="pressed"]) {
+:root .button[data-tone="positive"]:not([data-inverse])[data-variant="tonal"]:not(:disabled):is(:active,[data-demo-state="pressed"]) {
   background: var(--bg-dim-green-tertiary);
   color: var(--text-status-success-primary);
 }
 
-:root .z-button[data-tone="positive"]:not([data-inverse])[data-variant="tonal"]:not(:disabled):is(:active,[data-demo-state="pressed"]) > [aria-hidden="true"] {
+:root .button[data-tone="positive"]:not([data-inverse])[data-variant="tonal"]:not(:disabled):is(:active,[data-demo-state="pressed"]) > [aria-hidden="true"] {
   color: var(--icon-status-success-primary);
 }
 
-:root .z-button[data-tone="positive"]:not([data-inverse])[data-variant="tonal"]:disabled {
+:root .button[data-tone="positive"]:not([data-inverse])[data-variant="tonal"]:disabled {
   opacity: 1;
   color: var(--text-status-disable-secondary);
   background: var(--bg-status-disable-primary);
 }
 
-:root .z-button[data-tone="positive"]:not([data-inverse])[data-variant="tonal"]:disabled > [aria-hidden="true"] {
+:root .button[data-tone="positive"]:not([data-inverse])[data-variant="tonal"]:disabled > [aria-hidden="true"] {
   color: var(--icon-status-disable-primary);
 }
 
-:root .z-button[data-tone="positive"]:not([data-inverse])[data-variant="ghost"] {
+:root .button[data-tone="positive"]:not([data-inverse])[data-variant="ghost"] {
   background: transparent;
   color: var(--text-status-success-primary);
 }
 
-:root .z-button[data-tone="positive"]:not([data-inverse])[data-variant="ghost"] > [aria-hidden="true"] {
+:root .button[data-tone="positive"]:not([data-inverse])[data-variant="ghost"] > [aria-hidden="true"] {
   color: var(--icon-status-success-primary);
 }
 
-:root .z-button[data-tone="positive"]:not([data-inverse])[data-variant="ghost"]:not(:disabled):not(:is(:active,[data-demo-state="pressed"])):is(:hover,[data-demo-state="hover"]) {
+:root .button[data-tone="positive"]:not([data-inverse])[data-variant="ghost"]:not(:disabled):not(:is(:active,[data-demo-state="pressed"])):is(:hover,[data-demo-state="hover"]) {
   background: transparent;
   color: var(--text-status-success-secondary);
 }
 
-:root .z-button[data-tone="positive"]:not([data-inverse])[data-variant="ghost"]:not(:disabled):not(:is(:active,[data-demo-state="pressed"])):is(:hover,[data-demo-state="hover"]) > [aria-hidden="true"] {
+:root .button[data-tone="positive"]:not([data-inverse])[data-variant="ghost"]:not(:disabled):not(:is(:active,[data-demo-state="pressed"])):is(:hover,[data-demo-state="hover"]) > [aria-hidden="true"] {
   color: var(--icon-status-success-secondary);
 }
 
-:root .z-button[data-tone="positive"]:not([data-inverse])[data-variant="ghost"]:not(:disabled):is(:active,[data-demo-state="pressed"]) {
+:root .button[data-tone="positive"]:not([data-inverse])[data-variant="ghost"]:not(:disabled):is(:active,[data-demo-state="pressed"]) {
   background: transparent;
   color: var(--text-status-success-tertiary);
 }
 
-:root .z-button[data-tone="positive"]:not([data-inverse])[data-variant="ghost"]:not(:disabled):is(:active,[data-demo-state="pressed"]) > [aria-hidden="true"] {
+:root .button[data-tone="positive"]:not([data-inverse])[data-variant="ghost"]:not(:disabled):is(:active,[data-demo-state="pressed"]) > [aria-hidden="true"] {
   color: var(--icon-status-success-tertiary);
 }
 
-:root .z-button[data-tone="positive"]:not([data-inverse])[data-variant="ghost"]:disabled {
+:root .button[data-tone="positive"]:not([data-inverse])[data-variant="ghost"]:disabled {
   opacity: 1;
   color: var(--text-status-disable-secondary);
 }
 
-:root .z-button[data-tone="positive"]:not([data-inverse])[data-variant="ghost"]:disabled > [aria-hidden="true"] {
+:root .button[data-tone="positive"]:not([data-inverse])[data-variant="ghost"]:disabled > [aria-hidden="true"] {
   color: var(--icon-status-disable-primary);
 }
 
-:root .z-button[data-tone="social"]:not([data-inverse])[data-variant="outline"] {
+:root .button[data-tone="social"]:not([data-inverse])[data-variant="outline"] {
   background: transparent;
   color: var(--text-base-primary);
   border-color: var(--border-base-primary);
 }
 
-:root .z-button[data-tone="social"]:not([data-inverse])[data-variant="outline"] > [aria-hidden="true"] {
+:root .button[data-tone="social"]:not([data-inverse])[data-variant="outline"] > [aria-hidden="true"] {
   color: var(--icon-base-primary);
 }
 
-:root .z-button[data-tone="social"]:not([data-inverse])[data-variant="outline"]:not(:disabled):not(:is(:active,[data-demo-state="pressed"])):is(:hover,[data-demo-state="hover"]) {
+:root .button[data-tone="social"]:not([data-inverse])[data-variant="outline"]:not(:disabled):not(:is(:active,[data-demo-state="pressed"])):is(:hover,[data-demo-state="hover"]) {
   background: transparent;
   color: var(--text-base-secondary);
   border-color: var(--border-base-secondary);
 }
 
-:root .z-button[data-tone="social"]:not([data-inverse])[data-variant="outline"]:not(:disabled):not(:is(:active,[data-demo-state="pressed"])):is(:hover,[data-demo-state="hover"]) > [aria-hidden="true"] {
+:root .button[data-tone="social"]:not([data-inverse])[data-variant="outline"]:not(:disabled):not(:is(:active,[data-demo-state="pressed"])):is(:hover,[data-demo-state="hover"]) > [aria-hidden="true"] {
   color: var(--icon-base-secondary);
 }
 
-:root .z-button[data-tone="social"]:not([data-inverse])[data-variant="outline"]:not(:disabled):is(:active,[data-demo-state="pressed"]) {
+:root .button[data-tone="social"]:not([data-inverse])[data-variant="outline"]:not(:disabled):is(:active,[data-demo-state="pressed"]) {
   background: transparent;
   color: var(--text-base-primary);
   border-color: var(--border-base-tertiary);
 }
 
-:root .z-button[data-tone="social"]:not([data-inverse])[data-variant="outline"]:not(:disabled):is(:active,[data-demo-state="pressed"]) > [aria-hidden="true"] {
+:root .button[data-tone="social"]:not([data-inverse])[data-variant="outline"]:not(:disabled):is(:active,[data-demo-state="pressed"]) > [aria-hidden="true"] {
   color: var(--icon-base-primary);
 }
 
-:root .z-button[data-tone="social"]:not([data-inverse])[data-variant="outline"]:disabled {
+:root .button[data-tone="social"]:not([data-inverse])[data-variant="outline"]:disabled {
   opacity: 1;
   color: var(--text-status-disable-secondary);
   border-color: var(--border-status-disable-primary);
 }
 
-:root .z-button[data-tone="social"]:not([data-inverse])[data-variant="outline"]:disabled > [aria-hidden="true"] {
+:root .button[data-tone="social"]:not([data-inverse])[data-variant="outline"]:disabled > [aria-hidden="true"] {
   color: var(--icon-status-disable-primary);
 }

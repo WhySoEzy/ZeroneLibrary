@@ -1,24 +1,24 @@
 /* Accordion styles. Load Inter in the consuming app. */
-.z-accordion {
+.accordion {
   box-sizing: border-box; font-family: var(--font-family), system-ui, sans-serif; font-size: var(--font-size-web-body-md); line-height: var(--font-line-height-web-body-body-md);
 }
-.z-accordion * { box-sizing: border-box; }
-.z-accordion { border:0;box-shadow:inset 0 -0.0625rem var(--border-base-primary);padding-bottom:1.5rem;color:var(--component-accordion-header-default); }
-.z-accordion summary { display:flex;align-items:center;justify-content:space-between;gap:0.75rem;padding:0;list-style:none;cursor:pointer;font-size:var(--font-size-web-heading-h5);font-weight:var(--font-weight-semibold);line-height:var(--font-line-height-web-heading-h5); }
-.z-accordion summary::-webkit-details-marker { display: none; }
-.z-accordion-content { margin-top:0.75rem;color:var(--component-accordion-content-default);font-size:var(--font-size-web-body-md);line-height:var(--font-line-height-web-body-body-md); }
-.z-accordion::details-content { interpolate-size:allow-keywords; block-size:0; overflow:clip; transition:block-size 180ms ease,content-visibility 180ms allow-discrete; }
-.z-accordion[open]::details-content { block-size:auto; }
-.z-accordion-icon { transition:transform 180ms ease; }
-.z-accordion-list {display:flex;flex-direction:column;gap:1.5rem;width:21.4375rem;max-width:100%;}
-.z-accordion-icon {display:flex;align-items:center;justify-content:center;width:1.25rem;height:1.75rem;flex:none;}
-.z-accordion[open] .z-accordion-icon {transform:rotate(180deg);}
-.z-accordion[data-icon="plus"][open] .z-accordion-icon {transform:rotate(45deg);}
-.z-accordion[data-demo-state="hover"] summary { color:var(--brand-primary); }
-.z-accordion[data-demo-state="hover"],
-.z-accordion:not([data-readonly]):has(> summary:hover) { border-bottom-color:var(--brand-primary); }
-.z-accordion:not([data-readonly]) summary:hover { color:var(--brand-primary); }
-.z-accordion summary:focus-visible { outline:0.125rem solid var(--brand-primary); outline-offset:0.125rem; }
-.z-accordion[data-readonly] summary { cursor:default; }
-.z-accordion[data-readonly][open] .z-accordion-icon { transform:none; }
-@media (prefers-reduced-motion:reduce) { .z-accordion::details-content,.z-accordion-icon { transition:none; } }
+.accordion * { box-sizing: border-box; }
+.accordion { border:0;box-shadow:inset 0 -0.0625rem var(--border-base-primary);padding-bottom:1.5rem;color:var(--component-accordion-header-default); }
+.accordion summary { display:flex;align-items:center;justify-content:space-between;gap:0.75rem;padding:0;list-style:none;cursor:pointer;font-size:var(--font-size-web-heading-h5);font-weight:var(--font-weight-semibold);line-height:var(--font-line-height-web-heading-h5); }
+.accordion summary::-webkit-details-marker { display: none; }
+.accordion-content { margin-top:0.75rem;color:var(--component-accordion-content-default);font-size:var(--font-size-web-body-md);line-height:var(--font-line-height-web-body-body-md); }
+.accordion::details-content { interpolate-size:allow-keywords; block-size:0; overflow:clip; transition:block-size 180ms ease,content-visibility 180ms allow-discrete; }
+.accordion[open]::details-content { block-size:auto; }
+.accordion-icon { transition:transform 180ms ease; }
+.accordion-list {display:flex;flex-direction:column;gap:1.5rem;width:21.4375rem;max-width:100%;}
+.accordion-icon {display:flex;align-items:center;justify-content:center;width:1.25rem;height:1.75rem;flex:none;}
+.accordion[open] .accordion-icon {transform:rotate(180deg);}
+.accordion[data-icon="plus"][open] .accordion-icon {transform:rotate(45deg);}
+.accordion[data-demo-state="hover"] summary { color:var(--brand-primary); }
+.accordion[data-demo-state="hover"],
+.accordion:not([data-readonly]):has(> summary:hover) { border-bottom-color:var(--brand-primary); }
+.accordion:not([data-readonly]) summary:hover { color:var(--brand-primary); }
+.accordion summary:focus-visible { outline:0.125rem solid var(--brand-primary); outline-offset:0.125rem; }
+.accordion[data-readonly] summary { cursor:default; }
+.accordion[data-readonly][open] .accordion-icon { transform:none; }
+@media (prefers-reduced-motion:reduce) { .accordion::details-content,.accordion-icon { transition:none; } }

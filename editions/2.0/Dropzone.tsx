@@ -56,31 +56,31 @@ export function Dropzone({
     },
   };
 
-  return <div {...props} className={`z-upload z-dropzone ${className}`} data-variant="dropzone"
+  return <div {...props} className={`upload dropzone ${className}`} data-variant="dropzone"
     data-zone-type={zoneType} data-device={zoneType === '1' ? device : undefined} data-tu-upload="" data-disabled={disabled || undefined}>
     {children}
     {showAdd && (zoneType === '2' && status !== 'uploading' ? (
-      <div className="z-dropzone-zone z-dropzone-expanded" data-dragging={dragging || undefined} data-status={status} {...dropHandlers}>
-        <div className="z-dropzone-copy"><strong>{headlines}</strong><span>or</span></div>
+      <div className="dropzone-zone z-dropzone-expanded" data-dragging={dragging || undefined} data-status={status} {...dropHandlers}>
+        <div className="dropzone-copy"><strong>{headlines}</strong><span>or</span></div>
         <Button disabled={disabled} onClick={choose}>Choose file</Button>
       </div>
     ) : (
-      <button type="button" className="z-upload-add z-dropzone-zone" disabled={disabled}
+      <button type="button" className="upload-add dropzone-zone" disabled={disabled}
         data-dragging={dragging || undefined} data-status={status}
         onClick={event => {event.stopPropagation(); choose();}} {...dropHandlers}>
         {status === 'uploading' ? <><span>Uploading</span><ProgressBar value={progress} style={{width:'5rem',height:'0.125rem'}} /></> :
           zoneType === '3' ? <>
-            <img className="z-dropzone-picture" src="/assets/dropzone/pictures.png" width="80" height="80" alt="" draggable={false} />
-            <span className="z-dropzone-copy"><strong>{headlines}</strong><span>or <span className="z-upload-select">browse files</span> on your computer</span></span>
+            <img className="dropzone-picture" src="/assets/dropzone/pictures.png" width="80" height="80" alt="" draggable={false} />
+            <span className="dropzone-copy"><strong>{headlines}</strong><span>or <span className="upload-select">browse files</span> on your computer</span></span>
           </> : <>
-            <span className="z-upload-instruction"><Icon name="upload" size={20} />
-              <span>Drag and drop your file or <span className="z-upload-select">select file</span></span>
+            <span className="upload-instruction"><Icon name="upload" size={20} />
+              <span>Drag and drop your file or <span className="upload-select">select file</span></span>
             </span>
             {subtext && <span>{subtext}</span>}
           </>}
       </button>
     ))}
-    {showAttachments && attachments.length > 0 && <ul className="z-dropzone-attachments">
+    {showAttachments && attachments.length > 0 && <ul className="dropzone-attachments">
       {attachments.map((file,index) => <li key={`${index}-${file.fileName}`}><FileAttachment {...file}
         type={zoneType === '2' ? 'large' : 'small'}
         onRemove={disabled ? undefined : () => setAttachments(current => current.filter((_,position) => position !== index))} /></li>)}

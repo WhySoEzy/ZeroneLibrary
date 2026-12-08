@@ -3,7 +3,7 @@ import { useRef, useState, type CSSProperties, type HTMLAttributes, type Pointer
 import { Tooltip } from './Tooltip';
 import './Slider.css';
 export const sliderDefaults={handleSize:20 as const};
-export function SliderThumb({className='',...props}:HTMLAttributes<HTMLSpanElement>){return <span {...props} className={`z-slider-thumb ${className}`}/>;}
+export function SliderThumb({className='',...props}:HTMLAttributes<HTMLSpanElement>){return <span {...props} className={`slider-thumb ${className}`}/>;}
 export interface SliderProps extends Omit<HTMLAttributes<HTMLDivElement>,'defaultValue'|'onChange'> { variant?:'continuous'|'range'|'discrete'; appearance?:'classic'|'inline'; ticks?:boolean; min?:number; max?:number; step?:number; value?:number|[number,number]; defaultValue?:number|[number,number]; size?:20|24; disabled?:boolean; showValue?:boolean; onValueChange?:(value:number|[number,number])=>void; }
 export function Slider({variant='continuous',appearance='classic',ticks,min=0,max=100,step=1,value,defaultValue,size=sliderDefaults.handleSize,disabled=false,showValue=false,onValueChange,className='',style,...props}:SliderProps){
  const drag=useRef<{pointer:number;index:number}|null>(null);
@@ -36,7 +36,7 @@ export function Slider({variant='continuous',appearance='classic',ticks,min=0,ma
   setDraggedIndex(null);
   element.querySelectorAll<HTMLInputElement>('input')[index]?.blur();
  };
- return <div {...props} className={`z-slider ${className}`} data-s-slider="" data-variant={variant}
+ return <div {...props} className={`slider ${className}`} data-s-slider="" data-variant={variant}
   data-appearance={appearance} data-disabled={disabled||undefined} data-dragging={draggedIndex!==null?'':undefined}
   onPointerDown={startDrag}
   onPointerMove={event=>{props.onPointerMove?.(event);if(!disabled&&drag.current?.pointer===event.pointerId)change(drag.current.index,pointValue(event.currentTarget,event.clientX));}}
@@ -44,14 +44,14 @@ export function Slider({variant='continuous',appearance='classic',ticks,min=0,ma
   onPointerCancel={event=>{props.onPointerCancel?.(event);endDrag(event.currentTarget,event.pointerId);}}
   onLostPointerCapture={event=>{props.onLostPointerCapture?.(event);endDrag(event.currentTarget,event.pointerId);}}
   style={{'--slider-low':`${low}%`,'--slider-high':`${high}%`,'--slider-size':`${size / 16}rem`,...style} as CSSProperties}>
-   <span className="z-slider-fill"/>
-   {(ticks??variant==='discrete')&&<span className="z-slider-ticks" aria-hidden="true">
+   <span className="slider-fill"/>
+   {(ticks??variant==='discrete')&&<span className="slider-ticks" aria-hidden="true">
     {Array.from({length:tickCount},(_,i)=><i key={i} style={{left:position(variant==='discrete'?percent(min+(i+1)*effectiveStep):(i+.5)/tickCount*100)}}/>)}
    </span>}
-   {values.map((v,i)=><span className="z-slider-handle" data-handle-index={i} key={i} style={{left:position(percent(v))}}>
+   {values.map((v,i)=><span className="slider-handle" data-handle-index={i} key={i} style={{left:position(percent(v))}}>
     <SliderThumb/>
     {(!disabled&&(draggedIndex===null?showValue:draggedIndex===i))&&
-     <Tooltip side="top" closable={false} className="z-slider-value-tip" content={<output>{Math.round(v)}%</output>}/>}
+     <Tooltip side="top" closable={false} className="slider-value-tip" content={<output>{Math.round(v)}%</output>}/>}
    </span>)}
    {values.map((v,i)=><input key={i} type="range" aria-label={values.length===2?(i===0?'Minimum value':'Maximum value'):(props['aria-label']||'Value')}
     min={min} max={max} step={effectiveStep} value={v} disabled={disabled} data-s-slider-input={i} onChange={e=>change(i,Number(e.target.value))}/>)}
