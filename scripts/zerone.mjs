@@ -10,7 +10,7 @@ import { parseArgs } from 'node:util';
 const repository = fileURLToPath(new URL('../', import.meta.url));
 const usage = `Usage:
   zerone init --edition <2.0|2.0-lite>
-  zerone update <file> --edition <2.0|2.0-lite>
+  zerone update <file> [file ...] --edition <2.0|2.0-lite>
   zerone update --all --edition <2.0|2.0-lite>
   Add --overwrite to include locally edited files in the confirmation.`;
 const sourcePath = 'src/zerone';
@@ -187,7 +187,7 @@ async function confirmUpdate() {
   }
 }
 
-async function update(project, edition, files, target, overwrite) {
+async function update(project, edition, files, targets, overwrite) {
   const state = await installState(project, edition);
   const tokens = await projectFile(await projectPath(project, `${sourcePath}/zerone-tokens.css`));
   if (!tokens) throw new Error('Install Zerone in this app with zerone init before updating.');
@@ -196,8 +196,12 @@ async function update(project, edition, files, target, overwrite) {
     if (installedEdition !== edition) throw new Error(`This app appears to use Zerone ${installedEdition}. Choose the same edition.`);
   }
 
-  const selected = target ? files.filter(([, path]) => path === target || path === `${sourcePath}/${target}`) : files;
-  if (!selected.length) throw new Error(`Zerone ${edition} does not ship ${target}.`);
+  const selected = new Set(targets.length ? [] : files);
+  for (const target of targets) {
+    const match = files.find(([, path]) => path === target || path === `${sourcePath}/${target}`);
+    if (!match) throw new Error(`Zerone ${edition} does not ship ${target}.`);
+    selected.add(match);
+  }
   const changes = [];
   for (const [from, path] of selected) {
     const destination = await projectPath(project, path);
@@ -214,7 +218,7 @@ async function update(project, edition, files, target, overwrite) {
     console.log(`  ${status} ${path}`);
     changes.push({ path, from, old, incoming });
   }
-  if (!target) {
+  if (!targets.length) {
     const old = await readLegacyDocument(await projectPath(project, legacyDocumentPath));
     if (old && isOriginalLegacyDocument(old, edition)) {
       console.log(`  Remove ${legacyDocumentPath} (replaced by skills/zerone/)`);
@@ -284,10 +288,10 @@ try {
   if (values.help || !process.argv[2]) {
     console.log(usage);
   } else {
-    const [command, target] = positionals;
+    const [command, ...targets] = positionals;
     const edition = values.edition;
-    const init = command === 'init' && positionals.length === 1 && !values.all && !values.overwrite;
-    const upgrade = command === 'update' && (values.all ? positionals.length === 1 : positionals.length === 2);
+    const init = command === 'init' && !targets.length && !values.all && !values.overwrite;
+    const upgrade = command === 'update' && (values.all ? !targets.length : targets.length > 0);
     if ((!init && !upgrade) || !Object.hasOwn(legacyDocumentHashes, edition)) throw new Error(usage);
     const project = process.cwd();
     if (!(await existingFile(join(project, 'package.json')))?.isFile()) {
@@ -295,7 +299,7 @@ try {
     }
     const files = await editionFiles(edition);
     if (init) await withProjectLock(project, () => install(project, edition, files));
-    else await update(project, edition, files, target && portable(target), values.overwrite);
+    else await update(project, edition, files, targets.map(portable), values.overwrite);
   }
 } catch (error) {
   console.error(`Zerone: ${error.message}`);

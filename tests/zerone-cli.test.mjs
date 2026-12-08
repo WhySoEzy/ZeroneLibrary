@@ -127,4 +127,57 @@ for (const edition of ['2.0', '2.0-lite']) {
     assert.match(legacy.stdout, /Replace \(previous version untracked\)/);
     assert.deepEqual(await readFile(join(project, typography)), expectedCss);
   });
+
+  test(`updates multiple ${edition} files with one confirmation and backup`, async (context) => {
+    const project = await mkdtemp(join(tmpdir(), 'zerone-batch-update-test-'));
+    context.after(() => rm(project, { recursive: true, force: true }));
+    await writeFile(join(project, 'package.json'), '{"name":"test-app"}\n');
+    const run = (args, input) => spawnSync(process.execPath, [cli, ...args, '--edition', edition], {
+      cwd: project, input, encoding: 'utf8', timeout: 10000,
+    });
+    const initial = run(['init']);
+    assert.equal(initial.status, 0, initial.stderr);
+
+    const backups = join(project, '.zerone', 'backups');
+    const files = ['Button.tsx', 'Button.css', 'zerone-typography.css'];
+    const relativePaths = files.map((name) => `src/zerone/${name}`);
+    const originals = files.map((name) => `/* previous ${name} */\n`);
+    const statePath = join(project, '.zerone', 'install.json');
+    const state = JSON.parse(await readFile(statePath));
+    for (const [index, path] of relativePaths.entries()) {
+      await writeFile(join(project, path), originals[index]);
+      state.files[path] = createHash('sha256').update(originals[index]).digest('hex');
+    }
+    await writeFile(statePath, JSON.stringify(state));
+
+    const invalid = run(['update', 'Button.tsx', 'Missing.css'], 'y\n');
+    assert.equal(invalid.status, 1);
+    assert.match(invalid.stderr, /does not ship Missing\.css/);
+    assert.doesNotMatch(invalid.stdout, /Apply these updates/);
+    const mixed = run(['update', '--all', 'Button.tsx', 'Button.css'], 'y\n');
+    assert.equal(mixed.status, 1);
+
+    const args = ['update', 'Button.tsx', 'src/zerone/Button.css', 'src/zerone/Button.tsx'];
+    const cancelled = run(args, 'n\n');
+    assert.equal(cancelled.status, 0, cancelled.stderr);
+    assert.match(cancelled.stdout, /Update cancelled/);
+    for (const [index, path] of relativePaths.entries()) {
+      assert.equal(await readFile(join(project, path), 'utf8'), originals[index]);
+    }
+    await assert.rejects(readdir(backups), { code: 'ENOENT' });
+
+    const updated = run(args, 'y\n');
+    assert.equal(updated.status, 0, updated.stderr);
+    assert.equal([...updated.stdout.matchAll(/Apply these updates\?/g)].length, 1);
+    assert.match(updated.stdout, /2 files updated/);
+    const backupNames = await readdir(backups);
+    assert.equal(backupNames.length, 1);
+    for (const [index, file] of files.slice(0, 2).entries()) {
+      const path = relativePaths[index];
+      assert.deepEqual(await readFile(join(project, path)), await readFile(new URL(`../editions/${edition}/${file}`, import.meta.url)));
+      assert.equal(await readFile(join(backups, backupNames[0], path), 'utf8'), originals[index]);
+    }
+    assert.equal(await readFile(join(project, relativePaths[2]), 'utf8'), originals[2]);
+    assert.match(run(args, 'y\n').stdout, /No files to update/);
+  });
 }

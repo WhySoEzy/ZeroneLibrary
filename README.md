@@ -67,6 +67,22 @@ npm exec --yes --package=git+https://github.com/WhySoEzy/ZeroneLibrary.git -- ze
 npm exec --yes --package=git+https://github.com/WhySoEzy/ZeroneLibrary.git -- zerone update zerone-typography.css --edition 2.0-lite
 ```
 
+#### Update multiple files
+
+List the filenames or project-relative paths separated by spaces. These examples update `Button.tsx` and `Button.css` together.
+
+**Zerone 2.0**
+
+```sh
+npm exec --yes --package=git+https://github.com/WhySoEzy/ZeroneLibrary.git -- zerone update Button.tsx Button.css --edition 2.0
+```
+
+**Zerone 2.0 Lite**
+
+```sh
+npm exec --yes --package=git+https://github.com/WhySoEzy/ZeroneLibrary.git -- zerone update Button.tsx Button.css --edition 2.0-lite
+```
+
 #### Update the whole edition
 
 Use `--all` to check the entire edition for files to add or replace.
@@ -83,7 +99,7 @@ npm exec --yes --package=git+https://github.com/WhySoEzy/ZeroneLibrary.git -- ze
 npm exec --yes --package=git+https://github.com/WhySoEzy/ZeroneLibrary.git -- zerone update --all --edition 2.0-lite
 ```
 
-In both cases, review the list and type `y` to confirm. The CLI saves each replaced file under `.zerone/backups/update-*/` using the same relative path as in your app. To restore a file, copy its backup to the original path.
+Review the list and type `y` once to confirm all changes. The CLI saves the replaced files in one `.zerone/backups/update-*/` folder, using the same relative paths as in your app. To restore a file, copy its backup to the original path.
 
 For both editions, `update --all` lists the old `src/zerone/zerone-library.md` for removal when it matches the original CLI copy. After confirmation, the CLI backs up the file before removing it. An edited copy is preserved even with `--overwrite`.
 
