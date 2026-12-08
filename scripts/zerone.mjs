@@ -14,6 +14,7 @@ const usage = `Usage:
   zerone update --all --edition <2.0|2.0-lite>
   Add --overwrite to include locally edited files in the confirmation.`;
 const sourcePath = 'src/zerone';
+const legacyDocumentPath = `${sourcePath}/zerone-library.md`;
 const statePath = '.zerone/install.json';
 const hash = (data) => createHash('sha256').update(data).digest('hex');
 const portable = (path) => path.replaceAll('\\', '/');
@@ -85,6 +86,14 @@ async function projectFile(path) {
   return file ? readFile(path) : null;
 }
 
+async function readLegacyDocument(path) {
+  return (await existingFile(path))?.isFile() ? readFile(path) : null;
+}
+
+function isOriginalLegacyDocument(contents, edition) {
+  return hash(contents.toString('utf8').replace(/\r\n/g, '\n')) === legacyDocumentHashes[edition];
+}
+
 async function installState(project, edition) {
   const path = await projectPath(project, statePath);
   const stored = await projectFile(path);
@@ -151,10 +160,10 @@ async function install(project, edition, files) {
 
   await replaceFile(await projectPath(project, statePath), `${JSON.stringify(state, null, 2)}\n`);
 
-  const legacyPath = await projectPath(project, `${sourcePath}/zerone-library.md`);
-  if ((await existingFile(legacyPath))?.isFile()) {
-    const text = (await readFile(legacyPath, 'utf8')).replace(/\r\n/g, '\n');
-    if (hash(text) === legacyDocumentHashes[edition]) {
+  const legacyPath = await projectPath(project, legacyDocumentPath);
+  const legacy = await readLegacyDocument(legacyPath);
+  if (legacy) {
+    if (isOriginalLegacyDocument(legacy, edition)) {
       await unlink(legacyPath);
       console.log('Replaced src/zerone/zerone-library.md with skills/zerone/.');
     } else {
@@ -205,6 +214,15 @@ async function update(project, edition, files, target, overwrite) {
     console.log(`  ${status} ${path}`);
     changes.push({ path, from, old, incoming });
   }
+  if (!target) {
+    const old = await readLegacyDocument(await projectPath(project, legacyDocumentPath));
+    if (old && isOriginalLegacyDocument(old, edition)) {
+      console.log(`  Remove ${legacyDocumentPath} (replaced by skills/zerone/)`);
+      changes.push({ path: legacyDocumentPath, old, incoming: null });
+    } else if (old) {
+      console.log(`  Keep ${legacyDocumentPath} (differs from the original CLI copy)`);
+    }
+  }
   if (!changes.length) {
     console.log('No files to update.');
     return;
@@ -237,14 +255,18 @@ async function update(project, edition, files, target, overwrite) {
     try {
       for (const { path, old, from, incoming } of changes) {
         const destination = await projectPath(project, path);
-        if (old) {
-          if (!(await projectFile(destination))?.equals(old)) throw new Error(`${path} changed during the update.`);
+        if (old && !(await projectFile(destination))?.equals(old)) throw new Error(`${path} changed during the update.`);
+        if (incoming === null) {
+          await unlink(destination);
+          delete current.files[path];
+        } else if (old) {
           await replaceFile(destination, incoming);
+          current.files[path] = hash(incoming);
         } else {
           await mkdir(dirname(destination), { recursive: true });
           await copyFile(from, destination, constants.COPYFILE_EXCL);
+          current.files[path] = hash(incoming);
         }
-        current.files[path] = hash(incoming);
         applied++;
       }
     } finally {

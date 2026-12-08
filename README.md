@@ -85,6 +85,8 @@ npm exec --yes --package=git+https://github.com/WhySoEzy/ZeroneLibrary.git -- ze
 
 In both cases, review the list and type `y` to confirm. The CLI saves each replaced file under `.zerone/backups/update-*/` using the same relative path as in your app. To restore a file, copy its backup to the original path.
 
+For both editions, `update --all` lists the old `src/zerone/zerone-library.md` for removal when it matches the original CLI copy. After confirmation, the CLI backs up the file before removing it. An edited copy is preserved even with `--overwrite`.
+
 The CLI skips tracked files you have edited unless you explicitly add `--overwrite`. Files from earlier installs without a recorded baseline are shown as untracked before confirmation. Review those paths before confirming.
 
 ### 1. Download one edition

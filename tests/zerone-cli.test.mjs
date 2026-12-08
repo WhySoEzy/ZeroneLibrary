@@ -59,6 +59,8 @@ for (const edition of ['2.0', '2.0-lite']) {
     await writeFile(join(project, 'package.json'), '{"name":"test-app"}\n');
     const typography = 'src/zerone/zerone-typography.css';
     const button = 'src/zerone/Button.tsx';
+    const legacyDocument = join(project, 'src', 'zerone', 'zerone-library.md');
+    const editedDocument = '# My edited reference\n';
     const statePath = join(project, '.zerone', 'install.json');
     const backups = join(project, '.zerone', 'backups');
     const run = (args, input, selectedEdition = edition) => spawnSync(process.execPath, [cli, ...args, '--edition', selectedEdition], {
@@ -79,6 +81,7 @@ for (const edition of ['2.0', '2.0-lite']) {
     }
     await writeFile(statePath, JSON.stringify(state));
     await writeFile(join(project, 'src/zerone/Button.css'), localButtonCss);
+    await writeFile(legacyDocument, editedDocument);
     const oppositeEdition = edition === '2.0' ? '2.0-lite' : '2.0';
     const wrongEdition = run(['update', '--all'], 'y\n', oppositeEdition);
     assert.equal(wrongEdition.status, 1);
@@ -101,6 +104,7 @@ for (const edition of ['2.0', '2.0-lite']) {
     const all = run(['update', '--all'], 'y\n');
     assert.equal(all.status, 0, all.stderr);
     assert.match(all.stdout, /Skip src\/zerone\/Button\.css \(local edits/);
+    assert.match(all.stdout, /Keep src\/zerone\/zerone-library\.md/);
     assert.deepEqual(await readFile(join(project, button)), expectedButton);
     const secondBackup = (await readdir(backups)).find((name) => name !== firstBackup);
     assert.equal(await readFile(join(backups, secondBackup, button), 'utf8'), oldButton);
@@ -109,6 +113,12 @@ for (const edition of ['2.0', '2.0-lite']) {
     const override = run(['update', 'Button.css', '--overwrite'], 'y\n');
     assert.equal(override.status, 0, override.stderr);
     assert.match(override.stdout, /Replace local edits src\/zerone\/Button\.css/);
+
+    const forcedAll = run(['update', '--all', '--overwrite'], 'y\n');
+    assert.equal(forcedAll.status, 0, forcedAll.stderr);
+    assert.match(forcedAll.stdout, /Keep src\/zerone\/zerone-library\.md/);
+    assert.match(forcedAll.stdout, /No files to update/);
+    assert.equal(await readFile(legacyDocument, 'utf8'), editedDocument);
 
     await rm(statePath);
     await writeFile(join(project, typography), oldCss);
