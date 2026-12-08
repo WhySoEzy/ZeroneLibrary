@@ -91,7 +91,7 @@ The CLI skips tracked files you have edited unless you explicitly add `--overwri
 
 ### 1. Download one edition
 
-- **From a ZIP** — Open [Zerone Develop](https://zerone-design-system-site.vercel.app/develop/) or [GitHub Releases](https://github.com/WhySoEzy/ZeroneLibrary/releases). Download the file named for **2.0** or **2.0 Lite**. GitHub lists the individual editions under **Assets**. Check the release tag if you need a particular revision.
+- **From a ZIP** — Open [GitHub Releases](https://github.com/WhySoEzy/ZeroneLibrary/releases), choose a release, and look under **Assets** for the edition you need.
 - **From a Git checkout** — Open [`editions/2.0/`](editions/2.0) or [`editions/2.0-lite/`](editions/2.0-lite) and use only that folder in your app. You can leave the other edition and the repo's tests and scripts in the checkout.
 
 ### 2. Copy the source and assets
