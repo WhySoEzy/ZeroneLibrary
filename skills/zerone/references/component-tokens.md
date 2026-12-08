@@ -1,7 +1,5 @@
 # Component tokens
 
-<!-- Generated from edition source by npm run generate:skill. -->
-
 This tier is available in 2.0. Use it for targeted component customization and keep its source bindings. For Lite, consult [Alias tokens](alias-tokens.md).
 
 ### Components

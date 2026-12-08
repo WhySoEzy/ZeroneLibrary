@@ -1,7 +1,5 @@
 # Alias tokens
 
-<!-- Generated from edition source by npm run generate:skill. -->
-
 Choose semantic roles. The tables preserve the source bindings and resolved values for each mode.
 
 ## 2.0

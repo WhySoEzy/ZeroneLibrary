@@ -4,8 +4,8 @@ Zerone is a copy-and-paste React design system with TypeScript components, plain
 
 | Edition | Tokens | Source | Figma |
 | --- | --- | --- | --- |
-| 2.0 | Global, Alias, and Component | [React, CSS, and tokens](editions/2.0) · [Token reference](editions/2.0/zerone-library.md) | [Zerone 2.0](https://www.figma.com/community/file/1420604836785710311/zerone-library-2-0) |
-| 2.0 Lite | Global and Alias | [React, CSS, and tokens](editions/2.0-lite) · [Token reference](editions/2.0-lite/zerone-library.md) | [Zerone 2.0 Lite](https://www.figma.com/community/file/1501123476616291541/zerone-library-2-0-lite) |
+| 2.0 | Global, Alias, and Component | [React, CSS, and tokens](editions/2.0) · [Global tokens](skills/zerone/references/global-tokens.md#20) | [Zerone 2.0](https://www.figma.com/community/file/1420604836785710311/zerone-library-2-0) |
+| 2.0 Lite | Global and Alias | [React, CSS, and tokens](editions/2.0-lite) · [Global tokens](skills/zerone/references/global-tokens.md#20-lite) | [Zerone 2.0 Lite](https://www.figma.com/community/file/1501123476616291541/zerone-library-2-0-lite) |
 
 Both editions use the same React source and have their own stylesheets. Choose one edition per app because the token names and CSS selectors are shared.
 
@@ -154,7 +154,7 @@ Use `text-web-` for the Web scale, `text-app-` for the App scale, and `text-comp
 
 The [Zerone Agent Skill](skills/zerone/SKILL.md) guides coding agents through finding an app's edition, reading component APIs, and using the tokens the app already ships. Add the `skills/zerone` folder to a skill directory supported by your agent. For Codex, use `.agents/skills/zerone/` in your application repository. Keep `references/` with `SKILL.md`.
 
-After updating edition catalogs or component exports, run `npm run generate:skill` to refresh the token tables and component catalog. The skill's guidance files are maintained separately from the generated references.
+After updating component exports, run `npm run generate:skill` to refresh the component catalog. Maintain the [token references](skills/zerone/references/) with changes to the edition CSS.
 
 ## Development
 

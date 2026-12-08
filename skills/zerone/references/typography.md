@@ -1,7 +1,5 @@
 # Typography
 
-<!-- Generated from edition source by npm run generate:skill. -->
-
 Use the typography stylesheet for exact classes when the installed edition includes it. Otherwise use the declared font tokens. Choose Web or App roles for the matching layout, and use component type roles within components. Keep semantic heading levels independent of visual styles.
 
 ## 2.0

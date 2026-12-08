@@ -1,7 +1,5 @@
 # Global tokens
 
-<!-- Generated from edition source by npm run generate:skill. -->
-
 Use primitives for palette and scale definitions. Prefer a semantic alias when styling UI.
 
 ## 2.0
