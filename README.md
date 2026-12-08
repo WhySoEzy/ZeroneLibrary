@@ -47,6 +47,46 @@ The CLI copies the selected edition's React, CSS and token files into `src/zeron
 
 The CLI also adds the [Zerone Agent Skill](#for-ai-agents) at `skills/zerone/`. On a rerun, it replaces the old `src/zerone/zerone-library.md` if the file matches the original CLI copy. Your edits to that file are preserved.
 
+### Update installed files
+
+Run the command for the edition already installed in your app.
+
+#### Update one file
+
+These examples update `zerone-typography.css`. To update a different file, use its name in `src/zerone/` or its path from the app folder.
+
+**Zerone 2.0**
+
+```sh
+npm exec --yes --package=git+https://github.com/WhySoEzy/ZeroneLibrary.git -- zerone update zerone-typography.css --edition 2.0
+```
+
+**Zerone 2.0 Lite**
+
+```sh
+npm exec --yes --package=git+https://github.com/WhySoEzy/ZeroneLibrary.git -- zerone update zerone-typography.css --edition 2.0-lite
+```
+
+#### Update the whole edition
+
+Use `--all` to check the entire edition for files to add or replace.
+
+**Zerone 2.0**
+
+```sh
+npm exec --yes --package=git+https://github.com/WhySoEzy/ZeroneLibrary.git -- zerone update --all --edition 2.0
+```
+
+**Zerone 2.0 Lite**
+
+```sh
+npm exec --yes --package=git+https://github.com/WhySoEzy/ZeroneLibrary.git -- zerone update --all --edition 2.0-lite
+```
+
+In both cases, review the list and type `y` to confirm. The CLI saves each replaced file under `.zerone/backups/update-*/` using the same relative path as in your app. To restore a file, copy its backup to the original path.
+
+The CLI skips tracked files you have edited unless you explicitly add `--overwrite`. Files from earlier installs without a recorded baseline are shown as untracked before confirmation. Review those paths before confirming.
+
 ### 1. Download one edition
 
 - **From a ZIP** — Open [Zerone Develop](https://zerone-design-system-site.vercel.app/develop/) or [GitHub Releases](https://github.com/WhySoEzy/ZeroneLibrary/releases). Download the file named for **2.0** or **2.0 Lite**. GitHub lists the individual editions under **Assets**. Check the release tag if you need a particular revision.
