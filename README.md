@@ -47,6 +47,26 @@ The CLI copies the selected edition's React, CSS and token files into `src/zeron
 
 The CLI also adds the [Zerone Agent Skill](#for-ai-agents) at `skills/zerone/`. On a rerun, it replaces the old `src/zerone/zerone-library.md` if the file matches the original CLI copy. Your edits to that file are preserved.
 
+### Switch editions
+
+From your app folder, install or refresh the CLI from GitHub.
+
+```sh
+npm install --save-dev --prefer-online git+https://github.com/WhySoEzy/ZeroneLibrary.git
+```
+
+Run the command for the edition you want to use.
+
+```sh
+# Switch to Zerone 2.0
+npx zerone switch --edition 2.0
+
+# Switch to Zerone 2.0 Lite
+npx zerone switch --edition 2.0-lite
+```
+
+The CLI previews the changes, asks for confirmation, and saves the previous files and installation record in `.zerone/backups/switch-*/`. A selective installation keeps its component selection. If a file would be replaced or removed and differs from the recorded copy, the CLI stops and lists the conflicts.
+
 ### Update installed files
 
 Run the command for the edition already installed in your app.

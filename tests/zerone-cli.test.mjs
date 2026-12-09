@@ -9,7 +9,120 @@ import { fileURLToPath } from 'node:url';
 
 const cli = fileURLToPath(new URL('../scripts/zerone.mjs', import.meta.url));
 
+test('switches editions with confirmation and backs up the replaced files and install record', async (context) => {
+  const project = await mkdtemp(join(tmpdir(), 'zerone-switch-'));
+  context.after(() => rm(project, { recursive: true, force: true }));
+  await writeFile(join(project, 'package.json'), '{}\n');
+  const run = (args, input) => spawnSync(process.execPath, [cli, ...args], {
+    cwd: project, input, encoding: 'utf8', timeout: 10000,
+  });
+  const initial = run(['init', '--edition', '2.0-lite']);
+  assert.equal(initial.status, 0, initial.stderr);
+  const manifest = '.zerone/install.json';
+  const tokens = 'src/zerone/zerone-tokens.css';
+  const backups = join(project, '.zerone', 'backups');
+  const liteManifest = await readFile(join(project, manifest));
+  const liteTokens = await readFile(join(project, tokens));
+  const switchTo = (edition, input) => run(['switch', '--edition', edition], input);
+
+  const cancelled = switchTo('2.0', 'n\n');
+  assert.equal(cancelled.status, 0, cancelled.stderr);
+  assert.match(cancelled.stdout, /Replace src\/zerone\/zerone-tokens\.css[\s\S]*Switch editions\?[\s\S]*Switch cancelled/);
+  assert.deepEqual(await readFile(join(project, manifest)), liteManifest);
+  await assert.rejects(readdir(backups), { code: 'ENOENT' });
+
+  await writeFile(join(project, tokens), '/* local CSS */\n');
+  const conflict = switchTo('2.0', 'y\n');
+  assert.equal(conflict.status, 1);
+  assert.match(conflict.stderr, /src\/zerone\/zerone-tokens\.css/);
+  assert.equal(await readFile(join(project, tokens), 'utf8'), '/* local CSS */\n');
+  assert.deepEqual(await readFile(join(project, manifest)), liteManifest);
+  await writeFile(join(project, tokens), liteTokens);
+
+  const switched = switchTo('2.0', 'y\n');
+  assert.equal(switched.status, 0, switched.stderr);
+  const [backup] = await readdir(backups);
+  assert.match(backup, /^switch-/);
+  assert.deepEqual(await readFile(join(backups, backup, manifest)), liteManifest);
+  assert.deepEqual(await readFile(join(backups, backup, tokens)), liteTokens);
+  assert.match(run(['status']).stdout, /^Edition: 2\.0$/m);
+  assert.match(switchTo('2.0').stdout, /already uses Zerone 2\.0/);
+  assert.deepEqual(await readFile(join(project, tokens)), await readFile(new URL('../editions/2.0/zerone-tokens.css', import.meta.url)));
+
+  const switchedBack = switchTo('2.0-lite', 'y\n');
+  assert.equal(switchedBack.status, 0, switchedBack.stderr);
+  assert.match(run(['status']).stdout, /^Edition: 2\.0-lite$/m);
+  assert.deepEqual(await readFile(join(project, tokens)), liteTokens);
+});
+
 for (const edition of ['2.0', '2.0-lite']) {
+  test(`lists, selectively installs, and reports ${edition} components`, async (context) => {
+    const project = await mkdtemp(join(tmpdir(), 'zerone-selective-install-'));
+    context.after(() => rm(project, { recursive: true, force: true }));
+    const run = (args, input) => spawnSync(process.execPath, [cli, ...args], {
+      cwd: project, input, encoding: 'utf8', timeout: 10000,
+    });
+    const list = run(['list', '--edition', edition]);
+    assert.equal(list.status, 0, list.stderr);
+    assert.match(list.stdout, /^button$/m);
+    assert.match(list.stdout, /^modal$/m);
+    assert.match(list.stdout, /^text-input$/m);
+    assert.doesNotMatch(list.stdout, /^(lucide-icon-data|embedded-svg)$/m);
+
+    await writeFile(join(project, 'package.json'), '{}\n');
+    assert.match(run(['status']).stdout, /No Zerone installation/);
+    const missingEdition = run(['add', 'button']);
+    assert.equal(missingEdition.status, 1);
+    assert.match(missingEdition.stderr, /Choose --edition/);
+    const unknownComponent = run(['add', 'button', 'unknown-component', '--edition', edition]);
+    assert.equal(unknownComponent.status, 1);
+    assert.match(unknownComponent.stderr, /Unknown component unknown-component/);
+    const from = (file) => new URL(`../editions/${edition}/${file}`, import.meta.url);
+    const installed = (file) => join(project, 'src', 'zerone', file);
+    await assert.rejects(readFile(installed('Button.tsx')), { code: 'ENOENT' });
+
+    const add = run(['add', 'button', 'modal', '--edition', edition]);
+    assert.equal(add.status, 0, add.stderr);
+    for (const file of ['Button.tsx', 'Button.css', 'Modal.tsx', 'Modal.css', 'CloseButton.tsx', 'CloseButton.css', 'Icon.tsx', 'zerone-tokens.css', 'zerone-typography.css']) {
+      assert.deepEqual(await readFile(installed(file)), await readFile(from(file)));
+    }
+    await assert.rejects(readFile(installed('Accordion.tsx')), { code: 'ENOENT' });
+    const status = run(['status']);
+    assert.equal(status.status, 0, status.stderr);
+    assert.match(status.stdout, /Installation: selected components/);
+    assert.match(status.stdout, /Selected components: button, modal/);
+    assert.match(status.stdout, /Locally modified files: none/);
+
+    const tokens = await readFile(installed('zerone-tokens.css'), 'utf8');
+    const edited = `${tokens}\n/* project's custom theme */\n`;
+    await writeFile(installed('zerone-tokens.css'), edited);
+    const assets = run(['add', 'dropzone', 'loading']);
+    assert.equal(assets.status, 0, assets.stderr);
+    assert.deepEqual(await readFile(join(project, 'public/assets/dropzone/pictures.png')), await readFile(from('public/assets/dropzone/pictures.png')));
+    assert.deepEqual(await readFile(join(project, 'public/assets/components-lm/loading-xl.svg')), await readFile(from('public/assets/components-lm/loading-xl.svg')));
+    assert.equal(await readFile(installed('zerone-tokens.css'), 'utf8'), edited);
+    assert.match(run(['status']).stdout, /Locally modified files: src\/zerone\/zerone-tokens\.css/);
+    const otherEdition = edition === '2.0' ? '2.0-lite' : '2.0';
+    assert.equal(run(['add', 'accordion', '--edition', otherEdition]).status, 1);
+    assert.match(run(['update', 'Accordion.tsx', '--edition', edition], 'y\n').stderr, /outside this installation/);
+
+    await rm(installed('CloseButton.css'));
+    assert.match(run(['status']).stdout, /Missing tracked files: src\/zerone\/CloseButton\.css/);
+    const update = run(['update', '--all', '--edition', edition], 'y\n');
+    assert.equal(update.status, 0, update.stderr);
+    assert.match(update.stdout, /1 files updated/);
+    assert.deepEqual(await readFile(installed('CloseButton.css')), await readFile(from('CloseButton.css')));
+    await assert.rejects(readFile(installed('Accordion.tsx')), { code: 'ENOENT' });
+    assert.equal(await readFile(installed('zerone-tokens.css'), 'utf8'), edited);
+    assert.match(run(['add', 'button']).stdout, /0 files added/);
+
+    await writeFile(installed('zerone-tokens.css'), tokens);
+    const switched = run(['switch', '--edition', otherEdition], 'y\n');
+    assert.equal(switched.status, 0, switched.stderr);
+    assert.match(run(['status']).stdout, /Selected components: button, dropzone, loading, modal/);
+    await assert.rejects(readFile(installed('Accordion.tsx')), { code: 'ENOENT' });
+  });
+
   test(`the CLI copies only ${edition} and safely handles reruns`, async (context) => {
     const project = await mkdtemp(join(tmpdir(), 'zerone-cli-test-'));
     context.after(() => rm(project, { recursive: true, force: true }));
