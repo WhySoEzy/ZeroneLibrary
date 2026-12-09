@@ -169,7 +169,7 @@ export function Dropdown({labelIcon, label, options, value, defaultValue, open:c
       })}
       </div>
       {searchable&&filtered.length===0&&<p className="dropdown-empty">No icons found</p>}
-      {!searchable&&filtered.length===0&&<div className="dropdown-no-data"><img src={embeddedSvg('/assets/playground/no-data.svg')} width={80} height={80} alt=""/><span>No data</span></div>}
+      {!searchable&&filtered.length===0&&<div className="dropdown-no-data"><img src={embeddedSvg('/assets/zerone/playground/no-data.svg')} width={80} height={80} alt=""/><span>No data</span></div>}
     </div>:null;
   return <div ref={root} {...props} className={`dropdown ${className}`} data-display={display} data-inverse={inverse||undefined} data-field-content={fieldContent!=null||undefined} data-open={open || undefined} data-size={size} data-status={status} data-clearable={clearable&&Boolean(current)||undefined}>
     {display!=='list'&&<>

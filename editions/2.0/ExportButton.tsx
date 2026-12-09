@@ -4,11 +4,11 @@ import { embeddedSvg } from './EmbeddedSvg';
 import './ExportButton.css';
 
 const fileIcons = {
-  docs: '/assets/file-attachment/docs.svg',
-  excel: '/assets/file-attachment/excel.svg',
-  word: '/assets/file-attachment/word.svg',
-  pdf: '/assets/file-attachment/pdf.svg',
-  ppt: '/assets/file-attachment/ppt.svg',
+  docs: '/assets/zerone/file-attachment/docs.svg',
+  excel: '/assets/zerone/file-attachment/excel.svg',
+  word: '/assets/zerone/file-attachment/word.svg',
+  pdf: '/assets/zerone/file-attachment/pdf.svg',
+  ppt: '/assets/zerone/file-attachment/ppt.svg',
 };
 
 export interface ExportButtonProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'children'> {

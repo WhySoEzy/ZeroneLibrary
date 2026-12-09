@@ -84,8 +84,8 @@ for (const version of versions) {
     assert.match(success, /data-z-icon="success".*<path/s);
     assert.doesNotMatch(success, /data-lucide-name/);
     const largeSpinner = renderToStaticMarkup(createElement(Loading, { size: 'xl' }));
-    assert.match(largeSpinner, /\/assets\/components-lm\/loading-xl\.svg/);
-    await access(join(root, 'public', 'assets', 'components-lm', 'loading-xl.svg'));
+    assert.match(largeSpinner, /\/assets\/zerone\/components-lm\/loading-xl\.svg/);
+    await access(join(root, 'public', 'assets', 'zerone', 'components-lm', 'loading-xl.svg'));
     assert.match(renderToStaticMarkup(createElement(Button, { disabled: true }, 'Continue')), /<button[^>]*disabled[^>]*>Continue<\/button>/);
     assert.match(renderToStaticMarkup(createElement(TextInput, { label: 'Email' })), /<label[^>]*>.*Email.*<\/label>/);
     assert.match(renderToStaticMarkup(createElement(Dropdown, { options: [] })), /class="dropdown[\s"]/);

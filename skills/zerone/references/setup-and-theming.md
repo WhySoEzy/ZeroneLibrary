@@ -9,7 +9,7 @@ Start with a React and TypeScript app that supports CSS imports. If the user alr
 | `editions/2.0/` | Global, Alias, Component |
 | `editions/2.0-lite/` | Global, Alias |
 
-Copy the `.tsx` and `.css` files into the app's existing Zerone directory, or use `src/zerone/` for a fresh setup. Keep each component next to its stylesheet and preserve sibling files it imports. If any included source references `/assets/`, merge the bundled `public/assets/` into the application's public directory. Import the edition's `zerone-tokens.css` once at the app entry point. Keep one edition per app because the two editions share selectors and token names.
+Copy the `.tsx` and `.css` files into the app's existing Zerone directory, or use `src/zerone/` for a fresh setup. Keep each component next to its stylesheet and preserve sibling files it imports. If any included source references `/assets/zerone/`, merge the bundled `public/assets/zerone/` into the application's public directory. Import the edition's `zerone-tokens.css` once at the app entry point. Keep one edition per app because the two editions share selectors and token names.
 
 In the website's downloadable bundle, look in `assets/2.0/` and `assets/2.0-lite/` for reference CSS. In the GitHub repository, look in the edition directories. For a project already using Zerone, use its installed files as the authority. Obtain the React modules and component assets from the edition source download.
 

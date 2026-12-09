@@ -43,7 +43,7 @@ npm exec --yes --package=git+https://github.com/WhySoEzy/ZeroneLibrary.git -- ze
 
 If you already cloned ZeroneLibrary, run `node <path-to-ZeroneLibrary>/scripts/zerone.mjs init --edition <2.0|2.0-lite>` from your app using the edition you want.
 
-The CLI copies the selected edition's React, CSS and token files into `src/zerone/` and merges bundled assets into `public/assets/`. Rerunning it skips identical files. If an existing file differs, the CLI lists the conflicting paths before copying anything. Continue at [Render your first component](#3-render-your-first-component) to add the CSS import and try `Button`.
+The CLI copies the selected edition's React, CSS and token files into `src/zerone/` and merges bundled assets into `public/assets/zerone/`. Rerunning it skips identical files. If an existing file differs, the CLI lists the conflicting paths before copying anything. Continue at [Render your first component](#3-render-your-first-component) to add the CSS import and try `Button`.
 
 The CLI also adds the [Zerone Agent Skill](#for-ai-agents) at `skills/zerone/`. On a rerun, it replaces the old `src/zerone/zerone-library.md` if the file matches the original CLI copy. Your edits to that file are preserved.
 
@@ -65,7 +65,11 @@ npx zerone switch --edition 2.0
 npx zerone switch --edition 2.0-lite
 ```
 
-The CLI previews the changes, asks for confirmation, and saves the previous files and installation record in `.zerone/backups/switch-*/`. A selective installation keeps its component selection. If a file would be replaced or removed and differs from the recorded copy, the CLI stops and lists the conflicts.
+The CLI previews the changes, asks for confirmation, and saves the previous files and installation record in `.zerone/backups/switch-*/`. A selective installation keeps its component selection. Formatting-only changes to CSS and TSX are accepted when the CLI can verify the original file against the installation record. The CLI stops for content conflicts.
+
+### Move assets from an existing installation
+
+Refresh the CLI, then run `npx zerone update --all --edition 2.0` or `npx zerone update --all --edition 2.0-lite` for the edition you use. Review the list and confirm to install the new asset folder and back up the unchanged Zerone assets removed from their old locations. Local edits and app-owned assets at the old paths are preserved. Switching editions also migrates the assets.
 
 ### Update installed files
 
@@ -132,12 +136,12 @@ The CLI skips tracked files you have edited unless you explicitly add `--overwri
 
 ### 2. Copy the source and assets
 
-Copy the chosen edition's `.tsx` and `.css` files into `src/zerone/`. Keep them together so relative imports between components and stylesheets resolve. Copy the contents of the edition's `public/assets/` into your app's `public/assets/`, preserving subfolders. Some components load assets from `/assets/` at runtime.
+Copy the chosen edition's `.tsx` and `.css` files into `src/zerone/`. Keep them together so relative imports between components and stylesheets resolve. Copy the contents of the edition's `public/assets/zerone/` into your app's `public/assets/zerone/`, preserving subfolders. Some components load assets from `/assets/zerone/` at runtime.
 
 ```text
 your-app/
 ├── public/
-│   └── assets/
+│   └── assets/zerone/
 └── src/
     ├── App.tsx
     └── zerone/
@@ -166,7 +170,7 @@ Run your app's usual dev command and click **Continue**. For more examples and s
 
 - Set `data-theme="light"` or `data-theme="dark"` on the root `<html>` element to force a theme. Omit the attribute to follow the system color preference. Load Inter in the app to match Zerone's default typography, or use the system font fallback.
 - If components appear unstyled, check that `zerone-tokens.css` is loaded globally and that each `.css` file sits next to its `.tsx` file.
-- If icons or images are missing, check that the browser can load the requested `/assets/…` URL and that the edition's asset subfolders are intact.
+- If icons or images are missing, check that the browser can load the requested `/assets/zerone/…` URL and that the edition's asset subfolders are intact.
 
 ## Text styles
 

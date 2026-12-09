@@ -10,7 +10,7 @@ const spinners = {xs:['asset-006',16],sm:['asset-007',24],md:['asset-008',32],lg
 export function Loading({size='xs',label='Loading ...',showLabel=true,className='',...props}:LoadingProps) {
   const [asset,pixels]=spinners[size];
   return <div {...props} className={`loading ${className}`} data-size={size} role="status" aria-label={label} aria-live="polite">
-    <img src={`/assets/components-lm/${asset}.svg`} width={pixels} height={pixels} alt="" aria-hidden="true"/>
+    <img src={`/assets/zerone/components-lm/${asset}.svg`} width={pixels} height={pixels} alt="" aria-hidden="true"/>
     {showLabel&&<span>{label}</span>}
   </div>;
 }

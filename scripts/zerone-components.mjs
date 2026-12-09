@@ -43,7 +43,7 @@ export async function componentFiles(files, catalog, components) {
     // Loading builds the spinner URL from its size at runtime.
     if (path === `${source}Loading.tsx`) {
       for (const asset of available.keys()) {
-        if (asset.startsWith('public/assets/components-lm/') && asset.endsWith('.svg')) await include(asset);
+        if (asset.startsWith('public/assets/zerone/components-lm/') && asset.endsWith('.svg')) await include(asset);
       }
     }
     if (path === `${source}Button.tsx` && available.has(`${source}Button.profile.css`)) {

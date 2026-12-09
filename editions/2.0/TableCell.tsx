@@ -20,7 +20,7 @@ export interface TableCellProps extends HTMLAttributes<HTMLDivElement> {
  imageSrc?:string;
 }
 /** A standalone table cell; the parent table owns row borders and backgrounds. */
-export function TableCell({kind='content',type='text',text,description='Description',showText=true,startIcon,endIcon,imageSrc='/assets/components-tu/asset-097.png',className='',...props}:TableCellProps){
+export function TableCell({kind='content',type='text',text,description='Description',showText=true,startIcon,endIcon,imageSrc='/assets/zerone/components-tu/asset-097.png',className='',...props}:TableCellProps){
  const label=text??(kind==='header'?'Title':'Text');
  let content:ReactNode;
  if(type==='empty')content=null;

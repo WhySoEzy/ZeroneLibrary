@@ -19,6 +19,9 @@ const usage = `Usage:
   zerone update --all --edition <2.0|2.0-lite>
   Add --overwrite to include locally edited files in the confirmation.`;
 const sourcePath = 'src/zerone';
+const publicAssets = 'public/assets/';
+const assetRoot = `${publicAssets}zerone`;
+const assetMigration = 'Run zerone update --all for the installed edition to migrate its assets first.';
 const legacyDocumentPath = `${sourcePath}/zerone-library.md`;
 const statePath = '.zerone/install.json';
 const hash = (data) => createHash('sha256').update(data).digest('hex');
@@ -52,7 +55,7 @@ async function existingFile(path) {
 
 async function editionFiles(edition) {
   const editionRoot = join(repository, 'editions', edition);
-  const assetsRoot = join(editionRoot, 'public', 'assets');
+  const assetsRoot = join(editionRoot, assetRoot);
   const source = (await readdir(editionRoot, { withFileTypes: true }))
     .filter((entry) => entry.isFile() && /\.(?:tsx|css)$/.test(entry.name))
     .map((entry) => entry.name);
@@ -60,7 +63,6 @@ async function editionFiles(edition) {
     throw new Error(`The bundled Zerone ${edition} source is incomplete.`);
   }
 
-  const assetsPath = join('public', 'assets');
   const skillPath = join('skills', 'zerone');
   const skillRoot = join(repository, skillPath);
   const skill = await listFiles(skillRoot);
@@ -71,7 +73,7 @@ async function editionFiles(edition) {
   return [
     ...[...source, 'LUCIDE-LICENSE'].map((name) => [join(editionRoot, name), join(sourcePath, name)]),
     ...['LICENSE', 'THIRD_PARTY_NOTICES.md'].map((name) => [join(repository, name), join(sourcePath, name)]),
-    ...(await listFiles(assetsRoot)).map((name) => [join(assetsRoot, name), join(assetsPath, name)]),
+    ...(await listFiles(assetsRoot)).map((name) => [join(assetsRoot, name), join(assetRoot, name)]),
     ...skill.map((name) => [join(skillRoot, name), join(skillPath, name)]),
   ].map(([from, path]) => [from, portable(path)]);
 }
@@ -158,6 +160,7 @@ async function withProjectLock(project, run) {
 
 async function install(project, edition, files) {
   const state = await installState(project, edition);
+  if (Object.keys(state.files).length && state.assetRoot !== assetRoot) throw new Error(assetMigration);
 
   // Check conflicts before copying any files. Identical files allow safe reruns.
   const pending = [];
@@ -183,6 +186,7 @@ async function install(project, edition, files) {
   }
 
   delete state.components;
+  state.assetRoot = assetRoot;
   await replaceFile(await projectPath(project, statePath), `${JSON.stringify(state, null, 2)}\n`);
 
   const legacyPath = await projectPath(project, legacyDocumentPath);
@@ -208,10 +212,12 @@ async function add(project, requestedEdition, components) {
     const edition = requestedEdition ?? previousEdition;
     if (!edition) throw new Error('Choose --edition 2.0 or --edition 2.0-lite for the first installation.');
     checkEdition(previousEdition, edition);
+    if (previousEdition && stored?.assetRoot !== assetRoot) throw new Error(assetMigration);
 
     const files = await editionFiles(edition);
     const catalog = componentCatalog(files);
     const state = stored ?? { edition, files: {} };
+    state.assetRoot = assetRoot;
     // An older project with copied components keeps its existing whole-edition update behavior.
     if (state.components || !previousEdition) {
       state.components = [...new Set([...(state.components ?? []), ...components])].sort();
@@ -291,6 +297,51 @@ async function backupFiles(project, prefix, files) {
   console.log(`Backup saved to ${portable(relative(project, backup))}/`);
 }
 
+async function matchesInstalledSource(path, contents, recorded, bundled) {
+  if (hash(contents) === recorded) return true;
+  const parser = path.endsWith('.css') ? 'css' : path.endsWith('.tsx') ? 'typescript' : null;
+  if (!parser || !recorded || !bundled) return false;
+
+  const original = await readFile(bundled);
+  const bundledText = original.toString('utf8');
+  const matchesRecord = (text) => {
+    const lf = text.replace(/\r\n/g, '\n');
+    return hash(text) === recorded || hash(lf) === recorded || hash(lf.replace(/\n/g, '\r\n')) === recorded;
+  };
+  // Older manifests only record raw hashes. Compare against the bundled source only if it matches that baseline.
+  const originalText = matchesRecord(bundledText) ? bundledText : bundledText.replaceAll('/assets/zerone/', '/assets/');
+  if (!matchesRecord(originalText)) return false;
+
+  const { format } = await import('prettier');
+  const options = { parser, endOfLine: 'lf' };
+  try {
+    const [expected, current] = await Promise.all([
+      format(originalText, options),
+      format(contents.toString('utf8'), options),
+    ]);
+    return expected === current;
+  } catch {
+    return false;
+  }
+}
+
+async function legacyAssetChanges(project, state, scope) {
+  const changes = [];
+  for (const [, target] of scope) {
+    if (!target.startsWith(`${assetRoot}/`)) continue;
+    const path = publicAssets + target.slice(assetRoot.length + 1);
+    if (!Object.hasOwn(state.files, path)) continue;
+    const destination = await projectPath(project, path);
+    const old = await projectFile(destination);
+    if (old && hash(old) !== state.files[path]) {
+      console.log(`  Keep ${path} (local edits)`);
+      continue;
+    }
+    if (old) changes.push({ path, destination, old, incoming: null });
+  }
+  return changes;
+}
+
 async function switchEdition(project, edition, files) {
   const manifestPath = await projectPath(project, statePath);
   const manifest = await projectFile(manifestPath);
@@ -303,13 +354,14 @@ async function switchEdition(project, edition, files) {
 
   const scope = state.components ? await componentFiles(files, componentCatalog(files), state.components) : files;
   const destinations = new Map(scope.map(([from, path]) => [path, from]));
-  for (const [, path] of await editionFiles(state.edition)) {
+  const installedSources = new Map((await editionFiles(state.edition)).map(([from, path]) => [path, from]));
+  for (const path of installedSources.keys()) {
     if (Object.hasOwn(state.files, path) && !destinations.has(path)) destinations.set(path, null);
   }
 
   const changes = [];
   const conflicts = [];
-  const next = { ...state, edition, files: { ...state.files } };
+  const next = { ...state, edition, assetRoot, files: { ...state.files } };
   for (const [path, from] of destinations) {
     const destination = await projectPath(project, path);
     const old = await projectFile(destination);
@@ -317,7 +369,7 @@ async function switchEdition(project, edition, files) {
     if (incoming) next.files[path] = hash(incoming);
     else delete next.files[path];
     if (old === incoming || (old && incoming && old.equals(incoming))) continue;
-    if (old && state.files[path] !== hash(old)) {
+    if (old && !await matchesInstalledSource(path, old, state.files[path], installedSources.get(path))) {
       conflicts.push(path);
       continue;
     }
@@ -325,6 +377,10 @@ async function switchEdition(project, edition, files) {
   }
   if (conflicts.length) {
     throw new Error(`Existing files differ from the recorded installation. Move or merge them before switching:\n${conflicts.map(path => `  ${path}`).join('\n')}`);
+  }
+  for (const removal of await legacyAssetChanges(project, state, scope)) {
+    changes.push(removal);
+    delete next.files[removal.path];
   }
 
   console.log(`Switch Zerone ${state.edition} to ${edition}:`);
@@ -404,20 +460,33 @@ async function update(project, edition, files, targets, overwrite) {
     selected.add(match);
   }
   const changes = [];
+  let pendingLegacyReferences = false;
   for (const [from, path] of selected) {
     const destination = await projectPath(project, path);
     const old = await projectFile(destination);
     const incoming = await readFile(from);
+    const usesLegacyAssets = old && /\/assets\/(?!zerone\/)/.test(
+      /\.(?:tsx|css)$/.test(path) ? old.toString('utf8') : '',
+    );
+    if (targets.length && state.assetRoot !== assetRoot && usesLegacyAssets) throw new Error(assetMigration);
     if (old?.equals(incoming)) continue;
     const baseline = state.files[path];
     const edited = old && baseline && hash(old) !== baseline;
     if (edited && !overwrite) {
+      pendingLegacyReferences ||= Boolean(usesLegacyAssets);
       console.log(`  Skip ${path} (local edits, use --overwrite to include)`);
       continue;
     }
     const status = !old ? 'Add' : edited ? 'Replace local edits' : baseline ? 'Update' : 'Replace (previous version untracked)';
     console.log(`  ${status} ${path}`);
     changes.push({ path, from, old, incoming });
+  }
+  const completeAssetMigration = !targets.length && !pendingLegacyReferences;
+  if (completeAssetMigration) {
+    for (const change of await legacyAssetChanges(project, state, scope)) {
+      console.log(`  Remove ${change.path} (moved to ${assetRoot}/)`);
+      changes.push(change);
+    }
   }
   if (!targets.length && !state.components) {
     const old = await readLegacyDocument(await projectPath(project, legacyDocumentPath));
@@ -428,7 +497,8 @@ async function update(project, edition, files, targets, overwrite) {
       console.log(`  Keep ${legacyDocumentPath} (differs from the original CLI copy)`);
     }
   }
-  if (!changes.length) {
+  const recordAssetRoot = completeAssetMigration && state.assetRoot !== assetRoot;
+  if (!changes.length && !recordAssetRoot) {
     console.log('No files to update.');
     return;
   }
@@ -448,6 +518,7 @@ async function update(project, edition, files, targets, overwrite) {
     if (replaced.length) await backupFiles(project, 'update-', replaced);
 
     let applied = 0;
+    let completed = false;
     try {
       for (const { path, old, from, incoming } of changes) {
         const destination = await projectPath(project, path);
@@ -465,8 +536,12 @@ async function update(project, edition, files, targets, overwrite) {
         }
         applied++;
       }
+      completed = true;
     } finally {
-      if (applied) await replaceFile(await projectPath(project, statePath), `${JSON.stringify(current, null, 2)}\n`);
+      if (completed && recordAssetRoot) current.assetRoot = assetRoot;
+      if (applied || (completed && recordAssetRoot)) {
+        await replaceFile(await projectPath(project, statePath), `${JSON.stringify(current, null, 2)}\n`);
+      }
     }
     console.log(`Zerone ${edition}: ${applied} files updated.`);
   });

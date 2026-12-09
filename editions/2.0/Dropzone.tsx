@@ -70,7 +70,7 @@ export function Dropzone({
         onClick={event => {event.stopPropagation(); choose();}} {...dropHandlers}>
         {status === 'uploading' ? <><span>Uploading</span><ProgressBar value={progress} style={{width:'5rem',height:'0.125rem'}} /></> :
           zoneType === '3' ? <>
-            <img className="dropzone-picture" src="/assets/dropzone/pictures.png" width="80" height="80" alt="" draggable={false} />
+            <img className="dropzone-picture" src="/assets/zerone/dropzone/pictures.png" width="80" height="80" alt="" draggable={false} />
             <span className="dropzone-copy"><strong>{headlines}</strong><span>or <span className="upload-select">browse files</span> on your computer</span></span>
           </> : <>
             <span className="upload-instruction"><Icon name="upload" size={20} />

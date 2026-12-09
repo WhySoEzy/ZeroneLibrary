@@ -1,13 +1,67 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises';
+import { mkdir, mkdtemp, readFile, readdir, rename, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
+import { format } from 'prettier';
 
 const cli = fileURLToPath(new URL('../scripts/zerone.mjs', import.meta.url));
+
+for (const command of [['update', '--all', '--edition', '2.0-lite'], ['switch', '--edition', '2.0']]) {
+  test(`${command[0]} relocates tracked assets and preserves app-owned or edited files`, async (context) => {
+    const project = await mkdtemp(join(tmpdir(), 'zerone-assets-migration-'));
+    context.after(() => rm(project, { recursive: true, force: true }));
+    await writeFile(join(project, 'package.json'), '{}\n');
+    const run = (args, input) => spawnSync(process.execPath, [cli, ...args], {
+      cwd: project, input, encoding: 'utf8', timeout: 10000,
+    });
+    const added = run(['add', 'dropzone', 'loading', '--edition', '2.0-lite']);
+    assert.equal(added.status, 0, added.stderr);
+    const manifest = join(project, '.zerone/install.json');
+    const state = JSON.parse(await readFile(manifest));
+    delete state.assetRoot;
+    const tracked = 'public/assets/dropzone/pictures.png';
+    const edited = 'public/assets/components-lm/loading-xl.svg';
+    const appAsset = 'public/assets/dropzone/custom.png';
+    for (const legacy of [tracked, edited]) {
+      const current = legacy.replace('public/assets/', 'public/assets/zerone/');
+      await mkdir(dirname(join(project, legacy)), { recursive: true });
+      await rename(join(project, current), join(project, legacy));
+      state.files[legacy] = state.files[current];
+      delete state.files[current];
+    }
+    const component = 'src/zerone/Dropzone.tsx';
+    const oldComponent = (await readFile(join(project, component), 'utf8')).replaceAll('/assets/zerone/', '/assets/');
+    await writeFile(join(project, component), oldComponent);
+    state.files[component] = createHash('sha256').update(oldComponent).digest('hex');
+    await writeFile(manifest, JSON.stringify(state));
+    await writeFile(join(project, edited), '<svg><!-- app edit --></svg>');
+    await writeFile(join(project, appAsset), 'app image');
+    const picture = await readFile(join(project, tracked));
+
+    const refused = run(['add', 'button']);
+    assert.match(refused.stderr, /update --all/);
+    const cancelled = run(command, 'n\n');
+    assert.equal(cancelled.status, 0, cancelled.stderr);
+    assert.match(cancelled.stdout, /Remove public\/assets\/dropzone\/pictures\.png/);
+    assert.deepEqual(await readFile(join(project, tracked)), picture);
+    await assert.rejects(readFile(join(project, 'public/assets/zerone/dropzone/pictures.png')), { code: 'ENOENT' });
+
+    const applied = run(command, 'y\n');
+    assert.equal(applied.status, 0, applied.stderr);
+    await assert.rejects(readFile(join(project, tracked)), { code: 'ENOENT' });
+    assert.deepEqual(await readFile(join(project, 'public/assets/zerone/dropzone/pictures.png')), picture);
+    const [backup] = await readdir(join(project, '.zerone/backups'));
+    assert.deepEqual(await readFile(join(project, '.zerone/backups', backup, tracked)), picture);
+    assert.equal(await readFile(join(project, edited), 'utf8'), '<svg><!-- app edit --></svg>');
+    assert.equal(await readFile(join(project, appAsset), 'utf8'), 'app image');
+    assert.match(await readFile(join(project, component), 'utf8'), /\/assets\/zerone\/dropzone\/pictures\.png/);
+    assert.equal(JSON.parse(await readFile(manifest)).assetRoot, 'public/assets/zerone');
+  });
+}
 
 test('switches editions with confirmation and backs up the replaced files and install record', async (context) => {
   const project = await mkdtemp(join(tmpdir(), 'zerone-switch-'));
@@ -20,6 +74,8 @@ test('switches editions with confirmation and backs up the replaced files and in
   assert.equal(initial.status, 0, initial.stderr);
   const manifest = '.zerone/install.json';
   const tokens = 'src/zerone/zerone-tokens.css';
+  const tree = 'src/zerone/TreeSelect.css';
+  const button = 'src/zerone/Button.tsx';
   const backups = join(project, '.zerone', 'backups');
   const liteManifest = await readFile(join(project, manifest));
   const liteTokens = await readFile(join(project, tokens));
@@ -39,20 +95,41 @@ test('switches editions with confirmation and backs up the replaced files and in
   assert.deepEqual(await readFile(join(project, manifest)), liteManifest);
   await writeFile(join(project, tokens), liteTokens);
 
+  const treeCss = await readFile(join(project, tree), 'utf8');
+  const changedSelector = treeCss.replace(/\.tree ul\b/, '.treeul');
+  assert.notEqual(changedSelector, treeCss);
+  await writeFile(join(project, tree), changedSelector);
+  const selectorConflict = switchTo('2.0', 'y\n');
+  assert.equal(selectorConflict.status, 1);
+  assert.match(selectorConflict.stderr, /src\/zerone\/TreeSelect\.css/);
+  assert.equal(await readFile(join(project, tree), 'utf8'), changedSelector);
+  const formattedTree = await format(treeCss, { parser: 'css', endOfLine: 'crlf' });
+  const buttonSource = await readFile(join(project, button), 'utf8');
+  const formattedButton = await format(buttonSource, { parser: 'typescript', endOfLine: 'crlf' });
+  assert.notEqual(formattedTree, treeCss);
+  assert.notEqual(formattedButton, buttonSource);
+  await writeFile(join(project, tree), formattedTree);
+  await writeFile(join(project, button), formattedButton);
+
   const switched = switchTo('2.0', 'y\n');
   assert.equal(switched.status, 0, switched.stderr);
   const [backup] = await readdir(backups);
   assert.match(backup, /^switch-/);
   assert.deepEqual(await readFile(join(backups, backup, manifest)), liteManifest);
   assert.deepEqual(await readFile(join(backups, backup, tokens)), liteTokens);
+  assert.equal(await readFile(join(backups, backup, tree), 'utf8'), formattedTree);
+  assert.equal(await readFile(join(backups, backup, button), 'utf8'), formattedButton);
   assert.match(run(['status']).stdout, /^Edition: 2\.0$/m);
   assert.match(switchTo('2.0').stdout, /already uses Zerone 2\.0/);
   assert.deepEqual(await readFile(join(project, tokens)), await readFile(new URL('../editions/2.0/zerone-tokens.css', import.meta.url)));
 
+  const formattedFullTree = await format(await readFile(join(project, tree), 'utf8'), { parser: 'css' });
+  await writeFile(join(project, tree), formattedFullTree);
   const switchedBack = switchTo('2.0-lite', 'y\n');
   assert.equal(switchedBack.status, 0, switchedBack.stderr);
   assert.match(run(['status']).stdout, /^Edition: 2\.0-lite$/m);
   assert.deepEqual(await readFile(join(project, tokens)), liteTokens);
+  assert.equal(await readFile(join(project, tree), 'utf8'), treeCss);
 });
 
 for (const edition of ['2.0', '2.0-lite']) {
@@ -98,8 +175,8 @@ for (const edition of ['2.0', '2.0-lite']) {
     await writeFile(installed('zerone-tokens.css'), edited);
     const assets = run(['add', 'dropzone', 'loading']);
     assert.equal(assets.status, 0, assets.stderr);
-    assert.deepEqual(await readFile(join(project, 'public/assets/dropzone/pictures.png')), await readFile(from('public/assets/dropzone/pictures.png')));
-    assert.deepEqual(await readFile(join(project, 'public/assets/components-lm/loading-xl.svg')), await readFile(from('public/assets/components-lm/loading-xl.svg')));
+    assert.deepEqual(await readFile(join(project, 'public/assets/zerone/dropzone/pictures.png')), await readFile(from('public/assets/zerone/dropzone/pictures.png')));
+    assert.deepEqual(await readFile(join(project, 'public/assets/zerone/components-lm/loading-xl.svg')), await readFile(from('public/assets/zerone/components-lm/loading-xl.svg')));
     assert.equal(await readFile(installed('zerone-tokens.css'), 'utf8'), edited);
     assert.match(run(['status']).stdout, /Locally modified files: src\/zerone\/zerone-tokens\.css/);
     const otherEdition = edition === '2.0' ? '2.0-lite' : '2.0';
