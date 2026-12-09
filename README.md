@@ -27,35 +27,43 @@ In VS Code, open `zerone-test` with **File → Open Folder**. The Explorer shoul
 
 ### Install with the CLI
 
-Run the command for your edition from the folder containing your app's `package.json`. If the CLI reports that `package.json` is missing, check that your terminal is open in the app folder.
-
-**Zerone 2.0**
+Run these commands from the app folder containing your project's `package.json`. Install the [Zerone source v2.1.0 release](https://github.com/WhySoEzy/ZeroneLibrary/releases/tag/v2.1.0) as a development dependency once, then use `npx zerone`.
 
 ```sh
-npm exec --yes --package=git+https://github.com/WhySoEzy/ZeroneLibrary.git -- zerone init --edition 2.0
+npm install --save-dev "git+https://github.com/WhySoEzy/ZeroneLibrary.git#v2.1.0"
 ```
 
-**Zerone 2.0 Lite**
+Choose one edition and one installation option.
+
+#### Install a full edition
 
 ```sh
-npm exec --yes --package=git+https://github.com/WhySoEzy/ZeroneLibrary.git -- zerone init --edition 2.0-lite
+# Zerone 2.0
+npx zerone init --edition 2.0
+
+# Zerone 2.0 Lite
+npx zerone init --edition 2.0-lite
 ```
 
-If you already cloned ZeroneLibrary, run `node <path-to-ZeroneLibrary>/scripts/zerone.mjs init --edition <2.0|2.0-lite>` from your app using the edition you want.
+#### Install selected components
 
-The CLI copies the selected edition's React, CSS and token files into `src/zerone/` and merges bundled assets into `public/assets/zerone/`. Rerunning it skips identical files. If an existing file differs, the CLI lists the conflicting paths before copying anything. Continue at [Render your first component](#3-render-your-first-component) to add the CSS import and try `Button`.
+Use `list` to find component names and `add` to install them with their dependencies, design tokens and typography. Subsequent `add` commands can omit `--edition`.
 
-The CLI also adds the [Zerone Agent Skill](#for-ai-agents) at `skills/zerone/`. On a rerun, it replaces the old `src/zerone/zerone-library.md` if the file matches the original CLI copy. Your edits to that file are preserved.
+```sh
+# Zerone 2.0
+npx zerone list --edition 2.0
+npx zerone add button modal --edition 2.0
+
+# Zerone 2.0 Lite
+npx zerone list --edition 2.0-lite
+npx zerone add button modal --edition 2.0-lite
+```
+
+Component files go in `src/zerone/` and assets go in `public/assets/zerone/`. Run `npx zerone status` to see the edition, installed components and any modified or missing tracked files. Both installation options also add the [Zerone Agent Skill](#for-ai-agents) at `skills/zerone/`. Continue at [Render your first component](#3-render-your-first-component).
 
 ### Switch editions
 
-From your app folder, install or refresh the CLI from GitHub.
-
-```sh
-npm install --save-dev --prefer-online git+https://github.com/WhySoEzy/ZeroneLibrary.git
-```
-
-Run the command for the edition you want to use.
+From your app folder, run the command for the edition you want to use.
 
 ```sh
 # Switch to Zerone 2.0
@@ -69,11 +77,11 @@ The CLI previews the changes, asks for confirmation, and saves the previous file
 
 ### Move assets from an existing installation
 
-Refresh the CLI, then run `npx zerone update --all --edition 2.0` or `npx zerone update --all --edition 2.0-lite` for the edition you use. Review the list and confirm to install the new asset folder and back up the unchanged Zerone assets removed from their old locations. Local edits and app-owned assets at the old paths are preserved. Switching editions also migrates the assets.
+Install the release you want, then run `npx zerone update --all --edition 2.0` or `npx zerone update --all --edition 2.0-lite` for the edition you use. Review the list and confirm to install the new asset folder and back up the unchanged Zerone assets removed from their old locations. Local edits and app-owned assets at the old paths are preserved. Switching editions also migrates the assets.
 
 ### Update installed files
 
-Run the command for the edition already installed in your app.
+The CLI ships with both source editions. To upgrade, replace `v2.1.0` in the install command with the tag you want from [GitHub Releases](https://github.com/WhySoEzy/ZeroneLibrary/releases). Then run the update command for the edition already installed in your app.
 
 #### Update one file
 
@@ -82,13 +90,13 @@ These examples update `zerone-typography.css`. To update a different file, use i
 **Zerone 2.0**
 
 ```sh
-npm exec --yes --package=git+https://github.com/WhySoEzy/ZeroneLibrary.git -- zerone update zerone-typography.css --edition 2.0
+npx zerone update zerone-typography.css --edition 2.0
 ```
 
 **Zerone 2.0 Lite**
 
 ```sh
-npm exec --yes --package=git+https://github.com/WhySoEzy/ZeroneLibrary.git -- zerone update zerone-typography.css --edition 2.0-lite
+npx zerone update zerone-typography.css --edition 2.0-lite
 ```
 
 #### Update multiple files
@@ -98,29 +106,29 @@ List the filenames or project-relative paths separated by spaces. These examples
 **Zerone 2.0**
 
 ```sh
-npm exec --yes --package=git+https://github.com/WhySoEzy/ZeroneLibrary.git -- zerone update Button.tsx Button.css --edition 2.0
+npx zerone update Button.tsx Button.css --edition 2.0
 ```
 
 **Zerone 2.0 Lite**
 
 ```sh
-npm exec --yes --package=git+https://github.com/WhySoEzy/ZeroneLibrary.git -- zerone update Button.tsx Button.css --edition 2.0-lite
+npx zerone update Button.tsx Button.css --edition 2.0-lite
 ```
 
 #### Update the whole edition
 
-Use `--all` to check the entire edition for files to add or replace.
+Use `--all` to update your full edition or the components and dependencies in a selective install.
 
 **Zerone 2.0**
 
 ```sh
-npm exec --yes --package=git+https://github.com/WhySoEzy/ZeroneLibrary.git -- zerone update --all --edition 2.0
+npx zerone update --all --edition 2.0
 ```
 
 **Zerone 2.0 Lite**
 
 ```sh
-npm exec --yes --package=git+https://github.com/WhySoEzy/ZeroneLibrary.git -- zerone update --all --edition 2.0-lite
+npx zerone update --all --edition 2.0-lite
 ```
 
 Review the list and type `y` once to confirm all changes. The CLI saves the replaced files in one `.zerone/backups/update-*/` folder, using the same relative paths as in your app. To restore a file, copy its backup to the original path.
