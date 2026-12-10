@@ -18,12 +18,24 @@ export function validateRenameBatch(batch) {
 }
 
 export function parseRenamePairs(input) {
-  if (!input.length || input.length % 2) throw new Error('Provide pairs as <old> <new> [<old> <new> ...].');
+  const explicit = (input.length > 2 && input[1] === 'to') || input.includes('--and');
   const name = value => value.startsWith('--') ? value : `--${value.replaceAll('/', '-')}`;
   const batch = [];
-  for (let index = 0; index < input.length; index += 2) batch.push([name(input[index]), name(input[index + 1])]);
+  if (explicit) {
+    for (let index = 0; index < input.length; index += 4) {
+      const [from, toKeyword, to, separator] = input.slice(index, index + 4);
+      if (from === '--and' || toKeyword !== 'to' || !to || to === '--and' ||
+          (index + 3 < input.length && (separator !== '--and' || index + 4 === input.length))) {
+        throw new Error('Use <old> to <new> [--and <old> to <new> ...].');
+      }
+      batch.push([name(from), name(to)]);
+    }
+  } else {
+    if (!input.length || input.length % 2) throw new Error('Use <old> to <new> or provide complete <old> <new> pairs.');
+    for (let index = 0; index < input.length; index += 2) batch.push([name(input[index]), name(input[index + 1])]);
+  }
   validateRenameBatch(batch);
-  return batch;
+  return { batch, explicit };
 }
 
 const renamedName = (name, batch) => {

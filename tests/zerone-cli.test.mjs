@@ -50,7 +50,7 @@ writeFileSync('package-lock.json', JSON.stringify(lock));
       env: { ...process.env, npm_execpath: npm, ZERONE_TEST_SOURCE: fileURLToPath(new URL('../', import.meta.url)) },
     });
     assert.equal(run(['add', 'button', '--edition', edition]).status, 0);
-    const rename = run(['token', 'rename', 'color/primary', 'color/bluesea', '--apply'], 'y\n');
+    const rename = run(['token', 'rename', 'color/primary', 'to', 'color/bluesea'], 'y\n');
     assert.equal(rename.status, 0, rename.stderr);
     const button = join(project, 'src/zerone/Button.css');
     const tsx = join(project, 'src/zerone/Button.tsx');
@@ -100,18 +100,30 @@ for (const edition of ['2.0', '2.0-lite']) {
     await mkdir(join(project, 'dist'));
     await writeFile(join(project, 'dist/app.css'), ':root { --color-primary-600: red; }');
 
-    const renameArgs = ['token', 'rename', 'color/primary', 'color/bluesea', 'color/red/600', 'color/coral/600'];
-    const preview = run(renameArgs);
+    const renameArgs = ['token', 'rename', 'color/primary', 'to', 'color/bluesea', '--and', 'color/red/600', 'to', 'color/coral/600'];
+    const preview = run([...renameArgs, '--dry-run']);
     assert.equal(preview.status, 0, preview.stderr);
     assert.match(preview.stdout, /Update src\/App\.tsx[\s\S]*Preview only/);
+    assert.doesNotMatch(preview.stdout, /\[y\/N\]/);
+    assert.equal(await readFile(tokens, 'utf8'), original);
+    const cancelled = run(renameArgs, 'n\n');
+    assert.equal(cancelled.status, 0, cancelled.stderr);
+    assert.match(cancelled.stdout, /Token rename cancelled/);
+    assert.equal(await readFile(tokens, 'utf8'), original);
+    const malformed = run([...renameArgs, '--and'], 'y\n');
+    assert.equal(malformed.status, 1);
+    assert.match(malformed.stderr, /Use <old> to <new>/);
+    const legacyPreview = run(['token', 'rename', 'color/primary', 'color/bluesea'], 'y\n');
+    assert.match(legacyPreview.stdout, /Preview only/);
     assert.equal(await readFile(tokens, 'utf8'), original);
     const collision = run(['token', 'rename', 'color/primary', 'color/red', '--apply'], 'y\n');
     assert.equal(collision.status, 1);
     assert.match(collision.stderr, /would collide/);
     assert.equal(await readFile(tokens, 'utf8'), original);
 
-    const renamed = run([...renameArgs, '--apply'], 'y\n');
+    const renamed = run(renameArgs, 'y\n');
     assert.equal(renamed.status, 0, renamed.stderr);
+    assert.equal((renamed.stdout.match(/\[y\/N\]/g) ?? []).length, 1);
     const [backup] = await readdir(join(project, '.zerone/backups'));
     assert.equal(await readFile(join(project, '.zerone/backups', backup, 'src/App.tsx'), 'utf8'), appCode);
     assert.match(await readFile(app, 'utf8'), /--color-bluesea-600.*--color-coral-600.*--color-primaryish-50/);

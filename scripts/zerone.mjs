@@ -19,8 +19,9 @@ const usage = `Usage:
   zerone upgrade
   zerone update <file> [file ...] --edition <2.0|2.0-lite>
   zerone update --all --edition <2.0|2.0-lite>
-  zerone token rename <old> <new> [<old> <new> ...] [--apply]
-  Token rename previews by default. Use --apply to confirm and back up the changes.
+  zerone token rename <old> to <new> [--and <old> to <new> ...] [--dry-run]
+  Rename asks for confirmation. Use --dry-run for preview only.
+  The older <old> <new> syntax previews unless you pass --apply.
   With update, use --overwrite to include locally edited files in the confirmation.`;
 const sourcePath = 'src/zerone';
 const publicAssets = 'public/assets/';
@@ -350,7 +351,7 @@ async function renameProjectTokens(project, batch, apply) {
   for (const { path } of changes) console.log(`  Update ${path}`);
   console.log(`  Update ${statePath}`);
   if (!apply) {
-    console.log('Preview only. Run again with --apply to confirm.');
+    console.log('Preview only. No files changed.');
     return;
   }
   if (!await confirm(`Rename tokens in ${changes.length} file(s)?`)) {
@@ -681,9 +682,13 @@ async function update(project, edition, files, targets, overwrite, upgrade) {
 }
 
 try {
-  const { values, positionals } = parseArgs({
+  const { values, positionals, tokens } = parseArgs({
     allowPositionals: true,
-    options: { edition: { type: 'string' }, all: { type: 'boolean' }, overwrite: { type: 'boolean' }, apply: { type: 'boolean' }, help: { type: 'boolean', short: 'h' } },
+    tokens: true,
+    options: {
+      edition: { type: 'string' }, all: { type: 'boolean' }, overwrite: { type: 'boolean' },
+      apply: { type: 'boolean' }, and: { type: 'boolean' }, 'dry-run': { type: 'boolean' }, help: { type: 'boolean', short: 'h' },
+    },
   });
   if (values.help || !process.argv[2]) {
     console.log(usage);
@@ -699,7 +704,8 @@ try {
     const inspect = command === 'status' && !targets.length && !edition && !values.all && !values.overwrite;
     const renameCommand = command === 'token' && targets[0] === 'rename' && !edition && !values.all && !values.overwrite;
     const validEdition = Object.hasOwn(legacyDocumentHashes, edition);
-    if (!(renameCommand || !values.apply && (validEdition && (init || switchTo || updateFiles || list) || addComponents && (!edition || validEdition) || inspect || upgrade))) {
+    const renameOptions = values.apply || values.and || values['dry-run'];
+    if (!(renameCommand || !renameOptions && (validEdition && (init || switchTo || updateFiles || list) || addComponents && (!edition || validEdition) || inspect || upgrade))) {
       throw new Error(usage);
     }
     const project = process.cwd();
@@ -707,7 +713,13 @@ try {
       throw new Error('Run this command from your React app folder containing package.json.');
     }
     if (renameCommand) {
-      await renameProjectTokens(project, parseRenamePairs(targets.slice(1)), values.apply);
+      if (values.apply && values['dry-run']) throw new Error('Choose either --apply or --dry-run.');
+      // Keep --and in its original position between rename pairs.
+      const [tokenWord, renameWord, ...input] = tokens.flatMap(token =>
+        token.kind === 'positional' ? [token.value] : token.kind === 'option' && token.name === 'and' ? ['--and'] : []);
+      if (tokenWord !== 'token' || renameWord !== 'rename') throw new Error('Place --and between token rename pairs.');
+      const { batch, explicit } = parseRenamePairs(input);
+      await renameProjectTokens(project, batch, !values['dry-run'] && (explicit || values.apply));
     } else if (addComponents) {
       await add(project, edition, [...new Set(targets.map((name) => name.toLowerCase()))]);
     } else if (inspect) {

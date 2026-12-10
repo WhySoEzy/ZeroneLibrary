@@ -47,17 +47,21 @@ npx zerone init --edition 2.0-lite
 
 #### Install selected components
 
-Use `list` to find component names and `add` to install them with their dependencies, design tokens and typography. Subsequent `add` commands can omit `--edition`.
+Run the command for your edition to install Button and Modal with their styles, assets, dependencies, tokens and typography.
+
+**Zerone 2.0**
 
 ```sh
-# Zerone 2.0
-npx zerone list --edition 2.0
 npx zerone add button modal --edition 2.0
+```
 
-# Zerone 2.0 Lite
-npx zerone list --edition 2.0-lite
+**Zerone 2.0 Lite**
+
+```sh
 npx zerone add button modal --edition 2.0-lite
 ```
+
+To look up component names, run `npx zerone list --edition 2.0` or `npx zerone list --edition 2.0-lite`. This step is optional. Subsequent `add` commands can omit `--edition` and preserve existing files, including local edits.
 
 Component files go in `src/zerone/` and assets go in `public/assets/zerone/`. Run `npx zerone status` to see the edition, installed components and any modified or missing tracked files. Both installation options also add the [Zerone Agent Skill](#for-ai-agents) at `skills/zerone/`. Continue at [Render your first component](#3-render-your-first-component).
 
@@ -194,20 +198,17 @@ Run your app's usual dev command and click **Continue**. For more examples and s
 
 ### Rename tokens in your project
 
-From the app folder, pass one or more pairs of token paths. `color/primary` selects the exact token and its descendants, such as `--color-primary-50` and `--color-primary-alpha-10`.
+From the app folder, put `to` between the old and new token paths. Use `--and` to rename multiple tokens or groups together. `color/primary` selects the exact token and its descendants, such as `--color-primary-50` and `--color-primary-alpha-10`.
 
 ```sh
-# Preview a single token rename
-npx zerone token rename color/primary/600 color/primary/main
-
-# Preview two group renames together
-npx zerone token rename color/primary color/bluesea color/red color/coral
-
-# Confirm and back up the affected files
-npx zerone token rename color/primary color/bluesea color/red color/coral --apply
+npx zerone token rename color/primary to color/bluesea --and color/red to color/coral
 ```
 
-Apply the example that matches your project. Group renames preserve shade and alpha suffixes. Declarations and literal references in project CSS, TSX and other supported text files are updated together. Existing token values are preserved. Dependency, build and Zerone backup directories are excluded from the scan. Review any names constructed dynamically in your app.
+Review the affected files and confirm once to back up and apply the changes. Add `--dry-run` to preview and exit.
+
+This syntax requires a CLI newer than `v1.1.0`. On `v1.1.0`, pass old and new paths as consecutive pairs and add `--apply` to confirm and apply the changes.
+
+Group renames preserve shade and alpha suffixes. Declarations and literal references in project CSS, TSX and other supported text files are updated together. Existing token values are preserved. Dependency, build and Zerone backup directories are excluded from the scan. Review any names constructed dynamically in your app.
 
 Zerone stores the rename rules in `.zerone/install.json` and reapplies them on later `add`, `update` and `switch` commands. Keep that record with your app. `update` still skips managed files with local edits by default.
 
