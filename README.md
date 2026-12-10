@@ -30,7 +30,7 @@ In VS Code, open `zerone-test` with **File → Open Folder**. The Explorer shoul
 Run these commands from the app folder containing your project's `package.json`. Install the [Zerone source v1.1.0 release](https://github.com/WhySoEzy/ZeroneLibrary/releases/tag/v1.1.0) as a development dependency once, then use `npx zerone`.
 
 ```sh
-npm install --save-dev "git+https://github.com/WhySoEzy/ZeroneLibrary.git#v1.1.0"
+npm i -D "WhySoEzy/ZeroneLibrary#v1.1.0"
 ```
 
 Choose one edition and one installation option.
