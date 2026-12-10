@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 import { componentCatalog, componentFiles } from './zerone-components.mjs';
 import { checkBundledRenames, checkRenameCollisions, checkRenameSources, declaredTokens, parseRenamePairs, projectTokenFiles, renameTokens, validateRenameBatch } from './zerone-token-renames.mjs';
-import { currentZeroneDependency, lockedZeroneCommit, withLatestZeroneRelease } from './zerone-upgrade.mjs';
+import { currentZeroneDependency, isPinnedZeroneRelease, lockedZeroneCommit, withLatestZeroneRelease } from './zerone-upgrade.mjs';
 
 const repository = fileURLToPath(new URL('../', import.meta.url));
 const usage = `Usage:
@@ -549,9 +549,7 @@ async function upgradeProject(project) {
   const lock = packageFiles[2].old ?? packageFiles[1].old;
   const currentCommit = lock ? lockedZeroneCommit(JSON.parse(lock)) : null;
   await withLatestZeroneRelease(async release => {
-    const tagSpec = `${release.installSpec.slice(0, release.installSpec.lastIndexOf('#'))}#${release.tag}`;
-    const pinnedToRelease = [tagSpec, release.installSpec].includes(dependency.spec);
-    const installCli = currentCommit !== release.commit || !pinnedToRelease;
+    const installCli = currentCommit !== release.commit || !isPinnedZeroneRelease(dependency.spec, release);
     const upgrade = { ...release, installCli, dependency, packageFiles };
     console.log(installCli
       ? `  Install Zerone CLI ${release.tag} (${release.commit.slice(0, 8)}) and update ${edition}.`

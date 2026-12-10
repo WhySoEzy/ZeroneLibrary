@@ -39,6 +39,13 @@ export function lockedZeroneCommit(lockfile) {
   return match ? match[1].toLowerCase() : null;
 }
 
+export function isPinnedZeroneRelease(spec, { tag, commit }) {
+  if (typeof spec !== 'string') return false;
+  const [remote, ref] = spec.split('#');
+  const sources = [repositorySpec, `github:${repo}`, `git+ssh://git@github.com/${repo}.git`];
+  return sources.some(source => source.toLowerCase() === remote.toLowerCase()) && (ref === tag || ref === commit);
+}
+
 async function npmInstall(project, spec, save) {
   const npmCli = process.env.npm_execpath;
   const bundledNpm = join(dirname(process.execPath), 'node_modules/npm/bin/npm-cli.js');
@@ -70,7 +77,7 @@ export async function withLatestZeroneRelease(run) {
       throw new Error(`Zerone release ${tag} predates the upgrade command. Wait for a compatible stable release.`);
     });
     const installSpec = `${repositorySpec}#${commit}`;
-    await run({ tag, commit, directory, installSpec, install: (project, save) => npmInstall(project, installSpec, save) });
+    await run({ tag, commit, directory, install: (project, save) => npmInstall(project, installSpec, save) });
   } finally {
     await rm(staging, { recursive: true, force: true });
   }

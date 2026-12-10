@@ -16,7 +16,7 @@ for (const edition of ['2.0', '2.0-lite']) {
     context.after(() => rm(root, { recursive: true, force: true }));
     const project = join(root, 'app');
     await mkdir(project);
-    const oldSpec = 'git+https://github.com/WhySoEzy/ZeroneLibrary.git#v2.1.0';
+    const oldSpec = 'github:WhySoEzy/ZeroneLibrary#v2.1.0';
     const manifest = JSON.stringify({ devDependencies: { 'zerone-library-source': oldSpec } });
     await writeFile(join(project, 'package.json'), manifest);
     const npm = join(root, 'npm-cli.js');
@@ -39,7 +39,7 @@ if (staging) {
   appendFileSync(join(candidate, 'editions', '${edition}', 'Button.css'), '\\n/* release adds var(--color-primary-600) */\\n');
   appendFileSync(join(candidate, 'editions', '${edition}', 'Button.tsx'), '\\n// release\\n');
 } else {
-  manifest.devDependencies['zerone-library-source'] = spec;
+  manifest.devDependencies['zerone-library-source'] = 'github:WhySoEzy/ZeroneLibrary#${commit}';
   writeFileSync('package.json', JSON.stringify(manifest));
 }
 writeFileSync('package-lock.json', JSON.stringify(lock));
