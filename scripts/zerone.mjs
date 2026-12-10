@@ -7,6 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 import { componentCatalog, componentFiles } from './zerone-components.mjs';
 import { checkBundledRenames, checkRenameCollisions, checkRenameSources, declaredTokens, parseRenamePairs, projectTokenFiles, renameTokens, validateRenameBatch } from './zerone-token-renames.mjs';
+import { currentZeroneDependency, lockedZeroneCommit, withLatestZeroneRelease } from './zerone-upgrade.mjs';
 
 const repository = fileURLToPath(new URL('../', import.meta.url));
 const usage = `Usage:
@@ -15,6 +16,7 @@ const usage = `Usage:
   zerone list --edition <2.0|2.0-lite>
   zerone status
   zerone switch --edition <2.0|2.0-lite>
+  zerone upgrade
   zerone update <file> [file ...] --edition <2.0|2.0-lite>
   zerone update --all --edition <2.0|2.0-lite>
   zerone token rename <old> <new> [<old> <new> ...] [--apply]
@@ -56,8 +58,8 @@ async function existingFile(path) {
   }
 }
 
-async function editionFiles(edition) {
-  const editionRoot = join(repository, 'editions', edition);
+async function editionFiles(edition, distribution = repository) {
+  const editionRoot = join(distribution, 'editions', edition);
   const assetsRoot = join(editionRoot, assetRoot);
   const source = (await readdir(editionRoot, { withFileTypes: true }))
     .filter((entry) => entry.isFile() && /\.(?:tsx|css)$/.test(entry.name))
@@ -67,7 +69,7 @@ async function editionFiles(edition) {
   }
 
   const skillPath = join('skills', 'zerone');
-  const skillRoot = join(repository, skillPath);
+  const skillRoot = join(distribution, skillPath);
   const skill = await listFiles(skillRoot);
   if (!skill.includes('SKILL.md') || !skill.includes(join('references', 'setup-and-theming.md'))) {
     throw new Error('The bundled Zerone agent skill is incomplete.');
@@ -75,7 +77,7 @@ async function editionFiles(edition) {
 
   return [
     ...[...source, 'LUCIDE-LICENSE'].map((name) => [join(editionRoot, name), join(sourcePath, name)]),
-    ...['LICENSE', 'THIRD_PARTY_NOTICES.md'].map((name) => [join(repository, name), join(sourcePath, name)]),
+    ...['LICENSE', 'THIRD_PARTY_NOTICES.md'].map((name) => [join(distribution, name), join(sourcePath, name)]),
     ...(await listFiles(assetsRoot)).map((name) => [join(assetsRoot, name), join(assetRoot, name)]),
     ...skill.map((name) => [join(skillRoot, name), join(skillPath, name)]),
   ].map(([from, path]) => [from, portable(path)]);
@@ -536,7 +538,29 @@ async function switchEdition(project, edition, files) {
   });
 }
 
-async function update(project, edition, files, targets, overwrite) {
+async function upgradeProject(project) {
+  const installed = await readInstallState(project);
+  const edition = installed?.edition ?? await legacyEdition(project);
+  if (!edition) throw new Error('Install Zerone with zerone init or zerone add before running upgrade.');
+  const packageFiles = await Promise.all(['package.json', 'package-lock.json', 'npm-shrinkwrap.json'].map(async path => ({
+    path, old: await projectFile(await projectPath(project, path)),
+  })));
+  const dependency = currentZeroneDependency(JSON.parse(packageFiles[0].old));
+  const lock = packageFiles[2].old ?? packageFiles[1].old;
+  const currentCommit = lock ? lockedZeroneCommit(JSON.parse(lock)) : null;
+  await withLatestZeroneRelease(async release => {
+    const tagSpec = `${release.installSpec.slice(0, release.installSpec.lastIndexOf('#'))}#${release.tag}`;
+    const pinnedToRelease = [tagSpec, release.installSpec].includes(dependency.spec);
+    const installCli = currentCommit !== release.commit || !pinnedToRelease;
+    const upgrade = { ...release, installCli, dependency, packageFiles };
+    console.log(installCli
+      ? `  Install Zerone CLI ${release.tag} (${release.commit.slice(0, 8)}) and update ${edition}.`
+      : `  Zerone CLI already points to ${release.tag}. Checking installed ${edition} files.`);
+    await update(project, edition, await editionFiles(edition, release.directory), [], false, upgrade);
+  });
+}
+
+async function update(project, edition, files, targets, overwrite, upgrade) {
   const stored = await readInstallState(project);
   const installedEdition = stored?.edition ?? await legacyEdition(project);
   if (!installedEdition) throw new Error('Install Zerone in this app with zerone init or zerone add before updating.');
@@ -593,27 +617,40 @@ async function update(project, edition, files, targets, overwrite) {
     }
   }
   const recordAssetRoot = completeAssetMigration && state.assetRoot !== assetRoot;
-  if (!changes.length && !recordAssetRoot) {
+  if (!changes.length && !recordAssetRoot && !upgrade?.installCli) {
     console.log('No files to update.');
     return;
   }
-  if (!await confirm('Apply these updates?')) {
+  if (!await confirm(upgrade ? `Apply Zerone ${upgrade.tag} upgrade?` : 'Apply these updates?')) {
     console.log('Update cancelled.');
     return;
   }
 
   await withProjectLock(project, async () => {
     const current = await installState(project, edition);
-    if (JSON.stringify(current.tokenRenames) !== JSON.stringify(state.tokenRenames)) {
-      throw new Error('Token renames changed after the preview. Run the command again.');
+    if (JSON.stringify(current) !== JSON.stringify(state)) {
+      throw new Error('The installation record changed after the preview. Run the command again.');
     }
-    for (const { path, old } of changes) {
+    for (const { path, old } of [...changes, ...(upgrade?.installCli ? upgrade.packageFiles : [])]) {
       const file = await projectFile(await projectPath(project, path));
       if (old ? !file?.equals(old) : file) throw new Error(`${path} changed after the preview. Run the command again.`);
     }
 
     const replaced = changes.filter(({ old }) => old);
-    if (replaced.length) await backupFiles(project, 'update-', replaced);
+    if (upgrade) {
+      const manifest = await projectFile(await projectPath(project, statePath));
+      const packageBackups = upgrade.installCli ? upgrade.packageFiles.filter(({ old }) => old) : [];
+      await backupFiles(project, 'upgrade-', [...packageBackups, ...replaced, ...(manifest ? [{ path: statePath, old: manifest }] : [])]);
+      if (upgrade.installCli) {
+        await upgrade.install(project, upgrade.dependency.save);
+        const lock = await projectFile(await projectPath(project, 'npm-shrinkwrap.json'))
+          ?? await projectFile(await projectPath(project, 'package-lock.json'));
+        if (!lock || lockedZeroneCommit(JSON.parse(lock)) !== upgrade.commit) {
+          throw new Error('npm did not lock the previewed Zerone commit. Check the npm install and retry before updating source files.');
+        }
+        console.log(`Installed Zerone CLI ${upgrade.tag}.`);
+      }
+    } else if (replaced.length) await backupFiles(project, 'update-', replaced);
 
     let applied = 0;
     let completed = false;
@@ -657,13 +694,14 @@ try {
     const edition = values.edition;
     const init = command === 'init' && !targets.length && !values.all && !values.overwrite;
     const switchTo = command === 'switch' && !targets.length && !values.all && !values.overwrite;
-    const upgrade = command === 'update' && (values.all ? !targets.length : targets.length > 0);
+    const updateFiles = command === 'update' && (values.all ? !targets.length : targets.length > 0);
+    const upgrade = command === 'upgrade' && !targets.length && !edition && !values.all && !values.overwrite;
     const addComponents = command === 'add' && targets.length > 0 && !values.all && !values.overwrite;
     const list = command === 'list' && !targets.length && !values.all && !values.overwrite;
     const inspect = command === 'status' && !targets.length && !edition && !values.all && !values.overwrite;
     const renameCommand = command === 'token' && targets[0] === 'rename' && !edition && !values.all && !values.overwrite;
     const validEdition = Object.hasOwn(legacyDocumentHashes, edition);
-    if (!(renameCommand || !values.apply && (validEdition && (init || switchTo || upgrade || list) || addComponents && (!edition || validEdition) || inspect))) {
+    if (!(renameCommand || !values.apply && (validEdition && (init || switchTo || updateFiles || list) || addComponents && (!edition || validEdition) || inspect || upgrade))) {
       throw new Error(usage);
     }
     const project = process.cwd();
@@ -676,12 +714,14 @@ try {
       await add(project, edition, [...new Set(targets.map((name) => name.toLowerCase()))]);
     } else if (inspect) {
       await status(project);
+    } else if (upgrade) {
+      await upgradeProject(project);
     } else {
       const files = await editionFiles(edition);
       if (list) console.log([...componentCatalog(files).keys()].join('\n'));
       if (init) await withProjectLock(project, () => install(project, edition, files));
       if (switchTo) await switchEdition(project, edition, files);
-      if (upgrade) await update(project, edition, files, targets.map(portable), values.overwrite);
+      if (updateFiles) await update(project, edition, files, targets.map(portable), values.overwrite);
     }
   }
 } catch (error) {

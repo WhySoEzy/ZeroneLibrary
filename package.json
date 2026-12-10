@@ -11,6 +11,7 @@
     "scripts/zerone.mjs",
     "scripts/zerone-components.mjs",
     "scripts/zerone-token-renames.mjs",
+    "scripts/zerone-upgrade.mjs",
     "editions/",
     "skills/zerone/",
     "THIRD_PARTY_NOTICES.md"

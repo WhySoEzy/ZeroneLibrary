@@ -11,6 +11,78 @@ import { format } from 'prettier';
 const cli = fileURLToPath(new URL('../scripts/zerone.mjs', import.meta.url));
 
 for (const edition of ['2.0', '2.0-lite']) {
+  test(`upgrades the CLI and selected ${edition} files after one confirmation`, async context => {
+    const root = await mkdtemp(join(tmpdir(), 'zerone-upgrade-test-'));
+    context.after(() => rm(root, { recursive: true, force: true }));
+    const project = join(root, 'app');
+    await mkdir(project);
+    const oldSpec = 'git+https://github.com/WhySoEzy/ZeroneLibrary.git#v2.1.0';
+    const manifest = JSON.stringify({ devDependencies: { 'zerone-library-source': oldSpec } });
+    await writeFile(join(project, 'package.json'), manifest);
+    const npm = join(root, 'npm-cli.js');
+    const commit = 'a'.repeat(40);
+    await writeFile(npm, `
+const { cpSync, mkdirSync, readFileSync, writeFileSync, appendFileSync } = require('node:fs');
+const { join } = require('node:path');
+const manifest = JSON.parse(readFileSync('package.json', 'utf8'));
+const staging = manifest.name === 'zerone-upgrade-staging';
+const spec = process.argv.at(-1);
+if (!spec.endsWith(staging ? '#v9.0.0' : '#${commit}')) throw Error('Unexpected target ' + spec);
+const lock = { packages: { 'node_modules/zerone-library-source': { resolved: 'git+ssh://git@github.com/WhySoEzy/ZeroneLibrary.git#${commit}' } } };
+if (staging) {
+  const candidate = join('node_modules', 'zerone-library-source');
+  mkdirSync(join(candidate, 'scripts'), { recursive: true });
+  writeFileSync(join(candidate, 'scripts', 'zerone-upgrade.mjs'), '');
+  cpSync(join(process.env.ZERONE_TEST_SOURCE, 'editions', '${edition}'), join(candidate, 'editions', '${edition}'), { recursive: true });
+  cpSync(join(process.env.ZERONE_TEST_SOURCE, 'skills'), join(candidate, 'skills'), { recursive: true });
+  for (const path of ['LICENSE', 'THIRD_PARTY_NOTICES.md']) cpSync(join(process.env.ZERONE_TEST_SOURCE, path), join(candidate, path));
+  appendFileSync(join(candidate, 'editions', '${edition}', 'Button.css'), '\\n/* release adds var(--color-primary-600) */\\n');
+  appendFileSync(join(candidate, 'editions', '${edition}', 'Button.tsx'), '\\n// release\\n');
+} else {
+  manifest.devDependencies['zerone-library-source'] = spec;
+  writeFileSync('package.json', JSON.stringify(manifest));
+}
+writeFileSync('package-lock.json', JSON.stringify(lock));
+`);
+    const mockRelease = 'data:text/javascript,' + encodeURIComponent(`globalThis.fetch = async () => Response.redirect('https://github.com/WhySoEzy/ZeroneLibrary/releases/tag/v9.0.0', 302);`);
+    const run = (args, input) => spawnSync(process.execPath, ['--import', mockRelease, cli, ...args], {
+      cwd: project, input, encoding: 'utf8', timeout: 15000,
+      env: { ...process.env, npm_execpath: npm, ZERONE_TEST_SOURCE: fileURLToPath(new URL('../', import.meta.url)) },
+    });
+    assert.equal(run(['add', 'button', '--edition', edition]).status, 0);
+    const rename = run(['token', 'rename', 'color/primary', 'color/bluesea', '--apply'], 'y\n');
+    assert.equal(rename.status, 0, rename.stderr);
+    const button = join(project, 'src/zerone/Button.css');
+    const tsx = join(project, 'src/zerone/Button.tsx');
+    const before = await readFile(button, 'utf8');
+    const local = (await readFile(tsx, 'utf8')) + '\n// local edit\n';
+    await writeFile(tsx, local);
+
+    const cancelled = run(['upgrade'], 'n\n');
+    assert.equal(cancelled.status, 0, cancelled.stderr);
+    assert.match(cancelled.stdout, /Update src\/zerone\/Button\.css/);
+    assert.equal(await readFile(button, 'utf8'), before);
+    assert.equal(await readFile(join(project, 'package.json'), 'utf8'), manifest);
+
+    const applied = run(['upgrade'], 'y\n');
+    assert.equal(applied.status, 0, applied.stderr);
+    assert.equal((applied.stdout.match(/\[y\/N\]/g) ?? []).length, 1);
+    assert.match(applied.stdout, /Skip src\/zerone\/Button\.tsx \(local edits/);
+    assert.match(await readFile(button, 'utf8'), /release adds var\(--color-bluesea-600\)/);
+    assert.equal(await readFile(tsx, 'utf8'), local);
+    assert.match(await readFile(join(project, 'package.json'), 'utf8'), new RegExp(commit));
+    await assert.rejects(readFile(join(project, 'src/zerone/Modal.tsx')), { code: 'ENOENT' });
+    const backups = join(project, '.zerone/backups');
+    const upgrade = (await readdir(backups)).find(path => path.startsWith('upgrade-'));
+    assert.equal(await readFile(join(backups, upgrade, 'package.json'), 'utf8'), manifest);
+    assert.equal(await readFile(join(backups, upgrade, 'src/zerone/Button.css'), 'utf8'), before);
+    const rerun = run(['upgrade']);
+    assert.equal(rerun.status, 0, rerun.stderr);
+    assert.match(rerun.stdout, /already points to v9\.0\.0[\s\S]*No files to update/);
+  });
+}
+
+for (const edition of ['2.0', '2.0-lite']) {
   test(`renames project tokens and preserves those names on ${edition} CLI updates`, async (context) => {
     const project = await mkdtemp(join(tmpdir(), 'zerone-token-rename-'));
     context.after(() => rm(project, { recursive: true, force: true }));

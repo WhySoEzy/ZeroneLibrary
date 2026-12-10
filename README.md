@@ -27,10 +27,10 @@ In VS Code, open `zerone-test` with **File → Open Folder**. The Explorer shoul
 
 ### Install with the CLI
 
-Run these commands from the app folder containing your project's `package.json`. Install the [Zerone source v2.1.0 release](https://github.com/WhySoEzy/ZeroneLibrary/releases/tag/v2.1.0) as a development dependency once, then use `npx zerone`.
+Run these commands from the app folder containing your project's `package.json`. Install the [Zerone source v1.1.0 release](https://github.com/WhySoEzy/ZeroneLibrary/releases/tag/v1.1.0) as a development dependency once, then use `npx zerone`.
 
 ```sh
-npm install --save-dev "git+https://github.com/WhySoEzy/ZeroneLibrary.git#v2.1.0"
+npm install --save-dev "git+https://github.com/WhySoEzy/ZeroneLibrary.git#v1.1.0"
 ```
 
 Choose one edition and one installation option.
@@ -79,9 +79,21 @@ The CLI previews the changes, asks for confirmation, and saves the previous file
 
 Install the release you want, then run `npx zerone update --all --edition 2.0` or `npx zerone update --all --edition 2.0-lite` for the edition you use. Review the list and confirm to install the new asset folder and back up the unchanged Zerone assets removed from their old locations. Local edits and app-owned assets at the old paths are preserved. Switching editions also migrates the assets.
 
-### Update installed files
+### Upgrade the CLI and installed source together
 
-The CLI ships with both source editions. To upgrade, replace `v2.1.0` in the install command with the tag you want from [GitHub Releases](https://github.com/WhySoEzy/ZeroneLibrary/releases). Then run the update command for the edition already installed in your app.
+Run this from an npm project that already has Zerone installed:
+
+```sh
+npx zerone upgrade
+```
+
+This checks the latest stable GitHub Release and detects your edition and installed components. Review the release and file changes, then confirm once. Zerone backs up replaced files and npm project metadata under `.zerone/backups/upgrade-*/`. It preserves tracked local edits and reapplies saved token renames.
+
+`v1.1.0` is the first release with `upgrade`. If your CLI is older, run the install command above once. Both editions use the same CLI release.
+
+### Update installed files from the CLI you already have
+
+Use `update` to copy files from the CLI version already installed in your app. Use a tagged install from [GitHub Releases](https://github.com/WhySoEzy/ZeroneLibrary/releases) first if you want a specific version.
 
 #### Update one file
 
