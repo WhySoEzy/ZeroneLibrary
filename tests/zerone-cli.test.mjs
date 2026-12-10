@@ -10,6 +10,58 @@ import { format } from 'prettier';
 
 const cli = fileURLToPath(new URL('../scripts/zerone.mjs', import.meta.url));
 
+for (const edition of ['2.0', '2.0-lite']) {
+  test(`renames project tokens and preserves those names on ${edition} CLI updates`, async (context) => {
+    const project = await mkdtemp(join(tmpdir(), 'zerone-token-rename-'));
+    context.after(() => rm(project, { recursive: true, force: true }));
+    await writeFile(join(project, 'package.json'), '{}\n');
+    const run = (args, input) => spawnSync(process.execPath, [cli, ...args], {
+      cwd: project, input, encoding: 'utf8', timeout: 10000,
+    });
+    const add = run(['add', 'button', '--edition', edition]);
+    assert.equal(add.status, 0, add.stderr);
+    const tokens = join(project, 'src/zerone/zerone-tokens.css');
+    const app = join(project, 'src/App.tsx');
+    const original = await readFile(tokens, 'utf8');
+    const appCode = `export const style = { '--color-primary-600': '#123456', color: 'var(--color-red-600)', outline: 'var(--color-primaryish-50)' };\n`;
+    await writeFile(app, appCode);
+    await mkdir(join(project, 'dist'));
+    await writeFile(join(project, 'dist/app.css'), ':root { --color-primary-600: red; }');
+
+    const renameArgs = ['token', 'rename', 'color/primary', 'color/bluesea', 'color/red/600', 'color/coral/600'];
+    const preview = run(renameArgs);
+    assert.equal(preview.status, 0, preview.stderr);
+    assert.match(preview.stdout, /Update src\/App\.tsx[\s\S]*Preview only/);
+    assert.equal(await readFile(tokens, 'utf8'), original);
+    const collision = run(['token', 'rename', 'color/primary', 'color/red', '--apply'], 'y\n');
+    assert.equal(collision.status, 1);
+    assert.match(collision.stderr, /would collide/);
+    assert.equal(await readFile(tokens, 'utf8'), original);
+
+    const renamed = run([...renameArgs, '--apply'], 'y\n');
+    assert.equal(renamed.status, 0, renamed.stderr);
+    const [backup] = await readdir(join(project, '.zerone/backups'));
+    assert.equal(await readFile(join(project, '.zerone/backups', backup, 'src/App.tsx'), 'utf8'), appCode);
+    assert.match(await readFile(app, 'utf8'), /--color-bluesea-600.*--color-coral-600.*--color-primaryish-50/);
+    assert.match(await readFile(join(project, 'dist/app.css'), 'utf8'), /--color-primary-600/);
+    const current = await readFile(tokens, 'utf8');
+    assert.match(current, /--color-bluesea-alpha-10\s*:/);
+    assert.match(current, /var\(--color-bluesea-600\)/);
+    assert.match(current, /--color-red-500\s*:/);
+    assert.doesNotMatch(current, /--color-primary-|--color-red-600\b/);
+    assert.match(run(['status']).stdout, /Locally modified files: none/);
+
+    await rename(tokens, join(project, 'temporarily-missing.css'));
+    const update = run(['update', 'zerone-tokens.css', '--edition', edition], 'y\n');
+    assert.equal(update.status, 0, update.stderr);
+    assert.equal(await readFile(tokens, 'utf8'), current);
+    const otherEdition = edition === '2.0' ? '2.0-lite' : '2.0';
+    const switched = run(['switch', '--edition', otherEdition], 'y\n');
+    assert.equal(switched.status, 0, switched.stderr);
+    assert.match(await readFile(tokens, 'utf8'), /--color-bluesea-600\s*:/);
+  });
+}
+
 for (const command of [['update', '--all', '--edition', '2.0-lite'], ['switch', '--edition', '2.0']]) {
   test(`${command[0]} relocates tracked assets and preserves app-owned or edited files`, async (context) => {
     const project = await mkdtemp(join(tmpdir(), 'zerone-assets-migration-'));

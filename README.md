@@ -180,6 +180,25 @@ Run your app's usual dev command and click **Continue**. For more examples and s
 - If components appear unstyled, check that `zerone-tokens.css` is loaded globally and that each `.css` file sits next to its `.tsx` file.
 - If icons or images are missing, check that the browser can load the requested `/assets/zerone/…` URL and that the edition's asset subfolders are intact.
 
+### Rename tokens in your project
+
+From the app folder, pass one or more pairs of token paths. `color/primary` selects the exact token and its descendants, such as `--color-primary-50` and `--color-primary-alpha-10`.
+
+```sh
+# Preview a single token rename
+npx zerone token rename color/primary/600 color/primary/main
+
+# Preview two group renames together
+npx zerone token rename color/primary color/bluesea color/red color/coral
+
+# Confirm and back up the affected files
+npx zerone token rename color/primary color/bluesea color/red color/coral --apply
+```
+
+Apply the example that matches your project. Group renames preserve shade and alpha suffixes. Declarations and literal references in project CSS, TSX and other supported text files are updated together. Existing token values are preserved. Dependency, build and Zerone backup directories are excluded from the scan. Review any names constructed dynamically in your app.
+
+Zerone stores the rename rules in `.zerone/install.json` and reapplies them on later `add`, `update` and `switch` commands. Keep that record with your app. `update` still skips managed files with local edits by default.
+
 ## Text styles
 
 Import `zerone-typography.css` from the same edition as your tokens to apply a Figma Text style with one CSS class.

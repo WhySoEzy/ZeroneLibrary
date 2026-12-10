@@ -1,12 +1,12 @@
 #!/usr/bin/env node
 import { createHash } from 'node:crypto';
-import { constants } from 'node:fs';
-import { copyFile, lstat, mkdir, mkdtemp, open, readFile, readdir, rename, rmdir, unlink, writeFile } from 'node:fs/promises';
+import { lstat, mkdir, mkdtemp, open, readFile, readdir, rename, rmdir, unlink, writeFile } from 'node:fs/promises';
 import { dirname, join, relative } from 'node:path';
 import { createInterface } from 'node:readline';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 import { componentCatalog, componentFiles } from './zerone-components.mjs';
+import { checkBundledRenames, checkRenameCollisions, checkRenameSources, declaredTokens, parseRenamePairs, projectTokenFiles, renameTokens, validateRenameBatch } from './zerone-token-renames.mjs';
 
 const repository = fileURLToPath(new URL('../', import.meta.url));
 const usage = `Usage:
@@ -17,12 +17,15 @@ const usage = `Usage:
   zerone switch --edition <2.0|2.0-lite>
   zerone update <file> [file ...] --edition <2.0|2.0-lite>
   zerone update --all --edition <2.0|2.0-lite>
-  Add --overwrite to include locally edited files in the confirmation.`;
+  zerone token rename <old> <new> [<old> <new> ...] [--apply]
+  Token rename previews by default. Use --apply to confirm and back up the changes.
+  With update, use --overwrite to include locally edited files in the confirmation.`;
 const sourcePath = 'src/zerone';
 const publicAssets = 'public/assets/';
 const assetRoot = `${publicAssets}zerone`;
 const assetMigration = 'Run zerone update --all for the installed edition to migrate its assets first.';
 const legacyDocumentPath = `${sourcePath}/zerone-library.md`;
+const tokenPath = `${sourcePath}/zerone-tokens.css`;
 const statePath = '.zerone/install.json';
 const hash = (data) => createHash('sha256').update(data).digest('hex');
 const portable = (path) => path.replaceAll('\\', '/');
@@ -108,6 +111,10 @@ function parseInstallState(stored) {
       (!Array.isArray(state.components) || state.components.some((name) => typeof name !== 'string')))) {
     throw new Error(`Invalid ${statePath}.`);
   }
+  if (state.tokenRenames !== undefined) {
+    if (!Array.isArray(state.tokenRenames)) throw new Error(`Invalid token renames in ${statePath}.`);
+    state.tokenRenames.forEach(validateRenameBatch);
+  }
   return state;
 }
 
@@ -124,6 +131,18 @@ async function installState(project, edition) {
   const stored = await readInstallState(project);
   checkEdition(stored?.edition, edition);
   return stored ?? { edition, files: {} };
+}
+
+async function checkEditionRenames(files, state) {
+  if (!state.tokenRenames?.length) return;
+  const [tokens] = files.find(([, path]) => path === tokenPath);
+  checkBundledRenames(await readFile(tokens, 'utf8'), state.tokenRenames);
+}
+
+async function readEditionFile(from, path, state) {
+  const data = await readFile(from);
+  if (!state.tokenRenames?.length || !/\.(?:css|tsx|md)$/.test(path)) return data;
+  return Buffer.from(renameTokens(data.toString('utf8'), state.tokenRenames));
 }
 
 async function legacyEdition(project) {
@@ -160,6 +179,7 @@ async function withProjectLock(project, run) {
 
 async function install(project, edition, files) {
   const state = await installState(project, edition);
+  await checkEditionRenames(files, state);
   if (Object.keys(state.files).length && state.assetRoot !== assetRoot) throw new Error(assetMigration);
 
   // Check conflicts before copying any files. Identical files allow safe reruns.
@@ -168,9 +188,9 @@ async function install(project, edition, files) {
   for (const [from, relativePath] of files) {
     const to = await projectPath(project, relativePath);
     const existing = await existingFile(to);
-    const incoming = await readFile(from);
+    const incoming = await readEditionFile(from, relativePath, state);
     if (!existing) {
-      pending.push([from, to]);
+      pending.push([incoming, to]);
     } else if (!existing.isFile() || !(await readFile(to)).equals(incoming)) {
       conflicts.push(relativePath);
     }
@@ -180,9 +200,9 @@ async function install(project, edition, files) {
     throw new Error(`Existing files differ. Move or merge them before retrying:\n${conflicts.map((path) => `  ${path}`).join('\n')}`);
   }
 
-  for (const [from, to] of pending) {
+  for (const [incoming, to] of pending) {
     await mkdir(dirname(to), { recursive: true });
-    await copyFile(from, to, constants.COPYFILE_EXCL);
+    await writeFile(to, incoming, { flag: 'wx' });
   }
 
   delete state.components;
@@ -217,6 +237,7 @@ async function add(project, requestedEdition, components) {
     const files = await editionFiles(edition);
     const catalog = componentCatalog(files);
     const state = stored ?? { edition, files: {} };
+    await checkEditionRenames(files, state);
     state.assetRoot = assetRoot;
     // An older project with copied components keeps its existing whole-edition update behavior.
     if (state.components || !previousEdition) {
@@ -228,17 +249,17 @@ async function add(project, requestedEdition, components) {
     for (const [from, path] of selected) {
       const to = await projectPath(project, path);
       const existing = await projectFile(to);
-      const incoming = await readFile(from);
+      const incoming = await readEditionFile(from, path, state);
       if (existing && !existing.equals(incoming)) kept.push(path);
-      if (!existing) pending.push([from, to]);
+      if (!existing) pending.push([incoming, to]);
       // Keep recorded local edits. For an existing untracked file, use the shipped hash as a conservative baseline.
       if (!existing || !Object.hasOwn(state.files, path)) state.files[path] = hash(incoming);
     }
     // Record the intended selection before copying so a retry can finish a partial install.
     await replaceFile(await projectPath(project, statePath), `${JSON.stringify(state, null, 2)}\n`);
-    for (const [from, to] of pending) {
+    for (const [incoming, to] of pending) {
       await mkdir(dirname(to), { recursive: true });
-      await copyFile(from, to, constants.COPYFILE_EXCL);
+      await writeFile(to, incoming, { flag: 'wx' });
     }
     for (const path of kept) console.log(`  Keep ${path} (existing file differs)`);
     console.log(`Zerone ${edition}: ${components.join(', ')}. ${pending.length} files added.`);
@@ -297,12 +318,84 @@ async function backupFiles(project, prefix, files) {
   console.log(`Backup saved to ${portable(relative(project, backup))}/`);
 }
 
-async function matchesInstalledSource(path, contents, recorded, bundled) {
+async function renameProjectTokens(project, batch, apply) {
+  const manifestPath = await projectPath(project, statePath);
+  const manifest = await projectFile(manifestPath);
+  if (!manifest) throw new Error('Install Zerone with zerone init or zerone add before renaming tokens.');
+  const state = parseInstallState(manifest);
+  const tokens = await projectFile(await projectPath(project, tokenPath));
+  if (!tokens) throw new Error(`Restore ${tokenPath} before renaming tokens.`);
+  checkRenameSources(declaredTokens(tokens.toString('utf8')), batch);
+  const next = { ...state, files: { ...state.files }, tokenRenames: [...(state.tokenRenames ?? []), batch] };
+  await checkEditionRenames(await editionFiles(state.edition), next);
+
+  const declarations = [];
+  const changes = [];
+  for await (const path of projectTokenFiles(project, readdir)) {
+    const old = await projectFile(await projectPath(project, path));
+    if (!old) continue;
+    const text = old.toString('utf8');
+    if (!Buffer.from(text).equals(old)) continue;
+    declarations.push(...declaredTokens(text));
+    const renamed = renameTokens(text, [batch]);
+    if (renamed === text) continue;
+    changes.push({ path, old, incoming: Buffer.from(renamed) });
+    // Record the rename as a managed change only if the file matched its previous baseline.
+    if (hash(old) === state.files[path]) next.files[path] = hash(renamed);
+  }
+  checkRenameCollisions(declarations, batch);
+  for (const [from, to] of batch) console.log(`  ${from} → ${to}`);
+  for (const { path } of changes) console.log(`  Update ${path}`);
+  console.log(`  Update ${statePath}`);
+  if (!apply) {
+    console.log('Preview only. Run again with --apply to confirm.');
+    return;
+  }
+  if (!await confirm(`Rename tokens in ${changes.length} file(s)?`)) {
+    console.log('Token rename cancelled.');
+    return;
+  }
+  await withProjectLock(project, async () => {
+    const assertUnchanged = async ({ path, old }) => {
+      if (!(await projectFile(await projectPath(project, path)))?.equals(old)) {
+        throw new Error(`${path} changed after the preview. Run the command again.`);
+      }
+    };
+    await assertUnchanged({ path: statePath, old: manifest });
+    for (const change of changes) await assertUnchanged(change);
+    await backupFiles(project, 'token-rename-', [{ path: statePath, old: manifest }, ...changes]);
+    const applied = [];
+    try {
+      for (const change of changes) {
+        await assertUnchanged(change);
+        await replaceFile(await projectPath(project, change.path), change.incoming);
+        applied.push(change);
+      }
+      await replaceFile(manifestPath, `${JSON.stringify(next, null, 2)}\n`);
+    } catch (error) {
+      const failed = [];
+      for (const change of applied.reverse()) {
+        try {
+          const path = await projectPath(project, change.path);
+          if (!(await projectFile(path))?.equals(change.incoming)) throw new Error('File changed during rename.');
+          await replaceFile(path, change.old);
+        } catch {
+          failed.push(change.path);
+        }
+      }
+      if (failed.length) throw new Error(`${error.message}\nCheck these paths against the backup:\n${failed.join('\n')}`);
+      throw error;
+    }
+    console.log(`Renamed tokens in ${changes.length} file(s). Future Zerone installs and updates will reuse these names.`);
+  });
+}
+
+async function matchesInstalledSource(path, contents, recorded, bundled, state) {
   if (hash(contents) === recorded) return true;
   const parser = path.endsWith('.css') ? 'css' : path.endsWith('.tsx') ? 'typescript' : null;
   if (!parser || !recorded || !bundled) return false;
 
-  const original = await readFile(bundled);
+  const original = await readEditionFile(bundled, path, state);
   const bundledText = original.toString('utf8');
   const matchesRecord = (text) => {
     const lf = text.replace(/\r\n/g, '\n');
@@ -347,6 +440,7 @@ async function switchEdition(project, edition, files) {
   const manifest = await projectFile(manifestPath);
   if (!manifest) throw new Error('Install Zerone with zerone init or zerone add before using switch.');
   const state = parseInstallState(manifest);
+  await checkEditionRenames(files, state);
   if (state.edition === edition) {
     console.log(`This app already uses Zerone ${edition}.`);
     return;
@@ -365,15 +459,15 @@ async function switchEdition(project, edition, files) {
   for (const [path, from] of destinations) {
     const destination = await projectPath(project, path);
     const old = await projectFile(destination);
-    const incoming = from ? await readFile(from) : null;
+    const incoming = from ? await readEditionFile(from, path, state) : null;
     if (incoming) next.files[path] = hash(incoming);
     else delete next.files[path];
     if (old === incoming || (old && incoming && old.equals(incoming))) continue;
-    if (old && !await matchesInstalledSource(path, old, state.files[path], installedSources.get(path))) {
+    if (old && !await matchesInstalledSource(path, old, state.files[path], installedSources.get(path), state)) {
       conflicts.push(path);
       continue;
     }
-    changes.push({ path, destination, from, old, incoming });
+    changes.push({ path, destination, old, incoming });
   }
   if (conflicts.length) {
     throw new Error(`Existing files differ from the recorded installation. Move or merge them before switching:\n${conflicts.map(path => `  ${path}`).join('\n')}`);
@@ -410,14 +504,14 @@ async function switchEdition(project, edition, files) {
     const applied = [];
     try {
       for (const change of changes) {
-        const { path, destination, old, from, incoming } = change;
+        const { path, destination, old, incoming } = change;
         const file = await projectFile(await projectPath(project, path));
         if (old ? !file?.equals(old) : file) throw new Error(`${path} changed during the switch.`);
         if (!incoming) await unlink(destination);
         else if (old) await replaceFile(destination, incoming);
         else {
           await mkdir(dirname(destination), { recursive: true });
-          await copyFile(from, destination, constants.COPYFILE_EXCL);
+          await writeFile(destination, incoming, { flag: 'wx' });
         }
         applied.push(change);
       }
@@ -448,6 +542,7 @@ async function update(project, edition, files, targets, overwrite) {
   if (!installedEdition) throw new Error('Install Zerone in this app with zerone init or zerone add before updating.');
   checkEdition(installedEdition, edition);
   const state = stored ?? { edition, files: {} };
+  await checkEditionRenames(files, state);
   const scope = state.components ? await componentFiles(files, componentCatalog(files), state.components) : files;
 
   const selected = new Set(targets.length ? [] : scope);
@@ -464,7 +559,7 @@ async function update(project, edition, files, targets, overwrite) {
   for (const [from, path] of selected) {
     const destination = await projectPath(project, path);
     const old = await projectFile(destination);
-    const incoming = await readFile(from);
+    const incoming = await readEditionFile(from, path, state);
     const usesLegacyAssets = old && /\/assets\/(?!zerone\/)/.test(
       /\.(?:tsx|css)$/.test(path) ? old.toString('utf8') : '',
     );
@@ -479,7 +574,7 @@ async function update(project, edition, files, targets, overwrite) {
     }
     const status = !old ? 'Add' : edited ? 'Replace local edits' : baseline ? 'Update' : 'Replace (previous version untracked)';
     console.log(`  ${status} ${path}`);
-    changes.push({ path, from, old, incoming });
+    changes.push({ path, old, incoming });
   }
   const completeAssetMigration = !targets.length && !pendingLegacyReferences;
   if (completeAssetMigration) {
@@ -509,6 +604,9 @@ async function update(project, edition, files, targets, overwrite) {
 
   await withProjectLock(project, async () => {
     const current = await installState(project, edition);
+    if (JSON.stringify(current.tokenRenames) !== JSON.stringify(state.tokenRenames)) {
+      throw new Error('Token renames changed after the preview. Run the command again.');
+    }
     for (const { path, old } of changes) {
       const file = await projectFile(await projectPath(project, path));
       if (old ? !file?.equals(old) : file) throw new Error(`${path} changed after the preview. Run the command again.`);
@@ -520,7 +618,7 @@ async function update(project, edition, files, targets, overwrite) {
     let applied = 0;
     let completed = false;
     try {
-      for (const { path, old, from, incoming } of changes) {
+      for (const { path, old, incoming } of changes) {
         const destination = await projectPath(project, path);
         if (old && !(await projectFile(destination))?.equals(old)) throw new Error(`${path} changed during the update.`);
         if (incoming === null) {
@@ -531,7 +629,7 @@ async function update(project, edition, files, targets, overwrite) {
           current.files[path] = hash(incoming);
         } else {
           await mkdir(dirname(destination), { recursive: true });
-          await copyFile(from, destination, constants.COPYFILE_EXCL);
+          await writeFile(destination, incoming, { flag: 'wx' });
           current.files[path] = hash(incoming);
         }
         applied++;
@@ -550,7 +648,7 @@ async function update(project, edition, files, targets, overwrite) {
 try {
   const { values, positionals } = parseArgs({
     allowPositionals: true,
-    options: { edition: { type: 'string' }, all: { type: 'boolean' }, overwrite: { type: 'boolean' }, help: { type: 'boolean', short: 'h' } },
+    options: { edition: { type: 'string' }, all: { type: 'boolean' }, overwrite: { type: 'boolean' }, apply: { type: 'boolean' }, help: { type: 'boolean', short: 'h' } },
   });
   if (values.help || !process.argv[2]) {
     console.log(usage);
@@ -563,15 +661,18 @@ try {
     const addComponents = command === 'add' && targets.length > 0 && !values.all && !values.overwrite;
     const list = command === 'list' && !targets.length && !values.all && !values.overwrite;
     const inspect = command === 'status' && !targets.length && !edition && !values.all && !values.overwrite;
+    const renameCommand = command === 'token' && targets[0] === 'rename' && !edition && !values.all && !values.overwrite;
     const validEdition = Object.hasOwn(legacyDocumentHashes, edition);
-    if (!(validEdition && (init || switchTo || upgrade || list) || addComponents && (!edition || validEdition) || inspect)) {
+    if (!(renameCommand || !values.apply && (validEdition && (init || switchTo || upgrade || list) || addComponents && (!edition || validEdition) || inspect))) {
       throw new Error(usage);
     }
     const project = process.cwd();
     if (!list && !(await existingFile(join(project, 'package.json')))?.isFile()) {
       throw new Error('Run this command from your React app folder containing package.json.');
     }
-    if (addComponents) {
+    if (renameCommand) {
+      await renameProjectTokens(project, parseRenamePairs(targets.slice(1)), values.apply);
+    } else if (addComponents) {
       await add(project, edition, [...new Set(targets.map((name) => name.toLowerCase()))]);
     } else if (inspect) {
       await status(project);
