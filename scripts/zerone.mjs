@@ -6,6 +6,7 @@ import { createInterface } from 'node:readline';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 import { componentCatalog, componentFiles } from './zerone-components.mjs';
+import { matchingTokens, tokenClosure, tokenReferences, tokenSheet, unusedComponents, unusedTokens, withoutTokens, withTokens } from './zerone-prune.mjs';
 import { checkBundledRenames, checkRenameCollisions, checkRenameSources, declaredTokens, parseRenamePairs, projectTokenFiles, renameTokens, validateRenameBatch } from './zerone-token-renames.mjs';
 import { currentZeroneDependency, isPinnedZeroneRelease, lockedZeroneCommit, withLatestZeroneRelease } from './zerone-upgrade.mjs';
 
@@ -19,6 +20,8 @@ const usage = `Usage:
   zerone upgrade
   zerone update <file> [file ...] --edition <2.0|2.0-lite>
   zerone update --all --edition <2.0|2.0-lite>
+  zerone prune [--apply]
+  zerone token add <token-or-group> [token-or-group ...] [--dry-run]
   zerone token rename <old> to <new> [--and <old> to <new> ...] [--dry-run]
   Rename asks for confirmation. Use --dry-run for preview only.
   The older <old> <new> syntax previews unless you pass --apply.
@@ -118,6 +121,12 @@ function parseInstallState(stored) {
     if (!Array.isArray(state.tokenRenames)) throw new Error(`Invalid token renames in ${statePath}.`);
     state.tokenRenames.forEach(validateRenameBatch);
   }
+  for (const [key, pattern] of [['prunedTokens', /^--[a-z][\w-]*$/], ['prunedComponents', /^[a-z][a-z0-9-]*$/]]) {
+    const values = state[key];
+    if (values !== undefined && (!Array.isArray(values) || values.some(value => typeof value !== 'string' || !pattern.test(value)))) {
+      throw new Error(`Invalid ${key} in ${statePath}.`);
+    }
+  }
   return state;
 }
 
@@ -146,6 +155,72 @@ async function readEditionFile(from, path, state) {
   const data = await readFile(from);
   if (!state.tokenRenames?.length || !/\.(?:css|tsx|md)$/.test(path)) return data;
   return Buffer.from(renameTokens(data.toString('utf8'), state.tokenRenames));
+}
+
+async function bundledTokens(files, state) {
+  const [from] = files.find(([, path]) => path === tokenPath);
+  return tokenSheet((await readEditionFile(from, tokenPath, state)).toString('utf8'));
+}
+
+function componentPaths(path) {
+  return [path, path.replace(/\.tsx$/, '.css')];
+}
+
+async function managedScope(files, state) {
+  const catalog = componentCatalog(files);
+  const pruned = new Set(state.prunedComponents ?? []);
+  if (!pruned.size && !state.components) return { files, restored: [] };
+  const roots = (state.components ?? [...catalog.keys()]).filter(name => !pruned.has(name));
+  const dependencies = await componentFiles(files, catalog, roots);
+  const needed = new Set(dependencies.map(([, path]) => path));
+  const restored = [...pruned].filter(name => needed.has(catalog.get(name)));
+  if (state.components) return { files: dependencies, restored };
+  const omitted = new Set([...pruned].filter(name => catalog.has(name)).flatMap(name => componentPaths(catalog.get(name))));
+  return { files: files.filter(([, path]) => !omitted.has(path) || needed.has(path)), restored };
+}
+
+function rememberPrune(state, key, values) {
+  if (values.length) state[key] = [...new Set(values)].sort();
+  else delete state[key];
+}
+
+async function usageFiles(project, overlay = new Map(), reportLink) {
+  const files = new Map();
+  const relevant = path => path !== tokenPath && !path.startsWith('skills/zerone/') && !/\.md$/i.test(path);
+  for await (const path of projectTokenFiles(project, readdir, '', reportLink && (path => {
+    if (relevant(path)) reportLink(path);
+  }))) {
+    if (!relevant(path) || overlay.has(path)) continue;
+    const contents = await projectFile(await projectPath(project, path));
+    if (contents) files.set(path, contents.toString('utf8'));
+  }
+  for (const [path, data] of overlay) {
+    if (data && relevant(path) && /\.(?:[jt]sx?|css|svg)$/.test(path)) files.set(path, data.toString('utf8'));
+  }
+  return files;
+}
+
+async function planPrunedTokens(project, files, state, changes, updateTokens) {
+  const pruned = new Set(state.prunedTokens ?? []);
+  const old = await projectFile(await projectPath(project, tokenPath));
+  const bundled = await bundledTokens(files, state);
+  if (!pruned.size) return { old, incoming: Buffer.from(bundled.css), restored: [] };
+  const local = old ? tokenSheet(old.toString('utf8')) : null;
+  const future = updateTokens || !local ? bundled : local;
+  const known = new Set([...bundled.byName.keys(), ...(local?.byName.keys() ?? [])]);
+  const sources = await usageFiles(project, new Map(changes.map(({ path, incoming }) => [path, incoming])));
+  const { roots, review } = tokenReferences(sources, known);
+  for (const name of future.byName.keys()) if (!pruned.has(name)) {
+    if (!roots.has(name)) roots.set(name, tokenPath);
+  }
+  const needed = tokenClosure([future, bundled], [...roots, ...review]);
+  const restored = [...pruned].filter(name => needed.has(name) && bundled.byName.has(name));
+  for (const name of restored) {
+    console.log(`  Restore ${name} (required by ${needed.get(name)})`);
+    pruned.delete(name);
+  }
+  const css = future === bundled ? withoutTokens(bundled, pruned) : withTokens(local, bundled, new Set(restored));
+  return { old, incoming: Buffer.from(css), restored };
 }
 
 async function legacyEdition(project) {
@@ -182,6 +257,9 @@ async function withProjectLock(project, run) {
 
 async function install(project, edition, files) {
   const state = await installState(project, edition);
+  if (state.prunedTokens?.length || state.prunedComponents?.length) {
+    throw new Error('This installation has saved prune choices. Use zerone update --all to update it or zerone add to restore components.');
+  }
   await checkEditionRenames(files, state);
   if (Object.keys(state.files).length && state.assetRoot !== assetRoot) throw new Error(assetMigration);
 
@@ -246,23 +324,41 @@ async function add(project, requestedEdition, components) {
     if (state.components || !previousEdition) {
       state.components = [...new Set([...(state.components ?? []), ...components])].sort();
     }
-    const selected = await componentFiles(files, catalog, state.components ?? components);
+    const requested = await componentFiles(files, catalog, components);
+    const requestedPaths = new Set(requested.map(([, path]) => path));
+    const restored = (state.prunedComponents ?? []).filter(name => requestedPaths.has(catalog.get(name)));
+    rememberPrune(state, 'prunedComponents', (state.prunedComponents ?? []).filter(name => !restored.includes(name)));
+    const selected = state.components ? (await managedScope(files, state)).files : requested;
     const pending = [];
     const kept = [];
     for (const [from, path] of selected) {
-      const to = await projectPath(project, path);
-      const existing = await projectFile(to);
+      if (path === tokenPath && state.prunedTokens?.length) continue;
+      const existing = await projectFile(await projectPath(project, path));
       const incoming = await readEditionFile(from, path, state);
       if (existing && !existing.equals(incoming)) kept.push(path);
-      if (!existing) pending.push([incoming, to]);
+      if (!existing) pending.push({ path, old: null, incoming });
       // Keep recorded local edits. For an existing untracked file, use the shipped hash as a conservative baseline.
       if (!existing || !Object.hasOwn(state.files, path)) state.files[path] = hash(incoming);
     }
-    // Record the intended selection before copying so a retry can finish a partial install.
-    await replaceFile(await projectPath(project, statePath), `${JSON.stringify(state, null, 2)}\n`);
-    for (const [incoming, to] of pending) {
-      await mkdir(dirname(to), { recursive: true });
-      await writeFile(to, incoming, { flag: 'wx' });
+    if (state.prunedTokens?.length) {
+      const { old, incoming, restored: tokens } = await planPrunedTokens(project, files, state, pending, false);
+      if (!old?.equals(incoming)) {
+        pending.push({ path: tokenPath, old, incoming });
+        if (!old || state.files[tokenPath] === hash(old)) state.files[tokenPath] = hash(incoming);
+      }
+      rememberPrune(state, 'prunedTokens', state.prunedTokens.filter(name => !tokens.includes(name)));
+    }
+    if (restored.length || stored?.prunedTokens?.length) {
+      const old = await projectFile(await projectPath(project, statePath));
+      await applyPruneChanges(project, old, state, pending, 'add-');
+    } else {
+      // Record the intended selection before copying so a retry can finish a partial install.
+      await replaceFile(await projectPath(project, statePath), `${JSON.stringify(state, null, 2)}\n`);
+      for (const { path, incoming } of pending) {
+        const to = await projectPath(project, path);
+        await mkdir(dirname(to), { recursive: true });
+        await writeFile(to, incoming, { flag: 'wx' });
+      }
     }
     for (const path of kept) console.log(`  Keep ${path} (existing file differs)`);
     console.log(`Zerone ${edition}: ${components.join(', ')}. ${pending.length} files added.`);
@@ -293,7 +389,9 @@ async function status(project) {
   console.log(`Edition: ${edition}`);
   console.log(`Installation: ${state?.components ? 'selected components' : state ? 'whole edition' : 'legacy (untracked)'}`);
   console.log(`Installed components: ${installedComponents.join(', ') || 'none'}`);
-  if (state?.components) console.log(`Selected components: ${state.components.join(', ')}`);
+  if (state?.components) console.log(`Selected components: ${state.components.filter(name => !state.prunedComponents?.includes(name)).join(', ') || 'none'}`);
+  if (state?.prunedComponents?.length) console.log(`Pruned components: ${state.prunedComponents.join(', ')}`);
+  if (state?.prunedTokens?.length) console.log(`Pruned tokens: ${state.prunedTokens.length}`);
   console.log(state ? `Locally modified files: ${modified.join(', ') || 'none'}` : 'Locally modified files: unknown without an installation record');
   if (missing.length) console.log(`Missing tracked files: ${missing.join(', ')}`);
 }
@@ -321,6 +419,160 @@ async function backupFiles(project, prefix, files) {
   console.log(`Backup saved to ${portable(relative(project, backup))}/`);
 }
 
+// Caller holds the project lock. Restore previously written files if a later write fails.
+async function applyPruneChanges(project, manifest, next, changes, prefix) {
+  const manifestPath = await projectPath(project, statePath);
+  const assertCurrent = async ({ path, old }) => {
+    const file = await projectFile(await projectPath(project, path));
+    if (old ? !file?.equals(old) : file) throw new Error(`${path} changed after the preview. Run the command again.`);
+  };
+  await assertCurrent({ path: statePath, old: manifest });
+  for (const change of changes) await assertCurrent(change);
+  await backupFiles(project, prefix, [{ path: statePath, old: manifest }, ...changes].filter(({ old }) => old));
+  const applied = [];
+  try {
+    for (const change of changes) {
+      await assertCurrent(change);
+      const to = await projectPath(project, change.path);
+      if (!change.incoming) await unlink(to);
+      else if (change.old) await replaceFile(to, change.incoming);
+      else {
+        await mkdir(dirname(to), { recursive: true });
+        await writeFile(to, change.incoming, { flag: 'wx' });
+      }
+      applied.push(change);
+    }
+    await assertCurrent({ path: statePath, old: manifest });
+    await replaceFile(manifestPath, `${JSON.stringify(next, null, 2)}\n`);
+  } catch (error) {
+    const failed = [];
+    for (const { path, old, incoming } of applied.reverse()) {
+      try {
+        const to = await projectPath(project, path);
+        const file = await projectFile(to);
+        if (incoming ? !file?.equals(incoming) : file) throw new Error('File changed during rollback.');
+        if (old) await replaceFile(to, old);
+        else await unlink(to);
+      } catch {
+        failed.push(path);
+      }
+    }
+    if (failed.length) throw new Error(`${error.message}\nCheck these paths against the backup:\n${failed.join('\n')}`);
+    throw error;
+  }
+}
+
+function preparePrune(state, installed, bundled, sources, files) {
+  const candidates = new Map();
+  for (const [name, path] of componentCatalog(files)) {
+    const paths = componentPaths(path).filter(file => sources.has(file));
+    // Keep untracked or locally edited modules and their dependencies.
+    if (!paths.includes(path) || paths.some(file => hash(sources.get(file)) !== state.files[file])) continue;
+    const exported = path.slice(sourcePath.length + 1, -4);
+    const css = sources.get(componentPaths(path)[1]) ?? '';
+    const classes = [...css.matchAll(/(?<![\w.-])\.([a-z][\w-]*)/gi)].map(match => match[1]);
+    const identifiers = [...new Set([exported, ...classes])].join('|');
+    const modulePath = `/(?:${name}|${exported})(?=\\.[cm]?[jt]sx?\\b|\\.css\\b|['\"\x60])`;
+    const references = new RegExp(`(?<![\\w-])(?:${identifiers})(?![\\w-])|${modulePath}`, 'i');
+    candidates.set(name, { name, paths, classes, references });
+  }
+  const components = unusedComponents(candidates, sources);
+  const removedPaths = new Set(components.removable.flatMap(entry => entry.paths));
+  const tokens = unusedTokens(installed, bundled, [...sources].filter(([path]) => !removedPaths.has(path)));
+  return { components, tokens };
+}
+
+async function pruneProject(project, apply) {
+  const manifest = await projectFile(await projectPath(project, statePath));
+  if (!manifest) throw new Error('Install Zerone with zerone init or zerone add before pruning.');
+  const state = parseInstallState(manifest);
+  const old = await projectFile(await projectPath(project, tokenPath));
+  if (!old) throw new Error(`Restore ${tokenPath} before pruning.`);
+  const local = tokenSheet(old.toString('utf8'));
+  const files = await editionFiles(state.edition);
+  const bundled = await bundledTokens(files, state);
+  const linked = [];
+  const sources = await usageFiles(project, new Map(), path => linked.push(path));
+  if (linked.length) {
+    console.log(`Review linked project paths before pruning. Their references could not be checked: ${linked.join(', ')}`);
+    return;
+  }
+  const { components, tokens } = preparePrune(state, local, bundled, sources, files);
+  for (const { name } of components.removable) console.log(`  Remove component ${name}`);
+  for (const name of tokens.removable) console.log(`  Remove token ${name}`);
+  if (components.review.size) console.log(`  Review dynamic component references in ${[...components.review].join(', ')}. Potential dependencies were kept.`);
+  if (tokens.review.size) {
+    const locations = [...new Set(tokens.review.values())].join(', ');
+    console.log(`  Review dynamic token references in ${locations}. ${tokens.review.size} possible tokens were kept.`);
+  }
+  const count = `${components.removable.length} component(s) and ${tokens.removable.size} token(s)`;
+  console.log(`Zerone ${state.edition}: ${count} eligible for removal.`);
+  if (!apply) {
+    console.log('Preview only. Use --apply to confirm and back up eligible files.');
+    return;
+  }
+  if (!components.removable.length && !tokens.removable.size) return;
+  if (!await confirm(`Prune ${count}?`)) {
+    console.log('Prune cancelled.');
+    return;
+  }
+  await withProjectLock(project, async () => {
+    const current = await usageFiles(project, new Map(), path => linked.push(path));
+    if (linked.length || current.size !== sources.size || [...sources].some(([path, text]) => current.get(path) !== text)) {
+      throw new Error('Project references changed after the preview. Run prune again.');
+    }
+    const next = { ...state, files: { ...state.files } };
+    rememberPrune(next, 'prunedComponents', [...(state.prunedComponents ?? []), ...components.removable.map(({ name }) => name)]);
+    rememberPrune(next, 'prunedTokens', [...(state.prunedTokens ?? []), ...tokens.removable]);
+    const changes = components.removable.flatMap(({ paths }) => paths.map(path => {
+      delete next.files[path];
+      return { path, old: Buffer.from(sources.get(path)), incoming: null };
+    }));
+    if (tokens.removable.size) {
+      const incoming = Buffer.from(withoutTokens(local, tokens.removable));
+      if (state.files[tokenPath] === hash(old)) next.files[tokenPath] = hash(incoming);
+      changes.push({ path: tokenPath, old, incoming });
+    }
+    await applyPruneChanges(project, manifest, next, changes, 'prune-');
+    console.log(`Pruned ${count}.`);
+  });
+}
+
+async function addProjectTokens(project, targets, dryRun) {
+  const manifest = await projectFile(await projectPath(project, statePath));
+  if (!manifest) throw new Error('Install Zerone with zerone init or zerone add before adding tokens.');
+  const state = parseInstallState(manifest);
+  const old = await projectFile(await projectPath(project, tokenPath));
+  if (!old) throw new Error(`Restore ${tokenPath} before adding tokens.`);
+  const local = tokenSheet(old.toString('utf8'));
+  const bundled = await bundledTokens(await editionFiles(state.edition), state);
+  const selected = matchingTokens(bundled, targets, state.tokenRenames);
+  const needed = tokenClosure([local, bundled], [...selected].map(name => [name, 'requested']));
+  const incoming = Buffer.from(withTokens(local, bundled, new Set(needed.keys())));
+  const next = { ...state, files: { ...state.files } };
+  rememberPrune(next, 'prunedTokens', (state.prunedTokens ?? []).filter(name => !needed.has(name)));
+  if (old.equals(incoming) && JSON.stringify(next) === JSON.stringify(state)) {
+    console.log('Requested tokens and their dependencies are already present.');
+    return;
+  }
+  for (const [name, reason] of needed) {
+    const modes = new Set((local.byName.get(name) ?? []).map(({ block }) => block.key));
+    if (bundled.byName.get(name)?.some(({ block }) => !modes.has(block.key))) console.log(`  Add ${name} (${reason === 'requested' ? reason : `required by ${reason}`})`);
+  }
+  if (dryRun) {
+    console.log('Preview only. No files changed.');
+    return;
+  }
+  if (!await confirm('Restore these tokens?')) {
+    console.log('Token add cancelled.');
+    return;
+  }
+  if (state.files[tokenPath] === hash(old)) next.files[tokenPath] = hash(incoming);
+  await withProjectLock(project, () => applyPruneChanges(project, manifest, next,
+    [{ path: tokenPath, old, incoming }], 'token-add-'));
+  console.log(`Updated ${tokenPath}. Existing token values were preserved.`);
+}
+
 async function renameProjectTokens(project, batch, apply) {
   const manifestPath = await projectPath(project, statePath);
   const manifest = await projectFile(manifestPath);
@@ -330,6 +582,7 @@ async function renameProjectTokens(project, batch, apply) {
   if (!tokens) throw new Error(`Restore ${tokenPath} before renaming tokens.`);
   checkRenameSources(declaredTokens(tokens.toString('utf8')), batch);
   const next = { ...state, files: { ...state.files }, tokenRenames: [...(state.tokenRenames ?? []), batch] };
+  if (state.prunedTokens) next.prunedTokens = state.prunedTokens.map(name => renameTokens(name, [batch])).sort();
   await checkEditionRenames(await editionFiles(state.edition), next);
 
   const declarations = [];
@@ -449,7 +702,7 @@ async function switchEdition(project, edition, files) {
     return;
   }
 
-  const scope = state.components ? await componentFiles(files, componentCatalog(files), state.components) : files;
+  const { files: scope, restored } = await managedScope(files, state);
   const destinations = new Map(scope.map(([from, path]) => [path, from]));
   const installedSources = new Map((await editionFiles(state.edition)).map(([from, path]) => [path, from]));
   for (const path of installedSources.keys()) {
@@ -459,7 +712,9 @@ async function switchEdition(project, edition, files) {
   const changes = [];
   const conflicts = [];
   const next = { ...state, edition, assetRoot, files: { ...state.files } };
+  rememberPrune(next, 'prunedComponents', (state.prunedComponents ?? []).filter(name => !restored.includes(name)));
   for (const [path, from] of destinations) {
+    if (path === tokenPath && state.prunedTokens?.length) continue;
     const destination = await projectPath(project, path);
     const old = await projectFile(destination);
     const incoming = from ? await readEditionFile(from, path, state) : null;
@@ -472,6 +727,14 @@ async function switchEdition(project, edition, files) {
     }
     changes.push({ path, destination, old, incoming });
   }
+  if (state.prunedTokens?.length) {
+    const destination = await projectPath(project, tokenPath);
+    const { old, incoming, restored: tokens } = await planPrunedTokens(project, files, state, changes, true);
+    if (old && !old.equals(incoming) && hash(old) !== state.files[tokenPath]) conflicts.push(tokenPath);
+    else if (!old?.equals(incoming)) changes.push({ path: tokenPath, destination, old, incoming });
+    next.files[tokenPath] = hash(incoming);
+    rememberPrune(next, 'prunedTokens', state.prunedTokens.filter(name => !tokens.includes(name)));
+  }
   if (conflicts.length) {
     throw new Error(`Existing files differ from the recorded installation. Move or merge them before switching:\n${conflicts.map(path => `  ${path}`).join('\n')}`);
   }
@@ -481,6 +744,7 @@ async function switchEdition(project, edition, files) {
   }
 
   console.log(`Switch Zerone ${state.edition} to ${edition}:`);
+  for (const name of restored) console.log(`  Restore component ${name} (required by an installed component)`);
   for (const { path, old, incoming } of changes) {
     const action = !incoming ? 'Remove' : old ? 'Replace' : 'Add';
     console.log(`  ${action} ${path}`);
@@ -566,20 +830,31 @@ async function update(project, edition, files, targets, overwrite, upgrade) {
   checkEdition(installedEdition, edition);
   const state = stored ?? { edition, files: {} };
   await checkEditionRenames(files, state);
-  const scope = state.components ? await componentFiles(files, componentCatalog(files), state.components) : files;
+  const { files: scope, restored } = await managedScope(files, state);
 
   const selected = new Set(targets.length ? [] : scope);
   for (const target of targets) {
     const match = files.find(([, path]) => path === target || path === `${sourcePath}/${target}`);
     if (!match) throw new Error(`Zerone ${edition} does not ship ${target}.`);
-    if (state.components && !scope.includes(match) && !Object.hasOwn(state.files, match[1])) {
+    if (!scope.includes(match) && !Object.hasOwn(state.files, match[1])) {
       throw new Error(`${target} is outside this installation. Use zerone add to install its component.`);
     }
     selected.add(match);
   }
+  if (targets.length && restored.length) {
+    for (const file of await componentFiles(files, componentCatalog(files), restored)) {
+      if (!Object.hasOwn(state.files, file[1])) selected.add(file);
+    }
+  }
+  for (const name of restored) console.log(`  Restore component ${name} (required by an installed component)`);
   const changes = [];
   let pendingLegacyReferences = false;
+  let updateTokens = false;
   for (const [from, path] of selected) {
+    if (path === tokenPath && state.prunedTokens?.length) {
+      updateTokens = true;
+      continue;
+    }
     const destination = await projectPath(project, path);
     const old = await projectFile(destination);
     const incoming = await readEditionFile(from, path, state);
@@ -599,6 +874,22 @@ async function update(project, edition, files, targets, overwrite, upgrade) {
     console.log(`  ${status} ${path}`);
     changes.push({ path, old, incoming });
   }
+  const preserveTokenEdits = state.prunedTokens?.length && !overwrite;
+  let restoredTokens = [];
+  if (state.prunedTokens?.length) {
+    const local = await projectFile(await projectPath(project, tokenPath));
+    const edited = local && hash(local) !== state.files[tokenPath];
+    if (updateTokens && preserveTokenEdits && edited) {
+      console.log(`  Keep local values in ${tokenPath} (use --overwrite to replace)`);
+    }
+    const { old, incoming, restored: tokens } = await planPrunedTokens(project, files, state, changes,
+      updateTokens && !(preserveTokenEdits && edited));
+    restoredTokens = tokens;
+    if (!old?.equals(incoming)) {
+      console.log(`  ${old ? 'Update' : 'Add'} ${tokenPath}`);
+      changes.push({ path: tokenPath, old, incoming, keepBaseline: Boolean(preserveTokenEdits && edited) });
+    }
+  }
   const completeAssetMigration = !targets.length && !pendingLegacyReferences;
   if (completeAssetMigration) {
     for (const change of await legacyAssetChanges(project, state, scope)) {
@@ -616,7 +907,7 @@ async function update(project, edition, files, targets, overwrite, upgrade) {
     }
   }
   const recordAssetRoot = completeAssetMigration && state.assetRoot !== assetRoot;
-  if (!changes.length && !recordAssetRoot && !upgrade?.installCli) {
+  if (!changes.length && !recordAssetRoot && !upgrade?.installCli && !restored.length && !restoredTokens.length) {
     console.log('No files to update.');
     return;
   }
@@ -649,12 +940,15 @@ async function update(project, edition, files, targets, overwrite, upgrade) {
         }
         console.log(`Installed Zerone CLI ${upgrade.tag}.`);
       }
-    } else if (replaced.length) await backupFiles(project, 'update-', replaced);
+    } else if (replaced.length || restored.length || restoredTokens.length) {
+      const manifest = restored.length || restoredTokens.length ? await projectFile(await projectPath(project, statePath)) : null;
+      await backupFiles(project, 'update-', [...replaced, ...(manifest ? [{ path: statePath, old: manifest }] : [])]);
+    }
 
     let applied = 0;
     let completed = false;
     try {
-      for (const { path, old, incoming } of changes) {
+      for (const { path, old, incoming, keepBaseline } of changes) {
         const destination = await projectPath(project, path);
         if (old && !(await projectFile(destination))?.equals(old)) throw new Error(`${path} changed during the update.`);
         if (incoming === null) {
@@ -662,7 +956,7 @@ async function update(project, edition, files, targets, overwrite, upgrade) {
           delete current.files[path];
         } else if (old) {
           await replaceFile(destination, incoming);
-          current.files[path] = hash(incoming);
+          if (!keepBaseline) current.files[path] = hash(incoming);
         } else {
           await mkdir(dirname(destination), { recursive: true });
           await writeFile(destination, incoming, { flag: 'wx' });
@@ -673,7 +967,9 @@ async function update(project, edition, files, targets, overwrite, upgrade) {
       completed = true;
     } finally {
       if (completed && recordAssetRoot) current.assetRoot = assetRoot;
-      if (applied || (completed && recordAssetRoot)) {
+      if (completed && restored.length) rememberPrune(current, 'prunedComponents', state.prunedComponents.filter(name => !restored.includes(name)));
+      if (completed && restoredTokens.length) rememberPrune(current, 'prunedTokens', state.prunedTokens.filter(name => !restoredTokens.includes(name)));
+      if (applied || (completed && (recordAssetRoot || restored.length || restoredTokens.length))) {
         await replaceFile(await projectPath(project, statePath), `${JSON.stringify(current, null, 2)}\n`);
       }
     }
@@ -703,16 +999,22 @@ try {
     const list = command === 'list' && !targets.length && !values.all && !values.overwrite;
     const inspect = command === 'status' && !targets.length && !edition && !values.all && !values.overwrite;
     const renameCommand = command === 'token' && targets[0] === 'rename' && !edition && !values.all && !values.overwrite;
+    const prune = command === 'prune' && !targets.length && !edition && !values.all && !values.overwrite && !values.and && !values['dry-run'];
+    const tokenAdd = command === 'token' && targets[0] === 'add' && targets.length > 1 && !edition && !values.all && !values.overwrite && !values.and && !values.apply;
     const validEdition = Object.hasOwn(legacyDocumentHashes, edition);
     const renameOptions = values.apply || values.and || values['dry-run'];
-    if (!(renameCommand || !renameOptions && (validEdition && (init || switchTo || updateFiles || list) || addComponents && (!edition || validEdition) || inspect || upgrade))) {
+    if (!(prune || tokenAdd || renameCommand || !renameOptions && (validEdition && (init || switchTo || updateFiles || list) || addComponents && (!edition || validEdition) || inspect || upgrade))) {
       throw new Error(usage);
     }
     const project = process.cwd();
     if (!list && !(await existingFile(join(project, 'package.json')))?.isFile()) {
       throw new Error('Run this command from your React app folder containing package.json.');
     }
-    if (renameCommand) {
+    if (prune) {
+      await pruneProject(project, values.apply);
+    } else if (tokenAdd) {
+      await addProjectTokens(project, targets.slice(1), values['dry-run']);
+    } else if (renameCommand) {
       if (values.apply && values['dry-run']) throw new Error('Choose either --apply or --dry-run.');
       // Keep --and in its original position between rename pairs.
       const [tokenWord, renameWord, ...input] = tokens.flatMap(token =>

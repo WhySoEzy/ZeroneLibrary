@@ -10,6 +10,7 @@
   "files": [
     "scripts/zerone.mjs",
     "scripts/zerone-components.mjs",
+    "scripts/zerone-prune.mjs",
     "scripts/zerone-token-renames.mjs",
     "scripts/zerone-upgrade.mjs",
     "editions/",

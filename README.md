@@ -212,6 +212,34 @@ Group renames preserve shade and alpha suffixes. Declarations and literal refere
 
 Zerone stores the rename rules in `.zerone/install.json` and reapplies them on later `add`, `update` and `switch` commands. Keep that record with your app. `update` still skips managed files with local edits by default.
 
+### Prune unused tokens and components
+
+Run this from your app folder after wiring up its components and theme. Zerone checks app source and installed files for references, including dependencies through components and Light and Dark token declarations.
+
+```sh
+npx zerone prune --apply
+```
+
+Omit `--apply` to preview. With `--apply`, review the candidates and confirm once. The CLI preserves edited component files and customized token declarations, and flags detected dynamic references for review. Changes are backed up under `.zerone/backups/prune-*/`. Keep `.zerone/install.json` so later updates remember which items were removed. Updates preview any removed item that a retained component or token needs again.
+
+### Restore tokens
+
+Restore a single shade from the installed edition:
+
+```sh
+npx zerone token add color/primary/900
+```
+
+To restore a whole group, including shades and alpha tokens:
+
+```sh
+npx zerone token add color/primary
+```
+
+You can pass several paths separated by spaces. Add `--dry-run` to preview. The CLI restores required dependencies and applies saved renames while preserving existing declarations. It backs up the CSS and installation record before applying. For a previously customized value, refer to the backup from the prune. To restore a component, use `npx zerone add <component>`.
+
+Both commands support 2.0 and 2.0 Lite and require a CLI newer than `v1.1.0`.
+
 ## Text styles
 
 Import `zerone-typography.css` from the same edition as your tokens to apply a Figma Text style with one CSS class.

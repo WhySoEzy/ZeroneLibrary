@@ -11,6 +11,75 @@ import { format } from 'prettier';
 const cli = fileURLToPath(new URL('../scripts/zerone.mjs', import.meta.url));
 
 for (const edition of ['2.0', '2.0-lite']) {
+  test(`prunes and restores Zerone ${edition} components and tokens`, async context => {
+    const project = await mkdtemp(join(tmpdir(), 'zerone-prune-test-'));
+    context.after(() => rm(project, { recursive: true, force: true }));
+    await writeFile(join(project, 'package.json'), '{}');
+    const run = (args, input) => {
+      const result = spawnSync(process.execPath, [cli, ...args], { cwd: project, input, encoding: 'utf8', timeout: 15000 });
+      assert.equal(result.status, 0, result.stderr);
+      return result.stdout;
+    };
+    const css = join(project, 'src/zerone/zerone-tokens.css');
+    const install = join(project, '.zerone/install.json');
+    run(['add', 'button', 'modal', 'avatar', '--edition', edition]);
+    const before = await readFile(css, 'utf8');
+    await writeFile(join(project, 'src/App.tsx'), [
+      "import { Modal } from './zerone/Modal';",
+      "import { Button } from './zerone/Button';",
+      'export const css = `var(--color-blue-${shade})`;',
+      'export const accent = "var(--bg-brand-primary)";',
+    ].join('\n'));
+    const preview = run(['prune']);
+    assert.match(preview, /Remove component avatar/);
+    assert.doesNotMatch(preview, /Remove component (?:modal|close-button|button)\b/);
+    assert.match(preview, /Remove token --color-primary-950/);
+    assert.doesNotMatch(preview, /Remove token --color-primary-600\b|Remove token --color-blue-900\b/);
+    assert.match(preview, /Review dynamic token references in src\/App\.tsx/);
+    assert.equal(await readFile(css, 'utf8'), before);
+    assert.match(run(['prune', '--apply'], 'n\n'), /Prune cancelled/);
+    assert.equal(await readFile(css, 'utf8'), before);
+
+    const applied = run(['prune', '--apply'], 'y\n');
+    const backups = join(project, '.zerone/backups');
+    const folder = /Backup saved to \.zerone\/backups\/([^/]+)/.exec(applied)[1];
+    assert.equal(await readFile(join(backups, folder, 'src/zerone/zerone-tokens.css'), 'utf8'), before);
+    await assert.rejects(readFile(join(project, 'src/zerone/Avatar.tsx')), { code: 'ENOENT' });
+    assert.ok(await readFile(join(project, 'src/zerone/CloseButton.tsx')));
+    assert.doesNotMatch(await readFile(css, 'utf8'), /--color-primary-950\s*:/);
+    assert.ok(JSON.parse(await readFile(install, 'utf8')).prunedComponents.includes('avatar'));
+    run(['update', '--all', '--edition', edition], 'y\n');
+    await assert.rejects(readFile(join(project, 'src/zerone/Avatar.tsx')), { code: 'ENOENT' });
+    assert.doesNotMatch(await readFile(css, 'utf8'), /--color-primary-950\s*:/);
+
+    const addAlias = run(['token', 'add', 'bg/dim/orange/primary'], 'y\n');
+    assert.match(addAlias, /Add --color-orange-dark-40 \(required by --bg-dim-orange-primary\)/);
+    const withAlias = await readFile(css, 'utf8');
+    assert.match(withAlias, /--bg-dim-orange-primary: var\(--color-orange-50\)/);
+    assert.equal((withAlias.match(/--bg-dim-orange-primary: var\(--color-orange-dark-40\)/g) ?? []).length, 2);
+
+    run(['token', 'rename', 'color/primary', 'to', 'color/bluesea'], 'y\n');
+    assert.match(run(['token', 'add', 'color/primary/950', '--dry-run']), /Add --color-bluesea-950/);
+    assert.doesNotMatch(await readFile(css, 'utf8'), /--color-bluesea-950\s*:/);
+    run(['token', 'add', 'color/bluesea/950'], 'y\n');
+    assert.match(await readFile(css, 'utf8'), /--color-bluesea-950\s*:/);
+    assert.ok(!JSON.parse(await readFile(install, 'utf8')).prunedTokens.includes('--color-bluesea-950'));
+
+    const custom = (await readFile(css, 'utf8')).replace(/(--color-bluesea-600:\s*)[^;]+/, '$1#123456');
+    await writeFile(css, custom);
+    run(['token', 'add', 'color/primary'], 'y\n');
+    const restored = await readFile(css, 'utf8');
+    assert.match(restored, /--color-bluesea-600:\s*#123456;/);
+    assert.match(restored, /--color-bluesea-alpha-10\s*:/);
+    assert.doesNotMatch(restored, /--color-primary-950\s*:/);
+    run(['add', 'avatar']);
+    assert.ok(await readFile(join(project, 'src/zerone/Avatar.tsx')));
+    assert.ok(!JSON.parse(await readFile(install, 'utf8')).prunedComponents?.includes('avatar'));
+    assert.match(await readFile(css, 'utf8'), /--color-bluesea-600:\s*#123456;/);
+  });
+}
+
+for (const edition of ['2.0', '2.0-lite']) {
   test(`upgrades the CLI and selected ${edition} files after one confirmation`, async context => {
     const root = await mkdtemp(join(tmpdir(), 'zerone-upgrade-test-'));
     context.after(() => rm(root, { recursive: true, force: true }));
@@ -36,7 +105,7 @@ if (staging) {
   cpSync(join(process.env.ZERONE_TEST_SOURCE, 'editions', '${edition}'), join(candidate, 'editions', '${edition}'), { recursive: true });
   cpSync(join(process.env.ZERONE_TEST_SOURCE, 'skills'), join(candidate, 'skills'), { recursive: true });
   for (const path of ['LICENSE', 'THIRD_PARTY_NOTICES.md']) cpSync(join(process.env.ZERONE_TEST_SOURCE, path), join(candidate, path));
-  appendFileSync(join(candidate, 'editions', '${edition}', 'Button.css'), '\\n/* release adds var(--color-primary-600) */\\n');
+  appendFileSync(join(candidate, 'editions', '${edition}', 'Button.css'), '\\n.button:hover { color: var(--color-primary-950); }\\n');
   appendFileSync(join(candidate, 'editions', '${edition}', 'Button.tsx'), '\\n// release\\n');
 } else {
   manifest.devDependencies['zerone-library-source'] = 'github:WhySoEzy/ZeroneLibrary#${commit}';
@@ -52,6 +121,11 @@ writeFileSync('package-lock.json', JSON.stringify(lock));
     assert.equal(run(['add', 'button', '--edition', edition]).status, 0);
     const rename = run(['token', 'rename', 'color/primary', 'to', 'color/bluesea'], 'y\n');
     assert.equal(rename.status, 0, rename.stderr);
+    await writeFile(join(project, 'src/App.tsx'), "export { Button } from './zerone/Button';\n");
+    const prune = run(['prune', '--apply'], 'y\n');
+    assert.equal(prune.status, 0, prune.stderr);
+    const tokens = join(project, 'src/zerone/zerone-tokens.css');
+    assert.doesNotMatch(await readFile(tokens, 'utf8'), /--color-bluesea-950\s*:/);
     const button = join(project, 'src/zerone/Button.css');
     const tsx = join(project, 'src/zerone/Button.tsx');
     const before = await readFile(button, 'utf8');
@@ -61,14 +135,17 @@ writeFileSync('package-lock.json', JSON.stringify(lock));
     const cancelled = run(['upgrade'], 'n\n');
     assert.equal(cancelled.status, 0, cancelled.stderr);
     assert.match(cancelled.stdout, /Update src\/zerone\/Button\.css/);
+    assert.match(cancelled.stdout, /Restore --color-bluesea-950 \(required by src\/zerone\/Button\.css\)/);
     assert.equal(await readFile(button, 'utf8'), before);
+    assert.doesNotMatch(await readFile(tokens, 'utf8'), /--color-bluesea-950\s*:/);
     assert.equal(await readFile(join(project, 'package.json'), 'utf8'), manifest);
 
     const applied = run(['upgrade'], 'y\n');
     assert.equal(applied.status, 0, applied.stderr);
     assert.equal((applied.stdout.match(/\[y\/N\]/g) ?? []).length, 1);
     assert.match(applied.stdout, /Skip src\/zerone\/Button\.tsx \(local edits/);
-    assert.match(await readFile(button, 'utf8'), /release adds var\(--color-bluesea-600\)/);
+    assert.match(await readFile(button, 'utf8'), /var\(--color-bluesea-950\)/);
+    assert.match(await readFile(tokens, 'utf8'), /--color-bluesea-950\s*:/);
     assert.equal(await readFile(tsx, 'utf8'), local);
     assert.match(await readFile(join(project, 'package.json'), 'utf8'), new RegExp(commit));
     await assert.rejects(readFile(join(project, 'src/zerone/Modal.tsx')), { code: 'ENOENT' });

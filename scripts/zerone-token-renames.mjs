@@ -79,13 +79,15 @@ export function checkBundledRenames(text, batches) {
 const ignoredDirectories = new Set(['.git', '.zerone', 'node_modules', 'dist', 'build', 'out', 'coverage', '.next', '.astro', '.output', '.nuxt', '.svelte-kit', '.turbo', '.cache', '.vite', '.vercel']);
 const codeFile = /\.(?:css|scss|sass|less|styl|[cm]?[jt]s|[jt]sx|html?|vue|svelte|astro|svg|mdx?|json|ya?ml)$/i;
 
-export async function* projectTokenFiles(directory, readDirectory, prefix = '') {
+export async function* projectTokenFiles(directory, readDirectory, prefix = '', reportLink) {
   for (const entry of await readDirectory(directory, { withFileTypes: true })) {
     const path = `${prefix}${entry.name}`;
     if (entry.isDirectory() && !ignoredDirectories.has(entry.name)) {
-      yield* projectTokenFiles(`${directory}/${entry.name}`, readDirectory, `${path}/`);
+      yield* projectTokenFiles(`${directory}/${entry.name}`, readDirectory, `${path}/`, reportLink);
     } else if (entry.isFile() && codeFile.test(entry.name) && !/^(?:package-lock\.json|pnpm-lock\.yaml)$/i.test(entry.name)) {
       yield path;
+    } else if (entry.isSymbolicLink() && !ignoredDirectories.has(entry.name)) {
+      reportLink?.(path);
     }
   }
 }
