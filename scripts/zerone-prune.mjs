@@ -100,16 +100,24 @@ export function withTokens(sheet, bundled, names) {
   return css;
 }
 
-export function matchingTokens(bundled, targets, batches) {
+export function parseTokenGroups(input) {
+  if (!input.length || input.length % 2 === 0 || input.some((value, index) => (value === '--and') !== (index % 2 === 1))) {
+    throw new Error('Use <group> [--and <group> ...].');
+  }
+  return input.filter(value => value !== '--and');
+}
+
+export function matchingTokenGroups(bundled, targets, batches) {
   const names = new Set();
+  const shipped = [...bundled.byName.keys()];
   for (const target of targets) {
     const name = target.startsWith('--') ? target : `--${target.replaceAll('/', '-')}`;
-    if (!tokenName.test(name)) throw new Error(`Invalid token path ${target}. Use a path such as color/primary/600.`);
-    const shipped = [...bundled.byName.keys()];
+    if (!tokenName.test(name)) throw new Error(`Invalid token group ${target}. Use a path such as color/primary.`);
     const direct = shipped.filter(token => isGroup(token, name));
     const renamed = renameTokens(name, batches ?? []);
     const found = direct.length ? direct : shipped.filter(token => isGroup(token, renamed));
-    if (!found.length) throw new Error(`The installed Zerone edition does not ship ${target}.`);
+    const prefix = direct.length ? name : renamed;
+    if (!found.some(token => token !== prefix)) throw new Error(`No token group matches ${target}. Pass a group such as color/primary.`);
     for (const token of found) names.add(token);
   }
   return names;

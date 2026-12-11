@@ -27,10 +27,10 @@ In VS Code, open `zerone-test` with **File → Open Folder**. The Explorer shoul
 
 ### Install with the CLI
 
-Run these commands from the app folder containing your project's `package.json`. Install the [Zerone source v1.1.1 release](https://github.com/WhySoEzy/ZeroneLibrary/releases/tag/v1.1.1) as a development dependency once, then use `npx zerone`.
+Run these commands from the app folder containing your project's `package.json`. Install the [Zerone source v1.1.2 release](https://github.com/WhySoEzy/ZeroneLibrary/releases/tag/v1.1.2) as a development dependency once, then use `npx zerone`.
 
 ```sh
-npm i -D "WhySoEzy/ZeroneLibrary#v1.1.1"
+npm i -D "WhySoEzy/ZeroneLibrary#v1.1.2"
 ```
 
 Choose one edition and one installation option.
@@ -222,23 +222,33 @@ npx zerone prune --apply
 
 Omit `--apply` to preview. With `--apply`, review the candidates and confirm once. The CLI preserves edited component files and customized token declarations, and flags detected dynamic references for review. Changes are backed up under `.zerone/backups/prune-*/`. Keep `.zerone/install.json` so later updates remember which items were removed. Updates preview any removed item that a retained component or token needs again.
 
-### Restore tokens
+### Undo the last prune
 
-Restore a single shade from the installed edition:
-
-```sh
-npx zerone token add color/primary/900
-```
-
-To restore a whole group, including shades and alpha tokens:
+Restore the files and installation record from the most recent prune backup. Review the file list and confirm once.
 
 ```sh
-npx zerone token add color/primary
+npx zerone prune undo
 ```
 
-You can pass several paths separated by spaces. Add `--dry-run` to preview. The CLI restores required dependencies and applies saved renames while preserving existing declarations. It backs up the CSS and installation record before applying. For a previously customized value, refer to the backup from the prune. To restore a component, use `npx zerone add <component>`.
+Add `--dry-run` to preview. Undo stops if the installation record or a file it would restore has changed since the prune. Review the original files under `.zerone/backups/prune-*/` and merge them manually in that case.
 
-Both commands support 2.0 and 2.0 Lite and are available from `v1.1.1`.
+### Restore token groups
+
+Restore a group from the installed edition, including its shades and alpha tokens.
+
+```sh
+npx zerone token group add color/primary
+```
+
+Join multiple groups with `--and` to restore them in one confirmation.
+
+```sh
+npx zerone token group add color/primary --and color/red
+```
+
+Add `--dry-run` to preview. The CLI backs up the CSS and installation record, restores required dependencies, applies saved renames and preserves existing declarations. Use a group path such as `color/primary`. To restore a component, use `npx zerone add <component>`.
+
+`prune undo` and `token group add` support 2.0 and 2.0 Lite and are available from `v1.1.2`.
 
 ## Text styles
 

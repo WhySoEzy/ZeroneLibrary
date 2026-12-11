@@ -24,6 +24,10 @@ test('prune distinguishes component imports from icon names and internal CSS cla
     "export { Modal } from './zerone/Modal';",
     'export const Markup = () => <span className="tooltip-body" />;',
   ].join('\n'));
+  const tokens = join(project, 'src/zerone/zerone-tokens.css');
+  const manifest = join(project, '.zerone/install.json');
+  const before = await readFile(tokens, 'utf8');
+  const originalManifest = await readFile(manifest, 'utf8');
   const output = run(['prune', '--apply'], 'y\n');
   for (const name of ['button', 'calendar', 'drawer', 'sidebar', 'table']) {
     assert.ok(output.split('\n').includes(`  Remove component ${name}`), `${name} should be pruned`);
@@ -32,6 +36,21 @@ test('prune distinguishes component imports from icon names and internal CSS cla
     await assert.rejects(readFile(join(project, 'src/zerone', file)), { code: 'ENOENT' });
   }
   for (const file of ['Modal.tsx', 'CloseButton.tsx', 'Tooltip.css']) assert.ok(await readFile(join(project, 'src/zerone', file)));
+  const after = await readFile(tokens, 'utf8');
+  assert.match(run(['prune', 'undo', '--dry-run']), /Restore src\/zerone\/Drawer\.tsx/);
+  assert.match(run(['prune', 'undo'], 'n\n'), /Prune undo cancelled/);
+  assert.equal(await readFile(tokens, 'utf8'), after);
+  await writeFile(tokens, `${after}\n/* local edit after pruning */\n`);
+  const conflict = spawnSync(process.execPath, [cli, 'prune', 'undo'], { cwd: project, input: 'y\n', encoding: 'utf8', timeout: 15000 });
+  assert.equal(conflict.status, 1);
+  assert.match(conflict.stderr, /zerone-tokens\.css changed after pruning/);
+  await writeFile(tokens, after);
+  assert.match(run(['prune', 'undo'], 'y\n'), /Prune undone/);
+  assert.equal(await readFile(tokens, 'utf8'), before);
+  assert.equal(await readFile(manifest, 'utf8'), originalManifest);
+  assert.ok(await readFile(join(project, 'src/zerone/Button.profile.css')));
+  assert.match(run(['prune', 'undo'], 'y\n'), /No applied prune to undo/);
+  run(['prune', '--apply'], 'y\n');
   run(['update', '--all', '--edition', '2.0'], 'y\n');
   await assert.rejects(readFile(join(project, 'src/zerone', 'Button.profile.css')), { code: 'ENOENT' });
 });
@@ -78,23 +97,29 @@ for (const edition of ['2.0', '2.0-lite']) {
     await assert.rejects(readFile(join(project, 'src/zerone/Avatar.tsx')), { code: 'ENOENT' });
     assert.doesNotMatch(await readFile(css, 'utf8'), /--color-primary-950\s*:/);
 
-    const addAlias = run(['token', 'add', 'bg/dim/orange/primary'], 'y\n');
+    const addAlias = run(['token', 'group', 'add', 'bg/dim/orange'], 'y\n');
     assert.match(addAlias, /Add --color-orange-dark-40 \(required by --bg-dim-orange-primary\)/);
     const withAlias = await readFile(css, 'utf8');
     assert.match(withAlias, /--bg-dim-orange-primary: var\(--color-orange-50\)/);
     assert.equal((withAlias.match(/--bg-dim-orange-primary: var\(--color-orange-dark-40\)/g) ?? []).length, 2);
 
     run(['token', 'rename', 'color/primary', 'to', 'color/bluesea'], 'y\n');
-    assert.match(run(['token', 'add', 'color/primary/950', '--dry-run']), /Add --color-bluesea-950/);
+    const groupArgs = ['token', 'group', 'add', 'color/primary', '--and', 'color/red'];
+    assert.match(run([...groupArgs, '--dry-run']), /Add --color-bluesea-950[\s\S]*Add --color-red-/);
     assert.doesNotMatch(await readFile(css, 'utf8'), /--color-bluesea-950\s*:/);
-    run(['token', 'add', 'color/bluesea/950'], 'y\n');
-    assert.match(await readFile(css, 'utf8'), /--color-bluesea-950\s*:/);
-    assert.ok(!JSON.parse(await readFile(install, 'utf8')).prunedTokens.includes('--color-bluesea-950'));
+    for (const args of [['token', 'add', 'color/primary/950'], ['token', 'group', 'add', 'color/primary/950'], ['token', 'group', 'add', 'color/primary', 'color/red'], [...groupArgs, '--and']]) {
+      const invalid = spawnSync(process.execPath, [cli, ...args], { cwd: project, input: 'y\n', encoding: 'utf8', timeout: 15000 });
+      assert.equal(invalid.status, 1);
+    }
 
     const custom = (await readFile(css, 'utf8')).replace(/(--color-bluesea-600:\s*)[^;]+/, '$1#123456');
     await writeFile(css, custom);
-    run(['token', 'add', 'color/primary'], 'y\n');
+    const restoredGroups = run(groupArgs, 'y\n');
+    assert.equal((restoredGroups.match(/\[y\/N\]/g) ?? []).length, 1);
     const restored = await readFile(css, 'utf8');
+    assert.match(restored, /--color-bluesea-950\s*:/);
+    assert.match(restored, /--color-red-900\s*:/);
+    assert.ok(!JSON.parse(await readFile(install, 'utf8')).prunedTokens.includes('--color-bluesea-950'));
     assert.match(restored, /--color-bluesea-600:\s*#123456;/);
     assert.match(restored, /--color-bluesea-alpha-10\s*:/);
     assert.doesNotMatch(restored, /--color-primary-950\s*:/);
