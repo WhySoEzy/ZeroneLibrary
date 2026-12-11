@@ -170,11 +170,17 @@ export function unusedComponents(candidates, files) {
     const code = raw.replace(comments, '');
     const computed = /\b(?:import|require)\s*\(\s*(?!['"\s])|\b(?:import|require)\s*\(\s*['"][^'"\r\n]*['"]\s*\+|\bimport\.meta\.glob\b/.test(code);
     if (computed) review.add(path);
-    const prefixes = [...code.matchAll(/['"`]([\w-]+-)(?:\$\{|['"`]\s*\+)/g)].map(match => match[1]);
+    const imports = new Set([...code.matchAll(/(?:\bfrom\s*|\b(?:import|require)\s*(?:\(\s*)?|@import\s*(?:url\(\s*)?)(['"])([^'"\r\n]+)\1/g)]
+      .map(([, , specifier]) => specifier.split('/').at(-1).toLowerCase()));
+    // Library files declare their dependencies through imports. App markup can also use the CSS classes directly.
+    const appCode = path.startsWith('src/zerone/') || /\.(?:css|scss|sass|less|styl)$/i.test(path) ? '' : code;
+    const strings = [...appCode.matchAll(/(['"`])([\w-]+(?:[\t ]+[\w-]+)*)\1/g)];
+    const classes = new Set(strings.flatMap(([, , value]) => value.split(/\s+/)));
+    const prefixes = [...appCode.matchAll(/['"`]([\w-]+-)(?:\$\{|['"`]\s*\+)/g)].map(match => match[1]);
     for (const entry of entries) {
       if (kept.has(entry.name)) continue;
       const dynamicClass = prefixes.some(prefix => entry.classes.some(name => name.startsWith(prefix)));
-      if (!computed && !dynamicClass && !entry.references.test(code)) continue;
+      if (!computed && !dynamicClass && !entry.modules.some(name => imports.has(name)) && !entry.classes.some(name => classes.has(name))) continue;
       if (dynamicClass) review.add(path);
       kept.add(entry.name);
       for (const owned of entry.paths) pending.push([owned, files.get(owned)]);

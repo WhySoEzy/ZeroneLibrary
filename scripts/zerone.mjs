@@ -163,7 +163,8 @@ async function bundledTokens(files, state) {
 }
 
 function componentPaths(path) {
-  return [path, path.replace(/\.tsx$/, '.css')];
+  const styles = path.replace(/\.tsx$/, '.css');
+  return path === `${sourcePath}/Button.tsx` ? [path, styles, `${sourcePath}/Button.profile.css`] : [path, styles];
 }
 
 async function managedScope(files, state) {
@@ -471,10 +472,7 @@ function preparePrune(state, installed, bundled, sources, files) {
     const exported = path.slice(sourcePath.length + 1, -4);
     const css = sources.get(componentPaths(path)[1]) ?? '';
     const classes = [...css.matchAll(/(?<![\w.-])\.([a-z][\w-]*)/gi)].map(match => match[1]);
-    const identifiers = [...new Set([exported, ...classes])].join('|');
-    const modulePath = `/(?:${name}|${exported})(?=\\.[cm]?[jt]sx?\\b|\\.css\\b|['\"\x60])`;
-    const references = new RegExp(`(?<![\\w-])(?:${identifiers})(?![\\w-])|${modulePath}`, 'i');
-    candidates.set(name, { name, paths, classes, references });
+    candidates.set(name, { name, paths, classes, modules: [name, exported.toLowerCase(), ...paths.map(file => file.split('/').at(-1).toLowerCase())] });
   }
   const components = unusedComponents(candidates, sources);
   const removedPaths = new Set(components.removable.flatMap(entry => entry.paths));

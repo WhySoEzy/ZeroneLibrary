@@ -10,6 +10,32 @@ import { format } from 'prettier';
 
 const cli = fileURLToPath(new URL('../scripts/zerone.mjs', import.meta.url));
 
+test('prune distinguishes component imports from icon names and internal CSS classes', async context => {
+  const project = await mkdtemp(join(tmpdir(), 'zerone-prune-references-'));
+  context.after(() => rm(project, { recursive: true, force: true }));
+  await writeFile(join(project, 'package.json'), '{}');
+  const run = (args, input) => {
+    const result = spawnSync(process.execPath, [cli, ...args], { cwd: project, input, encoding: 'utf8', timeout: 15000 });
+    assert.equal(result.status, 0, result.stderr);
+    return result.stdout;
+  };
+  run(['init', '--edition', '2.0']);
+  await writeFile(join(project, 'src/App.tsx'), [
+    "export { Modal } from './zerone/Modal';",
+    'export const Markup = () => <span className="tooltip-body" />;',
+  ].join('\n'));
+  const output = run(['prune', '--apply'], 'y\n');
+  for (const name of ['button', 'calendar', 'drawer', 'sidebar', 'table']) {
+    assert.ok(output.split('\n').includes(`  Remove component ${name}`), `${name} should be pruned`);
+  }
+  for (const file of ['Button.profile.css', 'Calendar.tsx', 'Drawer.tsx', 'Sidebar.tsx', 'Table.tsx']) {
+    await assert.rejects(readFile(join(project, 'src/zerone', file)), { code: 'ENOENT' });
+  }
+  for (const file of ['Modal.tsx', 'CloseButton.tsx', 'Tooltip.css']) assert.ok(await readFile(join(project, 'src/zerone', file)));
+  run(['update', '--all', '--edition', '2.0'], 'y\n');
+  await assert.rejects(readFile(join(project, 'src/zerone', 'Button.profile.css')), { code: 'ENOENT' });
+});
+
 for (const edition of ['2.0', '2.0-lite']) {
   test(`prunes and restores Zerone ${edition} components and tokens`, async context => {
     const project = await mkdtemp(join(tmpdir(), 'zerone-prune-test-'));

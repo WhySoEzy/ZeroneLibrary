@@ -27,10 +27,10 @@ In VS Code, open `zerone-test` with **File → Open Folder**. The Explorer shoul
 
 ### Install with the CLI
 
-Run these commands from the app folder containing your project's `package.json`. Install the [Zerone source v1.1.0 release](https://github.com/WhySoEzy/ZeroneLibrary/releases/tag/v1.1.0) as a development dependency once, then use `npx zerone`.
+Run these commands from the app folder containing your project's `package.json`. Install the [Zerone source v1.1.1 release](https://github.com/WhySoEzy/ZeroneLibrary/releases/tag/v1.1.1) as a development dependency once, then use `npx zerone`.
 
 ```sh
-npm i -D "WhySoEzy/ZeroneLibrary#v1.1.0"
+npm i -D "WhySoEzy/ZeroneLibrary#v1.1.1"
 ```
 
 Choose one edition and one installation option.
@@ -206,7 +206,7 @@ npx zerone token rename color/primary to color/bluesea --and color/red to color/
 
 Review the affected files and confirm once to back up and apply the changes. Add `--dry-run` to preview and exit.
 
-This syntax requires a CLI newer than `v1.1.0`. On `v1.1.0`, pass old and new paths as consecutive pairs and add `--apply` to confirm and apply the changes.
+This syntax is available from `v1.1.1`. On `v1.1.0`, pass old and new paths as consecutive pairs and add `--apply` to confirm and apply the changes.
 
 Group renames preserve shade and alpha suffixes. Declarations and literal references in project CSS, TSX and other supported text files are updated together. Existing token values are preserved. Dependency, build and Zerone backup directories are excluded from the scan. Review any names constructed dynamically in your app.
 
@@ -238,7 +238,7 @@ npx zerone token add color/primary
 
 You can pass several paths separated by spaces. Add `--dry-run` to preview. The CLI restores required dependencies and applies saved renames while preserving existing declarations. It backs up the CSS and installation record before applying. For a previously customized value, refer to the backup from the prune. To restore a component, use `npx zerone add <component>`.
 
-Both commands support 2.0 and 2.0 Lite and require a CLI newer than `v1.1.0`.
+Both commands support 2.0 and 2.0 Lite and are available from `v1.1.1`.
 
 ## Text styles
 
