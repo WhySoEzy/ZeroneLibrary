@@ -8,8 +8,23 @@ export interface ActionButtonProps extends ButtonHTMLAttributes<HTMLButtonElemen
 }
 
 // Supply aria-label when children contain only an icon.
-export function ActionButton({ tone = 'brand', iconOnly = false, children, className = '',
-  type = 'button', ...props }: ActionButtonProps) {
-  return <button {...props} type={type} data-tone={tone} data-icon-only={iconOnly || undefined}
-    className={`action ${className}`}>{children}</button>;
+export function ActionButton({
+  tone = 'brand',
+  iconOnly = false,
+  children,
+  className = '',
+  type = 'button',
+  ...props
+}: ActionButtonProps) {
+  return (
+    <button
+      {...props}
+      type={type}
+      data-tone={tone}
+      data-icon-only={iconOnly || undefined}
+      className={`action ${className}`}
+    >
+      {children}
+    </button>
+  );
 }

@@ -13,14 +13,49 @@ export interface AvatarProps extends HTMLAttributes<HTMLSpanElement> {
   online?: boolean;
 }
 
-export function Avatar({ src, alt, initials = 'A', icon, size = 40, shape = 'circle',
-  online = false, className = '', style, ...props }: AvatarProps) {
-  return <span {...props} role="img" aria-label={online ? `${alt}, online` : alt}
-    className={`avatar ${className}`} data-shape={shape} data-size={size} data-content={src ? 'photo' : icon ? 'icon' : 'text'}
-    style={{ '--avatar-size': `${size / 16}rem`, ...style } as CSSProperties}>
-    {src ? <img src={src} alt="" width={size} height={size} /> : <span aria-hidden="true">{icon??initials}</span>}
-    {online && <Badge variant="dot" tone="positive" className="avatar-status" aria-hidden="true" />}
-  </span>;
+export function Avatar({
+  src,
+  alt,
+  initials = 'A',
+  icon,
+  size = 40,
+  shape = 'circle',
+  online = false,
+  className = '',
+  style,
+  ...props
+}: AvatarProps) {
+  return (
+    <span
+      {...props}
+      role="img"
+      aria-label={online ? `${alt}, online` : alt}
+      className={`avatar ${className}`}
+      data-shape={shape}
+      data-size={size}
+      data-content={src ? 'photo' : icon ? 'icon' : 'text'}
+      style={{ '--avatar-size': `${size / 16}rem`, ...style } as CSSProperties}
+    >
+      {src ? (
+        <img
+          src={src}
+          alt=""
+          width={size}
+          height={size}
+        />
+      ) : (
+        <span aria-hidden="true">{icon ?? initials}</span>
+      )}
+      {online && (
+        <Badge
+          variant="dot"
+          tone="positive"
+          className="avatar-status"
+          aria-hidden="true"
+        />
+      )}
+    </span>
+  );
 }
 
 export interface AvatarGroupProps extends HTMLAttributes<HTMLDivElement> {
@@ -32,11 +67,40 @@ export interface AvatarGroupProps extends HTMLAttributes<HTMLDivElement> {
   stacked?: boolean;
 }
 
-export function AvatarGroup({ people, max = 5, overflowCount, size = 40, stacked = true, className = '', ...props }: AvatarGroupProps) {
+export function AvatarGroup({
+  people,
+  max = 5,
+  overflowCount,
+  size = 40,
+  stacked = true,
+  className = '',
+  ...props
+}: AvatarGroupProps) {
   const limit = Math.max(1, max);
   const extra = overflowCount ?? Math.max(0, people.length - limit);
-  return <div {...props} role="group" aria-label="People" data-stacked={stacked} className={`avatar-group ${className}`}>
-    {people.slice(0, limit).map((person, index) => <Avatar key={index} {...person} size={size} />)}
-    {extra > 0 && <Avatar alt={`${extra} more people`} initials={`${extra}+`} data-truncated="" size={size} />}
-  </div>;
+  return (
+    <div
+      {...props}
+      role="group"
+      aria-label="People"
+      data-stacked={stacked}
+      className={`avatar-group ${className}`}
+    >
+      {people.slice(0, limit).map((person, index) => (
+        <Avatar
+          key={index}
+          {...person}
+          size={size}
+        />
+      ))}
+      {extra > 0 && (
+        <Avatar
+          alt={`${extra} more people`}
+          initials={`${extra}+`}
+          data-truncated=""
+          size={size}
+        />
+      )}
+    </div>
+  );
 }

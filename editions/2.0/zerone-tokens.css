@@ -787,7 +787,7 @@
   /* Accordion */
   --component-accordion-divider-default: var(--border-base-primary, #e1e2e5);
   --component-accordion-divider-hover: var(--border-brand-primary, #6880f6);
-  --component-accordion-icon-default: var(--icon-base-primary, #121214);
+  --component-accordion-icon-default: var(--icon-base-tertiary, #888994);
   --component-accordion-icon-hover: var(--icon-brand-primary, #6880f6);
   --component-accordion-content-default: var(--text-base-secondary, #4e4f57);
   --component-accordion-content-hover: var(--text-base-primary, #121214);
@@ -1797,7 +1797,7 @@
 
   /* Accordion */
   --component-accordion-divider-default: var(--border-base-primary, #4e4f57);
-  --component-accordion-icon-default: var(--icon-base-primary, #e1e2e5);
+  --component-accordion-icon-default: var(--icon-base-tertiary, #70717a);
   --component-accordion-content-default: var(--text-base-secondary, #a3a5ad);
   --component-accordion-content-hover: var(--text-base-primary, #e1e2e5);
   --component-accordion-header-default: var(--text-base-primary, #e1e2e5);
@@ -2495,7 +2495,7 @@
 
     /* Accordion */
     --component-accordion-divider-default: var(--border-base-primary, #4e4f57);
-    --component-accordion-icon-default: var(--icon-base-primary, #e1e2e5);
+    --component-accordion-icon-default: var(--icon-base-tertiary, #70717a);
     --component-accordion-content-default: var(--text-base-secondary, #a3a5ad);
     --component-accordion-content-hover: var(--text-base-primary, #e1e2e5);
     --component-accordion-header-default: var(--text-base-primary, #e1e2e5);

@@ -1,50 +1,155 @@
 /* TextInput styles. Load Inter in the consuming app. */
-.text-input { display:flex; flex-direction:column; gap:0.25rem; width:21.4375rem; max-width:100%; color:var(--text-base-primary); font:var(--font-weight-regular) var(--font-size-web-component-input-sm)/var(--font-line-height-web-component-input) var(--font-type-body), system-ui, sans-serif; letter-spacing:var(--font-letter-spacing-web-body); }
 .text-input {
-  --text-input-icon-size:1.25rem;
-  --text-input-icon-color:var(--icon-base-tertiary,var(--icon-base-tertiary));
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  width: 21.4375rem;
+  max-width: 100%;
+  color: var(--text-base-primary);
+  font: var(--font-weight-regular) var(--font-size-web-component-input-sm)/var(--font-line-height-web-component-input) var(--font-type-body), system-ui, sans-serif;
+  letter-spacing: var(--font-letter-spacing-web-body);
 }
-.text-input[data-size="small"] { --text-input-icon-size:1rem; }
-.text-input[data-filled] { --text-input-icon-color:var(--icon-base-tertiary,var(--icon-base-tertiary)); }
-.text-input-control { display:flex; align-items:center; gap:0.5rem; min-height:2.5rem; padding:0.5rem 0.75rem; box-sizing:border-box; background:var(--text-input-bg,var(--bg-surface-secondary,var(--bg-surface-secondary))); color:var(--text-base-primary,var(--text-base-primary)); border-radius:var(--radius-component-input,var(--radius-component-input)); }
+.text-input {
+  --text-input-icon-size: 1.25rem;
+  --text-input-icon-color: var(--icon-base-tertiary,var(--icon-base-tertiary));
+}
+.text-input[data-size="small"] {
+  --text-input-icon-size: 1rem;
+}
+.text-input[data-filled] {
+  --text-input-icon-color: var(--icon-base-tertiary,var(--icon-base-tertiary));
+}
+.text-input-control {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.5rem;
+  padding: 0.5rem 0.75rem;
+  box-sizing: border-box;
+  background: var(--text-input-bg,var(--bg-surface-secondary,var(--bg-surface-secondary)));
+  color: var(--text-base-primary,var(--text-base-primary));
+  border-radius: var(--radius-component-input,var(--radius-component-input));
+}
 .text-input-control:focus-within,
-.text-input-control:has(input:is([data-demo-state="typing"],[data-demo-state="focus"])) { outline:0.125rem solid var(--border-brand-primary,var(--border-brand-primary)); outline-offset:0; }
-.text-input-control input { flex:1; min-width:0; width:100%; border:0; padding:0; outline:0; background:transparent; color:inherit; font:inherit; text-overflow:ellipsis; }
-.text-input-control input::placeholder { color:var(--text-base-tertiary); opacity:1; }
-.text-input-control > :not(input) { flex:none; }
-.text-input-success path { fill:var(--color-green-700); }
+.text-input-control:has(input:is([data-demo-state="typing"],[data-demo-state="focus"])) {
+  outline: 0.125rem solid var(--border-brand-primary,var(--border-brand-primary));
+  outline-offset: 0;
+}
+.text-input-control input {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  border: 0;
+  padding: 0;
+  outline: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-overflow: ellipsis;
+}
+.text-input-control input::placeholder {
+  color: var(--text-base-tertiary);
+  opacity: 1;
+}
+.text-input-control > :not(input) {
+  flex: none;
+}
+.text-input-success path {
+  fill: var(--color-green-700);
+}
 .text-input-control > :is(svg,img,.text-input-password-toggle),
-.text-input-password-toggle > :is(svg,img) { width:var(--text-input-icon-size); height:var(--text-input-icon-size); color:var(--text-input-icon-color); }
-.text-input-password-toggle { display:inline-flex; align-items:center; justify-content:center; border:0; padding:0; background:transparent; cursor:pointer; }
-.text-input-password-toggle:focus-visible { outline:0.125rem solid var(--border-brand-primary,var(--border-brand-primary)); outline-offset:0.125rem; }
-.text-input-password-toggle:disabled { cursor:default; }
-.text-input-help { margin:0; font:var(--font-weight-regular) var(--font-size-web-body-sm)/var(--font-line-height-web-body-body-sm) var(--font-type-body), system-ui, sans-serif; letter-spacing:var(--font-letter-spacing-web-body); color:var(--text-base-secondary); }
-.text-input[data-size="small"] .text-input-control { height:2rem; min-height:2rem; padding:0.25rem 0.5rem; }
-.text-input-help { color:var(--text-base-secondary); }
-.text-input[data-size="large"] .text-input-control { min-height:3rem; padding:0.75rem; }
-.text-input[data-status="error"] .text-input-control { outline:0.0625rem solid var(--border-status-error-primary,var(--border-status-error-primary)); }
-.text-input[data-status="error"] .text-input-help { color:var(--text-status-error-primary,var(--text-status-error-primary)); }
-.text-input[data-status="success"] .text-input-help { color:var(--text-status-success-primary,var(--text-status-success-primary)); }
+.text-input-password-toggle > :is(svg,img) {
+  width: var(--text-input-icon-size);
+  height: var(--text-input-icon-size);
+  color: var(--text-input-icon-color);
+}
+.text-input-password-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.text-input-password-toggle:focus-visible {
+  outline: 0.125rem solid var(--border-brand-primary,var(--border-brand-primary));
+  outline-offset: 0.125rem;
+}
+.text-input-password-toggle:disabled {
+  cursor: default;
+}
+.text-input-help {
+  margin: 0;
+  font: var(--font-weight-regular) var(--font-size-web-body-sm)/var(--font-line-height-web-body-body-sm) var(--font-type-body), system-ui, sans-serif;
+  letter-spacing: var(--font-letter-spacing-web-body);
+  color: var(--text-base-secondary);
+}
+.text-input[data-size="small"] .text-input-control {
+  height: 2rem;
+  min-height: 2rem;
+  padding: 0.25rem 0.5rem;
+}
+.text-input-help {
+  color: var(--text-base-secondary);
+}
+.text-input[data-size="large"] .text-input-control {
+  min-height: 3rem;
+  padding: 0.75rem;
+}
+.text-input[data-status="error"] .text-input-control {
+  outline: 0.0625rem solid var(--border-status-error-primary,var(--border-status-error-primary));
+}
+.text-input[data-status="error"] .text-input-help {
+  color: var(--text-status-error-primary,var(--text-status-error-primary));
+}
+.text-input[data-status="success"] .text-input-help {
+  color: var(--text-status-success-primary,var(--text-status-success-primary));
+}
 .text-input[data-disabled] {
-  --text-input-icon-color:var(--icon-status-disable-primary,var(--icon-status-disable-primary));
-  --text-input-bg:var(--bg-status-disable-primary,var(--bg-status-disable-primary));
+  --text-input-icon-color: var(--icon-status-disable-primary,var(--icon-status-disable-primary));
+  --text-input-bg: var(--bg-status-disable-primary,var(--bg-status-disable-primary));
 }
 .text-input[data-disabled] :is(.text-input-control,.text-input-help),
-.text-input[data-disabled] input::placeholder { color:var(--text-status-disable-secondary); }
-.text-input[data-disabled] input { opacity:1; }
-.text-input[data-status="success"] .text-input-control { box-shadow: inset 0 0 0 0.0625rem var(--border-status-success-primary,var(--border-status-success-primary)); }
-.text-input-control [data-tu-clear] { display:none; }
-.text-input[data-filled] .text-input-control:is(:focus-within,:has(input:is([data-demo-state="focus"],[data-demo-state="typing"]))) [data-tu-clear]:not(:disabled) { display:inline-flex; }
-.text-input input:focus { caret-color:var(--text-base-primary); }
-.text-input-control { box-sizing:border-box; height:2.5rem; min-height:2.5rem; }
+.text-input[data-disabled] input::placeholder {
+  color: var(--text-status-disable-secondary);
+}
+.text-input[data-disabled] input {
+  opacity: 1;
+}
+.text-input[data-status="success"] .text-input-control {
+  box-shadow: inset 0 0 0 0.0625rem var(--border-status-success-primary,var(--border-status-success-primary));
+}
+.text-input-control [data-tu-clear] {
+  display: none;
+}
+.text-input[data-filled] .text-input-control:is(:focus-within,:has(input:is([data-demo-state="focus"],[data-demo-state="typing"]))) [data-tu-clear]:not(:disabled) {
+  display: inline-flex;
+}
+.text-input input:focus {
+  caret-color: var(--text-base-primary);
+}
+.text-input-control {
+  box-sizing: border-box;
+  height: 2.5rem;
+  min-height: 2.5rem;
+}
 .text-input[data-inverse] {
-  --text-input-bg:var(--bg-surface-primary,var(--bg-surface-primary));
-  --text-input-hover-bg:var(--bg-surface-primary,var(--bg-surface-primary));
+  --text-input-bg: var(--bg-surface-primary,var(--bg-surface-primary));
+  --text-input-hover-bg: var(--bg-surface-primary,var(--bg-surface-primary));
 }
-.text-input[data-inverse][data-disabled] { --text-input-bg:var(--bg-surface-primary,var(--bg-surface-primary)); }
+.text-input[data-inverse][data-disabled] {
+  --text-input-bg: var(--bg-surface-primary,var(--bg-surface-primary));
+}
 .text-input[data-inverse]:not([data-disabled],[data-status="error"],[data-status="success"]) .text-input-control:not(:focus-within):is(:has(input[data-demo-state="hover"]),:not(:has(input[data-demo-state]:not([data-demo-state="default"],[data-demo-state="unfill"]))):hover) {
-  outline:0.0625rem solid var(--border-base-primary,var(--border-base-primary));
-  outline-offset:0;
+  outline: 0.0625rem solid var(--border-base-primary,var(--border-base-primary));
+  outline-offset: 0;
 }
-.text-input:not([data-disabled]) .text-input-control:not(:focus-within):is(:has(input[data-demo-state="hover"]),:not(:has(input[data-demo-state]:not([data-demo-state="default"],[data-demo-state="unfill"]))):hover) { background:var(--text-input-hover-bg,var(--bg-surface-tertiary,var(--bg-surface-tertiary))); }
-.text-input[data-status="error"] .text-input-control { outline:0.0625rem solid var(--border-status-error-primary,var(--border-status-error-primary)); outline-offset:-0.0625rem; box-shadow:none; }
+.text-input:not([data-disabled]) .text-input-control:not(:focus-within):is(:has(input[data-demo-state="hover"]),:not(:has(input[data-demo-state]:not([data-demo-state="default"],[data-demo-state="unfill"]))):hover) {
+  background: var(--text-input-hover-bg,var(--bg-surface-tertiary,var(--bg-surface-tertiary)));
+}
+.text-input[data-status="error"] .text-input-control {
+  outline: 0.0625rem solid var(--border-status-error-primary,var(--border-status-error-primary));
+  outline-offset: -0.0625rem;
+  box-shadow: none;
+}

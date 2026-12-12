@@ -1,45 +1,102 @@
 /* Tag styles. Load Inter in the consuming app. */
 .tag {
-  display:inline-flex;
-  box-sizing:border-box;
-  align-items:center;
-  justify-content:center;
-  min-height:1.75rem;
-  padding:var(--space-inset-4) var(--space-inset-2);
-  border-radius:var(--radius-component-tag,var(--radius-component-tag));
-  background:var(--bg-surface-secondary,var(--bg-surface-secondary));
-  color:var(--text-base-primary,var(--text-base-primary));
-  font:var(--font-weight-medium) var(--font-size-web-body-md)/var(--font-line-height-web-body-body-md) var(--font-type-body), system-ui, sans-serif;
-  letter-spacing:var(--font-letter-spacing-web-body);
-  white-space:nowrap;
+  display: inline-flex;
+  box-sizing: border-box;
+  align-items: center;
+  justify-content: center;
+  min-height: 1.75rem;
+  padding: var(--space-inset-4) var(--space-inset-2);
+  border-radius: var(--radius-component-tag,var(--radius-component-tag));
+  background: var(--bg-surface-secondary,var(--bg-surface-secondary));
+  color: var(--text-base-primary,var(--text-base-primary));
+  font: var(--font-weight-medium) var(--font-size-web-body-md)/var(--font-line-height-web-body-body-md) var(--font-type-body), system-ui, sans-serif;
+  letter-spacing: var(--font-letter-spacing-web-body);
+  white-space: nowrap;
 }
-.tag[data-pill] { border-radius:var(--radius-base-pill,var(--radius-base-pill)); }
-.tag[data-inverse] { background:var(--bg-surface-primary,var(--bg-surface-primary)); }
+.tag[data-pill] {
+  border-radius: var(--radius-base-pill,var(--radius-base-pill));
+}
+.tag[data-inverse] {
+  background: var(--bg-surface-primary,var(--bg-surface-primary));
+}
 .tag[data-selected] {
-  background:var(--bg-dim-brand-primary,var(--bg-dim-brand-primary));
-  color:var(--text-brand-primary,var(--text-brand-primary));
-  box-shadow:inset 0 0 0 0.0625rem var(--border-brand-primary,var(--border-brand-primary));
+  background: var(--bg-dim-brand-primary,var(--bg-dim-brand-primary));
+  color: var(--text-brand-primary,var(--text-brand-primary));
+  box-shadow: inset 0 0 0 0.0625rem var(--border-brand-primary,var(--border-brand-primary));
 }
-.tag-content { display:inline-flex; align-items:center; gap:var(--space-gap-4); padding-inline:var(--space-inset-8); }
-.tag[data-tone] { padding-inline:0; background:var(--bg-surface-secondary); color:var(--text-base-primary); }
-.tag[data-tone="positive"] { background:var(--bg-dim-green-primary); color:var(--text-status-success-primary); }
-.tag[data-tone="negative"] { background:var(--bg-dim-red-primary); color:var(--text-status-error-primary); }
-.tag[data-tone="warning"] { background:var(--bg-dim-yellow-primary); color:var(--text-status-warning-primary); }
-.tag[data-tone="info"] { background:var(--bg-dim-blue-primary); color:var(--text-status-link-primary); }
-.tag[data-tone="inprogress"] { background:var(--bg-dim-orange-primary); color:var(--text-status-inprogress-primary); }
-.tag-content > :is(svg, img) { width:1.25rem; height:1.25rem; flex:none; }
-.tag:not([data-tone]) .tag-content > svg { color:var(--icon-base-secondary,var(--icon-base-secondary)); }
-.tag[data-selected]:not([data-tone]) .tag-content > svg { color:var(--icon-brand-primary,var(--icon-brand-primary)); }
-.tag-label { border:0; padding:0; margin:0; color:inherit; background:transparent; font:inherit; }
-.tag button { cursor:pointer; }
-.tag > .tag-image { box-sizing:border-box; margin:0; border:0; }
-.tag:not([data-pill]) > .tag-image { border-radius:var(--radius-base-rounded-4); }
-.tag[data-pill] > .tag-image { border-radius:var(--radius-base-pill); }
+.tag-content {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-gap-4);
+  padding-inline: var(--space-inset-8);
+}
+.tag[data-tone] {
+  padding-inline: 0;
+  background: var(--bg-surface-secondary);
+  color: var(--text-base-primary);
+}
+.tag[data-tone="positive"] {
+  background: var(--bg-dim-green-primary);
+  color: var(--text-status-success-primary);
+}
+.tag[data-tone="negative"] {
+  background: var(--bg-dim-red-primary);
+  color: var(--text-status-error-primary);
+}
+.tag[data-tone="warning"] {
+  background: var(--bg-dim-yellow-primary);
+  color: var(--text-status-warning-primary);
+}
+.tag[data-tone="info"] {
+  background: var(--bg-dim-blue-primary);
+  color: var(--text-status-link-primary);
+}
+.tag[data-tone="inprogress"] {
+  background: var(--bg-dim-orange-primary);
+  color: var(--text-status-inprogress-primary);
+}
+.tag-content > :is(svg, img) {
+  width: 1.25rem;
+  height: 1.25rem;
+  flex: none;
+}
+.tag:not([data-tone]) .tag-content > svg {
+  color: var(--icon-base-secondary,var(--icon-base-secondary));
+}
+.tag[data-selected]:not([data-tone]) .tag-content > svg {
+  color: var(--icon-brand-primary,var(--icon-brand-primary));
+}
+.tag-label {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  color: inherit;
+  background: transparent;
+  font: inherit;
+}
+.tag button {
+  cursor: pointer;
+}
+.tag > .tag-image {
+  box-sizing: border-box;
+  margin: 0;
+  border: 0;
+}
+.tag:not([data-pill]) > .tag-image {
+  border-radius: var(--radius-base-rounded-4);
+}
+.tag[data-pill] > .tag-image {
+  border-radius: var(--radius-base-pill);
+}
 .tag:not([data-tone],[data-selected]):is([data-demo-state="hover"], :has(.tag-label[type="button"]):hover) {
-  color:var(--text-base-primary,var(--text-base-primary));
-  box-shadow:inset 0 0 0 0.0625rem var(--border-base-tertiary,var(--border-base-tertiary));
+  color: var(--text-base-primary,var(--text-base-primary));
+  box-shadow: inset 0 0 0 0.0625rem var(--border-base-tertiary,var(--border-base-tertiary));
 }
 .tag:not([data-tone],[data-selected]):is([data-demo-state="hover"], :has(.tag-label[type="button"]):hover) .tag-content > svg {
-  color:var(--icon-base-secondary,var(--icon-base-secondary));
+  color: var(--icon-base-secondary,var(--icon-base-secondary));
 }
-.tag-label[type="button"]:focus-visible { outline:0.125rem solid var(--brand-primary); outline-offset:0.125rem; border-radius:0.25rem; }
+.tag-label[type="button"]:focus-visible {
+  outline: 0.125rem solid var(--brand-primary);
+  outline-offset: 0.125rem;
+  border-radius: 0.25rem;
+}

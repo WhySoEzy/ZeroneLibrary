@@ -11,7 +11,7 @@ export interface DropzoneProps extends HTMLAttributes<HTMLDivElement> {
   device?: 'desktop' | 'mobile';
   subtext?: string;
   showAttachments?: boolean;
-  defaultAttachments?: Pick<FileAttachmentProps,'fileName'|'fileSize'|'fileIcon'>[];
+  defaultAttachments?: Pick<FileAttachmentProps, 'fileName' | 'fileSize' | 'fileIcon'>[];
   accept?: string;
   multiple?: boolean;
   disabled?: boolean;
@@ -21,12 +21,28 @@ export interface DropzoneProps extends HTMLAttributes<HTMLDivElement> {
   onFilesChange?: (files: File[]) => void;
 }
 
-const headlines = <>Drag &amp; drop <span>images, videos,</span> or any <span>file</span></>;
+const headlines = (
+  <>
+    Drag &amp; drop <span>images, videos,</span> or any <span>file</span>
+  </>
+);
 
 export function Dropzone({
-  zoneType = '1', device, subtext, showAttachments = true, defaultAttachments = [], accept,
-  multiple = true, disabled = false, showAdd = true, status = 'default', progress = 40,
-  onFilesChange, children, className = '', ...props
+  zoneType = '1',
+  device,
+  subtext,
+  showAttachments = true,
+  defaultAttachments = [],
+  accept,
+  multiple = true,
+  disabled = false,
+  showAdd = true,
+  status = 'default',
+  progress = 40,
+  onFilesChange,
+  children,
+  className = '',
+  ...props
 }: DropzoneProps) {
   const input = useRef<HTMLInputElement>(null);
   const [dragging, setDragging] = useState(false);
@@ -36,8 +52,11 @@ export function Dropzone({
     if (disabled || files.length === 0) return;
     const selected = multiple ? files : files.slice(0, 1);
     if (showAttachments) {
-      const next = selected.map(file => ({fileName:file.name,fileSize:`${Math.max(1,Math.ceil(file.size / 1024))} KB`}));
-      setAttachments(current => multiple ? [...current, ...next] : next);
+      const next = selected.map((file) => ({
+        fileName: file.name,
+        fileSize: `${Math.max(1, Math.ceil(file.size / 1024))} KB`,
+      }));
+      setAttachments((current) => (multiple ? [...current, ...next] : next));
     }
     onFilesChange?.(selected);
   };
@@ -56,36 +75,124 @@ export function Dropzone({
     },
   };
 
-  return <div {...props} className={`upload dropzone ${className}`} data-variant="dropzone"
-    data-zone-type={zoneType} data-device={zoneType === '1' ? device : undefined} data-tu-upload="" data-disabled={disabled || undefined}>
-    {children}
-    {showAdd && (zoneType === '2' && status !== 'uploading' ? (
-      <div className="dropzone-zone dropzone-expanded" data-dragging={dragging || undefined} data-status={status} {...dropHandlers}>
-        <div className="dropzone-copy"><strong>{headlines}</strong><span>or</span></div>
-        <Button disabled={disabled} onClick={choose}>Choose file</Button>
-      </div>
-    ) : (
-      <button type="button" className="upload-add dropzone-zone" disabled={disabled}
-        data-dragging={dragging || undefined} data-status={status}
-        onClick={event => {event.stopPropagation(); choose();}} {...dropHandlers}>
-        {status === 'uploading' ? <><span>Uploading</span><ProgressBar value={progress} style={{width:'5rem',height:'0.125rem'}} /></> :
-          zoneType === '3' ? <>
-            <img className="dropzone-picture" src="/assets/zerone/dropzone/pictures.png" width="80" height="80" alt="" draggable={false} />
-            <span className="dropzone-copy"><strong>{headlines}</strong><span>or <span className="upload-select">browse files</span> on your computer</span></span>
-          </> : <>
-            <span className="upload-instruction"><Icon name="upload" size={20} />
-              <span>Drag and drop your file or <span className="upload-select">select file</span></span>
-            </span>
-            {subtext && <span>{subtext}</span>}
-          </>}
-      </button>
-    ))}
-    {showAttachments && attachments.length > 0 && <ul className="dropzone-attachments">
-      {attachments.map((file,index) => <li key={`${index}-${file.fileName}`}><FileAttachment {...file}
-        type={zoneType === '2' ? 'large' : 'small'}
-        onRemove={disabled ? undefined : () => setAttachments(current => current.filter((_,position) => position !== index))} /></li>)}
-    </ul>}
-    <input type="file" ref={input} aria-label="Choose files" accept={accept} multiple={multiple} disabled={disabled} hidden
-      onChange={event => {event.stopPropagation(); addFiles(Array.from(event.currentTarget.files ?? [])); event.currentTarget.value = '';}} />
-  </div>;
+  return (
+    <div
+      {...props}
+      className={`upload dropzone ${className}`}
+      data-variant="dropzone"
+      data-zone-type={zoneType}
+      data-device={zoneType === '1' ? device : undefined}
+      data-tu-upload=""
+      data-disabled={disabled || undefined}
+    >
+      {children}
+      {showAdd &&
+        (zoneType === '2' && status !== 'uploading' ? (
+          <div
+            className="dropzone-zone dropzone-expanded"
+            data-dragging={dragging || undefined}
+            data-status={status}
+            {...dropHandlers}
+          >
+            <div className="dropzone-copy">
+              <strong>{headlines}</strong>
+              <span>or</span>
+            </div>
+            <Button
+              disabled={disabled}
+              onClick={choose}
+            >
+              Choose file
+            </Button>
+          </div>
+        ) : (
+          <button
+            type="button"
+            className="upload-add dropzone-zone"
+            disabled={disabled}
+            data-dragging={dragging || undefined}
+            data-status={status}
+            onClick={(event) => {
+              event.stopPropagation();
+              choose();
+            }}
+            {...dropHandlers}
+          >
+            {status === 'uploading' ? (
+              <>
+                <span>Uploading</span>
+                <ProgressBar
+                  value={progress}
+                  style={{ width: '5rem', height: '0.125rem' }}
+                />
+              </>
+            ) : zoneType === '3' ? (
+              <>
+                <img
+                  className="dropzone-picture"
+                  src="/assets/zerone/dropzone/pictures.png"
+                  width="80"
+                  height="80"
+                  alt=""
+                  draggable={false}
+                />
+                <span className="dropzone-copy">
+                  <strong>{headlines}</strong>
+                  <span>
+                    or <span className="upload-select">browse files</span> on your computer
+                  </span>
+                </span>
+              </>
+            ) : (
+              <>
+                <span className="upload-instruction">
+                  <Icon
+                    name="upload"
+                    size={20}
+                  />
+                  <span>
+                    Drag and drop your file or <span className="upload-select">select file</span>
+                  </span>
+                </span>
+                {subtext && <span>{subtext}</span>}
+              </>
+            )}
+          </button>
+        ))}
+      {showAttachments && attachments.length > 0 && (
+        <ul className="dropzone-attachments">
+          {attachments.map((file, index) => (
+            <li key={`${index}-${file.fileName}`}>
+              <FileAttachment
+                {...file}
+                type={zoneType === '2' ? 'large' : 'small'}
+                onRemove={
+                  disabled
+                    ? undefined
+                    : () =>
+                        setAttachments((current) =>
+                          current.filter((_, position) => position !== index),
+                        )
+                }
+              />
+            </li>
+          ))}
+        </ul>
+      )}
+      <input
+        type="file"
+        ref={input}
+        aria-label="Choose files"
+        accept={accept}
+        multiple={multiple}
+        disabled={disabled}
+        hidden
+        onChange={(event) => {
+          event.stopPropagation();
+          addFiles(Array.from(event.currentTarget.files ?? []));
+          event.currentTarget.value = '';
+        }}
+      />
+    </div>
+  );
 }

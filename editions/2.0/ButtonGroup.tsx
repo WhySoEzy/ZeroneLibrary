@@ -7,7 +7,22 @@ export interface ButtonGroupProps extends HTMLAttributes<HTMLDivElement> {
   joined?: boolean;
 }
 
-export function ButtonGroup({ direction = 'horizontal', joined=false, children, className = '', ...props }: ButtonGroupProps) {
-  return <div {...props} role="group" data-direction={direction} data-joined={joined||undefined}
-    className={`button-group ${className}`}>{children}</div>;
+export function ButtonGroup({
+  direction = 'horizontal',
+  joined = false,
+  children,
+  className = '',
+  ...props
+}: ButtonGroupProps) {
+  return (
+    <div
+      {...props}
+      role="group"
+      data-direction={direction}
+      data-joined={joined || undefined}
+      className={`button-group ${className}`}
+    >
+      {children}
+    </div>
+  );
 }

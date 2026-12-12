@@ -1,50 +1,74 @@
 /* SearchBar styles. Load Inter in the consuming app. */
 .search-bar {
-  --search-background:var(--bg-surface-secondary,var(--bg-surface-secondary));
-  --search-background-hover:var(--bg-surface-tertiary,var(--bg-surface-tertiary));
-  --search-background-disabled:var(--bg-status-disable-primary,var(--bg-status-disable-primary));
-  display:flex;
-  box-sizing:border-box;
-  align-items:center;
-  gap:var(--space-gap-8);
-  width:20rem;
-  max-width:100%;
-  height:2.5rem;
-  padding:var(--space-inset-8) var(--space-inset-12);
-  border-radius:var(--radius-component-input,var(--radius-component-input));
-  background:var(--search-background);
-  color:var(--icon-base-tertiary,var(--icon-base-tertiary));
-  font:var(--font-weight-regular) var(--font-size-web-component-input-sm)/var(--font-line-height-web-component-input) var(--font-type-body), system-ui, sans-serif;
-  letter-spacing:var(--font-letter-spacing-web-body);
+  --search-background: var(--bg-surface-secondary,var(--bg-surface-secondary));
+  --search-background-hover: var(--bg-surface-tertiary,var(--bg-surface-tertiary));
+  --search-background-disabled: var(--bg-status-disable-primary,var(--bg-status-disable-primary));
+  display: flex;
+  box-sizing: border-box;
+  align-items: center;
+  gap: var(--space-gap-8);
+  width: 20rem;
+  max-width: 100%;
+  height: 2.5rem;
+  padding: var(--space-inset-8) var(--space-inset-12);
+  border-radius: var(--radius-component-input,var(--radius-component-input));
+  background: var(--search-background);
+  color: var(--icon-base-tertiary,var(--icon-base-tertiary));
+  font: var(--font-weight-regular) var(--font-size-web-component-input-sm)/var(--font-line-height-web-component-input) var(--font-type-body), system-ui, sans-serif;
+  letter-spacing: var(--font-letter-spacing-web-body);
 }
 .search-bar[data-inverse] {
-  --search-background:var(--bg-surface-primary,var(--bg-surface-primary));
-  --search-background-hover:var(--bg-surface-primary,var(--bg-surface-primary));
-  --search-background-disabled:var(--bg-surface-primary,var(--bg-surface-primary));
+  --search-background: var(--bg-surface-primary,var(--bg-surface-primary));
+  --search-background-hover: var(--bg-surface-primary,var(--bg-surface-primary));
+  --search-background-disabled: var(--bg-surface-primary,var(--bg-surface-primary));
 }
-.search-bar[data-filled] { color:var(--icon-base-tertiary,var(--icon-base-tertiary)); }
-.search-bar input { min-width:0; width:100%; flex:1; border:0; outline:0; padding:0; background:transparent; font:inherit; color:var(--text-base-primary,var(--text-base-primary)); text-overflow:ellipsis; }
-.search-bar input::placeholder { color:var(--text-base-tertiary,var(--text-base-tertiary)); opacity:1; }
-.search-bar input::-webkit-search-cancel-button { appearance:none; }
+.search-bar[data-filled] {
+  color: var(--icon-base-tertiary,var(--icon-base-tertiary));
+}
+.search-bar input {
+  min-width: 0;
+  width: 100%;
+  flex: 1;
+  border: 0;
+  outline: 0;
+  padding: 0;
+  background: transparent;
+  font: inherit;
+  color: var(--text-base-primary,var(--text-base-primary));
+  text-overflow: ellipsis;
+}
+.search-bar input::placeholder {
+  color: var(--text-base-tertiary,var(--text-base-tertiary));
+  opacity: 1;
+}
+.search-bar input::-webkit-search-cancel-button {
+  appearance: none;
+}
 .search-bar[data-disabled] {
-  background:var(--search-background-disabled);
-  color:var(--icon-status-disable-primary,var(--icon-status-disable-primary));
+  background: var(--search-background-disabled);
+  color: var(--icon-status-disable-primary,var(--icon-status-disable-primary));
 }
 .search-bar[data-disabled] input,
-.search-bar[data-disabled] input::placeholder { color:var(--text-status-disable-secondary,var(--text-status-disable-secondary)); }
-.search-bar[data-disabled] input { cursor:not-allowed; }
+.search-bar[data-disabled] input::placeholder {
+  color: var(--text-status-disable-secondary,var(--text-status-disable-secondary));
+}
+.search-bar[data-disabled] input {
+  cursor: not-allowed;
+}
 .search-bar:not([data-disabled]):is(:focus-within,:has(input[data-demo-state="typing"])) {
-  outline:0.125rem solid var(--border-brand-primary,var(--border-brand-primary));
+  outline: 0.125rem solid var(--border-brand-primary,var(--border-brand-primary));
 }
 .search-bar:not([data-disabled],:focus-within):is(:has(input[data-demo-state="hover"]), :not([data-filled],:has(input[data-demo-state="typing"],input[data-demo-state="filled"])):hover) {
-  background:var(--search-background-hover);
+  background: var(--search-background-hover);
 }
 .search-bar[data-inverse]:not([data-disabled],:focus-within):is(:has(input[data-demo-state="hover"]), :not([data-filled],:has(input[data-demo-state="typing"],input[data-demo-state="filled"])):hover) {
-  outline:0.0625rem solid var(--border-base-primary,var(--border-base-primary));
+  outline: 0.0625rem solid var(--border-base-primary,var(--border-base-primary));
 }
-.search-bar input:focus { caret-color:var(--text-base-primary); }
+.search-bar input:focus {
+  caret-color: var(--text-base-primary);
+}
 .search-bar > :is(svg, img) {
-  width:1.25rem;
-  height:1.25rem;
-  flex-shrink:0;
+  width: 1.25rem;
+  height: 1.25rem;
+  flex-shrink: 0;
 }

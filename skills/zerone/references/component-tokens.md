@@ -17,7 +17,7 @@ This tier is available in 2.0. Use it for targeted component customization and k
 | `Action/text/destructive` | `Text/status/error/primary` (#E54040) |
 | `Accordion/divider/default` | `Border/base/primary` (#E1E2E5) |
 | `Accordion/divider/hover` | `Border/brand/primary` (#6880F6) |
-| `Accordion/icon/default` | `Icon/base/primary` (#121214) |
+| `Accordion/icon/default` | `Icon/base/tertiary` (#888994) |
 | `Accordion/icon/hover` | `Icon/brand/primary` (#6880F6) |
 | `Accordion/content/default` | `Text/base/secondary` (#4E4F57) |
 | `Accordion/content/hover` | `Text/base/primary` (#121214) |

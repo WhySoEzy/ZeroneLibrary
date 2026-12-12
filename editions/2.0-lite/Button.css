@@ -1,8 +1,7 @@
 /* Button styles. Load Inter in the consuming app. */
 .button {
   box-sizing: border-box;
-  font:
-    var(--font-weight-medium)
+  font: var(--font-weight-medium)
       var(--font-size-web-component-button-sm)/var(
         --font-line-height-web-component-button
       )
@@ -54,8 +53,7 @@
   height: 3rem;
   min-height: 3rem;
   padding: 0 1.5rem;
-  font:
-    var(--font-weight-medium)
+  font: var(--font-weight-medium)
       var(--font-size-web-component-button-base)/var(
         --font-line-height-web-component-button
       )

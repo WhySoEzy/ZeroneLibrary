@@ -11,7 +11,8 @@ const fileIcons = {
   ppt: '/assets/zerone/file-attachment/ppt.svg',
 };
 
-export interface ExportButtonProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'children'> {
+export interface ExportButtonProps
+  extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'children'> {
   children?: ReactNode;
   fileIcon?: keyof typeof fileIcons;
   state?: 'default' | 'hover';
@@ -26,8 +27,18 @@ export function ExportButton({
   ...props
 }: ExportButtonProps) {
   return (
-    <button {...props} type={type} className={`export-button ${className}`} data-state={state}>
-      <img className="export-button-icon" src={embeddedSvg(fileIcons[fileIcon])} alt="" draggable={false} />
+    <button
+      {...props}
+      type={type}
+      className={`export-button ${className}`}
+      data-state={state}
+    >
+      <img
+        className="export-button-icon"
+        src={embeddedSvg(fileIcons[fileIcon])}
+        alt=""
+        draggable={false}
+      />
       <span className="export-button-label">{children}</span>
     </button>
   );

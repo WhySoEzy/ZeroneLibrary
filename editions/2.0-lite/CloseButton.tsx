@@ -11,8 +11,14 @@ export interface CloseButtonProps extends ButtonHTMLAttributes<HTMLButtonElement
 }
 
 export function CloseButton({
-  size = 32, fill = true, glyph, decorative = false, className = '',
-  type = 'button', 'aria-label': label = 'Close', ...props
+  size = 32,
+  fill = true,
+  glyph,
+  decorative = false,
+  className = '',
+  type = 'button',
+  'aria-label': label = 'Close',
+  ...props
 }: CloseButtonProps) {
   const attributes = {
     className: `close-md ${className}`,
@@ -20,7 +26,34 @@ export function CloseButton({
     'data-close-fill': fill,
     'data-close-glyph': fill ? undefined : glyph,
   };
-  const icon = <span className="close-md-glyph" aria-hidden="true"><Icon name="close" size={size} /></span>;
-  if (decorative) return <span {...attributes} aria-hidden="true">{icon}</span>;
-  return <button {...props} {...attributes} type={type} aria-label={label}>{icon}</button>;
+  const icon = (
+    <span
+      className="close-md-glyph"
+      aria-hidden="true"
+    >
+      <Icon
+        name="close"
+        size={size}
+      />
+    </span>
+  );
+  if (decorative)
+    return (
+      <span
+        {...attributes}
+        aria-hidden="true"
+      >
+        {icon}
+      </span>
+    );
+  return (
+    <button
+      {...props}
+      {...attributes}
+      type={type}
+      aria-label={label}
+    >
+      {icon}
+    </button>
+  );
 }

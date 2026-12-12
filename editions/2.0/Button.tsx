@@ -20,8 +20,18 @@ export interface ButtonLinkProps extends ButtonAppearance, AnchorHTMLAttributes<
   href: string;
 }
 
-export function Button({ variant = 'solid', tone = 'brand', inverse = false, size = 'medium',
-  startIcon, endIcon, children, iconOnly = !children && Boolean(startIcon || endIcon), className = '', ...props }: ButtonProps | ButtonLinkProps) {
+export function Button({
+  variant = 'solid',
+  tone = 'brand',
+  inverse = false,
+  size = 'medium',
+  startIcon,
+  endIcon,
+  children,
+  iconOnly = !children && Boolean(startIcon || endIcon),
+  className = '',
+  ...props
+}: ButtonProps | ButtonLinkProps) {
   const appearance = {
     className: `button ${className}`,
     'data-variant': variant,
@@ -30,12 +40,30 @@ export function Button({ variant = 'solid', tone = 'brand', inverse = false, siz
     'data-size': size,
     'data-icon-only': iconOnly || undefined,
   };
-  const content = <>
-    {startIcon && <span aria-hidden="true">{startIcon}</span>}
-    {children}
-    {endIcon && <span aria-hidden="true">{endIcon}</span>}
-  </>;
+  const content = (
+    <>
+      {startIcon && <span aria-hidden="true">{startIcon}</span>}
+      {children}
+      {endIcon && <span aria-hidden="true">{endIcon}</span>}
+    </>
+  );
 
-  if (props.href !== undefined) return <a {...props} {...appearance}>{content}</a>;
-  return <button {...props} {...appearance} type={props.type ?? 'button'}>{content}</button>;
+  if (props.href !== undefined)
+    return (
+      <a
+        {...props}
+        {...appearance}
+      >
+        {content}
+      </a>
+    );
+  return (
+    <button
+      {...props}
+      {...appearance}
+      type={props.type ?? 'button'}
+    >
+      {content}
+    </button>
+  );
 }

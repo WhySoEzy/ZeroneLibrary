@@ -36,19 +36,45 @@ export function FileAttachment({
 }: FileAttachmentProps) {
   const large = type === 'large';
   return (
-    <div {...props} className={`file-attachment ${className}`} data-type={type} data-state={state}>
+    <div
+      {...props}
+      className={`file-attachment ${className}`}
+      data-type={type}
+      data-state={state}
+    >
       {large ? (
         <span className="file-attachment-icon">
-          <img src={embeddedSvg(fileIcons[fileIcon])} alt="" draggable={false} />
+          <img
+            src={embeddedSvg(fileIcons[fileIcon])}
+            alt=""
+            draggable={false}
+          />
         </span>
       ) : (
-        <span className="file-attachment-clip"><Icon name="paperclip" size={16} /></span>
+        <span className="file-attachment-clip">
+          <Icon
+            name="paperclip"
+            size={16}
+          />
+        </span>
       )}
       <span className="file-attachment-details">
-        <span className="file-attachment-name" title={fileName}>{fileName}</span>
+        <span
+          className="file-attachment-name"
+          title={fileName}
+        >
+          {fileName}
+        </span>
         {large && <span className="file-attachment-size">{fileSize}</span>}
       </span>
-      {removable && <CloseButton size={20} decorative={!onRemove} aria-label={`Remove ${fileName}`} onClick={onRemove} />}
+      {removable && (
+        <CloseButton
+          size={20}
+          decorative={!onRemove}
+          aria-label={`Remove ${fileName}`}
+          onClick={onRemove}
+        />
+      )}
     </div>
   );
 }

@@ -1,15 +1,60 @@
 /* Label styles. Load Inter in the consuming app. */
-.label { display:inline-flex; align-items:center; gap:var(--space-gap-4); font:var(--font-weight-medium) var(--font-size-web-body-lg)/var(--font-line-height-web-body-body-lg) var(--font-type-body), system-ui, sans-serif; letter-spacing:var(--font-letter-spacing-web-body); color:var(--text-base-primary); }
-.label[data-size="12"] { font:var(--font-weight-medium) var(--font-size-web-body-sm)/var(--font-line-height-web-body-body-sm) var(--font-type-body), system-ui, sans-serif; letter-spacing:var(--font-letter-spacing-web-body); }
-.label:is([data-size="14"], [data-size="small"]) { font:var(--font-weight-medium) var(--font-size-web-body-md)/var(--font-line-height-web-body-body-md) var(--font-type-body), system-ui, sans-serif; letter-spacing:var(--font-letter-spacing-web-body); }
-.label[data-disabled] { color:var(--text-status-disable-secondary); }
-.label-required { color:var(--color-red-700); font-weight:var(--font-weight-regular); }
-.label[data-size="12"] .label-required { font-size:var(--font-size-web-body-md); line-height:var(--font-line-height-web-body-body-md); }
-.label-info { position:relative; display:inline-flex; align-items:center; font-weight:var(--font-weight-regular); color:var(--icon-base-primary); }
-.label[data-disabled] .label-info { color:var(--icon-status-disable-primary); }
+.label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-gap-4);
+  font: var(--font-weight-medium) var(--font-size-web-body-lg)/var(--font-line-height-web-body-body-lg) var(--font-type-body), system-ui, sans-serif;
+  letter-spacing: var(--font-letter-spacing-web-body);
+  color: var(--text-base-primary);
+}
+.label[data-size="12"] {
+  font: var(--font-weight-medium) var(--font-size-web-body-sm)/var(--font-line-height-web-body-body-sm) var(--font-type-body), system-ui, sans-serif;
+  letter-spacing: var(--font-letter-spacing-web-body);
+}
+.label:is([data-size="14"], [data-size="small"]) {
+  font: var(--font-weight-medium) var(--font-size-web-body-md)/var(--font-line-height-web-body-body-md) var(--font-type-body), system-ui, sans-serif;
+  letter-spacing: var(--font-letter-spacing-web-body);
+}
+.label[data-disabled] {
+  color: var(--text-status-disable-secondary);
+}
+.label-required {
+  color: var(--color-red-700);
+  font-weight: var(--font-weight-regular);
+}
+.label[data-size="12"] .label-required {
+  font-size: var(--font-size-web-body-md);
+  line-height: var(--font-line-height-web-body-body-md);
+}
+.label-info {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  font-weight: var(--font-weight-regular);
+  color: var(--icon-base-primary);
+}
+.label[data-disabled] .label-info {
+  color: var(--icon-status-disable-primary);
+}
 .label-info > button,
-.label-trigger > button { display:flex; align-items:center; justify-content:center; width:1rem; height:1rem; padding:0; border:0; background:transparent; color:inherit; cursor:pointer; }
+.label-trigger > button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1rem;
+  height: 1rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
 .label-info > button:disabled,
-.label-trigger > button:disabled { cursor:default; }
+.label-trigger > button:disabled {
+  cursor: default;
+}
 .label-info > button:focus-visible,
-.label-trigger > button:focus-visible { outline:0.125rem solid var(--brand-primary); outline-offset:0.1875rem; }
+.label-trigger > button:focus-visible {
+  outline: 0.125rem solid var(--brand-primary);
+  outline-offset: 0.1875rem;
+}

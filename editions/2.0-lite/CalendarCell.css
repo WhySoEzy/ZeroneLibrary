@@ -1,17 +1,66 @@
 /* CalendarCell styles. Load Inter in the consuming app. */
-.calendar-cell { box-sizing:border-box; width:2.75rem; height:2.75rem; border:0; border-radius:var(--radius-base-rounded-8,var(--radius-base-rounded-8)); padding:0; background:transparent; color:var(--text-base-primary,var(--text-base-primary)); font:var(--font-weight-regular) var(--font-size-web-body-lg)/var(--font-line-height-web-body-body-lg) var(--font-type-body), system-ui, sans-serif; letter-spacing:var(--font-letter-spacing-web-body); cursor:pointer; }
+.calendar-cell {
+  box-sizing: border-box;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 0;
+  border-radius: var(--radius-base-rounded-8,var(--radius-base-rounded-8));
+  padding: 0;
+  background: transparent;
+  color: var(--text-base-primary,var(--text-base-primary));
+  font: var(--font-weight-regular) var(--font-size-web-body-lg)/var(--font-line-height-web-body-body-lg) var(--font-type-body), system-ui, sans-serif;
+  letter-spacing: var(--font-letter-spacing-web-body);
+  cursor: pointer;
+}
 .calendar-cell[data-outside],
-.calendar-cell:disabled { color:var(--text-status-disable-secondary,var(--text-status-disable-secondary)); }
-.calendar-cell:not(:disabled):not([data-range-edge], [aria-current="date"]):is(:hover,[data-demo-state="hover"]) { background:var(--bg-dim-brand-primary,var(--bg-dim-brand-primary)); }
-.calendar-cell[data-outside]:not(:disabled):not(:active,[data-demo-state="pressed"],[aria-pressed="true"]):is(:hover,[data-demo-state="hover"]) { color:var(--text-base-primary,var(--text-base-primary)); }
-.calendar-cell[aria-pressed="true"]:not([data-range-edge]) { box-shadow:inset 0 0 0 0.0625rem var(--border-brand-primary,var(--border-brand-primary)); color:var(--text-brand-primary,var(--text-brand-primary)); }
-.calendar-cell[data-in-range] { background:var(--bg-dim-brand-primary,var(--bg-dim-brand-primary)); border-radius:0; }
-.calendar-cell[data-in-range]:not(:disabled):not([data-range-edge]):is(:hover,[data-demo-state="hover"],:active,[data-demo-state="pressed"]) { background:var(--bg-dim-brand-primary,var(--bg-dim-brand-primary)); box-shadow:inset 0 0 0 0.0625rem var(--border-brand-primary,var(--border-brand-primary)); }
+.calendar-cell:disabled {
+  color: var(--text-status-disable-secondary,var(--text-status-disable-secondary));
+}
+.calendar-cell:not(:disabled):not([data-range-edge], [aria-current="date"]):is(:hover,[data-demo-state="hover"]) {
+  background: var(--bg-dim-brand-primary,var(--bg-dim-brand-primary));
+}
+.calendar-cell[data-outside]:not(:disabled):not(:active,[data-demo-state="pressed"],[aria-pressed="true"]):is(:hover,[data-demo-state="hover"]) {
+  color: var(--text-base-primary,var(--text-base-primary));
+}
+.calendar-cell[aria-pressed="true"]:not([data-range-edge]) {
+  box-shadow: inset 0 0 0 0.0625rem var(--border-brand-primary,var(--border-brand-primary));
+  color: var(--text-brand-primary,var(--text-brand-primary));
+}
+.calendar-cell[data-in-range] {
+  background: var(--bg-dim-brand-primary,var(--bg-dim-brand-primary));
+  border-radius: 0;
+}
+.calendar-cell[data-in-range]:not(:disabled):not([data-range-edge]):is(:hover,[data-demo-state="hover"],:active,[data-demo-state="pressed"]) {
+  background: var(--bg-dim-brand-primary,var(--bg-dim-brand-primary));
+  box-shadow: inset 0 0 0 0.0625rem var(--border-brand-primary,var(--border-brand-primary));
+}
 .calendar-cell:not(:disabled):not([data-range-edge], [aria-current="date"]):is(:active,[data-demo-state="pressed"]),
-.calendar-cell[data-in-range]:not(:disabled):not([data-range-edge]):is(:active,[data-demo-state="pressed"]) { background:var(--bg-dim-brand-secondary,var(--bg-dim-brand-secondary)); }
-.calendar-cell[aria-current="date"]:not([data-in-range],[data-range-edge],:disabled) { background:var(--bg-brand-primary,var(--bg-brand-primary)); color:var(--text-base-inverse-primary,var(--text-base-inverse-primary)); box-shadow:none; }
-.calendar-cell[data-in-range][data-range-edge="start"] { border-radius:var(--radius-base-rounded-8,var(--radius-base-rounded-8)) 0 0 var(--radius-base-rounded-8,var(--radius-base-rounded-8)); }
-.calendar-cell[data-in-range][data-range-edge="end"] { border-radius:0 var(--radius-base-rounded-8,var(--radius-base-rounded-8)) var(--radius-base-rounded-8,var(--radius-base-rounded-8)) 0; }
-.calendar-range-endpoint { display:grid; place-items:center; width:100%; height:100%; border-radius:var(--radius-base-rounded-8,var(--radius-base-rounded-8)); }
-.calendar-cell[aria-pressed="true"] > .calendar-range-endpoint { background:var(--bg-brand-primary,var(--bg-brand-primary)); color:var(--text-base-inverse-primary,var(--text-base-inverse-primary)); }
-.calendar-cell:focus-visible { outline:0.125rem solid var(--border-brand-primary,var(--border-brand-primary)); outline-offset:-0.125rem; }
+.calendar-cell[data-in-range]:not(:disabled):not([data-range-edge]):is(:active,[data-demo-state="pressed"]) {
+  background: var(--bg-dim-brand-secondary,var(--bg-dim-brand-secondary));
+}
+.calendar-cell[aria-current="date"]:not([data-in-range],[data-range-edge],:disabled) {
+  background: var(--bg-brand-primary,var(--bg-brand-primary));
+  color: var(--text-base-inverse-primary,var(--text-base-inverse-primary));
+  box-shadow: none;
+}
+.calendar-cell[data-in-range][data-range-edge="start"] {
+  border-radius: var(--radius-base-rounded-8,var(--radius-base-rounded-8)) 0 0 var(--radius-base-rounded-8,var(--radius-base-rounded-8));
+}
+.calendar-cell[data-in-range][data-range-edge="end"] {
+  border-radius: 0 var(--radius-base-rounded-8,var(--radius-base-rounded-8)) var(--radius-base-rounded-8,var(--radius-base-rounded-8)) 0;
+}
+.calendar-range-endpoint {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  border-radius: var(--radius-base-rounded-8,var(--radius-base-rounded-8));
+}
+.calendar-cell[aria-pressed="true"] > .calendar-range-endpoint {
+  background: var(--bg-brand-primary,var(--bg-brand-primary));
+  color: var(--text-base-inverse-primary,var(--text-base-inverse-primary));
+}
+.calendar-cell:focus-visible {
+  outline: 0.125rem solid var(--border-brand-primary,var(--border-brand-primary));
+  outline-offset: -0.125rem;
+}

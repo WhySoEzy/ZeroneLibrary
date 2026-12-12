@@ -5,11 +5,36 @@ import { Avatar } from './Avatar';
 
 import './Tag.css';
 import { nextSelected } from './ComponentState';
-export interface TagProps extends Omit<HTMLAttributes<HTMLSpanElement>,'onChange'> { pill?:boolean; inverse?:boolean; removable?:boolean; selected?:boolean; defaultSelected?:boolean; selectable?:boolean; tone?:'normal'|'positive'|'negative'|'warning'|'info'|'inprogress'; startIcon?:ReactNode; endIcon?:ReactNode; image?:string; onRemove?:()=>void; onSelectedChange?:(selected:boolean)=>void; }
+export interface TagProps extends Omit<HTMLAttributes<HTMLSpanElement>, 'onChange'> {
+  pill?: boolean;
+  inverse?: boolean;
+  removable?: boolean;
+  selected?: boolean;
+  defaultSelected?: boolean;
+  selectable?: boolean;
+  tone?: 'normal' | 'positive' | 'negative' | 'warning' | 'info' | 'inprogress';
+  startIcon?: ReactNode;
+  endIcon?: ReactNode;
+  image?: string;
+  onRemove?: () => void;
+  onSelectedChange?: (selected: boolean) => void;
+}
 export function Tag({
-  pill = false, inverse = false, removable = false, selected, defaultSelected = false,
-  selectable = false, tone, startIcon, endIcon, image, onRemove, onSelectedChange,
-  children = 'Label', className = '', ...props
+  pill = false,
+  inverse = false,
+  removable = false,
+  selected,
+  defaultSelected = false,
+  selectable = false,
+  tone,
+  startIcon,
+  endIcon,
+  image,
+  onRemove,
+  onSelectedChange,
+  children = 'Label',
+  className = '',
+  ...props
 }: TagProps) {
   const [internal, setInternal] = useState(defaultSelected);
   const active = selected ?? internal;
@@ -21,17 +46,47 @@ export function Tag({
   }
 
   return (
-    <span {...props} className={`tag ${className}`} data-pill={pill || undefined}
-      data-inverse={inverse || undefined} data-tone={tone} data-selected={active || undefined}>
-      {image && <Avatar className="tag-image" src={image} alt="Tag avatar" size={20} shape={pill ? 'circle' : 'square'} />}
+    <span
+      {...props}
+      className={`tag ${className}`}
+      data-pill={pill || undefined}
+      data-inverse={inverse || undefined}
+      data-tone={tone}
+      data-selected={active || undefined}
+    >
+      {image && (
+        <Avatar
+          className="tag-image"
+          src={image}
+          alt="Tag avatar"
+          size={20}
+          shape={pill ? 'circle' : 'square'}
+        />
+      )}
       <span className="tag-content">
         {startIcon}
-        {selectable || onSelectedChange
-          ? <button type="button" className="tag-label" aria-pressed={active} onClick={toggleSelection}>{children}</button>
-          : <span className="tag-label">{children}</span>}
+        {selectable || onSelectedChange ? (
+          <button
+            type="button"
+            className="tag-label"
+            aria-pressed={active}
+            onClick={toggleSelection}
+          >
+            {children}
+          </button>
+        ) : (
+          <span className="tag-label">{children}</span>
+        )}
         {endIcon}
       </span>
-      {removable && <CloseButton size={20} fill={false} aria-label="Remove tag" onClick={onRemove} />}
+      {removable && (
+        <CloseButton
+          size={20}
+          fill={false}
+          aria-label="Remove tag"
+          onClick={onRemove}
+        />
+      )}
     </span>
   );
 }

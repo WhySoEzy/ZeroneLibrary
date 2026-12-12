@@ -358,13 +358,13 @@ for (const command of [['update', '--all', '--edition', '2.0-lite'], ['switch', 
     const run = (args, input) => spawnSync(process.execPath, [cli, ...args], {
       cwd: project, input, encoding: 'utf8', timeout: 10000,
     });
-    const added = run(['add', 'dropzone', 'loading', '--edition', '2.0-lite']);
+    const added = run(['add', 'dropzone', '--edition', '2.0-lite']);
     assert.equal(added.status, 0, added.stderr);
     const manifest = join(project, '.zerone/install.json');
     const state = JSON.parse(await readFile(manifest));
     delete state.assetRoot;
     const tracked = 'public/assets/dropzone/pictures.png';
-    const edited = 'public/assets/components-lm/loading-xl.svg';
+    const edited = 'public/assets/file-attachment/docs.svg';
     const appAsset = 'public/assets/dropzone/custom.png';
     for (const legacy of [tracked, edited]) {
       const current = legacy.replace('public/assets/', 'public/assets/zerone/');
@@ -516,7 +516,8 @@ for (const edition of ['2.0', '2.0-lite']) {
     const assets = run(['add', 'dropzone', 'loading']);
     assert.equal(assets.status, 0, assets.stderr);
     assert.deepEqual(await readFile(join(project, 'public/assets/zerone/dropzone/pictures.png')), await readFile(from('public/assets/zerone/dropzone/pictures.png')));
-    assert.deepEqual(await readFile(join(project, 'public/assets/zerone/components-lm/loading-xl.svg')), await readFile(from('public/assets/zerone/components-lm/loading-xl.svg')));
+    assert.deepEqual(await readFile(installed('Loading.tsx')), await readFile(from('Loading.tsx')));
+    await assert.rejects(readFile(join(project, 'public/assets/zerone/components-lm/loading-xl.svg')), { code: 'ENOENT' });
     assert.equal(await readFile(installed('zerone-tokens.css'), 'utf8'), edited);
     assert.match(run(['status']).stdout, /Locally modified files: src\/zerone\/zerone-tokens\.css/);
     const otherEdition = edition === '2.0' ? '2.0-lite' : '2.0';

@@ -1,13 +1,37 @@
 /* DatePicker styles. Load Inter in the consuming app. */
 .date-picker {
-  box-sizing: border-box; font-family: var(--font-family), system-ui, sans-serif; font-size: var(--font-size-web-body-md); line-height: var(--font-line-height-web-body-body-md);
+  box-sizing: border-box;
+  font-family: var(--font-family), system-ui, sans-serif;
+  font-size: var(--font-size-web-body-md);
+  line-height: var(--font-line-height-web-body-body-md);
 }
-.date-picker * { box-sizing: border-box; }
-.date-picker {position:relative;width:21.4375rem;max-width:100%;}
-.date-picker-popup {position:absolute;z-index:2;top:4.75rem;left:0;right:0;}
-.date-picker-popup[hidden] { display:none; }
-.date-picker[data-calendar-layout="contained"] { display:flex; flex-direction:column; gap:0.5rem; }
-.date-picker[data-calendar-layout="contained"] .date-picker-popup { position:static; width:100%; }
+.date-picker * {
+  box-sizing: border-box;
+}
+.date-picker {
+  position: relative;
+  width: 21.4375rem;
+  max-width: 100%;
+}
+.date-picker-popup {
+  position: absolute;
+  z-index: 2;
+  top: 4.75rem;
+  left: 0;
+  right: 0;
+}
+.date-picker-popup[hidden] {
+  display: none;
+}
+.date-picker[data-calendar-layout="contained"] {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.date-picker[data-calendar-layout="contained"] .date-picker-popup {
+  position: static;
+  width: 100%;
+}
 .date-picker > div > span[data-size] > label {
   font: var(--font-weight-medium) var(--font-size-web-body-md)/var(--font-line-height-web-body-body-md) var(--font-type-body), system-ui, sans-serif;
   letter-spacing: var(--font-letter-spacing-web-body);

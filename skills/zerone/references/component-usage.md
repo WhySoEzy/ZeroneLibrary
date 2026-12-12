@@ -42,6 +42,7 @@ Give an icon-only button an accessible name. Use the Button's native disabled su
 
 ## Form, navigation, and feedback patterns
 
+- **Branding**. When a prototype has no logo, use `BrandLogo` in a header, sign-in screen, or sidebar. Import it independently for custom layouts. Sidebar uses it by default if its `logo` prop is omitted. Use the app's logo when it has one.
 - **Forms**. Use TextInput for single-line entry and Dropdown for a constrained list of options. Keep a visible label, follow the local value and change API, and associate any error message with its field. Avoid a placeholder-only label or an independently styled replacement for a supported state.
 - **Navigation**. Use Tab or SegmentedControls when switching comparable views and Breadcrumb for a hierarchy. Keep the selected item and panel state in sync. Use links for destination changes.
 - **Feedback**. Use inline Alert for persistent context, Toast for transient feedback, and Loading or SkeletonLoading while waiting. Choose the feedback pattern by duration and whether the user needs to act.

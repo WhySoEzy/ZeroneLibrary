@@ -1,12 +1,45 @@
 /* Badge styles. Load Inter in the consuming app. */
 .badge {
-  box-sizing: border-box; font: var(--font-weight-semibold) var(--font-size-web-body-sm)/var(--font-line-height-web-body-body-sm) var(--font-type-body), system-ui, sans-serif; letter-spacing: var(--font-letter-spacing-web-body);
+  box-sizing: border-box;
+  font: var(--font-weight-semibold) var(--font-size-web-body-sm)/var(--font-line-height-web-body-body-sm) var(--font-type-body), system-ui, sans-serif;
+  letter-spacing: var(--font-letter-spacing-web-body);
 }
-.badge * { box-sizing: border-box; }
-.badge { display:inline-flex;flex:none;align-items:center;justify-content:center;padding:0.125rem 0.5rem;border:0.0625rem solid white;border-radius:var(--radius-base-pill,var(--radius-base-pill));background:var(--bg-status-error-primary,var(--bg-status-error-primary));color:var(--text-base-inverse-primary,var(--text-base-inverse-primary));font-size:var(--font-size-web-body-sm);font-weight:var(--font-weight-semibold);line-height:var(--font-line-height-web-body-body-sm);border-color: var(--border-base-pure-white,var(--border-base-pure-white)); }
-.badge[data-variant="dot"] { width:0.5rem;height:0.5rem;padding:0; }
-.badge[data-tone="positive"] { background: var(--bg-status-success-primary,var(--bg-status-success-primary)); }
-.badge[data-tone="normal"] { background: var(--bg-surface-tertiary,var(--bg-surface-tertiary)); color: var(--text-base-primary,var(--text-base-primary)); }
-.badge[data-tone="warning"] { background: var(--bg-status-warning-primary); }
-.badge[data-tone="inprogress"] { background: var(--bg-status-inprogress-primary,var(--bg-status-inprogress-primary)); }
-.badge[data-tone="info"] { background: var(--bg-status-info-primary,var(--bg-status-info-primary)); }
+.badge * {
+  box-sizing: border-box;
+}
+.badge {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  padding: 0.125rem 0.5rem;
+  border: 0.0625rem solid white;
+  border-radius: var(--radius-base-pill,var(--radius-base-pill));
+  background: var(--bg-status-error-primary,var(--bg-status-error-primary));
+  color: var(--text-base-inverse-primary,var(--text-base-inverse-primary));
+  font-size: var(--font-size-web-body-sm);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--font-line-height-web-body-body-sm);
+  border-color: var(--border-base-pure-white,var(--border-base-pure-white));
+}
+.badge[data-variant="dot"] {
+  width: 0.5rem;
+  height: 0.5rem;
+  padding: 0;
+}
+.badge[data-tone="positive"] {
+  background: var(--bg-status-success-primary,var(--bg-status-success-primary));
+}
+.badge[data-tone="normal"] {
+  background: var(--bg-surface-tertiary,var(--bg-surface-tertiary));
+  color: var(--text-base-primary,var(--text-base-primary));
+}
+.badge[data-tone="warning"] {
+  background: var(--bg-status-warning-primary);
+}
+.badge[data-tone="inprogress"] {
+  background: var(--bg-status-inprogress-primary,var(--bg-status-inprogress-primary));
+}
+.badge[data-tone="info"] {
+  background: var(--bg-status-info-primary,var(--bg-status-info-primary));
+}

@@ -21,9 +21,16 @@
   font: var(--font-weight-medium) var(--font-size-web-body-lg)/var(--font-line-height-web-body-body-lg) var(--font-type-body), system-ui, sans-serif;
   letter-spacing: var(--font-letter-spacing-web-body);
 }
-.file-attachment[data-type="small"] { min-height:2rem; padding-block:0.3125rem; }
-.file-attachment[hidden] { display: none; }
-.file-attachment:is(:hover, [data-state="hover"]) { background: var(--bg-surface-secondary); }
+.file-attachment[data-type="small"] {
+  min-height: 2rem;
+  padding-block: 0.3125rem;
+}
+.file-attachment[hidden] {
+  display: none;
+}
+.file-attachment:is(:hover, [data-state="hover"]) {
+  background: var(--bg-surface-secondary);
+}
 .file-attachment-icon {
   display: flex;
   align-items: center;
@@ -41,7 +48,24 @@
   max-inline-size: 100%;
   max-block-size: 100%;
 }
-.file-attachment-clip { flex: none; color: var(--icon-base-tertiary); }
-.file-attachment-details { display: grid; grid-template-columns: minmax(0, 1fr); min-inline-size: 0; flex: 1; gap: 0.125rem; }
-.file-attachment-name { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
-.file-attachment-size { color: var(--text-base-tertiary); font: var(--font-weight-regular) var(--font-size-web-body-sm)/var(--font-line-height-web-body-body-sm) var(--font-type-body), system-ui, sans-serif; letter-spacing: var(--font-letter-spacing-web-body); }
+.file-attachment-clip {
+  flex: none;
+  color: var(--icon-base-tertiary);
+}
+.file-attachment-details {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-inline-size: 0;
+  flex: 1;
+  gap: 0.125rem;
+}
+.file-attachment-name {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.file-attachment-size {
+  color: var(--text-base-tertiary);
+  font: var(--font-weight-regular) var(--font-size-web-body-sm)/var(--font-line-height-web-body-body-sm) var(--font-type-body), system-ui, sans-serif;
+  letter-spacing: var(--font-letter-spacing-web-body);
+}

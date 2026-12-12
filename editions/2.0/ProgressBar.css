@@ -1,8 +1,42 @@
 /* ProgressBar styles. Load Inter in the consuming app. */
-.progress-bar { display:block; position:relative; width:21.4375rem; max-width:100%; height:0.25rem; border-radius:6.1875rem; background:var(--bg-surface-secondary); overflow:hidden; }
-.progress-fill { display:block; height:100%; border-radius:inherit; background:var(--brand-primary); }
-.progress-bar[data-status="success"] .progress-fill { background:var(--support-success-primary); }
-.progress-bar[data-status="error"] .progress-fill { background:var(--support-error-primary); }
-.progress-bar[data-indeterminate] .progress-fill { position:absolute; inset-block:0; animation:z-progress-indeterminate 1.4s linear infinite; }
-.progress-bar[data-indeterminate] .progress-fill { animation:none; left:42.5%; }
-@keyframes z-progress-indeterminate { from {left:0;transform:translateX(-100%);} to {left:100%;transform:translateX(0);} }
+.progress-bar {
+  display: block;
+  position: relative;
+  width: 21.4375rem;
+  max-width: 100%;
+  height: 0.25rem;
+  border-radius: 6.1875rem;
+  background: var(--bg-surface-secondary);
+  overflow: hidden;
+}
+.progress-fill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--brand-primary);
+}
+.progress-bar[data-status="success"] .progress-fill {
+  background: var(--support-success-primary);
+}
+.progress-bar[data-status="error"] .progress-fill {
+  background: var(--support-error-primary);
+}
+.progress-bar[data-indeterminate] .progress-fill {
+  position: absolute;
+  inset-block: 0;
+  animation: z-progress-indeterminate 1.4s linear infinite;
+}
+.progress-bar[data-indeterminate] .progress-fill {
+  animation: none;
+  left: 42.5%;
+}
+@keyframes z-progress-indeterminate {
+  from {
+    left: 0;
+    transform: translateX(-100%);
+  }
+  to {
+    left: 100%;
+    transform: translateX(0);
+  }
+}

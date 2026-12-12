@@ -1,17 +1,61 @@
 /* AppNavbar styles. Load Inter in the consuming app. */
 .app-navbar {
-  box-sizing: border-box; font-family: var(--font-family), system-ui, sans-serif; font-size: var(--font-size-web-body-md); line-height: var(--font-line-height-web-body-body-md);
+  box-sizing: border-box;
+  font-family: var(--font-family), system-ui, sans-serif;
+  font-size: var(--font-size-web-body-md);
+  line-height: var(--font-line-height-web-body-body-md);
 }
-.app-navbar * { box-sizing: border-box; }
-.app-navbar { display:flex;align-items:center;justify-content:space-between;width:23.4375rem;max-width:100%;padding:1rem 0 2.125rem;background:var(--bg-surface-primary);color:var(--text-base-primary);box-shadow:var(--effect-shadow-component-app-navbar-position-x,0) var(--effect-shadow-component-app-navbar-position-y,0.1875rem) var(--effect-shadow-component-app-navbar-blur,0.75rem) var(--effect-shadow-component-app-navbar-spread,0) var(--effect-shadow-component-app-navbar-color,#00000033); }
+.app-navbar * {
+  box-sizing: border-box;
+}
+.app-navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 23.4375rem;
+  max-width: 100%;
+  padding: 1rem 0 2.125rem;
+  background: var(--bg-surface-primary);
+  color: var(--text-base-primary);
+  box-shadow: var(--effect-shadow-component-app-navbar-position-x,0) var(--effect-shadow-component-app-navbar-position-y,0.1875rem) var(--effect-shadow-component-app-navbar-blur,0.75rem) var(--effect-shadow-component-app-navbar-spread,0) var(--effect-shadow-component-app-navbar-color,#00000033);
+}
 .app-navbar button {
-  display:flex;flex:1 1 0;min-width:0;align-items:center;flex-direction:column;
-  gap:var(--space-gap-8);border:0;padding:0;background:transparent;color:inherit;
-  font:var(--font-weight-medium) var(--font-size-app-body-sm)/var(--font-line-height-app-body-body-sm) var(--font-type-body), system-ui, sans-serif;
-  letter-spacing:var(--font-letter-spacing-app-body);cursor:pointer;
+  display: flex;
+  flex: 1 1 0;
+  min-width: 0;
+  align-items: center;
+  flex-direction: column;
+  gap: var(--space-gap-8);
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  font: var(--font-weight-medium) var(--font-size-app-body-sm)/var(--font-line-height-app-body-body-sm) var(--font-type-body), system-ui, sans-serif;
+  letter-spacing: var(--font-letter-spacing-app-body);
+  cursor: pointer;
 }
-.app-navbar button[aria-pressed="true"] { color:var(--text-brand-primary); }
-.nav-icon { display:inline-flex;align-items:center;justify-content:center;flex:none;width:1.5rem;height:1.5rem;color:var(--icon-base-primary); }
-.app-navbar button[aria-pressed="true"] .nav-icon { color:var(--icon-brand-primary); }
-.app-navbar button:focus-visible { outline: 0.125rem solid var(--border-brand-primary,var(--border-brand-primary)); outline-offset: 0.125rem; }
-.app-navbar[data-item-only] { width:5rem; padding:0; background:transparent; box-shadow:none; }
+.app-navbar button[aria-pressed="true"] {
+  color: var(--text-brand-primary);
+}
+.nav-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 1.5rem;
+  height: 1.5rem;
+  color: var(--icon-base-primary);
+}
+.app-navbar button[aria-pressed="true"] .nav-icon {
+  color: var(--icon-brand-primary);
+}
+.app-navbar button:focus-visible {
+  outline: 0.125rem solid var(--border-brand-primary,var(--border-brand-primary));
+  outline-offset: 0.125rem;
+}
+.app-navbar[data-item-only] {
+  width: 5rem;
+  padding: 0;
+  background: transparent;
+  box-shadow: none;
+}

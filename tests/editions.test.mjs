@@ -97,7 +97,7 @@ for (const version of versions) {
     assert.match(renderToStaticMarkup(createElement(Dropzone, { device: 'mobile' })), /data-device="mobile"/);
     assert.doesNotMatch(renderToStaticMarkup(createElement(Dropzone, { zoneType: '2', device: 'mobile' })), /data-device=/);
     const dropzoneStyles = await readFile(join(root, 'Dropzone.css'), 'utf8');
-    assert.match(dropzoneStyles, /\[data-device="mobile"\]\s*\{\s*width:21\.4375rem/);
+    assert.match(dropzoneStyles, /\[data-device="mobile"\]\s*\{\s*width:\s*21\.4375rem/);
   });
 }
 

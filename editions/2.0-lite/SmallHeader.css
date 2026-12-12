@@ -1,5 +1,23 @@
 /* SmallHeader styles. Load Inter in the consuming app. */
-.small-header { display:flex; align-items:center; gap:1rem; width:15rem; font:var(--font-weight-medium) var(--font-size-web-body-md)/var(--font-line-height-web-body-body-md) var(--font-type-body), system-ui, sans-serif; letter-spacing:var(--font-letter-spacing-web-body); color:var(--text-base-primary); }
-.small-header-label { flex:1; min-width:0; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
-.small-header[data-uppercase] .small-header-label { text-transform:uppercase; }
-.small-header[data-secondary] .small-header-label { color:var(--text-base-tertiary,#888994); }
+.small-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  width: 15rem;
+  font: var(--font-weight-medium) var(--font-size-web-body-md)/var(--font-line-height-web-body-body-md) var(--font-type-body), system-ui, sans-serif;
+  letter-spacing: var(--font-letter-spacing-web-body);
+  color: var(--text-base-primary);
+}
+.small-header-label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.small-header[data-uppercase] .small-header-label {
+  text-transform: uppercase;
+}
+.small-header[data-secondary] .small-header-label {
+  color: var(--text-base-tertiary,#888994);
+}

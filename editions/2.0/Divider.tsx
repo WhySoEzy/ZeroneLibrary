@@ -10,11 +10,47 @@ export interface DividerProps extends HTMLAttributes<HTMLDivElement> {
   symbol?: 'arrow' | 'slash' | 'dot';
 }
 
-export function Divider({ orientation = 'horizontal', weight = 'thick', length = 240, symbol,
-  className = '', style, ...props }: DividerProps) {
-  if(symbol) return <span className="separator" aria-hidden="true">
-    {symbol === 'arrow' ? <LucideIcon name="ChevronRight" size={16} /> : symbol === 'slash' ? '/' : '•'}
-  </span>;
-  return <div {...props} role="separator" aria-orientation={orientation} data-orientation={orientation} data-weight={weight}
-    className={`divider ${className}`} style={{'--divider-length':typeof length==='number'?`${length / 16}rem`:length,...style} as CSSProperties} />;
+export function Divider({
+  orientation = 'horizontal',
+  weight = 'thick',
+  length = 240,
+  symbol,
+  className = '',
+  style,
+  ...props
+}: DividerProps) {
+  if (symbol)
+    return (
+      <span
+        className="separator"
+        aria-hidden="true"
+      >
+        {symbol === 'arrow' ? (
+          <LucideIcon
+            name="ChevronRight"
+            size={16}
+          />
+        ) : symbol === 'slash' ? (
+          '/'
+        ) : (
+          '•'
+        )}
+      </span>
+    );
+  return (
+    <div
+      {...props}
+      role="separator"
+      aria-orientation={orientation}
+      data-orientation={orientation}
+      data-weight={weight}
+      className={`divider ${className}`}
+      style={
+        {
+          '--divider-length': typeof length === 'number' ? `${length / 16}rem` : length,
+          ...style,
+        } as CSSProperties
+      }
+    />
+  );
 }

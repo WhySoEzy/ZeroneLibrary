@@ -1,45 +1,102 @@
 /* Tag styles. Load Inter in the consuming app. */
 .tag {
-  display:inline-flex;
-  box-sizing:border-box;
-  align-items:center;
-  justify-content:center;
-  min-height:1.75rem;
-  padding:var(--space-inset-4) var(--space-inset-2);
-  border-radius:var(--component-tag-radiuscorner-rounded,var(--component-tag-radiuscorner-rounded));
-  background:var(--component-tag-background-default,var(--component-tag-background-default));
-  color:var(--component-tag-text-default,var(--component-tag-text-default));
-  font:var(--font-weight-medium) var(--font-size-web-body-md)/var(--font-line-height-web-body-body-md) var(--font-type-body), system-ui, sans-serif;
-  letter-spacing:var(--font-letter-spacing-web-body);
-  white-space:nowrap;
+  display: inline-flex;
+  box-sizing: border-box;
+  align-items: center;
+  justify-content: center;
+  min-height: 1.75rem;
+  padding: var(--space-inset-4) var(--space-inset-2);
+  border-radius: var(--component-tag-radiuscorner-rounded,var(--component-tag-radiuscorner-rounded));
+  background: var(--component-tag-background-default,var(--component-tag-background-default));
+  color: var(--component-tag-text-default,var(--component-tag-text-default));
+  font: var(--font-weight-medium) var(--font-size-web-body-md)/var(--font-line-height-web-body-body-md) var(--font-type-body), system-ui, sans-serif;
+  letter-spacing: var(--font-letter-spacing-web-body);
+  white-space: nowrap;
 }
-.tag[data-pill] { border-radius:var(--component-tag-radiuscorner-pill,var(--component-tag-radiuscorner-pill)); }
-.tag[data-inverse] { background:var(--component-tag-background-inverse,var(--component-tag-background-inverse)); }
+.tag[data-pill] {
+  border-radius: var(--component-tag-radiuscorner-pill,var(--component-tag-radiuscorner-pill));
+}
+.tag[data-inverse] {
+  background: var(--component-tag-background-inverse,var(--component-tag-background-inverse));
+}
 .tag[data-selected] {
-  background:var(--component-tag-background-active,var(--component-tag-background-active));
-  color:var(--component-tag-text-active,var(--component-tag-text-active));
-  box-shadow:inset 0 0 0 0.0625rem var(--component-tag-border-active,var(--border-brand-primary));
+  background: var(--component-tag-background-active,var(--component-tag-background-active));
+  color: var(--component-tag-text-active,var(--component-tag-text-active));
+  box-shadow: inset 0 0 0 0.0625rem var(--component-tag-border-active,var(--border-brand-primary));
 }
-.tag-content { display:inline-flex; align-items:center; gap:var(--space-gap-4); padding-inline:var(--space-inset-8); }
-.tag[data-tone] { padding-inline:0; background:var(--component-tag-background-default); color:var(--component-tag-text-default); }
-.tag[data-tone="positive"] { background:var(--bg-dim-green-primary); color:var(--text-status-success-primary); }
-.tag[data-tone="negative"] { background:var(--bg-dim-red-primary); color:var(--text-status-error-primary); }
-.tag[data-tone="warning"] { background:var(--bg-dim-yellow-primary); color:var(--text-status-warning-primary); }
-.tag[data-tone="info"] { background:var(--bg-dim-blue-primary); color:var(--text-status-link-primary); }
-.tag[data-tone="inprogress"] { background:var(--bg-dim-orange-primary); color:var(--text-status-inprogress-primary); }
-.tag-content > :is(svg, img) { width:1.25rem; height:1.25rem; flex:none; }
-.tag:not([data-tone]) .tag-content > svg { color:var(--component-tag-icon-default,var(--component-tag-icon-default)); }
-.tag[data-selected]:not([data-tone]) .tag-content > svg { color:var(--component-tag-icon-active,var(--icon-brand-primary)); }
-.tag-label { border:0; padding:0; margin:0; color:inherit; background:transparent; font:inherit; }
-.tag button { cursor:pointer; }
-.tag > .tag-image { box-sizing:border-box; margin:0; border:0; }
-.tag:not([data-pill]) > .tag-image { border-radius:var(--radius-rounded-4); }
-.tag[data-pill] > .tag-image { border-radius:var(--component-tag-radiuscorner-pill); }
+.tag-content {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-gap-4);
+  padding-inline: var(--space-inset-8);
+}
+.tag[data-tone] {
+  padding-inline: 0;
+  background: var(--component-tag-background-default);
+  color: var(--component-tag-text-default);
+}
+.tag[data-tone="positive"] {
+  background: var(--bg-dim-green-primary);
+  color: var(--text-status-success-primary);
+}
+.tag[data-tone="negative"] {
+  background: var(--bg-dim-red-primary);
+  color: var(--text-status-error-primary);
+}
+.tag[data-tone="warning"] {
+  background: var(--bg-dim-yellow-primary);
+  color: var(--text-status-warning-primary);
+}
+.tag[data-tone="info"] {
+  background: var(--bg-dim-blue-primary);
+  color: var(--text-status-link-primary);
+}
+.tag[data-tone="inprogress"] {
+  background: var(--bg-dim-orange-primary);
+  color: var(--text-status-inprogress-primary);
+}
+.tag-content > :is(svg, img) {
+  width: 1.25rem;
+  height: 1.25rem;
+  flex: none;
+}
+.tag:not([data-tone]) .tag-content > svg {
+  color: var(--component-tag-icon-default,var(--component-tag-icon-default));
+}
+.tag[data-selected]:not([data-tone]) .tag-content > svg {
+  color: var(--component-tag-icon-active,var(--icon-brand-primary));
+}
+.tag-label {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  color: inherit;
+  background: transparent;
+  font: inherit;
+}
+.tag button {
+  cursor: pointer;
+}
+.tag > .tag-image {
+  box-sizing: border-box;
+  margin: 0;
+  border: 0;
+}
+.tag:not([data-pill]) > .tag-image {
+  border-radius: var(--radius-rounded-4);
+}
+.tag[data-pill] > .tag-image {
+  border-radius: var(--component-tag-radiuscorner-pill);
+}
 .tag:not([data-tone],[data-selected]):is([data-demo-state="hover"], :has(.tag-label[type="button"]):hover) {
-  color:var(--component-tag-text-hover,var(--component-tag-text-hover));
-  box-shadow:inset 0 0 0 0.0625rem var(--component-tag-border-hover,var(--border-base-tertiary));
+  color: var(--component-tag-text-hover,var(--component-tag-text-hover));
+  box-shadow: inset 0 0 0 0.0625rem var(--component-tag-border-hover,var(--border-base-tertiary));
 }
 .tag:not([data-tone],[data-selected]):is([data-demo-state="hover"], :has(.tag-label[type="button"]):hover) .tag-content > svg {
-  color:var(--component-tag-icon-hover,var(--component-tag-icon-default));
+  color: var(--component-tag-icon-hover,var(--component-tag-icon-default));
 }
-.tag-label[type="button"]:focus-visible { outline:0.125rem solid var(--brand-primary); outline-offset:0.125rem; border-radius:0.25rem; }
+.tag-label[type="button"]:focus-visible {
+  outline: 0.125rem solid var(--brand-primary);
+  outline-offset: 0.125rem;
+  border-radius: 0.25rem;
+}

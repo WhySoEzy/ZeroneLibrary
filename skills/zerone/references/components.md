@@ -18,6 +18,7 @@ Read [Component usage](component-usage.md) for anatomy, selection, patterns, and
 | `Avatar.tsx` | Avatar, AvatarGroup | Badge |
 | `Badge.tsx` | Badge | — |
 | `BottomSheet.tsx` | BottomSheetSkeleton, BottomSheet | CloseButton, Divider, SkeletonContent |
+| `BrandLogo.tsx` | BrandLogo | EmbeddedSvg |
 | `Breadcrumb.tsx` | Breadcrumb | Divider |
 | `Button.tsx` | Button | — |
 | `ButtonGroup.tsx` | ButtonGroup | — |
@@ -49,7 +50,7 @@ Read [Component usage](component-usage.md) for anatomy, selection, patterns, and
 | `SearchBar.tsx` | SearchBar | ClearTextControl, CloseButton, Icon |
 | `SegmentedControls.tsx` | SegmentedControls | — |
 | `SelectionControls.tsx` | SelectionControls | SAssets |
-| `Sidebar.tsx` | SidebarFooter, Sidebar | Badge, Button, Divider, Dropdown, Icon, LucideIcon, SAssets, SegmentedControls, SmallHeader, Tooltip, User |
+| `Sidebar.tsx` | SidebarFooter, Sidebar | Badge, BrandLogo, Button, Divider, Dropdown, Icon, LucideIcon, SegmentedControls, SmallHeader, Tooltip, User |
 | `SkeletonLoading.tsx` | SkeletonLoading | — |
 | `Slider.tsx` | SliderThumb, Slider | Tooltip |
 | `SmallHeader.tsx` | SmallHeader | ActionButton |
@@ -78,6 +79,7 @@ Read [Component usage](component-usage.md) for anatomy, selection, patterns, and
 | `Avatar.tsx` | Avatar, AvatarGroup | Badge |
 | `Badge.tsx` | Badge | — |
 | `BottomSheet.tsx` | BottomSheetSkeleton, BottomSheet | CloseButton, Divider, SkeletonContent |
+| `BrandLogo.tsx` | BrandLogo | EmbeddedSvg |
 | `Breadcrumb.tsx` | Breadcrumb | Divider |
 | `Button.tsx` | Button | — |
 | `ButtonGroup.tsx` | ButtonGroup | — |
@@ -109,7 +111,7 @@ Read [Component usage](component-usage.md) for anatomy, selection, patterns, and
 | `SearchBar.tsx` | SearchBar | ClearTextControl, CloseButton, Icon |
 | `SegmentedControls.tsx` | SegmentedControls | — |
 | `SelectionControls.tsx` | SelectionControls | SAssets |
-| `Sidebar.tsx` | SidebarFooter, Sidebar | Badge, Button, Divider, Dropdown, Icon, LucideIcon, SAssets, SegmentedControls, SmallHeader, Tooltip, User |
+| `Sidebar.tsx` | SidebarFooter, Sidebar | Badge, BrandLogo, Button, Divider, Dropdown, Icon, LucideIcon, SegmentedControls, SmallHeader, Tooltip, User |
 | `SkeletonLoading.tsx` | SkeletonLoading | — |
 | `Slider.tsx` | SliderThumb, Slider | Tooltip |
 | `SmallHeader.tsx` | SmallHeader | ActionButton |

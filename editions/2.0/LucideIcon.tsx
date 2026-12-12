@@ -54,11 +54,22 @@ export function lucideName(name: string): string {
   const legacy = value.replace(/([a-z0-9])([A-Z])/g, '$1-$2').toLowerCase();
   if (Object.hasOwn(lucideSvg, value)) return value;
   if (Object.hasOwn(formerNames, legacy)) return formerNames[legacy];
-  return value.split('-').map(part => part.charAt(0).toUpperCase() + part.slice(1)).join('');
+  return value
+    .split('-')
+    .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
+    .join('');
 }
 
 export function LucideIcon({ name, size = 20, style, originalGeometry }: LucideIconProps) {
   const canonical = lucideName(name);
   const glyph = Object.hasOwn(lucideSvg, canonical) ? lucideSvg[canonical] : lucideSvg.Circle;
-  return <LucideIconBase name={canonical} size={size} style={style} glyph={glyph} strokeWidth={originalGeometry ? 1.5 : 2} />;
+  return (
+    <LucideIconBase
+      name={canonical}
+      size={size}
+      style={style}
+      glyph={glyph}
+      strokeWidth={originalGeometry ? 1.5 : 2}
+    />
+  );
 }

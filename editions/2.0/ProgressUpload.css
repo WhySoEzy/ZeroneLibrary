@@ -1,10 +1,58 @@
 /* ProgressUpload styles. Load Inter in the consuming app. */
-.progress-upload { display:flex; align-items:center; gap:1rem; width:27rem; max-width:100%; color:var(--text-base-primary); font:var(--font-weight-regular) var(--font-size-web-body-md)/var(--font-line-height-web-body-body-md) var(--font-type-body), system-ui, sans-serif; letter-spacing:var(--font-letter-spacing-web-body); }
-.upload-content { display:flex; flex:1; min-width:0; flex-direction:column; gap:0.5rem; }
-.upload-content > [role="progressbar"] { width:100%; }
-.upload-heading { display:flex; align-items:center; justify-content:space-between; font:var(--font-weight-regular) var(--font-size-web-body-md)/var(--font-line-height-web-body-body-md) var(--font-type-body), system-ui, sans-serif; letter-spacing:var(--font-letter-spacing-web-body); color:var(--text-base-secondary); }
-.upload-heading strong { font:var(--font-weight-bold) var(--font-size-web-body-md)/var(--font-line-height-web-body-body-md) var(--font-type-body), system-ui, sans-serif; letter-spacing:var(--font-letter-spacing-web-body); color:var(--text-base-primary); }
-.upload-subtext { margin:0; color:var(--text-base-secondary); }
-.progress-upload[data-status="error"] .upload-subtext { color:var(--support-error-primary); }
-.progress-upload > button { display:flex; align-items:center; justify-content:center; flex:none; width:1.5rem; height:1.5rem; padding:0; border:0; color:inherit; background:transparent; cursor:pointer; }
-.progress-upload > button:focus-visible { outline:0.125rem solid var(--brand-primary); outline-offset:0.125rem; }
+.progress-upload {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  width: 27rem;
+  max-width: 100%;
+  color: var(--text-base-primary);
+  font: var(--font-weight-regular) var(--font-size-web-body-md)/var(--font-line-height-web-body-body-md) var(--font-type-body), system-ui, sans-serif;
+  letter-spacing: var(--font-letter-spacing-web-body);
+}
+.upload-content {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.upload-content > [role="progressbar"] {
+  width: 100%;
+}
+.upload-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font: var(--font-weight-regular) var(--font-size-web-body-md)/var(--font-line-height-web-body-body-md) var(--font-type-body), system-ui, sans-serif;
+  letter-spacing: var(--font-letter-spacing-web-body);
+  color: var(--text-base-secondary);
+}
+.upload-heading strong {
+  font: var(--font-weight-bold) var(--font-size-web-body-md)/var(--font-line-height-web-body-body-md) var(--font-type-body), system-ui, sans-serif;
+  letter-spacing: var(--font-letter-spacing-web-body);
+  color: var(--text-base-primary);
+}
+.upload-subtext {
+  margin: 0;
+  color: var(--text-base-secondary);
+}
+.progress-upload[data-status="error"] .upload-subtext {
+  color: var(--support-error-primary);
+}
+.progress-upload > button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 1.5rem;
+  height: 1.5rem;
+  padding: 0;
+  border: 0;
+  color: inherit;
+  background: transparent;
+  cursor: pointer;
+}
+.progress-upload > button:focus-visible {
+  outline: 0.125rem solid var(--brand-primary);
+  outline-offset: 0.125rem;
+}

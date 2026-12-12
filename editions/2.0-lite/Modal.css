@@ -1,41 +1,168 @@
 /* Modal styles. Load Inter in the consuming app. */
-.modal { box-sizing:border-box; width:30rem; max-width:100%; border-radius:var(--radius-base-rounded-20,var(--radius-base-rounded-20)); background:var(--bg-surface-primary,var(--bg-surface-primary)); color:var(--text-base-primary,var(--text-base-primary)); font:var(--font-weight-regular) var(--font-size-web-body-md)/var(--font-line-height-web-body-body-md) var(--font-type-body), system-ui, sans-serif; letter-spacing:var(--font-letter-spacing-web-body); overflow:hidden; }
-.modal * { box-sizing:border-box; }
-.modal[data-size="medium"] { width:40rem; }
-.modal[data-size="large"] { width:50rem; }
-.modal[data-size="mobile"] { width:21.4375rem; }
-.modal-header { display:flex; gap:0.75rem; align-items:center; padding:1.5rem 1.5rem 0; }
-.modal-header h2 { flex:1; min-width:0; margin:0; font:var(--font-weight-bold) var(--font-size-web-heading-h5)/var(--font-line-height-web-heading-h5) var(--font-type-heading), system-ui, sans-serif; letter-spacing:var(--font-letter-spacing-web-heading); }
-.modal-close { flex:none; }
-.modal-close:focus-visible { outline:0.125rem solid var(--brand-primary); outline-offset:0.125rem; }
-.modal-status { display:flex; flex:none; }
-.modal-body { padding:1rem 1.5rem 1.5rem; max-height:60vh; overflow:auto; }
-.modal:not([data-type="temporary"]) .modal-body { line-height:var(--font-line-height-web-body-body-md); }
-.modal-body p { margin:0; }
-.modal-footer { display:flex; justify-content:center; padding:0 1.5rem 1.5rem; }
-.modal-footer > [role="group"] { width:13rem; gap:0.75rem; }
-.modal-footer > [role="group"] > button { flex:1; height:2.5rem; min-height:2.5rem; font:var(--font-weight-medium) var(--font-size-web-component-button-sm)/var(--font-line-height-web-component-button) var(--font-type-body), system-ui, sans-serif; letter-spacing:var(--font-letter-spacing-web-body); padding:0.5rem 1rem; }
-.modal[data-size="mobile"] .modal-header { padding:1rem 1rem 0; }
-.modal[data-size="mobile"] .modal-body { padding:1rem; }
-.modal[data-size="mobile"] .modal-footer { padding:0 1rem 1rem; }
-.modal[data-part="header"] .modal-header { padding-bottom:1.5rem; }
-.modal[data-part="footer"] .modal-footer { padding-top:1.5rem; }
-.modal { border-radius:var(--radius-base-rounded-20,var(--radius-base-rounded-20)); background: var(--bg-surface-primary,var(--bg-surface-primary)); color: var(--text-base-primary,var(--text-base-primary)); }
-.modal[data-size="mobile"] { width:26.875rem; }
-.modal[data-size="mobile"] .modal-header { padding:1.25rem 1.25rem 0; }
-.modal[data-size="mobile"] .modal-body { padding:1rem 1.25rem 1.25rem; }
-.modal[data-size="mobile"] .modal-footer { padding:0 1.25rem 1.25rem; }
-.modal[data-part="header"] { width:25rem; border-radius:1.25rem 1.25rem 0 0; }
-.modal[data-part="footer"] { width:30rem; border-radius:0 0 1.25rem 1.25rem; }
-.modal[data-part="header"] .modal-header { padding-bottom:0; }
-.modal[data-part="footer"] .modal-footer { padding-top:0; }
-.modal-footer > [role="group"] { width:11.125rem; gap:0.75rem; }
-.modal-footer [role="group"] > button { padding-block:0; }
-.modal-footer-actions { display:flex; width:100%; align-items:center; justify-content:space-between; gap:0.75rem; }
-.modal-footer-actions > [role="group"] { flex:none; width:11.125rem; }
-.modal[data-type="temporary"] .modal-body { padding:1.5rem; }
-.modal[data-type="temporary"][data-size="mobile"] .modal-body { padding:1.25rem; }
-.modal-temporary-content { display:flex; flex-direction:column; align-items:center; gap:0.25rem; padding:1rem 0; text-align:center; }
-.modal-temporary-content img { width:5rem; height:5rem; margin-bottom:0.5rem; }
-.modal-temporary-content strong { font:var(--font-weight-bold) var(--font-size-web-body-md)/var(--font-line-height-web-body-body-md) var(--font-type-body), system-ui, sans-serif; letter-spacing:var(--font-letter-spacing-web-body); }
-.modal-temporary-content span { max-width:18.125rem; font:var(--font-weight-regular) var(--font-size-web-body-md)/var(--font-line-height-web-body-body-md) var(--font-type-body), system-ui, sans-serif; letter-spacing:var(--font-letter-spacing-web-body); }
+.modal {
+  box-sizing: border-box;
+  width: 30rem;
+  max-width: 100%;
+  border-radius: var(--radius-base-rounded-20,var(--radius-base-rounded-20));
+  background: var(--bg-surface-primary,var(--bg-surface-primary));
+  color: var(--text-base-primary,var(--text-base-primary));
+  font: var(--font-weight-regular) var(--font-size-web-body-md)/var(--font-line-height-web-body-body-md) var(--font-type-body), system-ui, sans-serif;
+  letter-spacing: var(--font-letter-spacing-web-body);
+  overflow: hidden;
+}
+.modal * {
+  box-sizing: border-box;
+}
+.modal[data-size="medium"] {
+  width: 40rem;
+}
+.modal[data-size="large"] {
+  width: 50rem;
+}
+.modal[data-size="mobile"] {
+  width: 21.4375rem;
+}
+.modal-header {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  padding: 1.5rem 1.5rem 0;
+}
+.modal-header h2 {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  font: var(--font-weight-bold) var(--font-size-web-heading-h5)/var(--font-line-height-web-heading-h5) var(--font-type-heading), system-ui, sans-serif;
+  letter-spacing: var(--font-letter-spacing-web-heading);
+}
+.modal-close {
+  flex: none;
+}
+.modal-close:focus-visible {
+  outline: 0.125rem solid var(--brand-primary);
+  outline-offset: 0.125rem;
+}
+.modal-status {
+  display: flex;
+  flex: none;
+}
+.modal-body {
+  padding: 1rem 1.5rem 1.5rem;
+  max-height: 60vh;
+  overflow: auto;
+}
+.modal:not([data-type="temporary"]) .modal-body {
+  line-height: var(--font-line-height-web-body-body-md);
+}
+.modal-body p {
+  margin: 0;
+}
+.modal-footer {
+  display: flex;
+  justify-content: center;
+  padding: 0 1.5rem 1.5rem;
+}
+.modal-footer > [role="group"] {
+  width: 13rem;
+  gap: 0.75rem;
+}
+.modal-footer > [role="group"] > button {
+  flex: 1;
+  height: 2.5rem;
+  min-height: 2.5rem;
+  font: var(--font-weight-medium) var(--font-size-web-component-button-sm)/var(--font-line-height-web-component-button) var(--font-type-body), system-ui, sans-serif;
+  letter-spacing: var(--font-letter-spacing-web-body);
+  padding: 0.5rem 1rem;
+}
+.modal[data-size="mobile"] .modal-header {
+  padding: 1rem 1rem 0;
+}
+.modal[data-size="mobile"] .modal-body {
+  padding: 1rem;
+}
+.modal[data-size="mobile"] .modal-footer {
+  padding: 0 1rem 1rem;
+}
+.modal[data-part="header"] .modal-header {
+  padding-bottom: 1.5rem;
+}
+.modal[data-part="footer"] .modal-footer {
+  padding-top: 1.5rem;
+}
+.modal {
+  border-radius: var(--radius-base-rounded-20,var(--radius-base-rounded-20));
+  background: var(--bg-surface-primary,var(--bg-surface-primary));
+  color: var(--text-base-primary,var(--text-base-primary));
+}
+.modal[data-size="mobile"] {
+  width: 26.875rem;
+}
+.modal[data-size="mobile"] .modal-header {
+  padding: 1.25rem 1.25rem 0;
+}
+.modal[data-size="mobile"] .modal-body {
+  padding: 1rem 1.25rem 1.25rem;
+}
+.modal[data-size="mobile"] .modal-footer {
+  padding: 0 1.25rem 1.25rem;
+}
+.modal[data-part="header"] {
+  width: 25rem;
+  border-radius: 1.25rem 1.25rem 0 0;
+}
+.modal[data-part="footer"] {
+  width: 30rem;
+  border-radius: 0 0 1.25rem 1.25rem;
+}
+.modal[data-part="header"] .modal-header {
+  padding-bottom: 0;
+}
+.modal[data-part="footer"] .modal-footer {
+  padding-top: 0;
+}
+.modal-footer > [role="group"] {
+  width: 11.125rem;
+  gap: 0.75rem;
+}
+.modal-footer [role="group"] > button {
+  padding-block: 0;
+}
+.modal-footer-actions {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+.modal-footer-actions > [role="group"] {
+  flex: none;
+  width: 11.125rem;
+}
+.modal[data-type="temporary"] .modal-body {
+  padding: 1.5rem;
+}
+.modal[data-type="temporary"][data-size="mobile"] .modal-body {
+  padding: 1.25rem;
+}
+.modal-temporary-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 1rem 0;
+  text-align: center;
+}
+.modal-temporary-content img {
+  width: 5rem;
+  height: 5rem;
+  margin-bottom: 0.5rem;
+}
+.modal-temporary-content strong {
+  font: var(--font-weight-bold) var(--font-size-web-body-md)/var(--font-line-height-web-body-body-md) var(--font-type-body), system-ui, sans-serif;
+  letter-spacing: var(--font-letter-spacing-web-body);
+}
+.modal-temporary-content span {
+  max-width: 18.125rem;
+  font: var(--font-weight-regular) var(--font-size-web-body-md)/var(--font-line-height-web-body-body-md) var(--font-type-body), system-ui, sans-serif;
+  letter-spacing: var(--font-letter-spacing-web-body);
+}
