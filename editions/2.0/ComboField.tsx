@@ -34,7 +34,7 @@ export function ComboField({ placeholder=fieldDefaults.placeholder, label,labelI
     {label&&<Label icon={labelIcon} htmlFor={inputId} size="small" disabled={disabled} required={required}>{label}</Label>}
     <div className="combo-control" data-disabled={disabled || undefined}>
       <button type="button" aria-label={prefixLabel} onClick={onPrefixClick} disabled={disabled}>
-        {prefixIcon}{prefix}<Icon name="comboCaret" size={16} style={{color:'#888994'}} />
+        {prefixIcon}{prefix}<Icon name="comboCaret" size={16} />
       </button>
       <Divider className="combo-divider" orientation="vertical" weight="thin" length={20} />
       <input placeholder={placeholder} {...props} id={inputId} ref={inputRef} disabled={disabled} required={required}
@@ -55,6 +55,6 @@ export function ComboField({ placeholder=fieldDefaults.placeholder, label,labelI
         }} />
       )}
     </div>
-    {helperText && <p id={helperId} className="combo-help">{helperText}</p>}
+    {helperText && <p id={helperId} className="combo-help body-sm">{helperText}</p>}
   </div>;
 }

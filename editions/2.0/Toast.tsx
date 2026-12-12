@@ -17,7 +17,7 @@ export function Toast({
         {icon ?? ((variant === 'small' || tone !== 'normal') && (
           <img src={tuAssets[tone === 'normal' ? 'info' : tone]} width={iconSize} height={iconSize} alt="" />
         ))}
-        <span className="toast-message">{message}</span>
+        {typeof message === "string" ? <p className={`toast-message ${variant === "small" ? "body-md" : "body-lg"}`}>{message}</p> : <div className="toast-message">{message}</div>}
       </div>
       {variant === 'default' && divider && <Divider orientation="vertical" weight="thin" length={24} className="toast-divider" />}
       {action && <ActionButton className="toast-action" tone={variant === 'small' ? 'brand' : 'inverse'} onClick={onAction}>{action}</ActionButton>}

@@ -17,6 +17,12 @@ export function SaveAction() {
 
 Use `href` for navigation when the local Button supports it. Provide an accessible name for icon-only controls. Use the supported icon slot types, checking whether the component expects a React node or another value.
 
+## Add a missing component
+
+In a project with a selective Zerone install, run `npx --no-install zerone status` from the app folder to identify the installed edition and tracked files. Check the app's imports and source for components that may have been copied manually.
+
+Use `npx --no-install zerone list --edition <edition>` to find a suitable component. If it is missing and adding it is within the task scope, run `npx --no-install zerone add <component> --edition <edition>` with the installed edition. For example, to add Modal to a Lite project, run `npx --no-install zerone add modal --edition 2.0-lite`. Then inspect the installed props and CSS before using it.
+
 ## Preserve behavior when composing
 
 Use the component's public props and the application's normal layout wrappers. Preserve public event handlers, native focus behavior, disabled states, and existing controlled values. Check callback ownership for dismissible UI. If a surface renders inline, preserve the app's overlay and focus management when composing a modal experience.

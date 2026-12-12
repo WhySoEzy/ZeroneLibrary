@@ -20,9 +20,9 @@ export function ProgressUpload({value=40,label,subtext,showValue=true,status='lo
   return <div {...props} className={`progress-upload ${className}`} data-status={status}>
     <div className="upload-content">{label&&<div className="upload-heading"><strong>{label}</strong>{showValue&&<span>{percent}%</span>}</div>}
       <ProgressBar value={percent} status={status==='error'?'error':status==='success'?'success':'normal'} label={label||'Upload progress'}/>
-      {subtext&&<p className="upload-subtext">{subtext}</p>}
+      {subtext&&<p className="upload-subtext body-md">{subtext}</p>}
     </div>
-    {!label&&showValue&&<span className="z-upload-value">{percent}%</span>}
+    {!label&&showValue&&<span className="upload-value">{percent}%</span>}
     {status==='error'||status==='success'?<Icon name={status==='error'?'uploadError':'uploadSuccess'} size={24}/>:null}
     {status==='error'&&retryable?<button type="button" aria-label="Retry upload" onClick={onRetry}><Icon name="uploadRetry" size={24}/></button>:cancelable&&<CloseButton size={24} fill={false} aria-label="Cancel upload" onClick={onCancel} />}
   </div>;

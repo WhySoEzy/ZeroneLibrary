@@ -11,13 +11,15 @@
   border-radius: var(--radius-rounded-8);
   background: var(--bg-surface-primary);
   color: var(--text-base-secondary);
-  font: var(--font-weight-regular) var(--font-size-web-body-sm)/var(--font-line-height-web-body-body-sm) var(--font-family), system-ui, sans-serif;
+  font: var(--font-weight-regular) var(--font-size-web-body-sm)/var(--font-line-height-web-body-body-sm) var(--font-type-body), system-ui, sans-serif;
+  letter-spacing: var(--font-letter-spacing-web-body);
 }
 .file-attachment[data-type="large"] {
   inline-size: 13.375rem;
   gap: 0.5rem;
   color: var(--text-base-primary);
-  font: var(--font-weight-medium) var(--font-size-web-body-lg)/var(--font-line-height-web-body-body-lg) var(--font-family), system-ui, sans-serif;
+  font: var(--font-weight-medium) var(--font-size-web-body-lg)/var(--font-line-height-web-body-body-lg) var(--font-type-body), system-ui, sans-serif;
+  letter-spacing: var(--font-letter-spacing-web-body);
 }
 .file-attachment[data-type="small"] { min-height:2rem; padding-block:0.3125rem; }
 .file-attachment[hidden] { display: none; }
@@ -42,4 +44,4 @@
 .file-attachment-clip { flex: none; color: var(--icon-base-tertiary); }
 .file-attachment-details { display: grid; grid-template-columns: minmax(0, 1fr); min-inline-size: 0; flex: 1; gap: 0.125rem; }
 .file-attachment-name { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
-.file-attachment-size { color: var(--text-base-tertiary); font: var(--font-weight-regular) var(--font-size-web-body-sm)/var(--font-line-height-web-body-body-sm) var(--font-family), system-ui, sans-serif; }
+.file-attachment-size { color: var(--text-base-tertiary); font: var(--font-weight-regular) var(--font-size-web-body-sm)/var(--font-line-height-web-body-body-sm) var(--font-type-body), system-ui, sans-serif; letter-spacing: var(--font-letter-spacing-web-body); }

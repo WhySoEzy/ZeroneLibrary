@@ -1,6 +1,6 @@
 /* Breadcrumb styles. Load Inter in the consuming app. */
 .breadcrumb {
-  box-sizing: border-box; font-family: var(--font-family), system-ui, sans-serif; font-size: var(--font-size-web-body-md); line-height: var(--font-line-height-web-body-body-md);
+  box-sizing: border-box; font: var(--font-weight-regular) var(--font-size-web-body-lg)/var(--font-line-height-web-body-body-lg) var(--font-type-body), system-ui, sans-serif; letter-spacing: var(--font-letter-spacing-web-body);
 }
 .breadcrumb * { box-sizing: border-box; }
 .breadcrumb ol { display: flex; align-items: center; flex-wrap: wrap; gap: 0.5rem; padding: 0; margin: 0; list-style: none; }
@@ -8,6 +8,6 @@
 .breadcrumb a { color: var(--text-base-primary); text-decoration: none; }
 .breadcrumb a:hover,
 .breadcrumb li[data-state="hover"] > a { color:var(--brand-primary);text-decoration:none; }
-.breadcrumb [aria-current="page"] { color:var(--brand-primary);font-weight:var(--font-weight-bold); }
+.breadcrumb [aria-current="page"] { color:var(--brand-primary);font:var(--font-weight-bold) var(--font-size-web-body-lg)/var(--font-line-height-web-body-body-lg) var(--font-type-body), system-ui, sans-serif;letter-spacing:var(--font-letter-spacing-web-body); }
 .breadcrumb-separator { display:inline-flex;align-items:center;color:#8c8d98; }
 .breadcrumb {font-size:var(--font-size-web-body-lg);line-height:var(--font-line-height-web-body-body-lg);}

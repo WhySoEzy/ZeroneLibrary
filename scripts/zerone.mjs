@@ -1,12 +1,12 @@
 #!/usr/bin/env node
 import { createHash } from 'node:crypto';
 import { lstat, mkdir, mkdtemp, open, readFile, readdir, rename, rmdir, unlink, writeFile } from 'node:fs/promises';
-import { dirname, join, relative } from 'node:path';
+import { dirname, join, posix, relative } from 'node:path';
 import { createInterface } from 'node:readline';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 import { componentCatalog, componentFiles } from './zerone-components.mjs';
-import { matchingTokenGroups, parseTokenGroups, tokenClosure, tokenReferences, tokenSheet, unusedComponents, unusedTokens, withoutTokens, withTokens } from './zerone-prune.mjs';
+import { matchingTokenGroups, parseTokenGroups, planTokenUpgrade, tokenClosure, tokenReferences, tokenSheet, unusedComponents, unusedTokens, withoutTokens, withTokens } from './zerone-prune.mjs';
 import { checkBundledRenames, checkRenameCollisions, checkRenameSources, declaredTokens, parseRenamePairs, projectTokenFiles, renameTokens, validateRenameBatch } from './zerone-token-renames.mjs';
 import { currentZeroneDependency, isPinnedZeroneRelease, lockedZeroneCommit, withLatestZeroneRelease } from './zerone-upgrade.mjs';
 
@@ -122,7 +122,7 @@ function parseInstallState(stored) {
     if (!Array.isArray(state.tokenRenames)) throw new Error(`Invalid token renames in ${statePath}.`);
     state.tokenRenames.forEach(validateRenameBatch);
   }
-  for (const [key, pattern] of [['prunedTokens', /^--[a-z][\w-]*$/], ['prunedComponents', /^[a-z][a-z0-9-]*$/]]) {
+  for (const [key, pattern] of [['prunedTokens', /^--[a-z][\w-]*$/], ['skippedTokens', /^--[a-z][\w-]*$/], ['prunedComponents', /^[a-z][a-z0-9-]*$/], ['skippedComponents', /^[a-z][a-z0-9-]*$/]]) {
     const values = state[key];
     if (values !== undefined && (!Array.isArray(values) || values.some(value => typeof value !== 'string' || !pattern.test(value)))) {
       throw new Error(`Invalid ${key} in ${statePath}.`);
@@ -170,7 +170,7 @@ function componentPaths(path) {
 
 async function managedScope(files, state) {
   const catalog = componentCatalog(files);
-  const pruned = new Set(state.prunedComponents ?? []);
+  const pruned = new Set([...(state.prunedComponents ?? []), ...(state.skippedComponents ?? [])]);
   if (!pruned.size && !state.components) return { files, restored: [] };
   const roots = (state.components ?? [...catalog.keys()]).filter(name => !pruned.has(name));
   const dependencies = await componentFiles(files, catalog, roots);
@@ -203,7 +203,7 @@ async function usageFiles(project, overlay = new Map(), reportLink) {
 }
 
 async function planPrunedTokens(project, files, state, changes, updateTokens) {
-  const pruned = new Set(state.prunedTokens ?? []);
+  const pruned = new Set([...(state.prunedTokens ?? []), ...(state.skippedTokens ?? [])]);
   const old = await projectFile(await projectPath(project, tokenPath));
   const bundled = await bundledTokens(files, state);
   if (!pruned.size) return { old, incoming: Buffer.from(bundled.css), restored: [] };
@@ -259,7 +259,7 @@ async function withProjectLock(project, run) {
 
 async function install(project, edition, files) {
   const state = await installState(project, edition);
-  if (state.prunedTokens?.length || state.prunedComponents?.length) {
+  if (state.prunedTokens?.length || state.prunedComponents?.length || state.skippedTokens?.length || state.skippedComponents?.length) {
     throw new Error('This installation has saved prune choices. Use zerone update --all to update it or zerone add to restore components.');
   }
   await checkEditionRenames(files, state);
@@ -328,13 +328,15 @@ async function add(project, requestedEdition, components) {
     }
     const requested = await componentFiles(files, catalog, components);
     const requestedPaths = new Set(requested.map(([, path]) => path));
-    const restored = (state.prunedComponents ?? []).filter(name => requestedPaths.has(catalog.get(name)));
-    rememberPrune(state, 'prunedComponents', (state.prunedComponents ?? []).filter(name => !restored.includes(name)));
+    const restored = [...(state.prunedComponents ?? []), ...(state.skippedComponents ?? [])].filter(name => requestedPaths.has(catalog.get(name)));
+    for (const key of ['prunedComponents', 'skippedComponents']) {
+      rememberPrune(state, key, (state[key] ?? []).filter(name => !restored.includes(name)));
+    }
     const selected = state.components ? (await managedScope(files, state)).files : requested;
     const pending = [];
     const kept = [];
     for (const [from, path] of selected) {
-      if (path === tokenPath && state.prunedTokens?.length) continue;
+      if (path === tokenPath && (state.prunedTokens?.length || state.skippedTokens?.length)) continue;
       const existing = await projectFile(await projectPath(project, path));
       const incoming = await readEditionFile(from, path, state);
       if (existing && !existing.equals(incoming)) kept.push(path);
@@ -342,15 +344,15 @@ async function add(project, requestedEdition, components) {
       // Keep recorded local edits. For an existing untracked file, use the shipped hash as a conservative baseline.
       if (!existing || !Object.hasOwn(state.files, path)) state.files[path] = hash(incoming);
     }
-    if (state.prunedTokens?.length) {
+    if (state.prunedTokens?.length || state.skippedTokens?.length) {
       const { old, incoming, restored: tokens } = await planPrunedTokens(project, files, state, pending, false);
       if (!old?.equals(incoming)) {
         pending.push({ path: tokenPath, old, incoming });
         if (!old || state.files[tokenPath] === hash(old)) state.files[tokenPath] = hash(incoming);
       }
-      rememberPrune(state, 'prunedTokens', state.prunedTokens.filter(name => !tokens.includes(name)));
+      for (const key of ['prunedTokens', 'skippedTokens']) rememberPrune(state, key, (state[key] ?? []).filter(name => !tokens.includes(name)));
     }
-    if (restored.length || stored?.prunedTokens?.length) {
+    if (restored.length || stored?.prunedTokens?.length || stored?.skippedTokens?.length) {
       const old = await projectFile(await projectPath(project, statePath));
       await applyPruneChanges(project, old, state, pending, 'add-');
     } else {
@@ -394,6 +396,8 @@ async function status(project) {
   if (state?.components) console.log(`Selected components: ${state.components.filter(name => !state.prunedComponents?.includes(name)).join(', ') || 'none'}`);
   if (state?.prunedComponents?.length) console.log(`Pruned components: ${state.prunedComponents.join(', ')}`);
   if (state?.prunedTokens?.length) console.log(`Pruned tokens: ${state.prunedTokens.length}`);
+  if (state?.skippedComponents?.length) console.log(`Skipped new components: ${state.skippedComponents.join(', ')}`);
+  if (state?.skippedTokens?.length) console.log(`Skipped new tokens: ${state.skippedTokens.length}`);
   console.log(state ? `Locally modified files: ${modified.join(', ') || 'none'}` : 'Locally modified files: unknown without an installation record');
   if (missing.length) console.log(`Missing tracked files: ${missing.join(', ')}`);
 }
@@ -633,6 +637,7 @@ async function addProjectTokenGroups(project, targets, dryRun) {
   const incoming = Buffer.from(withTokens(local, bundled, new Set(needed.keys())));
   const next = { ...state, files: { ...state.files } };
   rememberPrune(next, 'prunedTokens', (state.prunedTokens ?? []).filter(name => !needed.has(name)));
+  rememberPrune(next, 'skippedTokens', (state.skippedTokens ?? []).filter(name => !needed.has(name)));
   if (old.equals(incoming) && JSON.stringify(next) === JSON.stringify(state)) {
     console.log('Requested tokens and their dependencies are already present.');
     return;
@@ -665,6 +670,7 @@ async function renameProjectTokens(project, batch, apply) {
   checkRenameSources(declaredTokens(tokens.toString('utf8')), batch);
   const next = { ...state, files: { ...state.files }, tokenRenames: [...(state.tokenRenames ?? []), batch] };
   if (state.prunedTokens) next.prunedTokens = state.prunedTokens.map(name => renameTokens(name, [batch])).sort();
+  if (state.skippedTokens) next.skippedTokens = state.skippedTokens.map(name => renameTokens(name, [batch])).sort();
   await checkEditionRenames(await editionFiles(state.edition), next);
 
   const declarations = [];
@@ -794,9 +800,10 @@ async function switchEdition(project, edition, files) {
   const changes = [];
   const conflicts = [];
   const next = { ...state, edition, assetRoot, files: { ...state.files } };
-  rememberPrune(next, 'prunedComponents', (state.prunedComponents ?? []).filter(name => !restored.includes(name)));
+  for (const key of ['prunedComponents', 'skippedComponents']) rememberPrune(next, key, (state[key] ?? []).filter(name => !restored.includes(name)));
+  const hasExcludedTokens = state.prunedTokens?.length || state.skippedTokens?.length;
   for (const [path, from] of destinations) {
-    if (path === tokenPath && state.prunedTokens?.length) continue;
+    if (path === tokenPath && hasExcludedTokens) continue;
     const destination = await projectPath(project, path);
     const old = await projectFile(destination);
     const incoming = from ? await readEditionFile(from, path, state) : null;
@@ -809,13 +816,13 @@ async function switchEdition(project, edition, files) {
     }
     changes.push({ path, destination, old, incoming });
   }
-  if (state.prunedTokens?.length) {
+  if (hasExcludedTokens) {
     const destination = await projectPath(project, tokenPath);
     const { old, incoming, restored: tokens } = await planPrunedTokens(project, files, state, changes, true);
     if (old && !old.equals(incoming) && hash(old) !== state.files[tokenPath]) conflicts.push(tokenPath);
     else if (!old?.equals(incoming)) changes.push({ path: tokenPath, destination, old, incoming });
     next.files[tokenPath] = hash(incoming);
-    rememberPrune(next, 'prunedTokens', state.prunedTokens.filter(name => !tokens.includes(name)));
+    for (const key of ['prunedTokens', 'skippedTokens']) rememberPrune(next, key, (state[key] ?? []).filter(name => !tokens.includes(name)));
   }
   if (conflicts.length) {
     throw new Error(`Existing files differ from the recorded installation. Move or merge them before switching:\n${conflicts.map(path => `  ${path}`).join('\n')}`);
@@ -897,12 +904,105 @@ async function upgradeProject(project) {
   const currentCommit = lock ? lockedZeroneCommit(JSON.parse(lock)) : null;
   await withLatestZeroneRelease(async release => {
     const installCli = currentCommit !== release.commit || !isPinnedZeroneRelease(dependency.spec, release);
-    const upgrade = { ...release, installCli, dependency, packageFiles };
     console.log(installCli
       ? `  Install Zerone CLI ${release.tag} (${release.commit.slice(0, 8)}) and update ${edition}.`
       : `  Zerone CLI already points to ${release.tag}. Checking installed ${edition} files.`);
-    await update(project, edition, await editionFiles(edition, release.directory), [], false, upgrade);
+    const input = createInterface({ input: process.stdin, crlfDelay: Infinity });
+    const answers = input[Symbol.asyncIterator]();
+    const ask = async message => {
+      process.stdout.write(`${message} [y/N] `);
+      const { value } = await answers.next();
+      return /^y(es)?$/i.test(value?.trim() ?? '');
+    };
+    try {
+      const upgrade = { ...release, installCli, dependency, packageFiles, ask };
+      await update(project, edition, await editionFiles(edition, release.directory), [], false, upgrade);
+    } finally {
+      input.close();
+    }
   });
+}
+
+async function chooseUpgradeAdditions(project, edition, files, state, ask) {
+  const previous = await editionFiles(edition);
+  const previousComponents = componentCatalog(previous);
+  const catalog = componentCatalog(files);
+  const baseTokens = await bundledTokens(previous, state);
+  const releaseTokens = await bundledTokens(files, state);
+  const old = await projectFile(await projectPath(project, tokenPath));
+  const excluded = new Set([...(state.prunedTokens ?? []), ...(state.skippedTokens ?? [])]);
+  const localTokens = tokenSheet(old?.toString('utf8') ?? withoutTokens(baseTokens, excluded));
+  const skippedComponents = new Set(state.skippedComponents ?? []);
+  const skippedTokens = new Set(state.skippedTokens ?? []);
+  const newComponents = [];
+  for (const [name, path] of catalog) {
+    if (previousComponents.has(name) || Object.hasOwn(state.files, path) || state.prunedComponents?.includes(name) || skippedComponents.has(name)) continue;
+    if (!await projectFile(await projectPath(project, path))) newComponents.push(name);
+  }
+  const newTokens = [...releaseTokens.byName.keys()].filter(name =>
+    !baseTokens.byName.has(name) && !localTokens.byName.has(name) && !skippedTokens.has(name) && !state.prunedTokens?.includes(name));
+  let selectedComponents = state.components;
+  if (newComponents.length) {
+    console.log(`  New components: ${newComponents.join(', ')}`);
+    if (await ask(`Install ${newComponents.length} new component(s)?`)) {
+      if (selectedComponents) selectedComponents = [...new Set([...selectedComponents, ...newComponents])].sort();
+    } else newComponents.forEach(name => skippedComponents.add(name));
+  }
+  if (newTokens.length) {
+    console.log('  New tokens:');
+    for (const name of newTokens) console.log(`    ${name}`);
+    if (!await ask(`Add ${newTokens.length} new token(s)?`)) newTokens.forEach(name => skippedTokens.add(name));
+  }
+  return { catalog, selectedComponents, skippedComponents, skippedTokens, baseTokens, releaseTokens, localTokens, old };
+}
+
+function changedFileDependencies({ path, incoming }) {
+  const code = incoming.toString('utf8');
+  return [...code.matchAll(/(?:\bfrom\s*|\bimport\s*(?:\(\s*)?|@import\s*)['"](\.\.?\/[\w./-]+)['"]/g)]
+    .map(([, specifier]) => posix.join(posix.dirname(path), /\.[\w]+$/.test(specifier) ? specifier : `${specifier}.tsx`));
+}
+
+function deferUpgradeChanges(changes, choices, unavailableTokens) {
+  const blocked = new Map();
+  for (const name of choices.skippedComponents) {
+    const path = choices.catalog.get(name);
+    if (path) for (const candidate of componentPaths(path)) blocked.set(candidate, name);
+  }
+  const sources = changes.filter(({ path, incoming }) => incoming && path.startsWith(`${sourcePath}/`) && /\.(?:tsx|css)$/.test(path));
+  const dependencies = new Map(sources.map(change => [change.path, changedFileDependencies(change)]));
+  for (const { path, incoming } of sources) {
+    const { roots } = tokenReferences([[path, incoming.toString('utf8')]], unavailableTokens);
+    if (roots.size) blocked.set(path, roots.keys().next().value);
+  }
+  let changed;
+  do {
+    changed = false;
+    for (const [path, imports] of dependencies) {
+      if (blocked.has(path)) continue;
+      const dependency = imports.find(name => blocked.has(name));
+      if (!dependency) continue;
+      blocked.set(path, dependency);
+      changed = true;
+    }
+  } while (changed);
+  return blocked;
+}
+
+async function planUpgradeTokens(project, state, choices, changes) {
+  const { localTokens, baseTokens, releaseTokens, skippedTokens } = choices;
+  const known = new Set(releaseTokens.byName.keys());
+  const sources = await usageFiles(project, new Map(changes.map(({ path, incoming }) => [path, incoming])));
+  const { roots, review } = tokenReferences(sources, known);
+  for (const name of known) {
+    if (!baseTokens.byName.has(name) && !skippedTokens.has(name)) roots.set(name, tokenPath);
+  }
+  const referenced = tokenClosure([releaseTokens], [...roots, ...review]);
+  const pruned = new Set(state.prunedTokens ?? []);
+  const result = planTokenUpgrade(localTokens, baseTokens, releaseTokens, skippedTokens, pruned, referenced);
+  const sheet = tokenSheet(result.css);
+  const unavailable = new Set([...known].filter(name => !sheet.byName.has(name)));
+  const restored = [...pruned].filter(name => sheet.byName.has(name));
+  return { ...result, unavailable, referenced, restored, incoming: Buffer.from(result.css) };
 }
 
 async function update(project, edition, files, targets, overwrite, upgrade) {
@@ -912,7 +1012,10 @@ async function update(project, edition, files, targets, overwrite, upgrade) {
   checkEdition(installedEdition, edition);
   const state = stored ?? { edition, files: {} };
   await checkEditionRenames(files, state);
-  const { files: scope, restored } = await managedScope(files, state);
+  const choices = upgrade ? await chooseUpgradeAdditions(project, edition, files, state, upgrade.ask) : null;
+  const scopeState = choices ? { ...state, components: choices.selectedComponents, skippedComponents: [...choices.skippedComponents] } : state;
+  const { files: scope, restored: requiredComponents } = await managedScope(files, scopeState);
+  const restored = requiredComponents.filter(name => !choices?.skippedComponents.has(name));
 
   const selected = new Set(targets.length ? [] : scope);
   for (const target of targets) {
@@ -933,7 +1036,7 @@ async function update(project, edition, files, targets, overwrite, upgrade) {
   let pendingLegacyReferences = false;
   let updateTokens = false;
   for (const [from, path] of selected) {
-    if (path === tokenPath && state.prunedTokens?.length) {
+    if (path === tokenPath && (upgrade || state.prunedTokens?.length || state.skippedTokens?.length)) {
       updateTokens = true;
       continue;
     }
@@ -953,12 +1056,35 @@ async function update(project, edition, files, targets, overwrite, upgrade) {
       continue;
     }
     const status = !old ? 'Add' : edited ? 'Replace local edits' : baseline ? 'Update' : 'Replace (previous version untracked)';
-    console.log(`  ${status} ${path}`);
-    changes.push({ path, old, incoming });
+    if (!upgrade) console.log(`  ${status} ${path}`);
+    changes.push({ path, old, incoming, status });
   }
-  const preserveTokenEdits = state.prunedTokens?.length && !overwrite;
+  const excludedTokens = state.prunedTokens?.length || state.skippedTokens?.length;
+  const preserveTokenEdits = excludedTokens && !overwrite;
   let restoredTokens = [];
-  if (state.prunedTokens?.length) {
+  if (choices) {
+    const firstPass = await planUpgradeTokens(project, state, choices, changes);
+    const blocked = deferUpgradeChanges(changes, choices, firstPass.unavailable);
+    for (let index = changes.length - 1; index >= 0; index--) {
+      const { path } = changes[index];
+      if (!blocked.has(path)) continue;
+      console.log(`  Skip ${path} (needs ${blocked.get(path)})`);
+      changes.splice(index, 1);
+    }
+    for (const { path, status } of changes) console.log(`  ${status} ${path}`);
+    const plan = blocked.size ? await planUpgradeTokens(project, state, choices, changes) : firstPass;
+    for (const name of plan.conflicts) console.log(`  Keep ${name} (local value differs from the original release)`);
+    for (const [name, dependency] of plan.defer) console.log(`  Skip ${name} (needs ${dependency})`);
+    for (const name of plan.replace) console.log(`  Update ${name}`);
+    for (const name of plan.add) console.log(plan.restored.includes(name)
+      ? `  Restore ${name} (required by ${plan.referenced.get(name)})` : `  Add ${name}`);
+    restoredTokens = plan.restored;
+    const { old } = choices;
+    if (!old?.equals(plan.incoming)) {
+      console.log(`  ${old ? 'Update' : 'Add'} ${tokenPath}`);
+      changes.push({ path: tokenPath, old, incoming: plan.incoming, keepBaseline: Boolean(old && hash(old) !== state.files[tokenPath]) });
+    }
+  } else if (excludedTokens) {
     const local = await projectFile(await projectPath(project, tokenPath));
     const edited = local && hash(local) !== state.files[tokenPath];
     if (updateTokens && preserveTokenEdits && edited) {
@@ -989,11 +1115,13 @@ async function update(project, edition, files, targets, overwrite, upgrade) {
     }
   }
   const recordAssetRoot = completeAssetMigration && state.assetRoot !== assetRoot;
-  if (!changes.length && !recordAssetRoot && !upgrade?.installCli && !restored.length && !restoredTokens.length) {
+  const skippedChanged = choices && (choices.skippedComponents.size !== (state.skippedComponents?.length ?? 0) || choices.skippedTokens.size !== (state.skippedTokens?.length ?? 0));
+  const selectionChanged = choices && choices.selectedComponents !== state.components;
+  if (!changes.length && !recordAssetRoot && !upgrade?.installCli && !restored.length && !restoredTokens.length && !skippedChanged && !selectionChanged) {
     console.log('No files to update.');
     return;
   }
-  if (!await confirm(upgrade ? `Apply Zerone ${upgrade.tag} upgrade?` : 'Apply these updates?')) {
+  if (!await (upgrade?.ask ?? confirm)(upgrade ? `Apply Zerone ${upgrade.tag} upgrade?` : 'Apply these updates?')) {
     console.log('Update cancelled.');
     return;
   }
@@ -1049,9 +1177,14 @@ async function update(project, edition, files, targets, overwrite, upgrade) {
       completed = true;
     } finally {
       if (completed && recordAssetRoot) current.assetRoot = assetRoot;
-      if (completed && restored.length) rememberPrune(current, 'prunedComponents', state.prunedComponents.filter(name => !restored.includes(name)));
-      if (completed && restoredTokens.length) rememberPrune(current, 'prunedTokens', state.prunedTokens.filter(name => !restoredTokens.includes(name)));
-      if (applied || (completed && (recordAssetRoot || restored.length || restoredTokens.length))) {
+      if (completed && selectionChanged) current.components = choices.selectedComponents;
+      if (completed && (restored.length || restoredTokens.length || skippedChanged)) {
+        rememberPrune(current, 'prunedComponents', (state.prunedComponents ?? []).filter(name => !restored.includes(name)));
+        rememberPrune(current, 'prunedTokens', (state.prunedTokens ?? []).filter(name => !restoredTokens.includes(name)));
+        rememberPrune(current, 'skippedComponents', [...(choices?.skippedComponents ?? state.skippedComponents ?? [])].filter(name => !restored.includes(name)));
+        rememberPrune(current, 'skippedTokens', [...(choices?.skippedTokens ?? state.skippedTokens ?? [])].filter(name => !restoredTokens.includes(name)));
+      }
+      if (applied || (completed && (recordAssetRoot || restored.length || restoredTokens.length || skippedChanged || selectionChanged))) {
         await replaceFile(await projectPath(project, statePath), `${JSON.stringify(current, null, 2)}\n`);
       }
     }

@@ -60,7 +60,7 @@ export function Dropzone({
     data-zone-type={zoneType} data-device={zoneType === '1' ? device : undefined} data-tu-upload="" data-disabled={disabled || undefined}>
     {children}
     {showAdd && (zoneType === '2' && status !== 'uploading' ? (
-      <div className="dropzone-zone z-dropzone-expanded" data-dragging={dragging || undefined} data-status={status} {...dropHandlers}>
+      <div className="dropzone-zone dropzone-expanded" data-dragging={dragging || undefined} data-status={status} {...dropHandlers}>
         <div className="dropzone-copy"><strong>{headlines}</strong><span>or</span></div>
         <Button disabled={disabled} onClick={choose}>Choose file</Button>
       </div>

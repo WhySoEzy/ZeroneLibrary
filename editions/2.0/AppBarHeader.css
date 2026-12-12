@@ -11,4 +11,4 @@
 .header-leading,
 .header-trailing { display:flex;align-items:center;flex:none;width:2.75rem;height:2.75rem; }
 .header-trailing { justify-content: flex-end; }
-.header-title { display:flex;flex:1;align-items:center;justify-content:center;min-width:0;height:2.75rem;padding:0.5rem;font-size:var(--font-size-app-heading-h4);font-weight:var(--font-weight-bold);line-height:var(--font-line-height-app-heading-h4); }
+.header-title { display:flex;flex:1;align-items:center;justify-content:center;min-width:0;height:2.75rem;padding:0.5rem;font:var(--font-weight-bold) var(--font-size-app-heading-h4)/var(--font-line-height-app-heading-h4) var(--font-type-heading), system-ui, sans-serif;letter-spacing:var(--font-letter-spacing-app-heading); }

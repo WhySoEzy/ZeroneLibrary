@@ -1,10 +1,10 @@
 # Zerone React components
 
 Copy the TSX file and matching CSS file into the same directory in your React project.
-For example, Button.tsx imports Button.css. Import zerone-tokens.css once at your app entry point to provide the shared tokens for all components.
-See zerone-library.md for the variable names, modes and usage guidelines.
+For example, Button.tsx imports Button.css. Import zerone-tokens.css followed by zerone-typography.css at your app entry point. Use h1–h5 for headings, text-display-1 or text-display-2 for display text, and body-sm through body-xl for body text.
+See the [Zerone Agent Skill](https://github.com/WhySoEzy/ZeroneLibrary/tree/main/skills/zerone) for variable names, modes and usage guidelines.
 React and react-dom 18+ are peer requirements; TypeScript users need @types/react.
-Default component icons use the bundled LucideIconBase.tsx. To browse or choose other icons, use LucideIcon.tsx with its sibling data modules. Both render local SVG data without an extra icon package. Keep LUCIDE-LICENSE with redistributed Lucide artwork.
+Default component icons use the bundled LucideIconBase.tsx. To browse or choose other icons, use LucideIcon.tsx with LucideIconData.tsx. Both render original Lucide geometry offline without an extra icon package. Keep LUCIDE-LICENSE with redistributed Lucide artwork.
 Load the Inter font in your app. Components accept native HTML attributes in addition to their typed props.
 
 Example:

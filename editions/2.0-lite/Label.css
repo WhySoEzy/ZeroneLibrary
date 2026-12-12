@@ -1,7 +1,7 @@
 /* Label styles. Load Inter in the consuming app. */
-.label { display:inline-flex; align-items:center; gap:var(--space-gap-4); font:var(--font-weight-medium) var(--font-size-web-body-lg)/var(--font-line-height-web-body-body-lg) var(--font-family), system-ui, sans-serif; letter-spacing:var(--font-letter-spacing-web-body); color:var(--text-base-primary); }
-.label[data-size="12"] { font-size:var(--font-size-web-body-sm); line-height:var(--font-line-height-web-body-body-sm); }
-.label:is([data-size="14"], [data-size="small"]) { font-size:var(--font-size-web-body-md); line-height:var(--font-line-height-web-body-body-md); }
+.label { display:inline-flex; align-items:center; gap:var(--space-gap-4); font:var(--font-weight-medium) var(--font-size-web-body-lg)/var(--font-line-height-web-body-body-lg) var(--font-type-body), system-ui, sans-serif; letter-spacing:var(--font-letter-spacing-web-body); color:var(--text-base-primary); }
+.label[data-size="12"] { font:var(--font-weight-medium) var(--font-size-web-body-sm)/var(--font-line-height-web-body-body-sm) var(--font-type-body), system-ui, sans-serif; letter-spacing:var(--font-letter-spacing-web-body); }
+.label:is([data-size="14"], [data-size="small"]) { font:var(--font-weight-medium) var(--font-size-web-body-md)/var(--font-line-height-web-body-body-md) var(--font-type-body), system-ui, sans-serif; letter-spacing:var(--font-letter-spacing-web-body); }
 .label[data-disabled] { color:var(--text-status-disable-secondary); }
 .label-required { color:var(--color-red-700); font-weight:var(--font-weight-regular); }
 .label[data-size="12"] .label-required { font-size:var(--font-size-web-body-md); line-height:var(--font-line-height-web-body-body-md); }

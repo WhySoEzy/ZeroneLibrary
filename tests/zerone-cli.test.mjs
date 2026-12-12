@@ -158,6 +158,17 @@ if (staging) {
   for (const path of ['LICENSE', 'THIRD_PARTY_NOTICES.md']) cpSync(join(process.env.ZERONE_TEST_SOURCE, path), join(candidate, path));
   appendFileSync(join(candidate, 'editions', '${edition}', 'Button.css'), '\\n.button:hover { color: var(--color-primary-950); }\\n');
   appendFileSync(join(candidate, 'editions', '${edition}', 'Button.tsx'), '\\n// release\\n');
+  if (process.env.ZERONE_TEST_ADDITIONS === '1') {
+    const editionRoot = join(candidate, 'editions', '${edition}');
+    const stylesheet = join(editionRoot, 'zerone-tokens.css');
+    const tokens = readFileSync(stylesheet, 'utf8').replace(':root {', ':root {\\n  --color-primary-975: #111222;')
+      .replace(/(--font-weight-semibold:\\s*)[^;]+/, '$1650')
+      .replace(/(--color-primary-600:\\s*)[^;]+/, '$1#223399');
+    writeFileSync(stylesheet, tokens);
+    writeFileSync(join(editionRoot, 'TestCard.tsx'), "import './TestCard.css';\\nexport function TestCard() { return null; }\\n");
+    writeFileSync(join(editionRoot, 'TestCard.css'), '.test-card { display: block }\\n');
+    appendFileSync(join(editionRoot, 'Button.css'), '\\n.button[data-new] { color: var(--color-primary-975); }\\n');
+  }
 } else {
   manifest.devDependencies['zerone-library-source'] = 'github:WhySoEzy/ZeroneLibrary#${commit}';
   writeFileSync('package.json', JSON.stringify(manifest));
@@ -165,9 +176,9 @@ if (staging) {
 writeFileSync('package-lock.json', JSON.stringify(lock));
 `);
     const mockRelease = 'data:text/javascript,' + encodeURIComponent(`globalThis.fetch = async () => Response.redirect('https://github.com/WhySoEzy/ZeroneLibrary/releases/tag/v9.0.0', 302);`);
-    const run = (args, input) => spawnSync(process.execPath, ['--import', mockRelease, cli, ...args], {
+    const run = (args, input, additions = false) => spawnSync(process.execPath, ['--import', mockRelease, cli, ...args], {
       cwd: project, input, encoding: 'utf8', timeout: 15000,
-      env: { ...process.env, npm_execpath: npm, ZERONE_TEST_SOURCE: fileURLToPath(new URL('../', import.meta.url)) },
+      env: { ...process.env, npm_execpath: npm, ZERONE_TEST_SOURCE: fileURLToPath(new URL('../', import.meta.url)), ZERONE_TEST_ADDITIONS: additions ? '1' : '' },
     });
     assert.equal(run(['add', 'button', '--edition', edition]).status, 0);
     const rename = run(['token', 'rename', 'color/primary', 'to', 'color/bluesea'], 'y\n');
@@ -207,6 +218,38 @@ writeFileSync('package-lock.json', JSON.stringify(lock));
     const rerun = run(['upgrade']);
     assert.equal(rerun.status, 0, rerun.stderr);
     assert.match(rerun.stdout, /already points to v9\.0\.0[\s\S]*No files to update/);
+
+    const customized = (await readFile(tokens, 'utf8'))
+      .replace(/(--color-bluesea-600:\s*)[^;]+/, '$1#123456')
+      .concat('\n:root { --bg-test-local: #abcdef; }\n');
+    await writeFile(tokens, customized);
+    const acceptComponent = edition === '2.0';
+    const selective = run(['upgrade'], acceptComponent ? 'y\nn\ny\n' : 'n\ny\ny\n', true);
+    assert.equal(selective.status, 0, selective.stderr);
+    assert.equal((selective.stdout.match(/\[y\/N\]/g) ?? []).length, 3);
+    assert.match(selective.stdout, /Install 1 new component\(s\)\?[\s\S]*Add 1 new token\(s\)\?[\s\S]*Apply Zerone/);
+    assert.match(selective.stdout, /Keep --color-bluesea-600/);
+    const newCss = await readFile(tokens, 'utf8');
+    assert.match(newCss, /--color-bluesea-600:\s*#123456;/);
+    assert.match(newCss, /--bg-test-local:\s*#abcdef;/);
+    assert.match(newCss, /--font-weight-semibold:\s*650;/);
+    const nextRecord = JSON.parse(await readFile(join(project, '.zerone/install.json'), 'utf8'));
+    const newButton = await readFile(button, 'utf8');
+    if (acceptComponent) {
+      assert.ok(await readFile(join(project, 'src/zerone/TestCard.tsx')));
+      assert.ok(nextRecord.components.includes('test-card'));
+      assert.deepEqual(nextRecord.skippedTokens, ['--color-bluesea-975']);
+      assert.doesNotMatch(newButton, /--color-bluesea-975/);
+      assert.doesNotMatch(newCss, /--color-bluesea-975\s*:/);
+    } else {
+      await assert.rejects(readFile(join(project, 'src/zerone/TestCard.tsx')), { code: 'ENOENT' });
+      assert.deepEqual(nextRecord.skippedComponents, ['test-card']);
+      assert.match(newButton, /var\(--color-bluesea-975\)/);
+      assert.match(newCss, /--color-bluesea-975:\s*#111222;/);
+    }
+    const repeat = run(['upgrade'], 'y\n', true);
+    assert.equal(repeat.status, 0, repeat.stderr);
+    assert.doesNotMatch(repeat.stdout, /Install \d+ new component|Add \d+ new token/);
   });
 }
 

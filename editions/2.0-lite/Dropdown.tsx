@@ -43,7 +43,7 @@ export function DropdownOptionItem({
     role={regular ? undefined : 'option'} aria-selected={regular ? undefined : active} aria-disabled={!regular && disabled || undefined}>
     {regular ? <button type="button" role="option" aria-selected={active} {...position} title={label} disabled={disabled} onClick={select}>
       {startIcon}<span className="dropdown-option-label">
-        {completionPrefix && label.startsWith(completionPrefix) ? <>{completionPrefix}<span className="z-dropdown-option-completion">{label.slice(completionPrefix.length)}</span></> : label}
+        {completionPrefix && label.startsWith(completionPrefix) ? <>{completionPrefix}<span className="dropdown-option-completion">{label.slice(completionPrefix.length)}</span></> : label}
       </span>{endIcon}
     </button> : <>
       {startIcon}
@@ -185,10 +185,10 @@ export function Dropdown({labelIcon, label, options, value, defaultValue, open:c
         }
       }}>
       {startIcon}<span id={valueId}>{fieldContent ?? options.find(option => option.value === current)?.label ?? placeholder}</span>
-      <Icon name="dropdownCaret" size={20} style={{ color:'#888994' }} />
+      <Icon name="dropdownCaret" size={20} />
     </button>
     {clearable&&current&&<CloseButton size={20} className="dropdown-clear" aria-label="Clear selection" disabled={disabled} onClick={()=>{setSelected(undefined);onValueChange?.('');}}/>}
-    {helperText&&<span className="dropdown-help">{helperText}</span>}
+    {helperText&&<p className="dropdown-help body-sm">{helperText}</p>}
     </>}
     {portal&&typeof document!=='undefined'?createPortal(menu,document.body):menu}
   </div>;

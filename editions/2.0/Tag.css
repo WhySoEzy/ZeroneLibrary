@@ -9,7 +9,8 @@
   border-radius:var(--component-tag-radiuscorner-rounded,var(--component-tag-radiuscorner-rounded));
   background:var(--component-tag-background-default,var(--component-tag-background-default));
   color:var(--component-tag-text-default,var(--component-tag-text-default));
-  font:var(--font-weight-medium) var(--font-size-web-body-md)/var(--font-line-height-web-body-body-md) var(--font-family), system-ui, sans-serif;
+  font:var(--font-weight-medium) var(--font-size-web-body-md)/var(--font-line-height-web-body-body-md) var(--font-type-body), system-ui, sans-serif;
+  letter-spacing:var(--font-letter-spacing-web-body);
   white-space:nowrap;
 }
 .tag[data-pill] { border-radius:var(--component-tag-radiuscorner-pill,var(--component-tag-radiuscorner-pill)); }

@@ -8,3 +8,7 @@
 .date-picker-popup[hidden] { display:none; }
 .date-picker[data-calendar-layout="contained"] { display:flex; flex-direction:column; gap:0.5rem; }
 .date-picker[data-calendar-layout="contained"] .date-picker-popup { position:static; width:100%; }
+.date-picker > div > span[data-size] > label {
+  font: var(--font-weight-bold) var(--font-size-web-body-md)/var(--font-line-height-web-body-body-md) var(--font-type-body), system-ui, sans-serif;
+  letter-spacing: var(--font-letter-spacing-web-body);
+}

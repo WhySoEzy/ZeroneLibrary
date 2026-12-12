@@ -15,7 +15,7 @@ Use an existing React + TypeScript app that supports CSS imports. Your app keeps
 
 ### Create a test app (optional)
 
-If you already have a React + TypeScript app, open its folder and go straight to [Install with the CLI](#install-with-the-cli). If you're starting from an empty folder, use these commands to create a test app with [Vite](https://vite.dev/guide/#scaffolding-your-first-vite-project).
+If you already have a React + TypeScript app, open its folder and go straight to [Install the CLI once](#install-the-cli-once). If you're starting from an empty folder, use these commands to create a test app with [Vite](https://vite.dev/guide/#scaffolding-your-first-vite-project).
 
 ```sh
 npm create vite@latest zerone-test -- --template react-ts --no-interactive
@@ -25,25 +25,35 @@ npm install
 
 In VS Code, open `zerone-test` with **File → Open Folder**. The Explorer should show `package.json` alongside `src/`.
 
-### Install with the CLI
+### Install the CLI once
 
-Run these commands from the app folder containing your project's `package.json`. Install the [Zerone source v1.1.2 release](https://github.com/WhySoEzy/ZeroneLibrary/releases/tag/v1.1.2) as a development dependency once, then use `npx zerone`.
+From the folder containing your app's `package.json`, add the CLI as a development dependency. After this step, run Zerone commands with `npx zerone`.
 
 ```sh
-npm i -D "WhySoEzy/ZeroneLibrary#v1.1.2"
+npm i -D "WhySoEzy/ZeroneLibrary#v1.1.3"
 ```
 
-Choose one edition and one installation option.
+### Choose how to install Zerone
+
+Choose 2.0 for Global, Alias and Component tokens, or 2.0 Lite for Global and Alias tokens. Choose one edition per app and one of the installation options below.
 
 #### Install a full edition
 
-```sh
-# Zerone 2.0
-npx zerone init --edition 2.0
+Use `init` to install the full component library, styles, assets and [Agent Skill](#for-ai-agents).
 
-# Zerone 2.0 Lite
+**Zerone 2.0**
+
+```sh
+npx zerone init --edition 2.0
+```
+
+**Zerone 2.0 Lite**
+
+```sh
 npx zerone init --edition 2.0-lite
 ```
+
+Rerunning `init` skips identical files and reports conflicting paths before copying. It also copies the Agent Skill to `skills/zerone/`. See [For AI agents](#for-ai-agents) to register it with your agent.
 
 #### Install selected components
 
@@ -63,11 +73,17 @@ npx zerone add button modal --edition 2.0-lite
 
 To look up component names, run `npx zerone list --edition 2.0` or `npx zerone list --edition 2.0-lite`. This step is optional. Subsequent `add` commands can omit `--edition` and preserve existing files, including local edits.
 
-Component files go in `src/zerone/` and assets go in `public/assets/zerone/`. Run `npx zerone status` to see the edition, installed components and any modified or missing tracked files. Both installation options also add the [Zerone Agent Skill](#for-ai-agents) at `skills/zerone/`. Continue at [Render your first component](#3-render-your-first-component).
+### Check your installation
+
+Component files go in `src/zerone/` and assets go in `public/assets/zerone/`. Use `status` to see the edition, installed components and any modified or missing tracked files. Continue at [Render your first component](#3-render-your-first-component) to try `Button`.
+
+```sh
+npx zerone status
+```
 
 ### Switch editions
 
-From your app folder, run the command for the edition you want to use.
+From your app folder, run the command for the edition you want to switch to.
 
 ```sh
 # Switch to Zerone 2.0
@@ -77,11 +93,11 @@ npx zerone switch --edition 2.0
 npx zerone switch --edition 2.0-lite
 ```
 
-The CLI previews the changes, asks for confirmation, and saves the previous files and installation record in `.zerone/backups/switch-*/`. A selective installation keeps its component selection. Formatting-only changes to CSS and TSX are accepted when the CLI can verify the original file against the installation record. The CLI stops for content conflicts.
+The CLI previews the changes, asks for confirmation, and saves the previous files and installation record in `.zerone/backups/switch-*/`. A selective installation keeps its component selection. Formatting-only changes to CSS and TSX are accepted when the CLI can verify the original file against the installation record. If a file would be replaced or removed and the CLI finds a content change or cannot verify the original, it stops and lists the conflicts.
 
 ### Move assets from an existing installation
 
-Install the release you want, then run `npx zerone update --all --edition 2.0` or `npx zerone update --all --edition 2.0-lite` for the edition you use. Review the list and confirm to install the new asset folder and back up the unchanged Zerone assets removed from their old locations. Local edits and app-owned assets at the old paths are preserved. Switching editions also migrates the assets.
+Refresh the CLI, then run `npx zerone update --all --edition 2.0` or `npx zerone update --all --edition 2.0-lite` for the edition you use. Review the list and confirm to install the new asset folder and back up the unchanged Zerone assets removed from their old locations. Local edits and app-owned assets at the old paths are preserved. Switching editions also migrates the assets.
 
 ### Upgrade the CLI and installed source together
 
@@ -91,7 +107,9 @@ Run this from an npm project that already has Zerone installed:
 npx zerone upgrade
 ```
 
-This checks the latest stable GitHub Release and detects your edition and installed components. Review the release and file changes, then confirm once. Zerone backs up replaced files and npm project metadata under `.zerone/backups/upgrade-*/`. It preserves tracked local edits and reapplies saved token renames.
+This checks the latest stable GitHub Release and detects your edition. When the release adds components or tokens, the CLI lists them and asks separately whether to include each category. A category with no additions needs no answer. If you skip something, the CLI defers any update that depends on it.
+
+The CLI compares existing tokens against the original edition and updates values that still match. It keeps customized values and saved renames. The CLI package and other eligible file updates remain part of the usual upgrade confirmation. Review the final plan and confirm once to apply it. Backups are saved under `.zerone/backups/upgrade-*/`.
 
 `v1.1.0` is the first release with `upgrade`. If your CLI is older, run the install command above once. Both editions use the same CLI release.
 
@@ -131,9 +149,9 @@ npx zerone update Button.tsx Button.css --edition 2.0
 npx zerone update Button.tsx Button.css --edition 2.0-lite
 ```
 
-#### Update the whole edition
+#### Update the whole installation
 
-Use `--all` to update your full edition or the components and dependencies in a selective install.
+Use `--all` to check your installation. Full installs are checked against the entire edition. Selective installs are checked against the selected components and their dependencies.
 
 **Zerone 2.0**
 
@@ -149,7 +167,7 @@ npx zerone update --all --edition 2.0-lite
 
 Review the list and type `y` once to confirm all changes. The CLI saves the replaced files in one `.zerone/backups/update-*/` folder, using the same relative paths as in your app. To restore a file, copy its backup to the original path.
 
-For both editions, `update --all` lists the old `src/zerone/zerone-library.md` for removal when it matches the original CLI copy. After confirmation, the CLI backs up the file before removing it. An edited copy is preserved even with `--overwrite`.
+For a full install of either edition, `update --all` lists the old `src/zerone/zerone-library.md` for removal when it matches the original CLI copy. After confirmation, the CLI backs up the file before removing it. An edited copy is preserved even with `--overwrite`.
 
 The CLI skips tracked files you have edited unless you explicitly add `--overwrite`. Files from earlier installs without a recorded baseline are shown as untracked before confirmation. Review those paths before confirming.
 
@@ -206,7 +224,7 @@ npx zerone token rename color/primary to color/bluesea --and color/red to color/
 
 Review the affected files and confirm once to back up and apply the changes. Add `--dry-run` to preview and exit.
 
-This syntax is available from `v1.1.1`. On `v1.1.0`, pass old and new paths as consecutive pairs and add `--apply` to confirm and apply the changes.
+This syntax requires a CLI newer than `v1.1.0`. On `v1.1.0`, pass old and new paths as consecutive pairs and add `--apply` to confirm and apply the changes.
 
 Group renames preserve shade and alpha suffixes. Declarations and literal references in project CSS, TSX and other supported text files are updated together. Existing token values are preserved. Dependency, build and Zerone backup directories are excluded from the scan. Review any names constructed dynamically in your app.
 
@@ -246,33 +264,36 @@ Join multiple groups with `--and` to restore them in one confirmation.
 npx zerone token group add color/primary --and color/red
 ```
 
-Add `--dry-run` to preview. The CLI backs up the CSS and installation record, restores required dependencies, applies saved renames and preserves existing declarations. Use a group path such as `color/primary`. To restore a component, use `npx zerone add <component>`.
-
-`prune undo` and `token group add` support 2.0 and 2.0 Lite and are available from `v1.1.2`.
+Add `--dry-run` to preview. The CLI backs up the CSS and installation record, restores required dependencies, applies saved renames and preserves existing declarations. For a previously customized value, refer to the backup from the prune. To restore a component, use `npx zerone add <component>`.
 
 ## Text styles
 
-Import `zerone-typography.css` from the same edition as your tokens to apply a Figma Text style with one CSS class.
+If your download includes `zerone-typography.css`, import it once after `zerone-tokens.css` from the same edition. The Web scale gives native `h1` through `h5` their default heading styles. Add `text-display-1` or `text-display-2` for display text. Use `body-sm`, `body-md`, `body-lg`, or `body-xl` on body text.
 
 ```tsx
-import './zerone/zerone-tokens.css';
-import './zerone/zerone-typography.css';
-
-export function PageHeading() {
+export function PageIntro() {
   return (
     <header>
-      <h1 className="text-web-h1-bold">Account settings</h1>
-      <p className="text-web-body-md-extend-regular">Manage your profile and preferences.</p>
+      <h1 className="text-display-1">Account settings</h1>
+      <p className="body-md">Manage your profile and preferences.</p>
+      <h2>Profile</h2>
+      <p className="body-sm">Only you can see your email address.</p>
     </header>
   );
 }
 ```
 
-Use `text-web-` for the Web scale, `text-app-` for the App scale, and `text-component-` for component text styles. Class names follow the Figma style path in lowercase with hyphens. For example, `App/Body-lg/Italic/Medium` maps to `text-app-body-lg-italic-medium`, and `Component/Web/Button/Small` maps to `text-component-web-button-small`. Load Inter’s italic face if you use italic presets.
+For a heading with different semantic and visual levels, use the corresponding class, such as `<h2 className="h5">`. Use `text-body-md-extend-regular` for a Web preset, `text-app-body-lg-italic-medium` for an App preset, and `text-component-web-button-small` for a component preset. Use `allcaps` in uppercase variants, such as `text-body-md-allcaps-semibold` or `text-app-body-md-allcaps-semibold`.
 
 ## For AI agents
 
-The [Zerone Agent Skill](skills/zerone/SKILL.md) guides coding agents through finding an app's edition, reading component APIs, and using the tokens the app already ships. Add the `skills/zerone` folder to a skill directory supported by your agent. For Codex, use `.agents/skills/zerone/` in your application repository. Keep `references/` with `SKILL.md`.
+The [Zerone Agent Skill](skills/zerone/SKILL.md) guides coding agents through finding an app's edition, reading component APIs, and using the tokens the app already ships. Use the `skills/zerone/` folder copied by `zerone init` or get it from the [Skill Bundle on Develop](https://zerone-design-system-site.vercel.app/develop/#for-ai-agents). Keep the whole `zerone` folder intact.
+
+| Agent | How to register the skill |
+| --- | --- |
+| Codex | Copy the folder to `.agents/skills/zerone/` at your project root. |
+| Claude Code | Copy the folder to `.claude/skills/zerone/` at your project root. |
+| Claude web or desktop | Upload the Skill Bundle ZIP in **Customize → Skills → Upload a skill**. |
 
 After updating component exports, run `npm run generate:skill` to refresh the component catalog. Maintain the [token references](skills/zerone/references/) with changes to the edition CSS.
 

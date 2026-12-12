@@ -16,10 +16,10 @@ export interface AvatarProps extends HTMLAttributes<HTMLSpanElement> {
 export function Avatar({ src, alt, initials = 'A', icon, size = 40, shape = 'circle',
   online = false, className = '', style, ...props }: AvatarProps) {
   return <span {...props} role="img" aria-label={online ? `${alt}, online` : alt}
-    className={`avatar ${className}`} data-shape={shape} data-content={src ? 'photo' : icon ? 'icon' : 'text'}
+    className={`avatar ${className}`} data-shape={shape} data-size={size} data-content={src ? 'photo' : icon ? 'icon' : 'text'}
     style={{ '--avatar-size': `${size / 16}rem`, ...style } as CSSProperties}>
     {src ? <img src={src} alt="" width={size} height={size} /> : <span aria-hidden="true">{icon??initials}</span>}
-    {online && <Badge variant="dot" tone="positive" className="avatar-status" style={{width:'24%',height:'24%'}} aria-hidden="true" />}
+    {online && <Badge variant="dot" tone="positive" className="avatar-status" aria-hidden="true" />}
   </span>;
 }
 

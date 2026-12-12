@@ -244,6 +244,8 @@
 
   /* Alias: color */
 
+  --transparent: var(--color-white-alpha-0);
+
   /* Brand */
   --brand-primary: var(--color-primary-600);
   --brand-secondary: var(--color-primary-800);
@@ -530,9 +532,10 @@
   --support-inprogress-secondary: var(--color-orange-500);
   --support-inprogress-tertiary: var(--color-orange-400);
 
-  --transparent: var(--color-white-alpha-0);
-
   /* Typography */
+
+  /* Font / family */
+  --font-family: Inter;
 
   /* Font / type */
   --font-type-display: var(--font-family);
@@ -638,9 +641,6 @@
   --font-weight-semibold: 600;
   --font-weight-bold: 700;
 
-  /* Font */
-  --font-family: Inter;
-
   /* Alias: number */
 
   /* Radius */
@@ -684,49 +684,37 @@
 
   /* Alias: effect */
 
-  /* Effect / shadow / base / elevation-1 */
+  /* Effect / shadow / base / elevation */
   --effect-shadow-base-elevation-1-position-x: 0rem;
   --effect-shadow-base-elevation-1-position-y: 0.0625rem;
   --effect-shadow-base-elevation-1-blur: 0.25rem;
   --effect-shadow-base-elevation-1-spread: 0rem;
   --effect-shadow-base-elevation-1-color: #00000024;
-
-  /* Effect / shadow / base / elevation-2 */
   --effect-shadow-base-elevation-2-position-x: 0rem;
   --effect-shadow-base-elevation-2-position-y: 0.125rem;
   --effect-shadow-base-elevation-2-blur: 0.5rem;
   --effect-shadow-base-elevation-2-spread: 0rem;
   --effect-shadow-base-elevation-2-color: #00000024;
-
-  /* Effect / shadow / base / elevation-3 */
   --effect-shadow-base-elevation-3-position-x: 0rem;
   --effect-shadow-base-elevation-3-position-y: 0.25rem;
   --effect-shadow-base-elevation-3-blur: 0.75rem;
   --effect-shadow-base-elevation-3-spread: 0rem;
   --effect-shadow-base-elevation-3-color: #00000024;
-
-  /* Effect / shadow / base / elevation-4 */
   --effect-shadow-base-elevation-4-position-x: 0rem;
   --effect-shadow-base-elevation-4-position-y: 0.375rem;
   --effect-shadow-base-elevation-4-blur: 1rem;
   --effect-shadow-base-elevation-4-spread: 0rem;
   --effect-shadow-base-elevation-4-color: #00000029;
-
-  /* Effect / shadow / base / elevation-5 */
   --effect-shadow-base-elevation-5-position-x: 0rem;
   --effect-shadow-base-elevation-5-position-y: 0.5rem;
   --effect-shadow-base-elevation-5-blur: 1.5rem;
   --effect-shadow-base-elevation-5-spread: 0rem;
   --effect-shadow-base-elevation-5-color: #00000029;
-
-  /* Effect / shadow / base / elevation-6 */
   --effect-shadow-base-elevation-6-position-x: 0rem;
   --effect-shadow-base-elevation-6-position-y: 0.75rem;
   --effect-shadow-base-elevation-6-blur: 2rem;
   --effect-shadow-base-elevation-6-spread: 0rem;
   --effect-shadow-base-elevation-6-color: #00000033;
-
-  /* Effect / shadow / base / elevation-7 */
   --effect-shadow-base-elevation-7-position-x: 0rem;
   --effect-shadow-base-elevation-7-position-y: 1rem;
   --effect-shadow-base-elevation-7-blur: 2.5rem;
@@ -834,7 +822,7 @@
   --component-avatar-border: var(--border-base-pure-white, #ffffff);
   --component-avatar-text: var(--text-base-primary, #121214);
   --component-avatar-radiuscorner-circle: var(--radius-pill, 62.4375rem);
-  --component-avatar-radiuscorner-square: var(--radius-sharp, 0rem);
+  --component-avatar-radiuscorner-square: var(--radius-rounded-4, 0.25rem);
   --component-avatar-background-noavatar: var(--bg-surface-tertiary, #e1e2e5);
   --component-avatar-background-textavatar: var(
     --bg-dim-brand-primary,
@@ -1769,25 +1757,13 @@
 
   /* Alias: effect */
 
-  /* Effect / shadow / base / elevation-1 */
+  /* Effect / shadow / base / elevation */
   --effect-shadow-base-elevation-1-color: #00000099;
-
-  /* Effect / shadow / base / elevation-2 */
   --effect-shadow-base-elevation-2-color: #00000099;
-
-  /* Effect / shadow / base / elevation-3 */
   --effect-shadow-base-elevation-3-color: #000000a6;
-
-  /* Effect / shadow / base / elevation-4 */
   --effect-shadow-base-elevation-4-color: #000000a6;
-
-  /* Effect / shadow / base / elevation-5 */
   --effect-shadow-base-elevation-5-color: #000000b2;
-
-  /* Effect / shadow / base / elevation-6 */
   --effect-shadow-base-elevation-6-color: #000000b2;
-
-  /* Effect / shadow / base / elevation-7 */
   --effect-shadow-base-elevation-7-color: #000000bf;
 
   /* Effect / shadow / component / tooltip */
@@ -2476,25 +2452,13 @@
 
     /* Alias: effect */
 
-    /* Effect / shadow / base / elevation-1 */
+    /* Effect / shadow / base / elevation */
     --effect-shadow-base-elevation-1-color: #00000099;
-
-    /* Effect / shadow / base / elevation-2 */
     --effect-shadow-base-elevation-2-color: #00000099;
-
-    /* Effect / shadow / base / elevation-3 */
     --effect-shadow-base-elevation-3-color: #000000a6;
-
-    /* Effect / shadow / base / elevation-4 */
     --effect-shadow-base-elevation-4-color: #000000a6;
-
-    /* Effect / shadow / base / elevation-5 */
     --effect-shadow-base-elevation-5-color: #000000b2;
-
-    /* Effect / shadow / base / elevation-6 */
     --effect-shadow-base-elevation-6-color: #000000b2;
-
-    /* Effect / shadow / base / elevation-7 */
     --effect-shadow-base-elevation-7-color: #000000bf;
 
     /* Effect / shadow / component / tooltip */

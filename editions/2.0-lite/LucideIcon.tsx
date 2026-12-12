@@ -2,12 +2,12 @@
 import type { CSSProperties } from 'react';
 import { LucideIconBase } from './LucideIconBase';
 import { lucideSvg } from './LucideIconData';
-import { lucideNavbarSvg } from './LucideNavbarData';
 
 export interface LucideIconProps {
   name: string;
   size?: number;
   style?: CSSProperties;
+  /** Retains the lighter stroke used by the App Navbar examples. */
   originalGeometry?: boolean;
 }
 
@@ -42,6 +42,8 @@ const formerNames: Record<string, string> = {
   envelope: 'Mail',
   faders: 'SlidersVertical',
   gear: 'Settings',
+  home: 'House',
+  setting: 'Settings',
   question: 'CircleHelp',
   'trash-2': 'Trash',
   Trash2: 'Trash',
@@ -57,8 +59,6 @@ export function lucideName(name: string): string {
 
 export function LucideIcon({ name, size = 20, style, originalGeometry }: LucideIconProps) {
   const canonical = lucideName(name);
-  const outline = Boolean(originalGeometry && Object.hasOwn(lucideNavbarSvg, canonical));
-  const glyph = outline ? lucideNavbarSvg[canonical]
-    : Object.hasOwn(lucideSvg, canonical) ? lucideSvg[canonical] : lucideSvg.Circle;
-  return <LucideIconBase name={canonical} size={size} style={style} glyph={glyph} outline={outline} />;
+  const glyph = Object.hasOwn(lucideSvg, canonical) ? lucideSvg[canonical] : lucideSvg.Circle;
+  return <LucideIconBase name={canonical} size={size} style={style} glyph={glyph} strokeWidth={originalGeometry ? 1.5 : 2} />;
 }

@@ -1,6 +1,6 @@
 /* ActionButton styles. Load Inter in the consuming app. */
 .action {
-  box-sizing: border-box; font-family: var(--font-family), system-ui, sans-serif; font-size: var(--font-size-web-body-md); line-height: var(--font-line-height-web-body-body-md);
+  box-sizing: border-box; font: var(--font-weight-medium) var(--font-size-web-body-md)/var(--font-line-height-web-body-body-md) var(--font-type-body), system-ui, sans-serif; letter-spacing: var(--font-letter-spacing-web-body);
 }
 .action * { box-sizing: border-box; }
 .action { display:inline-flex;align-items:center;justify-content:center;gap:0.25rem;border:0;border-radius:var(--component-action-radiuscorner,var(--component-action-radiuscorner));padding:0 0.25rem;background:transparent;color:var(--component-action-text-default,var(--component-action-text-default));font-weight:var(--font-weight-medium);font-size:var(--font-size-web-body-md);line-height:var(--font-line-height-web-body-body-md);cursor:pointer; }

@@ -1,5 +1,5 @@
 /* Upload styles. Load Inter in the consuming app. */
-.upload { display:inline-flex; flex-wrap:wrap; align-items:center; gap:1rem; color:var(--text-base-secondary); font:var(--font-weight-regular) var(--font-size-web-body-md)/var(--font-line-height-web-body-body-md) var(--font-family), system-ui, sans-serif; }
+.upload { display:inline-flex; flex-wrap:wrap; align-items:center; gap:1rem; color:var(--text-base-secondary); font:var(--font-weight-regular) var(--font-size-web-body-md)/var(--font-line-height-web-body-body-md) var(--font-type-body), system-ui, sans-serif; letter-spacing:var(--font-letter-spacing-web-body); }
 .upload-image { display:flex; position:relative; box-sizing:border-box; width:6rem; height:6rem; padding:calc(var(--space-inset-4,0.25rem) - 0.0625rem); background:var(--component-upload-background-default,var(--bg-surface-primary)); border:0.0625rem solid var(--component-upload-border-default,var(--border-base-primary)); border-radius:var(--component-upload-radiuscorner-outer,var(--radius-rounded-8)); }
 .upload-image > img { display:block; border-radius:var(--component-upload-radiuscorner-inner,var(--radius-rounded-4)); object-fit:cover; }
 .upload-image button { position:absolute; right:0.4375rem; bottom:0.4375rem; display:flex; justify-content:center; align-items:center; width:1.5rem; height:1.5rem; border:0; border-radius:50%; padding:0.25rem; background:var(--bg-surface-primary); color:var(--text-base-primary); cursor:pointer; }
@@ -10,4 +10,4 @@
 .upload[data-variant="file"] .upload-add { flex-direction:row; width:auto; min-width:6.625rem; height:auto; min-height:1.75rem; padding:calc(var(--space-inset-4,0.25rem) - 0.0625rem) calc(var(--space-inset-16,1rem) - 0.0625rem); }
 .upload input[type="file"] { display:none; }
 .upload[data-disabled] { opacity:.4; }
-.upload small { color:var(--text-base-secondary); font:var(--font-weight-regular) var(--font-size-web-body-sm)/var(--font-line-height-web-body-body-sm) var(--font-family), system-ui, sans-serif; }
+.upload small { color:var(--text-base-secondary); font:var(--font-weight-regular) var(--font-size-web-body-sm)/var(--font-line-height-web-body-body-sm) var(--font-type-body), system-ui, sans-serif; letter-spacing:var(--font-letter-spacing-web-body); }

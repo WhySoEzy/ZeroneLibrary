@@ -82,7 +82,7 @@ export function TextInput({
           </span>
         )}
       </div>
-      {helperText && <span className="text-input-help" id={inputId + '-help'}>{helperText}</span>}
+      {helperText && <p className="text-input-help body-sm" id={inputId + '-help'}>{helperText}</p>}
     </div>
   );
 }

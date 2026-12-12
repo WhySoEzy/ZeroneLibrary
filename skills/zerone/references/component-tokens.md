@@ -58,7 +58,7 @@ This tier is available in 2.0. Use it for targeted component customization and k
 | `Avatar/text` | `Text/base/primary` (#121214) |
 | `Badge/background/positive` | `Bg/status/success/primary` (#008F47) |
 | `Avatar/radiusCorner/circle` | `Radius/pill` (999) |
-| `Avatar/radiusCorner/square` | `Radius/sharp` (0) |
+| `Avatar/radiusCorner/square` | `Radius/rounded-4` (4) |
 | `Badge/radiusCorner` | `Radius/pill` (999) |
 | `Badge/border` | `Border/base/pure/white` (#FFFFFF) |
 | `Badge/text/default` | `Text/base/primary` (#121214) |

@@ -63,7 +63,7 @@ for (const version of versions) {
     const { outputFiles } = await build({
       absWorkingDir: root,
       stdin: {
-        contents: "export { Button } from './Button'; export { TextInput } from './TextInput'; export { Dropdown } from './Dropdown'; export { Dropzone } from './Dropzone'; export { Icon } from './Icon'; export { Loading } from './Loading';",
+        contents: "export { Button } from './Button'; export { TextInput } from './TextInput'; export { Dropdown } from './Dropdown'; export { Dropzone } from './Dropzone'; export { Icon } from './Icon'; export { Loading } from './Loading'; export { LucideIcon } from './LucideIcon';",
         resolveDir: root,
       },
       bundle: true,
@@ -76,19 +76,24 @@ for (const version of versions) {
     });
     const module = { exports: {} };
     new Function('module', 'exports', 'require', outputFiles[0].text)(module, module.exports, require);
-    const { Button, TextInput, Dropdown, Dropzone, Icon, Loading } = module.exports;
+    const { Button, TextInput, Dropdown, Dropzone, Icon, Loading, LucideIcon } = module.exports;
     const close = renderToStaticMarkup(createElement(Icon, { name: 'close' }));
     assert.match(close, /data-lucide-name="X" data-z-icon="close"/);
     assert.doesNotMatch(close, /\/assets\/lucide\//);
+    assert.match(close, /stroke="currentColor" stroke-width="1\.5"/);
+    assert.doesNotMatch(close, /matrix\(/);
+    const alarm = renderToStaticMarkup(createElement(LucideIcon, { name: 'AlarmClockPlus', size: 24, originalGeometry: true }));
+    assert.match(alarm, /width="24" height="24"[^>]*stroke-width="1\.5"/);
+    assert.match(alarm, /<circle cx="12" cy="13" r="8"/);
+    assert.doesNotMatch(alarm, /matrix\(/);
     const success = renderToStaticMarkup(createElement(Icon, { name: 'success' }));
     assert.match(success, /data-z-icon="success".*<path/s);
     assert.doesNotMatch(success, /data-lucide-name/);
     const largeSpinner = renderToStaticMarkup(createElement(Loading, { size: 'xl' }));
-    assert.match(largeSpinner, /\/assets\/zerone\/components-lm\/loading-xl\.svg/);
-    await access(join(root, 'public', 'assets', 'zerone', 'components-lm', 'loading-xl.svg'));
+    assert.match(largeSpinner, /<svg width="52" height="52"[^>]*aria-hidden="true"[^>]*>.*<circle[^>]*>.*<path/s);
     assert.match(renderToStaticMarkup(createElement(Button, { disabled: true }, 'Continue')), /<button[^>]*disabled[^>]*>Continue<\/button>/);
     assert.match(renderToStaticMarkup(createElement(TextInput, { label: 'Email' })), /<label[^>]*>.*Email.*<\/label>/);
-    assert.match(renderToStaticMarkup(createElement(Dropdown, { options: [] })), /class="dropdown[\s"]/);
+    assert.match(renderToStaticMarkup(createElement(Dropdown, { options: [] })), /class="dropdown[ "]/);
     assert.match(renderToStaticMarkup(createElement(Dropzone, { device: 'mobile' })), /data-device="mobile"/);
     assert.doesNotMatch(renderToStaticMarkup(createElement(Dropzone, { zoneType: '2', device: 'mobile' })), /data-device=/);
     const dropzoneStyles = await readFile(join(root, 'Dropzone.css'), 'utf8');

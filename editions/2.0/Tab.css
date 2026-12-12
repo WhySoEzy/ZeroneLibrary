@@ -1,5 +1,5 @@
 /* Tab styles. Load Inter in the consuming app. */
-.tabs { font:var(--font-weight-medium) var(--font-size-web-body-md)/var(--font-line-height-web-body-body-md) var(--font-family), system-ui, sans-serif; }
+.tabs { font:var(--font-weight-medium) var(--font-size-web-body-md)/var(--font-line-height-web-body-body-md) var(--font-type-body), system-ui, sans-serif; letter-spacing:var(--font-letter-spacing-web-body); }
 .tabs-list { display:flex; align-items:stretch; gap:0.5rem; }
 .tabs-list > button { display:flex; align-items:center; justify-content:center; gap:0.5rem; padding:0.25rem 1rem; box-sizing:border-box; border:0; border-radius:var(--component-tab-radiuscorner,var(--radius-rounded-8)); color:inherit; background:transparent; font:inherit; white-space:nowrap; cursor:pointer; }
 .tabs[data-variant="contained"] .tabs-list > button { border:0.0625rem solid var(--component-tab-contained-border-default,var(--border-base-primary)); color:var(--component-tab-contained-text-inactive,var(--text-base-primary)); }
@@ -34,3 +34,4 @@
   height:1.25rem;
   flex-shrink:0;
 }
+.tabs[data-variant="contained"]:is([data-size="32"], [data-size="40"]) { line-height:var(--font-line-height-web-body-body-lg); }

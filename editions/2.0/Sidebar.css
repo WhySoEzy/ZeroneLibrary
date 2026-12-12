@@ -1,16 +1,18 @@
 /* Sidebar styles. Load Inter in the consuming app. */
-.sidebar { box-sizing:border-box; display:flex; flex-direction:column; gap:1.5rem; width:15rem; min-height:36.25rem; padding:1rem 0.75rem; background:var(--bg-surface-primary); color:var(--component-sidebar-text-default); font:var(--font-weight-medium) var(--font-size-web-body-md)/var(--font-line-height-web-body-body-lg) var(--font-family), system-ui, sans-serif; }
+.sidebar { box-sizing:border-box; display:flex; flex-direction:column; gap:1.5rem; width:15rem; min-height:36.25rem; padding:1rem 0.75rem; background:var(--bg-surface-primary); color:var(--component-sidebar-text-default); font:var(--font-weight-medium) var(--font-size-web-body-md)/var(--font-line-height-web-body-body-lg) var(--font-type-body), system-ui, sans-serif; letter-spacing:var(--font-letter-spacing-web-body); }
 .sidebar header { display:flex; align-items:center; justify-content:space-between; padding:0 0.5rem 0.5rem; }
 .sidebar-logo { display:flex; gap:0.5rem; align-items:center; justify-content:center; padding:0.5rem 0.75rem; height:2.5rem; box-sizing:border-box; border-radius:0.5rem; background:#000; color:#fff; white-space:nowrap; }
 .sidebar header > button { display:flex; padding:0; border:0; background:transparent; cursor:pointer; }
 .sidebar section { display:flex; flex-direction:column; gap:0.5rem; }
 .sidebar section + section { padding-top:0; }
-.sidebar-heading { color:#888994; font:var(--font-weight-semibold) var(--font-size-web-body-sm)/var(--font-line-height-web-body-body-sm) var(--font-family), system-ui, sans-serif; padding:0 0.5rem; }
+.sidebar-heading { color:#888994; font:var(--font-weight-medium) var(--font-size-web-body-md)/var(--font-line-height-web-body-body-md) var(--font-type-body), system-ui, sans-serif; letter-spacing:var(--font-letter-spacing-web-body); padding:0 0.5rem; }
 .sidebar [data-s-sidebar-item] { box-sizing:border-box; display:flex; align-items:center; gap:var(--space-gap-8); width:100%; height:2.5rem; padding:var(--space-inset-8) var(--space-inset-12); border:0; border-radius:var(--component-sidebar-radiuscorner,var(--component-sidebar-radiuscorner)); background:transparent; color:var(--component-sidebar-text-default,var(--component-sidebar-text-default)); font:inherit; cursor:pointer; }
 .sidebar [data-s-sidebar-item]:hover { background:var(--component-sidebar-background-hover,var(--component-sidebar-background-hover)); }
 .sidebar [data-s-sidebar-item]:focus-visible,
 .sidebar header > button:focus-visible { outline:0.125rem solid var(--brand-primary); outline-offset:-0.125rem; }
 .sidebar [data-s-sidebar-item][aria-current] { background:var(--component-sidebar-background-active,var(--component-sidebar-background-active)); color:var(--component-sidebar-text-active,var(--component-sidebar-text-active)); }
+.sidebar [data-s-sidebar-item] > :is(svg,img) { color:var(--component-sidebar-icon-default); }
+.sidebar [data-s-sidebar-item][aria-current] > :is(svg,img) { color:var(--component-sidebar-icon-active); }
 .sidebar-label { flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; text-align:left; }
 .sidebar-submenu[hidden] { display:none; }
 .sidebar[data-collapsed="true"] { width:6rem; padding:1rem; align-items:center; }
@@ -59,7 +61,8 @@
   position:relative;
   gap:0.25rem;
   color:var(--component-sidebar-text-default);
-  font-weight:var(--font-weight-medium);
+  font:var(--font-weight-medium) var(--font-size-web-body-md)/var(--font-line-height-web-body-body-md) var(--font-type-body), system-ui, sans-serif;
+  letter-spacing:var(--font-letter-spacing-web-body);
 }
 .sidebar[data-collapsed="true"] .sidebar-footer {
   width:4.75rem;

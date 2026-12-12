@@ -18,6 +18,6 @@ export function Accordion({ title, icon='caretDown', readOnly=false, onOpenChang
     onToggle?.(event);onOpenChange?.(current.open);
   }}>
     <summary aria-disabled={readOnly||undefined} tabIndex={readOnly?-1:undefined} onClick={event=>{if(readOnly)event.preventDefault();}}>{title}<span className="accordion-icon"><Icon name={icon} size={20} /></span></summary>
-    <div className="accordion-content">{children}</div>
+    <div className="accordion-content body-md">{children}</div>
   </details>;
 }

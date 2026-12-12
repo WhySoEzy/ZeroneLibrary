@@ -1,6 +1,6 @@
 /* Button styles. Load Inter in the consuming app. */
 .button {
-  box-sizing: border-box; font-family: var(--font-family), system-ui, sans-serif; font-size: var(--font-size-web-body-md); line-height: var(--font-line-height-web-body-body-md);
+  box-sizing: border-box; font: var(--font-weight-medium) var(--font-size-web-component-button-sm)/var(--font-line-height-web-component-button) var(--font-type-body), system-ui, sans-serif; letter-spacing: var(--font-letter-spacing-web-body);
 }
 .button * { box-sizing: border-box; }
 .button { display:inline-flex;align-items:center;justify-content:center;gap:0.5rem;height:2.5rem;min-height:2.5rem;padding:0 1rem;border:0;border-radius:var(--component-button-radiuscorner,var(--radius-rounded-8));background:var(--brand-primary);color:#fcfcfc;font-weight:var(--font-weight-medium);font-size:var(--font-size-web-component-button-sm);line-height:var(--font-line-height-web-component-button);cursor:pointer; }
@@ -9,7 +9,7 @@
 .button[data-variant="ghost"] { background: transparent; color: var(--brand-primary); }
 .button[data-variant="outline"] { border:0.0625rem solid currentColor;box-shadow:none; }
 .button[data-size="small"] { height:2rem;min-height:2rem;padding:0 0.5rem;font-size:var(--font-size-web-component-button-sm); }
-.button[data-size="large"] { height:3rem;min-height:3rem;padding:0 1.5rem;font-size:var(--font-size-web-component-button-base);line-height:var(--font-line-height-web-component-button); }
+.button[data-size="large"] { height:3rem;min-height:3rem;padding:0 1.5rem;font:var(--font-weight-medium) var(--font-size-web-component-button-base)/var(--font-line-height-web-component-button) var(--font-type-body), system-ui, sans-serif;letter-spacing:var(--font-letter-spacing-web-body); }
 .button:disabled { opacity: .4; cursor: not-allowed; }
 .button:any-link { text-decoration:none; }
 .button > span { display: inline-flex; }

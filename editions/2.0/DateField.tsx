@@ -29,9 +29,9 @@ export function DateField({ label,labelIcon, range = false, endValue, defaultEnd
         <input type="text" aria-label={`${label || props['aria-label'] || 'Date'}, end date`} placeholder="DD/MM/YYYY" disabled={disabled}
           required={required} aria-invalid={status==='error'||undefined} aria-describedby={helperText?`${inputId}-help`:undefined} value={endValue} defaultValue={defaultEndValue} onChange={onEndChange} /></>}
       <button type="button" aria-label="Open calendar" disabled={disabled} onClick={onCalendarClick}>
-        <Icon name="dateCalendar" size={20} style={{ color:'var(--text-base-tertiary)' }} />
+        <Icon name="dateCalendar" size={20} />
       </button>
     </div>
-    {helperText && <p id={`${inputId}-help`} className="date-help">{helperText}</p>}
+    {helperText && <p id={`${inputId}-help`} className="date-help body-sm">{helperText}</p>}
   </div>;
 }

@@ -1,8 +1,8 @@
 /* User styles. Load Inter in the consuming app. */
 .user { display:inline-flex; align-items:center; gap:0.75rem; font-family:var(--font-family), system-ui, sans-serif; color:var(--text-base-primary); }
 .user-content { display:flex; flex-direction:column; gap:0.25rem; }
-.user-name { font:var(--font-weight-semibold) var(--font-size-web-body-md)/var(--font-line-height-web-body-body-md) var(--font-family), system-ui, sans-serif; }
-.user-description { font:var(--font-weight-regular) var(--font-size-web-body-sm)/var(--font-line-height-web-body-body-sm) var(--font-family), system-ui, sans-serif; color:var(--text-base-secondary); }
+.user-name { font:var(--font-weight-semibold) var(--font-size-web-body-md)/var(--font-line-height-web-body-body-md) var(--font-type-body), system-ui, sans-serif; letter-spacing:var(--font-letter-spacing-web-body); }
+.user-description { font:var(--font-weight-regular) var(--font-size-web-body-sm)/var(--font-line-height-web-body-body-sm) var(--font-type-body), system-ui, sans-serif; letter-spacing:var(--font-letter-spacing-web-body); color:var(--text-base-secondary); }
 .user a.user-description { color:var(--text-status-link-primary); text-decoration:none; }
 .user-menu { position:relative; }
 .user-menu summary { display:flex; cursor:pointer; list-style:none; }

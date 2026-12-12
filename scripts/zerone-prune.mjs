@@ -5,6 +5,8 @@ const tokenNames = text => text.match(/(?<![\w-])--[a-z][\w-]*/g) ?? [];
 const comments = /\/\*[\s\S]*?\*\//g;
 const property = /^\s*(--[a-z][\w-]*)\s*:/;
 const isGroup = (name, group) => name === group || name.startsWith(`${group}-`);
+const declarationsFor = (sheet, name) => JSON.stringify((sheet.byName.get(name) ?? [])
+  .map(({ block, value }) => [block.key, value.replace(/\r\n/g, '\n')]));
 
 // Record the original ranges so edits leave the surrounding CSS and modes intact.
 export function tokenSheet(css) {
@@ -154,6 +156,40 @@ export function tokenClosure(sheets, seeds) {
     }
   }
   return reasons;
+}
+
+export function planTokenUpgrade(local, base, release, declined, pruned, referenced) {
+  const replace = new Set();
+  const add = new Set();
+  const conflicts = [];
+  for (const name of release.byName.keys()) {
+    if (declined.has(name)) continue;
+    if (!base.byName.has(name)) {
+      if (!local.byName.has(name)) add.add(name);
+      else if (declarationsFor(local, name) !== declarationsFor(release, name)) conflicts.push(name);
+    } else if (!local.byName.has(name)) {
+      if (pruned.has(name) && referenced.has(name)) add.add(name);
+    } else if (declarationsFor(base, name) !== declarationsFor(release, name)) {
+      if (declarationsFor(local, name) === declarationsFor(base, name)) replace.add(name);
+      else if (declarationsFor(local, name) !== declarationsFor(release, name)) conflicts.push(name);
+    }
+  }
+  // A declined or locally removed token can make an incoming binding unusable.
+  const missing = new Set([...release.byName.keys()].filter(name => !local.byName.has(name) && !add.has(name)));
+  const defer = new Map();
+  for (const name of [...replace, ...add]) {
+    const required = tokenClosure([release], [[name, name]]);
+    const unavailable = [...required.keys()].find(dependency => missing.has(dependency));
+    if (unavailable) {
+      defer.set(name, unavailable);
+      replace.delete(name);
+      add.delete(name);
+    }
+  }
+  for (const name of add) missing.delete(name);
+  const pending = new Set([...replace, ...add]);
+  const css = pending.size ? withTokens(tokenSheet(withoutTokens(local, replace)), release, pending) : local.css;
+  return { css, add, replace, conflicts, defer };
 }
 
 export function unusedTokens(local, bundled, files) {

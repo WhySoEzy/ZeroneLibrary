@@ -1,5 +1,5 @@
 /* CalendarCell styles. Load Inter in the consuming app. */
-.calendar-cell { box-sizing:border-box; width:2.75rem; height:2.75rem; border:0; border-radius:var(--component-calendar-radiuscorner-cell,var(--radius-rounded-8)); padding:0; background:transparent; color:var(--component-calendar-number-default,var(--text-base-primary)); font:var(--font-weight-regular) var(--font-size-web-body-lg)/var(--font-line-height-web-body-body-lg) var(--font-family), system-ui, sans-serif; cursor:pointer; }
+.calendar-cell { box-sizing:border-box; width:2.75rem; height:2.75rem; border:0; border-radius:var(--component-calendar-radiuscorner-cell,var(--radius-rounded-8)); padding:0; background:transparent; color:var(--component-calendar-number-default,var(--text-base-primary)); font:var(--font-weight-regular) var(--font-size-web-body-lg)/var(--font-line-height-web-body-body-lg) var(--font-type-body), system-ui, sans-serif; letter-spacing:var(--font-letter-spacing-web-body); cursor:pointer; }
 .calendar-cell[data-outside],
 .calendar-cell:disabled { color:var(--component-calendar-number-disable,var(--text-status-disable-secondary)); }
 .calendar-cell:not(:disabled):not([data-range-edge], [aria-current="date"]):is(:hover,[data-demo-state="hover"]) { background:var(--component-calendar-background-hover,var(--bg-dim-brand-primary)); }

@@ -18,7 +18,7 @@ export function ProgressStep({items,orientation='horizontal',value,defaultValue=
   return <ol {...props} className={`progress-steps ${className}`} data-orientation={orientation} style={{gap,...style}} aria-label="Progress steps">
     {items.map((item,index)=>{const completed=item.completed||selected>index;return <li key={index} className="step" data-completed={completed||undefined} data-current={selected===index||undefined} aria-current={selected===index?'step':undefined}>
       <span className="step-marker"><span className="step-line" data-hidden={(position?position==='start':index===0)||undefined}/><span className="step-circle">{completed?<Icon name="progressCheck" size={16}/>:item.number??index+1}</span><span className="step-line" data-hidden={(item.showConnector===false||(position?position==='end':index===items.length-1))||undefined}/></span>
-      <span className="step-text"><span className="step-label">{item.label}</span>{item.description&&<span className="step-description">{item.description}</span>}</span>
+      <div className="step-text"><span className="step-label">{item.label}</span>{item.description&&<p className="step-description body-md">{item.description}</p>}</div>
     </li>;})}
   </ol>;
 }

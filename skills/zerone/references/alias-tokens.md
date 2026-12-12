@@ -8,6 +8,7 @@ Choose semantic roles. The tables preserve the source bindings and resolved valu
 
 | Variable | Light | Dark |
 | --- | --- | --- |
+| `transparent` | `Color/white/alpha/0` (#FFFFFF00) | `Color/white/alpha/0` (#FFFFFF00) |
 | `Bg/surface/inverse/primary` | `Color/grey/900` (#121214) | `Color/grey/950` (#09090A) |
 | `Bg/surface/inverse/secondary` | `Color/grey/800` (#202124) | `Color/grey/900` (#121214) |
 | `Bg/surface/inverse/tertiary` | `Color/grey/700` (#36373D) | `Color/grey/950` (#09090A) |
@@ -176,7 +177,6 @@ Choose semantic roles. The tables preserve the source bindings and resolved valu
 | `Text/status/warning/primary` | `Support/warning/primary` (#B89007) | `Support/warning/primary` (#D1A200) |
 | `Text/status/warning/secondary` | `Support/warning/secondary` (#D1A200) | `Support/warning/secondary` (#D6AE22) |
 | `Text/status/warning/tertiary` | `Support/warning/tertiary` (#D6AE22) | `Support/warning/tertiary` (#E0BB3A) |
-| `transparent` | `Color/white/alpha/0` (#FFFFFF00) | `Color/white/alpha/0` (#FFFFFF00) |
 
 ### Alias: Number
 
@@ -277,6 +277,7 @@ Choose semantic roles. The tables preserve the source bindings and resolved valu
 
 | Variable | Light | Dark |
 | --- | --- | --- |
+| `transparent` | `Color/white/alpha/0` (#FFFFFF00) | `Color/white/alpha/0` (#FFFFFF00) |
 | `Bg/surface/inverse/primary` | `Color/grey/900` (#121214) | `Color/grey/900` (#121214) |
 | `Bg/surface/inverse/secondary` | `Color/grey/800` (#202124) | `Color/grey/950` (#09090A) |
 | `Bg/surface/inverse/tertiary` | `Color/grey/700` (#36373D) | `Color/grey/900` (#121214) |
@@ -445,7 +446,6 @@ Choose semantic roles. The tables preserve the source bindings and resolved valu
 | `Text/status/warning/primary` | `Support/warning/primary` (#D1A200) | `Support/warning/primary` (#E0BB3A) |
 | `Text/status/warning/secondary` | `Support/warning/secondary` (#D6AE22) | `Support/warning/secondary` (#E5C453) |
 | `Text/status/warning/tertiary` | `Support/warning/tertiary` (#E0BB3A) | `Support/warning/tertiary` (#EBCE6C) |
-| `transparent` | `Color/white/alpha/0` (#FFFFFF00) | `Color/white/alpha/0` (#FFFFFF00) |
 
 ### Alias: Number
 

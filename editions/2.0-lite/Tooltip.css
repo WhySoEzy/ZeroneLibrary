@@ -1,24 +1,50 @@
 /* Tooltip styles. Load Inter in the consuming app. */
-.tooltip { display:inline-flex; position:relative; max-width:100%; --tooltip-arrow-depth:0.5rem; filter:drop-shadow(0 0.0625rem 0.125rem #0003); font:var(--font-weight-regular) var(--font-size-web-body-md)/var(--font-line-height-web-body-body-md) var(--font-family), system-ui, sans-serif; color:var(--text-base-primary,var(--text-base-primary)); }
+.tooltip {
+  display:inline-flex;
+  position:relative;
+  max-width:100%;
+  --tooltip-arrow-depth:0.5rem;
+  --tooltip-surface:var(--bg-surface-primary,var(--bg-surface-primary));
+  filter:drop-shadow(
+    var(--effect-shadow-component-tooltip-position-x)
+    var(--effect-shadow-component-tooltip-position-y)
+    var(--effect-shadow-component-tooltip-blur)
+    var(--effect-shadow-component-tooltip-color)
+  );
+  font:var(--font-weight-regular) var(--font-size-web-body-md)/var(--font-line-height-web-body-body-md) var(--font-type-body), system-ui, sans-serif;
+  letter-spacing:var(--font-letter-spacing-web-body);
+  color:var(--text-base-primary,var(--text-base-primary));
+}
 .tooltip[hidden] { display:none; }
-.tooltip-body { display:flex; align-items:flex-start; border-radius:var(--radius-base-rounded-8,var(--radius-base-rounded-8)); background:var(--bg-surface-primary,var(--bg-surface-primary)); }
+.tooltip-body { display:flex; align-items:flex-start; border-radius:var(--radius-base-rounded-8,var(--radius-base-rounded-8)); background:var(--tooltip-surface); }
 .tooltip-body > span { padding:var(--space-inset-8); }
-.tooltip-body > button { margin:var(--space-inset-8); }
-.tooltip[data-rich] { width:15rem; }
+.tooltip-body > button { margin:var(--space-inset-8); color:var(--icon-base-primary,var(--icon-base-primary)); }
+.tooltip[data-rich] { --tooltip-rich-body-width:15rem; width:var(--tooltip-rich-body-width); }
+.tooltip[data-rich]:is([data-side="left"], [data-side="right"]) { --tooltip-rich-body-width:calc(15rem - var(--tooltip-arrow-depth)); }
 .tooltip[data-rich] .tooltip-body { flex:1; min-width:0; }
 .tooltip[data-rich] .tooltip-body > span { flex:1; min-width:0; }
 .tooltip-arrow { position:absolute; display:flex; align-items:center; justify-content:center; width:0.5rem; height:0.875rem; top:calc(50% - 0.4375rem); right:-0.5rem; pointer-events:none; }
-.tooltip-arrow > img { display:block; flex:none; width:0.875rem; height:0.5rem; max-width:none; transform:rotate(90deg); }
+.tooltip-arrow > span {
+  display:block;
+  flex:none;
+  width:0.875rem;
+  height:0.5rem;
+  background:var(--tooltip-surface);
+  mask-position:center;
+  mask-repeat:no-repeat;
+  mask-size:contain;
+  transform:rotate(90deg);
+}
 .tooltip[data-side="right"] .tooltip-arrow { right:auto; left:calc(-1 * var(--tooltip-arrow-depth)); }
-.tooltip[data-side="right"] .tooltip-arrow > img { transform:rotate(-90deg); }
+.tooltip[data-side="right"] .tooltip-arrow > span { transform:rotate(-90deg); }
 .tooltip[data-side="bottom"] .tooltip-arrow,
 .tooltip[data-side="top"] .tooltip-arrow { width:0.875rem; height:0.5rem; right:auto; left:calc(50% - 0.4375rem); }
 .tooltip[data-side="bottom"] .tooltip-arrow { top:-0.5rem; }
-.tooltip[data-side="bottom"] .tooltip-arrow > img { transform:none; }
+.tooltip[data-side="bottom"] .tooltip-arrow > span { transform:none; }
 .tooltip[data-side="top"] .tooltip-arrow { top:auto; bottom:-0.5rem; }
-.tooltip[data-side="top"] .tooltip-arrow > img { transform:rotate(180deg); }
+.tooltip[data-side="top"] .tooltip-arrow > span { transform:rotate(180deg); }
 .tooltip-trigger { position:relative; display:inline-flex; }
-.tooltip-trigger > .tooltip { position:absolute; z-index:10; bottom:calc(100% + 0.75rem); left:50%; transform:translateX(-50%); width:max-content; }
+.tooltip-trigger > .tooltip { position:absolute; z-index:10; bottom:calc(100% + 0.75rem); left:50%; transform:translateX(-50%); width:var(--tooltip-rich-body-width,max-content); }
 .tooltip-trigger > .tooltip[data-side="left"] { top:50%; right:calc(100% + 0.75rem); bottom:auto; left:auto; transform:translateY(-50%); }
 .tooltip-trigger > .tooltip[data-side="right"] { top:50%; left:calc(100% + var(--tooltip-right-gap, 0.25rem) + var(--tooltip-arrow-depth)); bottom:auto; transform:translateY(-50%); }
 .tooltip-trigger > .tooltip[data-side="bottom"] { top:calc(100% + 0.75rem); bottom:auto; }

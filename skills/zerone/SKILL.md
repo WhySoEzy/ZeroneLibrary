@@ -10,7 +10,23 @@ license: MIT
 
 Zerone provides React and TypeScript component source, CSS custom properties, and typography styles for responsive web interfaces. The Web and App type scales serve different layouts. The App scale does not imply a native React component SDK.
 
-Find the application's edition by tracing the imported `zerone-tokens.css` and component modules. **2.0** has Global, Alias, and Component tokens. **2.0 Lite** has Global and Alias tokens. Preserve the installed edition and its public API. For a new app, use the requested edition or present the choice when it affects customization.
+**2.0** has Global, Alias, and Component tokens. **2.0 Lite** has Global and Alias tokens. Preserve the installed edition and its public API. For a new app, use the requested edition or present the choice when it affects customization.
+
+## Check the project before coding
+
+1. Find the app folder and read its `package.json`. Look for `.zerone/install.json` to identify the edition and tracked files. When the project already has the Zerone CLI installed, run `npx --no-install zerone status` from the app folder.
+2. Trace the app's actual CSS and component imports to locate its Zerone files. This also works with manually copied source or a different folder layout.
+3. Read the installed TSX props, stylesheet and token declarations before editing. Use the app's existing token names, custom values and component variants. For example, use `--color-bluesea-600` if the app renamed its Brand palette to `bluesea`.
+
+## Confirm brand and typography
+
+For a new app with no brand or font preferences, ask once whether to use Zerone's default brand color (`#6880F6`) and Inter or use the project's own color and fonts. If the user already specified one of these, ask only about the remaining choice.
+
+For an existing app, read its theme configuration and keep the current brand and fonts. Ask about them only when the task calls for a theme change.
+
+## Install Zerone in a new app
+
+When asked to set up Zerone in an app that does not already use it, install the Zerone CLI once. Choose one edition and use `init` for the full library or `add` for selected components. Import `zerone-tokens.css` before `zerone-typography.css`, render a first component and run the app's available type check or build. Follow [Setup and theming](references/setup-and-theming.md) for the exact commands and imports.
 
 ## Design principles
 
@@ -40,7 +56,7 @@ Read the installed TSX prop types, defaults, styles, and sibling imports before 
 
 ## Icon system
 
-Use the local Lucide integration and match the component's icon slot, size, and color. Add an accessible name to icon-only controls and hide decorative icons from assistive technology.
+Use the `LucideIcon` component shipped with the installed Zerone edition. Match the component's icon slot, size, and color. Zerone outline icons use a stroke width of 1.5 in the SVG viewBox. Add an accessible name to icon-only controls and hide decorative icons from assistive technology. See [Icons](references/icons.md) if a selective install lacks the renderer.
 
 ## Theming
 

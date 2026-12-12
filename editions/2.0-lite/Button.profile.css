@@ -347,7 +347,7 @@
 
 :root .button[data-tone="neutral"]:not([data-inverse])[data-variant="outline"]:not(:disabled):not(:is(:active,[data-demo-state="pressed"])):is(:hover,[data-demo-state="hover"]) {
   background: var(--bg-surface-secondary);
-  color: var(--text-base-primary);
+  color: var(--text-base-secondary);
   border-color: var(--border-base-primary);
 }
 

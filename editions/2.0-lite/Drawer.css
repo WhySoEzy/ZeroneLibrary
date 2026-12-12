@@ -5,7 +5,7 @@
 .drawer * { box-sizing: border-box; }
 .drawer {display:flex;flex-direction:column;width:17.5rem;max-width:100%;height:48rem;background:var(--bg-surface-primary);color:var(--text-base-primary);}
 .drawer > header {display:flex;flex:none;align-items:center;gap:1rem;padding:1.5rem 1.5rem 0;}
-.drawer h2 {flex:1;min-width:0;margin:0;font-size:var(--font-size-web-heading-h4);line-height:var(--font-line-height-web-heading-h4);font-weight:var(--font-weight-bold);}
+.drawer > header > h2 {flex:1;min-width:0;margin:0;font:var(--font-weight-bold) var(--font-size-web-heading-h5)/var(--font-line-height-web-heading-h5) var(--font-type-heading), system-ui, sans-serif;letter-spacing:var(--font-letter-spacing-web-heading);}
 .drawer > header button {flex:none;}
 .drawer-body {display:flex;flex:1;min-height:0;padding:1.5rem;}
 .drawer-placeholder {display:flex;flex:1;align-items:center;justify-content:center;font:var(--font-weight-bold) var(--font-size-web-body-xl)/var(--font-line-height-web-body-body-xl) var(--font-family), system-ui, sans-serif;}
