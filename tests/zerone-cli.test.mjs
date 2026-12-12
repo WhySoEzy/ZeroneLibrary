@@ -10,6 +10,39 @@ import { format } from 'prettier';
 
 const cli = fileURLToPath(new URL('../scripts/zerone.mjs', import.meta.url));
 
+for (const edition of ['2.0', '2.0-lite']) {
+  test(`installs merged Tree Select in ${edition} and migrates the old manifest entry`, async context => {
+    const project = await mkdtemp(join(tmpdir(), 'zerone-tree-select-'));
+    context.after(() => rm(project, { recursive: true, force: true }));
+    await writeFile(join(project, 'package.json'), '{}');
+    const run = (...args) => spawnSync(process.execPath, [cli, ...args], { cwd: project, encoding: 'utf8' });
+    const list = run('list', '--edition', edition);
+    assert.equal(list.status, 0, list.stderr);
+    assert.match(list.stdout, /^tree-select$/m);
+    assert.doesNotMatch(list.stdout, /^tree-select-support-item$/m);
+
+    const oldCommand = run('add', 'tree-select-support-item', '--edition', edition);
+    assert.equal(oldCommand.status, 1);
+    assert.match(oldCommand.stderr, /Unknown component tree-select-support-item/);
+
+    const add = run('add', 'tree-select', '--edition', edition);
+    assert.equal(add.status, 0, add.stderr);
+    const source = join(project, 'src', 'zerone');
+    assert.match(await readFile(join(source, 'TreeSelect.tsx'), 'utf8'), /export function TreeSelectSupportItem/);
+    assert.match(await readFile(join(source, 'TreeSelect.css'), 'utf8'), /\.tree-support-item/);
+    for (const file of ['TreeSelectSupportItem.tsx', 'TreeSelectSupportItem.css']) {
+      await assert.rejects(readFile(join(source, file)), { code: 'ENOENT' });
+    }
+
+    const manifest = join(project, '.zerone', 'install.json');
+    const state = JSON.parse(await readFile(manifest, 'utf8'));
+    state.components = ['tree-select-support-item'];
+    await writeFile(manifest, JSON.stringify(state));
+    const update = run('update', '--all', '--edition', edition);
+    assert.equal(update.status, 0, update.stderr);
+  });
+}
+
 test('prune distinguishes component imports from icon names and internal CSS classes', async context => {
   const project = await mkdtemp(join(tmpdir(), 'zerone-prune-references-'));
   context.after(() => rm(project, { recursive: true, force: true }));

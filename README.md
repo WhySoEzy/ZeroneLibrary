@@ -30,7 +30,7 @@ In VS Code, open `zerone-test` with **File → Open Folder**. The Explorer shoul
 From the folder containing your app's `package.json`, add the CLI as a development dependency. After this step, run Zerone commands with `npx zerone`.
 
 ```sh
-npm i -D "WhySoEzy/ZeroneLibrary#v1.1.3"
+npm i -D "WhySoEzy/ZeroneLibrary#v1.1.4"
 ```
 
 ### Choose how to install Zerone
@@ -72,6 +72,8 @@ npx zerone add button modal --edition 2.0-lite
 ```
 
 To look up component names, run `npx zerone list --edition 2.0` or `npx zerone list --edition 2.0-lite`. This step is optional. Subsequent `add` commands can omit `--edition` and preserve existing files, including local edits.
+
+If your app imports `TreeSelectSupportItem` from `./TreeSelectSupportItem`, import it from `./TreeSelect` after updating. `npx zerone add tree-select` installs the merged component for your current edition. Once your app uses the new import, you can remove any old `TreeSelectSupportItem.tsx` and `TreeSelectSupportItem.css` files.
 
 ### Check your installation
 

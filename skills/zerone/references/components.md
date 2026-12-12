@@ -62,8 +62,7 @@ Read [Component usage](component-usage.md) for anatomy, selection, patterns, and
 | `TextInput.tsx` | TextInput | ClearTextControl, CloseButton, FieldDefaults, Icon, Label |
 | `Toast.tsx` | Toast | ActionButton, CloseButton, Divider, TUAssets |
 | `Tooltip.tsx` | Tooltip | CloseButton, TUAssets |
-| `TreeSelect.tsx` | TreeSelect | TreeSelectSupportItem |
-| `TreeSelectSupportItem.tsx` | TreeSelectSupportItem | Icon, SelectionControls |
+| `TreeSelect.tsx` | TreeSelectSupportItem, TreeSelect | Icon, SelectionControls |
 | `Upload.tsx` | Upload | Dropzone, Icon, ProgressBar |
 | `User.tsx` | User | Avatar, Icon |
 
@@ -123,7 +122,6 @@ Read [Component usage](component-usage.md) for anatomy, selection, patterns, and
 | `TextInput.tsx` | TextInput | ClearTextControl, CloseButton, FieldDefaults, Icon, Label |
 | `Toast.tsx` | Toast | ActionButton, CloseButton, Divider, TUAssets |
 | `Tooltip.tsx` | Tooltip | CloseButton, TUAssets |
-| `TreeSelect.tsx` | TreeSelect | TreeSelectSupportItem |
-| `TreeSelectSupportItem.tsx` | TreeSelectSupportItem | Icon, SelectionControls |
+| `TreeSelect.tsx` | TreeSelectSupportItem, TreeSelect | Icon, SelectionControls |
 | `Upload.tsx` | Upload | Dropzone, Icon, ProgressBar |
 | `User.tsx` | User | Avatar, Icon |

@@ -128,6 +128,9 @@ function parseInstallState(stored) {
       throw new Error(`Invalid ${key} in ${statePath}.`);
     }
   }
+  if (state.components?.includes('tree-select-support-item')) {
+    state.components = [...new Set(state.components.map(name => name === 'tree-select-support-item' ? 'tree-select' : name))];
+  }
   return state;
 }
 

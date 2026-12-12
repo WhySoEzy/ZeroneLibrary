@@ -1,15 +1,81 @@
 /* TreeSelect styles. Load Inter in the consuming app. */
 .tree,
-.tree ul { list-style:none; padding:0; margin:0; font:var(--font-weight-regular) var(--font-size-web-body-md)/var(--font-line-height-web-body-body-lg) var(--font-type-body), system-ui, sans-serif; letter-spacing:var(--font-letter-spacing-web-body); color:var(--text-base-primary); }
-.tree { width:21.4375rem; max-width:100%; }
-.tree ul[hidden] { display:none; }
-.tree-row { background:#FFFFFF00; display:flex; align-items:center; min-height:2rem; box-sizing:border-box; border-radius:var(--radius-base-rounded-8,var(--radius-base-rounded-8)); }
-.tree-row:hover { background:var(--bg-surface-secondary,var(--bg-surface-secondary)); }
-.tree-row > button { display:flex; align-items:center; padding:0; border:0; background:transparent; font:inherit; color:inherit; cursor:pointer; }
-.tree-row > .tree-label { flex:1; min-width:0; padding-inline:0.5rem; min-height:2rem; text-align:left; }
-.tree li:not([aria-selected="true"]) > .tree-row > .tree-label { color:var(--text-base-primary); }
-.tree li[aria-expanded]:not([aria-selected="true"]) > .tree-row > .tree-label { color:var(--text-base-primary); }
-.tree li[aria-expanded] > .tree-row > .tree-label { font:var(--font-weight-medium) var(--font-size-web-body-md)/var(--font-line-height-web-body-body-lg) var(--font-type-body), system-ui, sans-serif; letter-spacing:var(--font-letter-spacing-web-body); }
-.tree li[aria-selected="true"] > .tree-row { color:var(--brand-primary); background:var(--bg-surface-secondary); }
-.tree-row > button:focus-visible { outline:0.125rem solid var(--brand-primary); outline-offset:0.125rem; }
-.tree[data-demo-state="hover"]:not(:has(.tree-row:hover)) > li:first-child > .tree-row { background:var(--bg-surface-secondary); }
+.tree ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  font: var(--font-weight-regular) var(--font-size-web-body-md)/var(--font-line-height-web-body-body-lg) var(--font-type-body), system-ui, sans-serif;
+  letter-spacing: var(--font-letter-spacing-web-body);
+  color: var(--text-base-primary);
+}
+.tree {
+  width: 21.4375rem;
+  max-width: 100%;
+}
+.tree ul[hidden] {
+  display: none;
+}
+.tree-row {
+  background: #FFFFFF00;
+  display: flex;
+  align-items: center;
+  min-height: 2rem;
+  box-sizing: border-box;
+  border-radius: var(--radius-base-rounded-8,var(--radius-base-rounded-8));
+}
+.tree-row:hover {
+  background: var(--bg-surface-secondary,var(--bg-surface-secondary));
+}
+.tree-row > button {
+  display: flex;
+  align-items: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+.tree-row > .tree-label {
+  flex: 1;
+  min-width: 0;
+  padding-inline: 0.5rem;
+  min-height: 2rem;
+  text-align: left;
+}
+.tree li:not([aria-selected="true"]) > .tree-row > .tree-label {
+  color: var(--text-base-primary);
+}
+.tree li[aria-expanded]:not([aria-selected="true"]) > .tree-row > .tree-label {
+  color: var(--text-base-primary);
+}
+.tree-support-item {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  inline-size: 1.5rem;
+  block-size: 2rem;
+  color: var(--icon-base-secondary);
+}
+.tree-support-item[data-type="line"]::before {
+  content: "";
+  inline-size: 0.0625rem;
+  block-size: 100%;
+  background: var(--border-base-primary);
+}
+.tree li[aria-expanded] > .tree-row > .tree-label {
+  font: var(--font-weight-medium) var(--font-size-web-body-md)/var(--font-line-height-web-body-body-lg) var(--font-type-body), system-ui, sans-serif;
+  letter-spacing: var(--font-letter-spacing-web-body);
+}
+.tree li[aria-selected="true"] > .tree-row {
+  color: var(--brand-primary);
+  background: var(--bg-surface-secondary);
+}
+.tree-row > button:focus-visible {
+  outline: 0.125rem solid var(--brand-primary);
+  outline-offset: 0.125rem;
+}
+.tree[data-demo-state="hover"]:not(:has(.tree-row:hover)) > li:first-child > .tree-row {
+  background: var(--bg-surface-secondary);
+}
