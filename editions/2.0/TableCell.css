@@ -53,10 +53,10 @@
   width: 2.5rem;
   height: 2.5rem;
   border-radius: 62.4375rem;
-  background: color-mix(in srgb,var(--support-error-primary) 12%,var(--component-table-background-row-default));
+  background: var(--bg-dim-red-primary);
 }
 .table-cell .table-cell-delete:hover {
-  background: color-mix(in srgb,var(--support-error-primary) 20%,var(--component-table-background-row-default));
+  background: var(--bg-dim-red-secondary);
 }
 .table-cell .table-cell-menu {
   width: 1.5rem;

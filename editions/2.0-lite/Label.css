@@ -19,7 +19,7 @@
   color: var(--text-status-disable-secondary);
 }
 .label-required {
-  color: var(--color-red-700);
+  color: var(--text-status-error-primary);
   font-weight: var(--font-weight-regular);
 }
 .label[data-size="12"] .label-required {

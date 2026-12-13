@@ -11,6 +11,7 @@ export interface ToastProps extends HTMLAttributes<HTMLDivElement> {
   tone?: 'normal' | 'info' | 'warning' | 'error' | 'success';
   action?: ReactNode;
   icon?: ReactNode;
+  iconStatus?: 'info' | 'warning' | 'error' | 'success';
   divider?: boolean;
   closable?: boolean;
   onAction?: () => void;
@@ -22,6 +23,7 @@ export function Toast({
   tone = 'normal',
   action,
   icon,
+  iconStatus,
   divider = Boolean(action),
   closable = true,
   onAction,
@@ -29,7 +31,7 @@ export function Toast({
   className = '',
   ...props
 }: ToastProps) {
-  const iconSize = variant === 'small' ? 20 : 24;
+  const status = iconStatus ?? (tone === 'normal' ? 'info' : tone);
   return (
     <div
       {...props}
@@ -40,12 +42,12 @@ export function Toast({
     >
       <div className="toast-content">
         {icon ??
-          ((variant === 'small' || tone !== 'normal') && (
-            <img
-              src={tuAssets[tone === 'normal' ? 'info' : tone]}
-              width={iconSize}
-              height={iconSize}
-              alt=""
+          ((iconStatus || variant === 'small' || tone !== 'normal') && (
+            <span
+              className="toast-status-icon"
+              data-icon-status={status}
+              style={{ maskImage: `url("${tuAssets[status]}")` }}
+              aria-hidden="true"
             />
           ))}
         {typeof message === 'string' ? (

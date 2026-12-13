@@ -26,10 +26,6 @@
   inset-block: 0;
   animation: z-progress-indeterminate 1.4s linear infinite;
 }
-.progress-bar[data-indeterminate] .progress-fill {
-  animation: none;
-  left: 42.5%;
-}
 @keyframes z-progress-indeterminate {
   from {
     left: 0;
@@ -38,5 +34,11 @@
   to {
     left: 100%;
     transform: translateX(0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .progress-bar[data-indeterminate] .progress-fill {
+    animation: none;
+    left: 42.5%;
   }
 }

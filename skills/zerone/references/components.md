@@ -26,7 +26,7 @@ Read [Component usage](component-usage.md) for anatomy, selection, patterns, and
 | `CalendarCell.tsx` | CalendarCell | — |
 | `Chart.tsx` | Chart | — |
 | `CloseButton.tsx` | CloseButton | Icon |
-| `ComboField.tsx` | ComboField | ClearTextControl, CloseButton, Divider, FieldDefaults, Icon, Label |
+| `ComboField.tsx` | ComboField | ClearTextControl, CloseButton, Divider, Dropdown, FieldDefaults, Icon, Label |
 | `DateField.tsx` | DateField | Icon, Label |
 | `DatePicker.tsx` | DatePicker | Calendar, CalendarModel, DateField |
 | `Divider.tsx` | Divider | LucideIcon |
@@ -87,7 +87,7 @@ Read [Component usage](component-usage.md) for anatomy, selection, patterns, and
 | `CalendarCell.tsx` | CalendarCell | — |
 | `Chart.tsx` | Chart | — |
 | `CloseButton.tsx` | CloseButton | Icon |
-| `ComboField.tsx` | ComboField | ClearTextControl, CloseButton, Divider, FieldDefaults, Icon, Label |
+| `ComboField.tsx` | ComboField | ClearTextControl, CloseButton, Divider, Dropdown, FieldDefaults, Icon, Label |
 | `DateField.tsx` | DateField | Icon, Label |
 | `DatePicker.tsx` | DatePicker | Calendar, CalendarModel, DateField |
 | `Divider.tsx` | Divider | LucideIcon |

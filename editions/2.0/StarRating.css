@@ -20,3 +20,16 @@
 .rating button:disabled {
   cursor: default;
 }
+.rating .rating-star {
+  inline-size: 100%;
+  block-size: 100%;
+  mask-size: contain;
+  mask-repeat: no-repeat;
+  background: var(--icon-status-disable-secondary);
+}
+.rating .rating-star[data-fill="full"] {
+  background: var(--icon-status-warning-primary);
+}
+.rating .rating-star[data-fill="half"] {
+  background: linear-gradient(90deg,var(--icon-status-warning-primary) 50%,var(--icon-status-disable-secondary) 50%);
+}

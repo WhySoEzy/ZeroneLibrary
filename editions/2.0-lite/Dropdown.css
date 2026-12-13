@@ -59,7 +59,7 @@
   cursor: not-allowed;
 }
 .dropdown:not([data-open]):is(:not([data-demo-state]),[data-demo-state="default"],[data-demo-state="unfill"]) .dropdown-trigger:not(:disabled,:focus-visible):hover {
-  background: var(--bg-surface-tertiary,var(--bg-surface-tertiary));
+  background: var(--dropdown-trigger-hover-background,var(--bg-surface-tertiary,var(--bg-surface-tertiary)));
 }
 .dropdown-options {
   position: absolute;
@@ -202,7 +202,7 @@
   max-width: 100%;
   min-height: 2.5rem;
   padding: var(--space-inset-4) var(--space-inset-8);
-  border-radius: var(--radius-base-rounded-4);
+  border-radius: var(--radius-base-rounded-4,var(--radius-base-rounded-4));
   color: var(--text-base-primary);
   font: var(--font-weight-medium) var(--font-size-web-body-md)/var(--font-line-height-web-body-body-lg) var(--font-type-body), system-ui, sans-serif;
   letter-spacing: var(--font-letter-spacing-web-body);
@@ -379,7 +379,7 @@
   color: var(--icon-status-disable-primary);
 }
 :root[data-theme="dark"] .dropdown-trigger > svg {
-  color: #70717a;
+  color: var(--icon-base-tertiary);
 }
 .dropdown[data-display="list"].dropdown-item {
   width: 20rem;
@@ -409,8 +409,8 @@
   height: 1.25rem;
   flex-shrink: 0;
 }
-@media (width < 48rem) {
-  .dropdown-options[data-portal] .dropdown-option-label {
+@media (width < 48rem), (max-width: 90rem) and (pointer: coarse) {
+  .dropdown-options .dropdown-option-label {
     white-space: normal;
     overflow: visible;
     overflow-wrap: anywhere;

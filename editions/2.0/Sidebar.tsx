@@ -1,5 +1,5 @@
 /** @jsxImportSource react */
-import { useState, type HTMLAttributes, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type HTMLAttributes, type ReactNode } from 'react';
 import { Dropdown } from './Dropdown';
 import { Tooltip } from './Tooltip';
 import { SmallHeader } from './SmallHeader';
@@ -38,6 +38,46 @@ const themeOptions = [
     ),
   },
 ];
+
+type SidebarTheme = 'light' | 'dark';
+
+function useSidebarTheme<Element extends HTMLElement>(enabled = true) {
+  const ref = useRef<Element>(null);
+  const [inherited, setInherited] = useState<SidebarTheme>('light');
+  const [override, setOverride] = useState<SidebarTheme>();
+  useEffect(() => {
+    if (!enabled) return;
+    const system = window.matchMedia('(prefers-color-scheme: dark)');
+    const readTheme = (): SidebarTheme => {
+      const theme = ref.current?.closest('[data-theme="light"], [data-theme="dark"]')
+        ?.getAttribute('data-theme');
+      return theme === 'dark' || (!theme && system.matches) ? 'dark' : 'light';
+    };
+    let previous = readTheme();
+    setInherited(previous);
+    const sync = () => {
+      const next = readTheme();
+      if (next === previous) return;
+      previous = next;
+      setInherited(next);
+      setOverride(undefined);
+    };
+    const observer = new MutationObserver(sync);
+    for (let element: HTMLElement | null = ref.current; element; element = element.parentElement) {
+      observer.observe(element, { attributes: true, attributeFilter: ['data-theme'] });
+    }
+    system.addEventListener('change', sync);
+    return () => {
+      observer.disconnect();
+      system.removeEventListener('change', sync);
+    };
+  }, [enabled]);
+  const change = (theme: string) => {
+    if (theme === 'light' || theme === 'dark') setOverride(theme === inherited ? undefined : theme);
+  };
+  return { ref, override, value: override ?? inherited, change };
+}
+
 export function SidebarFooter({
   type = 'theme',
   avatarSrc,
@@ -45,8 +85,9 @@ export function SidebarFooter({
   type?: 'theme' | 'theme-button' | 'user-theme';
   avatarSrc?: string;
 }) {
+  const theme = useSidebarTheme<HTMLDivElement>();
   return (
-    <div className="sidebar-footer-specimen">
+    <div ref={theme.ref} className="sidebar-footer-specimen" data-sidebar-theme={theme.override}>
       {type === 'user-theme' && (
         <User
           name="User name"
@@ -58,12 +99,15 @@ export function SidebarFooter({
         aria-label="Sidebar theme"
         shape="pill"
         items={themeOptions}
+        value={theme.value}
+        onValueChange={theme.change}
         style={{ width: '100%' }}
       />
       {type === 'theme-button' && (
         <Button
           variant="outline"
           tone="neutral"
+          size="medium"
           style={{ width: '100%' }}
         >
           Button
@@ -131,6 +175,7 @@ export function Sidebar({
     ),
     small = collapsed ?? compact,
     active = value ?? selected;
+  const theme = useSidebarTheme<HTMLElement>(showFooter && !footer);
   const item = (entry: SidebarItem, nested = false) => {
     const open = expanded.includes(entry.value),
       child = nested || entry.child,
@@ -260,6 +305,8 @@ export function Sidebar({
   return (
     <nav
       {...props}
+      ref={theme.ref}
+      data-sidebar-theme={theme.override}
       className={`sidebar ${className}`}
       aria-label={props['aria-label'] || 'Sample sidebar'}
       data-s-sidebar=""
@@ -318,6 +365,8 @@ export function Sidebar({
             aria-label="Sidebar theme"
             shape="pill"
             items={themeOptions}
+            value={theme.value}
+            onValueChange={theme.change}
           />
         )
       )}

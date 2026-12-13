@@ -87,13 +87,11 @@ export function StarRating({
             }
           }}
         >
-          <img
-            src={
-              display >= i + 1 ? starAssets.fill : display > i ? starAssets.half : starAssets.empty
-            }
-            alt=""
-            width="20"
-            height="20"
+          <span
+            className="rating-star"
+            data-fill={display >= i + 1 ? 'full' : display > i ? 'half' : 'empty'}
+            style={{ maskImage: `url("${starAssets.fill}")` }}
+            aria-hidden="true"
           />
         </button>
       ))}

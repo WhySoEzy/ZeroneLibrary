@@ -99,6 +99,7 @@ export function Dropzone({
               <span>or</span>
             </div>
             <Button
+              size="medium"
               disabled={disabled}
               onClick={choose}
             >

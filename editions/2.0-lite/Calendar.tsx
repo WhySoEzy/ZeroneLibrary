@@ -260,7 +260,7 @@ export function Calendar({
                       aria-label={new Intl.DateTimeFormat(locale, { dateStyle: 'full' }).format(
                         date,
                       )}
-                      aria-current={today !== null && key === todayKey ? 'date' : undefined}
+                      today={today !== null && key === todayKey}
                       disabled={disabled(key)}
                       tabIndex={key === active ? 0 : -1}
                       selected={isRange ? Boolean(rangeEdge) : key === selected}

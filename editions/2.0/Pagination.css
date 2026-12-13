@@ -65,10 +65,10 @@
 .pagination-item:not(:disabled):is(:active,[data-demo-state="press"],[data-demo-state="pressed"],[data-demo-state="active"]) {
   border-color: transparent;
   background: var(--component-pagination-background-active,var(--brand-primary));
-  color: var(--component-pagination-number-active,var(--text-base-inverse-primary,#fcfcfc));
+  color: var(--component-pagination-number-active,var(--text-base-inverse-primary));
 }
 .pagination-item[data-p-direction]:not(:disabled):is(:active,[data-demo-state="press"],[data-demo-state="pressed"],[data-demo-state="active"]) {
-  color: var(--component-pagination-icon-active,var(--icon-base-inverse-primary,#fcfcfc));
+  color: var(--component-pagination-icon-active,var(--icon-base-inverse-primary));
 }
 .pagination[data-compact] .pagination-items {
   gap: 0.5rem;

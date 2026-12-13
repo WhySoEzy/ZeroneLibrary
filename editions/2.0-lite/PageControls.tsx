@@ -45,6 +45,7 @@ export function PageControls({
       <Button
         variant="outline"
         tone="neutral"
+        size="medium"
         className="page-controls-button"
         aria-label="Previous image"
         data-p-carousel-direction="-1"
@@ -66,6 +67,7 @@ export function PageControls({
       <Button
         variant="outline"
         tone="neutral"
+        size="medium"
         className="page-controls-button"
         aria-label="Next image"
         data-p-carousel-direction="1"

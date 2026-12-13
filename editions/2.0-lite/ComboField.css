@@ -50,6 +50,29 @@
   letter-spacing: var(--font-letter-spacing-web-body);
   cursor: pointer;
 }
+.combo .combo-prefix {
+  flex: 0 1 auto;
+  width: auto;
+  min-width: 0;
+  max-width: 50%;
+  --dropdown-trigger-hover-background: transparent;
+}
+.combo .combo-prefix > button:first-child {
+  height: auto;
+  min-height: 0;
+  padding: 0;
+  background: transparent;
+}
+.combo .combo-prefix > button:first-child {
+  outline: none;
+}
+.combo .combo-prefix > button:first-child > span {
+  color: inherit;
+}
+.combo .combo-prefix > button:first-child > svg:last-child {
+  width: 1rem;
+  height: 1rem;
+}
 .combo-control > input {
   flex: 1;
   min-width: 0;
@@ -73,7 +96,7 @@
   flex: none;
 }
 .combo-success path {
-  fill: var(--color-green-700);
+  fill: var(--icon-status-success-primary);
 }
 .combo .combo-control > .combo-divider::after {
   background: var(--combo-divider-color,var(--border-base-primary));
@@ -88,7 +111,7 @@
 }
 .combo-control:not([data-disabled],:focus-within):is(
   :has(> input[data-demo-state="hover"]),
-  :hover:not(:has(> input[data-demo-state]:not([data-demo-state="default"],[data-demo-state="unfill"])))
+  :hover:not(:has(> .combo-prefix:hover, > input[data-demo-state]:not([data-demo-state="default"],[data-demo-state="unfill"])))
 ) {
   background: var(--bg-surface-tertiary,var(--bg-surface-tertiary));
   --combo-divider-color: var(--border-base-secondary);

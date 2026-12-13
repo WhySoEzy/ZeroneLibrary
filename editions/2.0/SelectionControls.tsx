@@ -1,6 +1,5 @@
 /** @jsxImportSource react */
 import type { InputHTMLAttributes, ReactNode } from 'react';
-import { selectionAssets } from './SAssets';
 import './SelectionControls.css';
 export interface SelectionControlsProps
   extends Omit<InputHTMLAttributes<HTMLInputElement>, 'type' | 'size'> {
@@ -51,19 +50,7 @@ export function SelectionControls({
             onCheckedChange?.(e.target.checked);
           }}
         />
-        <span
-          className="selection-off"
-          aria-hidden="true"
-        >
-          {type === 'toggle' && (
-            <img
-              src={selectionAssets.toggleOff}
-              alt=""
-              width="44"
-              height="24"
-            />
-          )}
-        </span>
+        <span className="selection-off" aria-hidden="true" />
         <span
           className="selection-on"
           aria-hidden="true"
@@ -106,14 +93,6 @@ export function SelectionControls({
                 strokeLinejoin="round"
               />
             </svg>
-          )}
-          {type === 'toggle' && (
-            <img
-              src={selectionAssets.toggleOn}
-              alt=""
-              width="44"
-              height="24"
-            />
           )}
         </span>
       </span>

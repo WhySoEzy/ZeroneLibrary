@@ -1,8 +1,9 @@
 /* Breadcrumb styles. Load Inter in the consuming app. */
 .breadcrumb {
   box-sizing: border-box;
-  font: var(--font-weight-regular) var(--font-size-web-body-lg)/var(--font-line-height-web-body-body-lg) var(--font-type-body), system-ui, sans-serif;
-  letter-spacing: var(--font-letter-spacing-web-body);
+  font-family: var(--font-family), system-ui, sans-serif;
+  font-size: var(--font-size-web-body-md);
+  line-height: var(--font-line-height-web-body-body-md);
 }
 .breadcrumb * {
   box-sizing: border-box;
@@ -38,9 +39,9 @@
 .breadcrumb-separator {
   display: inline-flex;
   align-items: center;
-  color: #8c8d98;
+  color: var(--icon-base-tertiary);
 }
 .breadcrumb {
-  font-size: var(--font-size-web-body-lg);
-  line-height: var(--font-line-height-web-body-body-lg);
+  font: var(--font-weight-regular) var(--font-size-web-body-lg)/var(--font-line-height-web-body-body-lg) var(--font-type-body), system-ui, sans-serif;
+  letter-spacing: var(--font-letter-spacing-web-body);
 }

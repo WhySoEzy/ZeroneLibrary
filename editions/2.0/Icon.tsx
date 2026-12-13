@@ -73,6 +73,15 @@ const standardIcons = {
   separatorArrow: 'ChevronRight',
 } as const;
 
+const statusIconColors: Readonly<Record<string, string>> = {
+  info: 'var(--icon-status-info-primary)',
+  success: 'var(--icon-status-success-primary)',
+  warning: 'var(--icon-status-warning-primary)',
+  error: 'var(--icon-status-error-primary)',
+  uploadSuccess: 'var(--icon-status-success-primary)',
+  uploadError: 'var(--icon-status-error-primary)',
+};
+
 export interface IconProps {
   name: keyof typeof standardIcons | keyof typeof artworkIcons;
   size?: number;
@@ -96,11 +105,7 @@ export function Icon({ name, size = 24, style }: IconProps) {
   const svg = decodeURIComponent(asset.slice(asset.indexOf(',') + 1));
   const viewBox = svg.match(/viewBox="([^"]+)"/)?.[1] || '0 0 24 24';
   let body = svg.replace(/^[\s\S]*?<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '');
-  if (
-    !['Google', 'info', 'success', 'warning', 'error', 'uploadError', 'uploadSuccess'].includes(
-      name,
-    )
-  ) {
+  if (name !== 'Google') {
     const masks: string[] = [];
     body = body.replace(/<mask\b[\s\S]*?<\/mask>/g, (part) => {
       masks.push(part);
@@ -126,7 +131,7 @@ export function Icon({ name, size = 24, style }: IconProps) {
       width={size}
       height={size}
       fill={['Apple', 'Github'].includes(name) ? 'currentColor' : 'none'}
-      style={{ display: 'block', flexShrink: 0, ...style }}
+      style={{ display: 'block', flexShrink: 0, color: statusIconColors[name], ...style }}
       dangerouslySetInnerHTML={{ __html: body }}
     />
   );

@@ -57,6 +57,7 @@ export function InputStepper({
         <Button
           variant="outline"
           tone="neutral"
+          size="medium"
           className="stepper-button"
           aria-label="Decrease value"
           data-i-step="-1"
@@ -88,6 +89,7 @@ export function InputStepper({
         <Button
           variant="outline"
           tone="neutral"
+          size="medium"
           className="stepper-button"
           aria-label="Increase value"
           data-i-step="1"

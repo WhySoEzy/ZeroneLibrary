@@ -24,7 +24,7 @@ export function Button({
   variant = 'solid',
   tone = 'brand',
   inverse = false,
-  size = 'medium',
+  size = 'small',
   startIcon,
   endIcon,
   children,

@@ -3,6 +3,7 @@ import { useState, type ButtonHTMLAttributes } from 'react';
 import './CalendarCell.css';
 export interface CalendarCellProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   selected?: boolean;
+  today?: boolean;
   defaultSelected?: boolean;
   outside?: boolean;
   inRange?: boolean;
@@ -10,6 +11,8 @@ export interface CalendarCellProps extends ButtonHTMLAttributes<HTMLButtonElemen
 }
 export function CalendarCell({
   selected,
+  today,
+  'aria-current': ariaCurrent,
   defaultSelected = false,
   outside,
   inRange,
@@ -28,6 +31,7 @@ export function CalendarCell({
       data-outside={outside || undefined}
       data-in-range={inRange || undefined}
       data-range-edge={rangeEdge}
+      aria-current={today === undefined ? ariaCurrent : today ? 'date' : undefined}
       aria-pressed={selected ?? active}
       onClick={(event) => {
         if (selected === undefined) setActive(!active);

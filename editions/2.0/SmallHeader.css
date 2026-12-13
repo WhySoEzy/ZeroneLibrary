@@ -19,5 +19,5 @@
   text-transform: uppercase;
 }
 .small-header[data-secondary] .small-header-label {
-  color: var(--text-base-tertiary,#888994);
+  color: var(--text-base-tertiary);
 }

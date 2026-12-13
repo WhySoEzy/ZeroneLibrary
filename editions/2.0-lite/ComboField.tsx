@@ -5,6 +5,7 @@ import { clearTextControl } from './ClearTextControl';
 import { CloseButton } from './CloseButton';
 import { fieldDefaults } from './FieldDefaults';
 import { Divider } from './Divider';
+import { Dropdown, type DropdownOption } from './Dropdown';
 import { Label } from './Label';
 import { Icon } from './Icon';
 
@@ -15,6 +16,10 @@ export interface ComboFieldProps
   prefix: ReactNode;
   prefixIcon?: ReactNode;
   prefixLabel?: string;
+  prefixOptions?: DropdownOption[];
+  prefixValue?: string;
+  prefixMenuMinWidth?: number;
+  onPrefixValueChange?: (value: string) => void;
   onPrefixClick?: () => void;
   helperText?: string;
   clearable?: boolean;
@@ -29,6 +34,10 @@ export function ComboField({
   prefix,
   prefixIcon,
   prefixLabel = 'Choose prefix',
+  prefixOptions,
+  prefixValue,
+  prefixMenuMinWidth = 100,
+  onPrefixValueChange,
   onPrefixClick,
   helperText,
   clearable = true,
@@ -45,6 +54,9 @@ export function ComboField({
   const inputId = id || generatedId;
   const helperId = `${inputId}-help`;
   const inputRef = useRef<HTMLInputElement>(null);
+  const [selectedPrefix, setSelectedPrefix] = useState('');
+  const currentPrefix = prefixValue ?? selectedPrefix;
+  const prefixOption = prefixOptions?.find((option) => option.value === currentPrefix);
   const [hasInput, setHasInput] = useState(Boolean(String(props.defaultValue ?? '')));
   const hasValue = props.value === undefined ? hasInput : String(props.value).length > 0;
   return (
@@ -68,19 +80,39 @@ export function ComboField({
         className="combo-control"
         data-disabled={disabled || undefined}
       >
-        <button
-          type="button"
-          aria-label={prefixLabel}
-          onClick={onPrefixClick}
-          disabled={disabled}
-        >
-          {prefixIcon}
-          {prefix}
-          <Icon
-            name="comboCaret"
-            size={16}
+        {prefixOptions?.length ? (
+          <Dropdown
+            className="combo-prefix"
+            label=""
+            triggerLabel={prefixLabel}
+            options={prefixOptions}
+            value={currentPrefix}
+            fieldContent={prefixOption?.label ?? prefix}
+            startIcon={prefixOption?.startIcon ?? prefixIcon}
+            disabled={disabled}
+            portal
+            menuMinWidth={prefixMenuMinWidth}
+            portalAlign="center"
+            onValueChange={(value) => {
+              setSelectedPrefix(value);
+              onPrefixValueChange?.(value);
+            }}
           />
-        </button>
+        ) : (
+          <button
+            type="button"
+            aria-label={prefixLabel}
+            onClick={onPrefixClick}
+            disabled={disabled}
+          >
+            {prefixIcon}
+            {prefix}
+            <Icon
+              name="comboCaret"
+              size={16}
+            />
+          </button>
+        )}
         <Divider
           className="combo-divider"
           orientation="vertical"

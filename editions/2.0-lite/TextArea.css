@@ -99,7 +99,7 @@
   color: var(--icon-base-tertiary);
 }
 :root[data-theme="dark"] .text-area-control > svg {
-  color: #70717a;
+  color: var(--icon-base-tertiary);
 }
 .text-area[data-status="error"] .text-area-control {
   outline: 0.0625rem solid var(--border-status-error-primary,var(--border-status-error-primary));

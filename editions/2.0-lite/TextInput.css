@@ -55,7 +55,7 @@
   flex: none;
 }
 .text-input-success path {
-  fill: var(--color-green-700);
+  fill: var(--icon-status-success-primary);
 }
 .text-input-control > :is(svg,img,.text-input-password-toggle),
 .text-input-password-toggle > :is(svg,img) {
@@ -91,6 +91,7 @@
   padding: 0.25rem 0.5rem;
 }
 .text-input-help {
+  margin: 0;
   color: var(--text-base-secondary);
 }
 .text-input[data-size="large"] .text-input-control {

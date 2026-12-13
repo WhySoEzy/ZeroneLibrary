@@ -17,7 +17,7 @@
   padding: 1rem 0 2.125rem;
   background: var(--bg-surface-primary);
   color: var(--text-base-primary);
-  box-shadow: var(--effect-shadow-component-app-navbar-position-x,0) var(--effect-shadow-component-app-navbar-position-y,0.1875rem) var(--effect-shadow-component-app-navbar-blur,0.75rem) var(--effect-shadow-component-app-navbar-spread,0) var(--effect-shadow-component-app-navbar-color,#00000033);
+  box-shadow: var(--effect-shadow-component-app-navbar-position-x,0) var(--effect-shadow-component-app-navbar-position-y,0.1875rem) var(--effect-shadow-component-app-navbar-blur,0.75rem) var(--effect-shadow-component-app-navbar-spread,0) var(--effect-shadow-component-app-navbar-color);
 }
 .app-navbar button {
   display: flex;

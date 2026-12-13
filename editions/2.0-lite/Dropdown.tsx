@@ -2,6 +2,7 @@
 import {
   useEffect,
   useId,
+  useLayoutEffect,
   useRef,
   useState,
   type CSSProperties,
@@ -79,20 +80,22 @@ export function DropdownOptionItem({
           disabled={disabled}
           onClick={select}
         >
-          {startIcon}
-          <span className="dropdown-option-label">
-            {completionPrefix && label.startsWith(completionPrefix) ? (
-              <>
-                {completionPrefix}
-                <span className="dropdown-option-completion">
-                  {label.slice(completionPrefix.length)}
-                </span>
-              </>
-            ) : (
-              label
-            )}
+          <span className="dropdown-option-content">
+            {startIcon}
+            <span className="dropdown-option-label">
+              {completionPrefix && label.startsWith(completionPrefix) ? (
+                <>
+                  {completionPrefix}
+                  <span className="dropdown-option-completion">
+                    {label.slice(completionPrefix.length)}
+                  </span>
+                </>
+              ) : (
+                label
+              )}
+            </span>
+            {endIcon}
           </span>
-          {endIcon}
         </button>
       ) : (
         <>
@@ -197,6 +200,7 @@ export interface DropdownProps
   extends Omit<HTMLAttributes<HTMLDivElement>, 'onChange' | 'defaultValue'> {
   label: string;
   labelIcon?: ReactNode;
+  triggerLabel?: string;
   options: DropdownOption[];
   value?: string;
   defaultValue?: string;
@@ -218,6 +222,8 @@ export interface DropdownProps
   scrollable?: boolean;
   display?: 'combined' | 'field' | 'list';
   portal?: boolean;
+  menuMinWidth?: number;
+  portalAlign?: 'start' | 'center';
   searchable?: boolean;
   searchPlaceholder?: string;
   renderOptionIcon?: (option: DropdownOption) => ReactNode;
@@ -228,6 +234,7 @@ export interface DropdownProps
 export function Dropdown({
   labelIcon,
   label,
+  triggerLabel,
   options,
   value,
   defaultValue,
@@ -248,6 +255,8 @@ export function Dropdown({
   onOpenChange,
   display = 'combined',
   portal = false,
+  menuMinWidth,
+  portalAlign = 'start',
   fieldContent,
   inverse = false,
   searchable = false,
@@ -302,18 +311,22 @@ export function Dropdown({
     );
     return () => cancelAnimationFrame(frame);
   }, [open, searchable]);
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!open || !portal) return;
     const place = () => {
       const rect = root.current?.querySelector('.dropdown-trigger')?.getBoundingClientRect();
       if (!rect) return;
+      const width = menuMinWidth === undefined
+        ? rect.width
+        : Math.min(innerWidth - 16, Math.max(rect.width, menuMinWidth));
+      const left = portalAlign === 'center' ? rect.left + (rect.width - width) / 2 : rect.left;
       const below = innerHeight - rect.bottom - 12,
         above = rect.top - 12,
         up = below < Math.min(216, options.length * 40 + 16) && above > below;
       setPosition({
         position: 'fixed',
-        left: Math.max(8, Math.min(rect.left, innerWidth - rect.width - 8)),
-        width: rect.width,
+        left: Math.max(8, Math.min(left, innerWidth - width - 8)),
+        width,
         top: up ? 'auto' : rect.bottom + 8,
         bottom: up ? innerHeight - rect.top + 8 : 'auto',
         maxHeight: Math.max(80, Math.min(216, up ? above : below)),
@@ -327,7 +340,7 @@ export function Dropdown({
       window.removeEventListener('resize', place);
       document.removeEventListener('scroll', place, true);
     };
-  }, [open, portal, options.length]);
+  }, [open, portal, options.length, menuMinWidth, portalAlign, current]);
   useEffect(() => {
     if (!open || display === 'list') return;
     const close = (event: Event) => {
@@ -565,7 +578,8 @@ export function Dropdown({
               (fieldContent == null && !options.some((option) => option.value === current)) ||
               undefined
             }
-            aria-labelledby={labelId ? `${labelId} ${valueId}` : valueId}
+            aria-label={triggerLabel}
+            aria-labelledby={triggerLabel ? undefined : labelId ? `${labelId} ${valueId}` : valueId}
             aria-haspopup={searchable ? 'dialog' : 'listbox'}
             aria-expanded={open}
             aria-controls={`${id}-options`}

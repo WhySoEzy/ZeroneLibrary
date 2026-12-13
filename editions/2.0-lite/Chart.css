@@ -7,11 +7,11 @@
   --chart-blue-800: var(--color-primary-800);
   --chart-blue-900: var(--color-primary-900);
   --chart-blue-950: var(--color-primary-950);
-  --chart-sky: #76B1FF;
-  --chart-gold: #FFC861;
-  --chart-coral: #FF6B6B;
-  --chart-violet: #8361FF;
-  --chart-mint: #87EA9D;
+  --chart-sky: var(--color-blue-300);
+  --chart-gold: var(--color-yellow-300);
+  --chart-coral: var(--color-red-500);
+  --chart-violet: var(--color-blue-700);
+  --chart-mint: var(--color-green-500);
   display: grid;
   justify-items: center;
   gap: var(--space-gap-8);
