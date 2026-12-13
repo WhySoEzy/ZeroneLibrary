@@ -57,8 +57,6 @@ Rerunning `init` skips identical files and reports conflicting paths before copy
 
 Continue with the [Develop guide](https://zerone-design-system-site.vercel.app/develop/) to install selected components, configure your app, render your first component, and explore CLI commands for updates and token management.
 
-If your app imports `TreeSelectSupportItem` from `./TreeSelectSupportItem`, import it from `./TreeSelect` after updating. `npx zerone add tree-select` installs the merged component for your current edition. Once your app uses the new import, you can remove any old `TreeSelectSupportItem.tsx` and `TreeSelectSupportItem.css` files.
-
 ## Text styles
 
 After installing Zerone, import `zerone-tokens.css` followed by `zerone-typography.css` once at your app entry point. Use both files from the same edition. See [Typography](https://zerone-design-system-site.vercel.app/typography/) for the Web and App scales, CSS presets, and usage examples.
