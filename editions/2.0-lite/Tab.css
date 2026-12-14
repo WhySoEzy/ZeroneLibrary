@@ -90,8 +90,10 @@
   border-end-start-radius: 0;
   border-end-end-radius: 0;
   color: var(--text-base-primary,var(--text-base-primary));
+  border-start-start-radius: var(--radius-base-rounded-8);
+  border-start-end-radius: var(--radius-base-rounded-8);
 }
-.tabs[data-variant="browser"] .tabs-list > button > svg {
+.tabs[data-variant="browser"] .tabs-list > button > :is(svg,[data-close-size]) {
   color: var(--icon-base-primary,var(--icon-base-primary));
 }
 .tabs[data-variant="browser"] .tabs-list > button[aria-selected="true"] {
@@ -115,7 +117,7 @@
 }
 .tabs[data-variant="underline"] .tabs-list > button:not(:disabled):not([aria-selected="true"]):hover,
 .tabs[data-variant="underline"][data-demo-state="hover"] .tabs-list > button:not(:disabled):not([aria-selected="true"]) {
-  border-bottom-color: var(--border-base-pure-black,var(--border-base-pure-black));
+  border-bottom-color: var(--border-base-inverse-primary,var(--border-base-pure-black));
   color: var(--text-base-primary,var(--text-base-primary));
 }
 .tabs[data-variant="browser"] .tabs-list > button:not(:disabled):not([aria-selected="true"]):hover,
@@ -133,4 +135,21 @@
 }
 .tabs[data-variant="contained"]:is([data-size="32"], [data-size="40"]) {
   line-height: var(--font-line-height-web-body-body-lg);
+}
+.tabs[data-variant="browser"] .tabs-list {
+  padding: 0.25rem 0 0;
+}
+.tabs[data-variant="contained"] .tabs-list > button:not(:disabled):not([aria-selected="true"]):hover > svg,
+.tabs[data-variant="contained"][data-demo-state="hover"] .tabs-list > button:not(:disabled):not([aria-selected="true"]) > svg {
+  color: var(--icon-base-primary,var(--icon-base-primary));
+}
+.tabs[data-variant="contained"] .tabs-list > button[aria-selected="true"] > svg {
+  color: var(--icon-brand-primary,var(--icon-brand-primary));
+}
+.tabs[data-variant="underline"] .tabs-list > button:not(:disabled):not([aria-selected="true"]):hover > svg,
+.tabs[data-variant="underline"][data-demo-state="hover"] .tabs-list > button:not(:disabled):not([aria-selected="true"]) > svg {
+  color: var(--icon-base-primary,var(--icon-base-primary));
+}
+.tabs[data-variant="underline"] .tabs-list > button[aria-selected="true"] > svg {
+  color: var(--icon-brand-primary,var(--icon-brand-primary));
 }

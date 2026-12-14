@@ -83,7 +83,7 @@
   border: 0;
 }
 .tag:not([data-pill]) > .tag-image {
-  border-radius: var(--radius-rounded-4);
+  border-radius: var(--radius-base-rounded-4);
 }
 .tag[data-pill] > .tag-image {
   border-radius: var(--component-tag-radiuscorner-pill);

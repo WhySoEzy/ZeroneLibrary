@@ -25,11 +25,11 @@
   block-size: 100%;
   mask-size: contain;
   mask-repeat: no-repeat;
-  background: var(--icon-status-disable-secondary);
+  background: var(--bg-surface-tertiary);
 }
 .rating .rating-star[data-fill="full"] {
-  background: var(--icon-status-warning-primary);
+  background: var(--color-yellow-500);
 }
 .rating .rating-star[data-fill="half"] {
-  background: linear-gradient(90deg,var(--icon-status-warning-primary) 50%,var(--icon-status-disable-secondary) 50%);
+  background: linear-gradient(90deg,var(--color-yellow-500) 50%,var(--bg-surface-tertiary) 50%);
 }

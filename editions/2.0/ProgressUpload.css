@@ -56,3 +56,9 @@
   outline: 0.125rem solid var(--brand-primary);
   outline-offset: 0.125rem;
 }
+.upload-content:has(> .upload-heading):has(> .upload-subtext) {
+  gap: 0;
+}
+.upload-content:has(> .upload-heading):has(> .upload-subtext) > [role="progressbar"] {
+  margin-block: 0.625rem;
+}

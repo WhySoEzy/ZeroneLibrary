@@ -82,8 +82,8 @@ button.dropzone-zone:focus-visible {
 }
 .dropzone-copy strong {
   max-width: 15.625rem;
-  font: var(--font-weight-semibold) var(--font-size-app-heading-h3)/var(--font-line-height-app-heading-h3) var(--font-type-heading), system-ui, sans-serif;
-  letter-spacing: var(--font-letter-spacing-app-heading);
+  font: var(--font-weight-semibold) var(--font-size-web-heading-h4)/var(--font-line-height-web-heading-h4) var(--font-type-heading), system-ui, sans-serif;
+  letter-spacing: var(--font-letter-spacing-web-heading);
 }
 .dropzone[data-zone-type="2"] .dropzone-copy strong {
   max-width: 15.25rem;
@@ -106,4 +106,8 @@ button.dropzone-zone:focus-visible {
 .dropzone[data-zone-type="2"] .dropzone-attachments,
 .dropzone[data-zone-type="3"] .dropzone-attachments {
   flex-direction: column;
+}
+.dropzone-copy strong {
+  font: var(--font-weight-semibold) var(--font-size-app-heading-h3)/var(--font-line-height-app-heading-h3) var(--font-type-heading), system-ui, sans-serif;
+  letter-spacing: var(--font-letter-spacing-app-heading);
 }

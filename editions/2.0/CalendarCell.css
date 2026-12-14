@@ -4,7 +4,7 @@
   width: 2.75rem;
   height: 2.75rem;
   border: 0;
-  border-radius: var(--component-calendar-radiuscorner-cell,var(--radius-rounded-8));
+  border-radius: var(--component-calendar-radiuscorner-cell,var(--radius-base-rounded-8));
   padding: 0;
   background: transparent;
   color: var(--component-calendar-number-default,var(--text-base-primary));
@@ -44,17 +44,17 @@
   box-shadow: none;
 }
 .calendar-cell[data-in-range][data-range-edge="start"] {
-  border-radius: var(--component-calendar-radiuscorner-cell,var(--radius-rounded-8)) 0 0 var(--component-calendar-radiuscorner-cell,var(--radius-rounded-8));
+  border-radius: var(--component-calendar-radiuscorner-cell,var(--radius-base-rounded-8)) 0 0 var(--component-calendar-radiuscorner-cell,var(--radius-base-rounded-8));
 }
 .calendar-cell[data-in-range][data-range-edge="end"] {
-  border-radius: 0 var(--component-calendar-radiuscorner-cell,var(--radius-rounded-8)) var(--component-calendar-radiuscorner-cell,var(--radius-rounded-8)) 0;
+  border-radius: 0 var(--component-calendar-radiuscorner-cell,var(--radius-base-rounded-8)) var(--component-calendar-radiuscorner-cell,var(--radius-base-rounded-8)) 0;
 }
 .calendar-range-endpoint {
   display: grid;
   place-items: center;
   width: 100%;
   height: 100%;
-  border-radius: var(--component-calendar-radiuscorner-cell,var(--radius-rounded-8));
+  border-radius: var(--component-calendar-radiuscorner-cell,var(--radius-base-rounded-8));
 }
 .calendar-cell[aria-pressed="true"] > .calendar-range-endpoint {
   background: var(--component-calendar-background-selected,var(--bg-brand-primary));

@@ -40,6 +40,7 @@ export function DateField({
     <div
       className={`date-field ${className}`}
       data-size={size}
+      data-range={range || undefined}
       data-status={status}
       data-disabled={disabled || undefined}
     >

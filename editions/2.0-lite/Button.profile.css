@@ -153,7 +153,7 @@
 }
 
 :root .button[data-tone="brand"][data-inverse][data-variant="outline"]:not(:disabled):not(:is(:active,[data-demo-state="pressed"])):is(:hover,[data-demo-state="hover"]) {
-  background: transparent;
+  background: var(--bg-dim-white-primary);
   color: var(--text-base-inverse-primary);
   border-color: var(--border-brand-inverse-secondary);
 }
@@ -163,7 +163,7 @@
 }
 
 :root .button[data-tone="brand"][data-inverse][data-variant="outline"]:not(:disabled):is(:active,[data-demo-state="pressed"]) {
-  background: transparent;
+  background: var(--bg-dim-white-secondary);
   color: var(--text-base-inverse-primary);
   border-color: var(--border-brand-inverse-tertiary);
 }
@@ -377,7 +377,7 @@
 
 :root .button[data-tone="negative"]:not([data-inverse])[data-variant="outline"]:not(:disabled):not(:is(:active,[data-demo-state="pressed"])):is(:hover,[data-demo-state="hover"]) {
   background: transparent;
-  color: var(--text-status-error-secondary);
+  color: var(--text-status-error-primary);
   border-color: var(--border-status-error-secondary);
 }
 
@@ -387,7 +387,7 @@
 
 :root .button[data-tone="negative"]:not([data-inverse])[data-variant="outline"]:not(:disabled):is(:active,[data-demo-state="pressed"]) {
   background: transparent;
-  color: var(--text-status-error-tertiary);
+  color: var(--text-status-error-primary);
   border-color: var(--border-status-error-tertiary);
 }
 
@@ -488,7 +488,7 @@
 
 :root .button[data-tone="positive"]:not([data-inverse])[data-variant="outline"]:not(:disabled):not(:is(:active,[data-demo-state="pressed"])):is(:hover,[data-demo-state="hover"]) {
   background: transparent;
-  color: var(--text-status-success-secondary);
+  color: var(--text-status-success-primary);
   border-color: var(--border-status-success-secondary);
 }
 
@@ -498,7 +498,7 @@
 
 :root .button[data-tone="positive"]:not([data-inverse])[data-variant="outline"]:not(:disabled):is(:active,[data-demo-state="pressed"]) {
   background: transparent;
-  color: var(--text-status-success-tertiary);
+  color: var(--text-status-success-primary);
   border-color: var(--border-status-success-tertiary);
 }
 

@@ -84,11 +84,11 @@
   stroke: var(--border-status-info-primary);
 }
 .selection[data-type="toggle"] .selection-control {
-  width: 2.75rem;
+  width: 2.5rem;
 }
 .selection[data-type="toggle"] .selection-off {
-  width: 2.75rem;
-  height: 1.5rem;
+  width: 2.5rem;
+  height: 1.25rem;
   border: 0;
   background: transparent;
 }
@@ -165,8 +165,8 @@
   position: absolute;
   top: 0.125rem;
   left: 0.125rem;
-  width: 1.25rem;
-  height: 1.25rem;
+  width: 1rem;
+  height: 1rem;
   border-radius: 50%;
   background: var(--bg-surface-primary,var(--bg-surface-primary));
   transition: transform 180ms ease;

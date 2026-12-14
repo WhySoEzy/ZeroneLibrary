@@ -248,7 +248,7 @@
   clip-path: inset(50%);
   overflow: hidden;
 }
-.sidebar[data-demo-state="hover"] section button:not([aria-current]) {
+.sidebar[data-demo-state="hover"]:not([data-item-only]) section button:not([aria-current]) {
   background: var(--bg-surface-secondary);
 }
 .sidebar-caret {
@@ -258,7 +258,7 @@
 .sidebar [aria-expanded="true"] > .sidebar-caret {
   transform: rotate(180deg);
 }
-.sidebar [data-s-sidebar-item][data-demo-state="hover"] {
+.sidebar:where(:not(:has([data-s-sidebar-item]:hover))) [data-s-sidebar-item][data-demo-state="hover"] {
   background: var(--bg-surface-secondary,var(--bg-surface-secondary));
 }
 .sidebar [data-s-sidebar-item] > :is(svg, img),
@@ -281,144 +281,4 @@
   width: 0.0625rem;
   height: 2.5rem;
   background: var(--border-base-primary);
-}
-[data-sidebar-theme="light"] {
-  color-scheme: light;
-  --bg-surface-primary: var(--color-white-500);
-  --text-base-primary: var(--color-grey-900);
-  --bg-surface-secondary: var(--color-grey-50);
-  --bg-dim-brand-primary: var(--color-primary-50);
-  --icon-base-secondary: var(--color-grey-600);
-  --border-base-primary: var(--color-grey-100);
-  --border-base-pure-white: var(--color-white-500);
-  --bg-surface-tertiary: var(--color-grey-100);
-  --support-error-primary: var(--color-red-700);
-  --support-success-primary: var(--color-green-800);
-  --bg-dim-brand-secondary: var(--color-primary-100);
-  --bg-dim-brand-tertiary: var(--color-primary-200);
-  --bg-surface-inverse-secondary: var(--color-grey-800);
-  --bg-surface-inverse-tertiary: var(--color-grey-700);
-  --bg-surface-quaternary: var(--color-grey-200);
-  --text-base-secondary: var(--color-grey-600);
-  --bg-dim-red-primary: var(--color-red-50);
-  --bg-dim-red-secondary: var(--color-red-100);
-  --bg-dim-red-tertiary: var(--color-red-200);
-  --bg-dim-green-primary: var(--color-green-50);
-  --bg-dim-green-secondary: var(--color-green-100);
-  --bg-dim-green-tertiary: var(--color-green-200);
-  --bg-dim-white-primary: var(--color-white-alpha-10);
-  --bg-dim-white-secondary: var(--color-white-alpha-20);
-  --bg-dim-white-tertiary: var(--color-white-alpha-30);
-  --border-base-secondary: var(--color-grey-200);
-  --icon-base-primary: var(--color-grey-900);
-  --icon-base-tertiary: var(--color-grey-400);
-  --effect-shadow-base-elevation-1: 0rem 0.0625rem 0.25rem 0rem #00000024;
-  --effect-shadow-base-elevation-1-color: #00000024;
-  --text-status-disable-secondary: var(--color-grey-200);
-  --icon-status-disable-primary: var(--color-grey-300);
-  --text-base-inverse-secondary: var(--color-grey-300);
-  --bg-dim-yellow-primary: var(--color-yellow-50);
-  --bg-dim-blue-primary: var(--color-blue-50);
-  --bg-dim-orange-primary: var(--color-orange-50);
-  --effect-shadow-component-tooltip-color: #00000033;
-  --support-info-primary: var(--color-blue-700);
-  --support-warning-primary: var(--color-yellow-800);
-  --support-inprogress-primary: var(--color-orange-600);
-  --support-error-secondary: var(--color-red-600);
-  --support-error-tertiary: var(--color-red-500);
-  --support-success-secondary: var(--color-green-700);
-  --support-success-tertiary: var(--color-green-600);
-  --support-disable-primary: var(--color-grey-50);
-  --support-disable-secondary: var(--color-grey-100);
-  --text-status-link-primary: var(--support-info-primary);
-  --icon-status-info-primary: var(--support-info-primary);
-  --text-status-error-primary: var(--support-error-primary);
-  --icon-status-error-primary: var(--support-error-primary);
-  --bg-status-error-primary: var(--support-error-primary);
-  --bg-status-success-primary: var(--support-success-primary);
-  --bg-status-warning-primary: var(--support-warning-primary);
-  --bg-status-inprogress-primary: var(--support-inprogress-primary);
-  --bg-status-info-primary: var(--support-info-primary);
-  --bg-status-error-secondary: var(--support-error-secondary);
-  --bg-status-error-tertiary: var(--support-error-tertiary);
-  --bg-status-success-secondary: var(--support-success-secondary);
-  --bg-status-success-tertiary: var(--support-success-tertiary);
-  --border-status-error-primary: var(--support-error-primary);
-  --border-status-success-primary: var(--support-success-primary);
-  --bg-status-disable-primary: var(--support-disable-primary);
-  --border-status-info-primary: var(--support-info-primary);
-  --border-status-disable-secondary: var(--support-disable-secondary);
-  --text-status-success-primary: var(--support-success-primary);
-  --text-status-warning-primary: var(--support-warning-primary);
-  --text-status-inprogress-primary: var(--support-inprogress-primary);
-}
-[data-sidebar-theme="dark"] {
-  color-scheme: dark;
-  --bg-surface-primary: var(--color-grey-800);
-  --text-base-primary: var(--color-grey-100);
-  --bg-surface-secondary: var(--color-grey-700);
-  --bg-dim-brand-primary: var(--color-primary-alpha-10);
-  --icon-base-secondary: var(--color-grey-400);
-  --border-base-primary: var(--color-grey-600);
-  --border-base-pure-white: var(--color-grey-900);
-  --bg-surface-tertiary: var(--color-grey-600);
-  --support-error-primary: var(--color-red-500);
-  --support-success-primary: var(--color-green-600);
-  --bg-dim-brand-secondary: var(--color-primary-alpha-20);
-  --bg-dim-brand-tertiary: var(--color-primary-alpha-30);
-  --bg-surface-inverse-secondary: var(--color-grey-950);
-  --bg-surface-inverse-tertiary: var(--color-grey-900);
-  --bg-surface-quaternary: var(--color-grey-500);
-  --text-base-secondary: var(--color-grey-300);
-  --bg-dim-red-primary: var(--color-red-dark-50);
-  --bg-dim-red-secondary: var(--color-red-dark-40);
-  --bg-dim-red-tertiary: var(--color-red-dark-30);
-  --bg-dim-green-primary: var(--color-green-dark-40);
-  --bg-dim-green-secondary: var(--color-green-dark-30);
-  --bg-dim-green-tertiary: var(--color-green-dark-20);
-  --bg-dim-white-primary: var(--color-white-alpha-20);
-  --bg-dim-white-secondary: var(--color-white-alpha-30);
-  --bg-dim-white-tertiary: var(--color-white-alpha-40);
-  --border-base-secondary: var(--color-grey-500);
-  --icon-base-primary: var(--color-grey-100);
-  --icon-base-tertiary: var(--color-grey-500);
-  --effect-shadow-base-elevation-1: 0rem 0.0625rem 0.25rem 0rem #00000099;
-  --effect-shadow-base-elevation-1-color: #00000099;
-  --text-status-disable-secondary: var(--color-grey-600);
-  --icon-status-disable-primary: var(--color-grey-500);
-  --text-base-inverse-secondary: var(--color-grey-200);
-  --bg-dim-yellow-primary: var(--color-yellow-dark-40);
-  --bg-dim-blue-primary: var(--color-blue-dark-50);
-  --bg-dim-orange-primary: var(--color-orange-dark-40);
-  --effect-shadow-component-tooltip-color: #000000CC;
-  --support-info-primary: var(--color-blue-500);
-  --support-warning-primary: var(--color-yellow-600);
-  --support-inprogress-primary: var(--color-orange-400);
-  --support-error-secondary: var(--color-red-400);
-  --support-error-tertiary: var(--color-red-300);
-  --support-success-secondary: var(--color-green-500);
-  --support-success-tertiary: var(--color-green-400);
-  --support-disable-primary: var(--color-grey-700);
-  --support-disable-secondary: var(--color-grey-900);
-  --text-status-link-primary: var(--support-info-primary);
-  --icon-status-info-primary: var(--support-info-primary);
-  --text-status-error-primary: var(--support-error-primary);
-  --icon-status-error-primary: var(--support-error-primary);
-  --bg-status-error-primary: var(--support-error-primary);
-  --bg-status-success-primary: var(--support-success-primary);
-  --bg-status-warning-primary: var(--support-warning-primary);
-  --bg-status-inprogress-primary: var(--support-inprogress-primary);
-  --bg-status-info-primary: var(--support-info-primary);
-  --bg-status-error-secondary: var(--support-error-secondary);
-  --bg-status-error-tertiary: var(--support-error-tertiary);
-  --bg-status-success-secondary: var(--support-success-secondary);
-  --bg-status-success-tertiary: var(--support-success-tertiary);
-  --border-status-error-primary: var(--support-error-primary);
-  --border-status-success-primary: var(--support-success-primary);
-  --bg-status-disable-primary: var(--support-disable-primary);
-  --border-status-info-primary: var(--support-info-primary);
-  --border-status-disable-secondary: var(--support-disable-secondary);
-  --text-status-success-primary: var(--support-success-primary);
-  --text-status-warning-primary: var(--support-warning-primary);
-  --text-status-inprogress-primary: var(--support-inprogress-primary);
 }

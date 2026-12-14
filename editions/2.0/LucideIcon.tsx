@@ -7,7 +7,7 @@ export interface LucideIconProps {
   name: string;
   size?: number;
   style?: CSSProperties;
-  /** Retains the lighter stroke used by the App Navbar examples. */
+  /** Kept for existing callers. All Lucide outlines use the same stroke width. */
   originalGeometry?: boolean;
 }
 
@@ -60,7 +60,7 @@ export function lucideName(name: string): string {
     .join('');
 }
 
-export function LucideIcon({ name, size = 20, style, originalGeometry }: LucideIconProps) {
+export function LucideIcon({ name, size = 20, style }: LucideIconProps) {
   const canonical = lucideName(name);
   const glyph = Object.hasOwn(lucideSvg, canonical) ? lucideSvg[canonical] : lucideSvg.Circle;
   return (
@@ -69,7 +69,6 @@ export function LucideIcon({ name, size = 20, style, originalGeometry }: LucideI
       size={size}
       style={style}
       glyph={glyph}
-      strokeWidth={originalGeometry ? 1.5 : 2}
     />
   );
 }

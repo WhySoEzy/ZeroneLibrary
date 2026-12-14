@@ -33,6 +33,10 @@
   width: 100%;
 }
 .date-picker > div > span[data-size] > label {
+  font: var(--font-weight-bold) var(--font-size-web-body-md)/var(--font-line-height-web-body-body-md) var(--font-type-body), system-ui, sans-serif;
+  letter-spacing: var(--font-letter-spacing-web-body);
+}
+.date-picker > div > span[data-size] > label {
   font: var(--font-weight-medium) var(--font-size-web-body-md)/var(--font-line-height-web-body-body-md) var(--font-type-body), system-ui, sans-serif;
   letter-spacing: var(--font-letter-spacing-web-body);
 }

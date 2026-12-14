@@ -1,5 +1,5 @@
 /** @jsxImportSource react */
-import { useEffect, useRef, useState, type HTMLAttributes, type ReactNode } from 'react';
+import { useState, type CSSProperties, type HTMLAttributes, type ReactNode } from 'react';
 import { Dropdown } from './Dropdown';
 import { Tooltip } from './Tooltip';
 import { SmallHeader } from './SmallHeader';
@@ -39,55 +39,48 @@ const themeOptions = [
   },
 ];
 
-type SidebarTheme = 'light' | 'dark';
+export type SidebarTheme = 'light' | 'dark';
 
-function useSidebarTheme<Element extends HTMLElement>(enabled = true) {
-  const ref = useRef<Element>(null);
-  const [inherited, setInherited] = useState<SidebarTheme>('light');
-  const [override, setOverride] = useState<SidebarTheme>();
-  useEffect(() => {
-    if (!enabled) return;
-    const system = window.matchMedia('(prefers-color-scheme: dark)');
-    const readTheme = (): SidebarTheme => {
-      const theme = ref.current?.closest('[data-theme="light"], [data-theme="dark"]')
-        ?.getAttribute('data-theme');
-      return theme === 'dark' || (!theme && system.matches) ? 'dark' : 'light';
-    };
-    let previous = readTheme();
-    setInherited(previous);
-    const sync = () => {
-      const next = readTheme();
-      if (next === previous) return;
-      previous = next;
-      setInherited(next);
-      setOverride(undefined);
-    };
-    const observer = new MutationObserver(sync);
-    for (let element: HTMLElement | null = ref.current; element; element = element.parentElement) {
-      observer.observe(element, { attributes: true, attributeFilter: ['data-theme'] });
-    }
-    system.addEventListener('change', sync);
-    return () => {
-      observer.disconnect();
-      system.removeEventListener('change', sync);
-    };
-  }, [enabled]);
-  const change = (theme: string) => {
-    if (theme === 'light' || theme === 'dark') setOverride(theme === inherited ? undefined : theme);
-  };
-  return { ref, override, value: override ?? inherited, change };
+interface SidebarThemeProps {
+  /** The current theme from the app. */
+  theme?: SidebarTheme;
+  /** Requests a theme change. The app applies it. */
+  onThemeChange?: (theme: SidebarTheme) => void;
+}
+
+function SidebarThemeControl({
+  theme,
+  onThemeChange,
+  className,
+  style,
+}: SidebarThemeProps & { className?: string; style?: CSSProperties }) {
+  return (
+    <SegmentedControls
+      aria-label="Sidebar theme"
+      className={className}
+      shape="pill"
+      items={themeOptions}
+      value={theme ?? ''}
+      disabled={!theme || !onThemeChange}
+      onValueChange={(value) => {
+        if (value === 'light' || value === 'dark') onThemeChange?.(value);
+      }}
+      style={style}
+    />
+  );
 }
 
 export function SidebarFooter({
   type = 'theme',
   avatarSrc,
-}: {
+  theme,
+  onThemeChange,
+}: SidebarThemeProps & {
   type?: 'theme' | 'theme-button' | 'user-theme';
   avatarSrc?: string;
 }) {
-  const theme = useSidebarTheme<HTMLDivElement>();
   return (
-    <div ref={theme.ref} className="sidebar-footer-specimen" data-sidebar-theme={theme.override}>
+    <div className="sidebar-footer-specimen">
       {type === 'user-theme' && (
         <User
           name="User name"
@@ -95,14 +88,7 @@ export function SidebarFooter({
           style={{ width: '100%' }}
         />
       )}
-      <SegmentedControls
-        aria-label="Sidebar theme"
-        shape="pill"
-        items={themeOptions}
-        value={theme.value}
-        onValueChange={theme.change}
-        style={{ width: '100%' }}
-      />
+      <SidebarThemeControl theme={theme} onThemeChange={onThemeChange} style={{ width: '100%' }} />
       {type === 'theme-button' && (
         <Button
           variant="outline"
@@ -131,7 +117,7 @@ export interface SidebarGroup {
   items: SidebarItem[];
 }
 export interface SidebarProps
-  extends Omit<HTMLAttributes<HTMLElement>, 'defaultValue' | 'onChange'> {
+  extends Omit<HTMLAttributes<HTMLElement>, 'defaultValue' | 'onChange'>, SidebarThemeProps {
   groups: SidebarGroup[];
   /** Brand content. Omit to show the default black tile with a white ring. */
   logo?: ReactNode;
@@ -154,6 +140,8 @@ export function Sidebar({
   showHeader = true,
   showFooter = false,
   footer,
+  theme,
+  onThemeChange,
   expandItems = false,
   itemOnly = false,
   collapsed,
@@ -175,7 +163,6 @@ export function Sidebar({
     ),
     small = collapsed ?? compact,
     active = value ?? selected;
-  const theme = useSidebarTheme<HTMLElement>(showFooter && !footer);
   const item = (entry: SidebarItem, nested = false) => {
     const open = expanded.includes(entry.value),
       child = nested || entry.child,
@@ -205,7 +192,7 @@ export function Sidebar({
           content={entry.label}
           open={
             entry.tooltipOpen ??
-            (small && !hasChildren && props['data-demo-state' as keyof typeof props] === 'hover'
+            (small && !nested && !hasChildren && props['data-demo-state' as keyof typeof props] === 'hover'
               ? true
               : undefined)
           }
@@ -221,7 +208,7 @@ export function Sidebar({
               data-demo-state={
                 entry.tooltipOpen
                   ? 'hover'
-                  : itemOnly
+                  : itemOnly && !nested
                     ? props['data-demo-state' as keyof typeof props]
                     : undefined
               }
@@ -305,8 +292,6 @@ export function Sidebar({
   return (
     <nav
       {...props}
-      ref={theme.ref}
-      data-sidebar-theme={theme.override}
       className={`sidebar ${className}`}
       aria-label={props['aria-label'] || 'Sample sidebar'}
       data-s-sidebar=""
@@ -360,14 +345,7 @@ export function Sidebar({
         <div className="sidebar-custom-footer">{footer}</div>
       ) : (
         showFooter && (
-          <SegmentedControls
-            className="sidebar-footer"
-            aria-label="Sidebar theme"
-            shape="pill"
-            items={themeOptions}
-            value={theme.value}
-            onValueChange={theme.change}
-          />
+          <SidebarThemeControl className="sidebar-footer" theme={theme} onThemeChange={onThemeChange} />
         )
       )}
     </nav>

@@ -4,7 +4,6 @@ import { embeddedSvg } from './EmbeddedSvg';
 import { LucideIconBase } from './LucideIconBase';
 
 const artworkIcons = {
-  avatarFallback: '/assets/zerone/components-a/asset-009.svg',
   Google: '/assets/zerone/playground/google.svg',
   Apple: '/assets/zerone/playground/apple.svg',
   Github: '/assets/zerone/playground/github.svg',
@@ -24,6 +23,7 @@ const artworkIcons = {
 } as const;
 
 const standardIcons = {
+  avatarFallback: 'User',
   paperclip: 'Paperclip',
   tableCircle: 'Circle',
   tableMenu: 'EllipsisVertical',

@@ -9,7 +9,7 @@
   max-inline-size: 100%;
   padding: 0.25rem 0.5rem;
   border: 0.0625rem solid var(--border-base-primary);
-  border-radius: var(--radius-rounded-8);
+  border-radius: var(--radius-base-rounded-8);
   background: var(--bg-surface-primary);
   color: var(--text-base-secondary);
   font: var(--font-weight-regular) var(--font-size-web-body-md)/var(--font-line-height-web-body-body-lg) var(--font-type-body), system-ui, sans-serif;

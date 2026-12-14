@@ -16,7 +16,7 @@
   padding: 0.25rem 1rem;
   box-sizing: border-box;
   border: 0;
-  border-radius: var(--component-tab-radiuscorner,var(--radius-rounded-8));
+  border-radius: var(--component-tab-radiuscorner,var(--radius-base-rounded-8));
   color: inherit;
   background: transparent;
   font: inherit;
@@ -90,8 +90,10 @@
   border-end-start-radius: 0;
   border-end-end-radius: 0;
   color: var(--component-tab-browser-text,var(--text-base-primary));
+  border-start-start-radius: var(--radius-rounded-8);
+  border-start-end-radius: var(--radius-rounded-8);
 }
-.tabs[data-variant="browser"] .tabs-list > button > svg {
+.tabs[data-variant="browser"] .tabs-list > button > :is(svg,[data-close-size]) {
   color: var(--component-tab-browser-icon,var(--icon-base-primary));
 }
 .tabs[data-variant="browser"] .tabs-list > button[aria-selected="true"] {
@@ -133,4 +135,18 @@
 }
 .tabs[data-variant="contained"]:is([data-size="32"], [data-size="40"]) {
   line-height: var(--font-line-height-web-body-body-lg);
+}
+.tabs[data-variant="contained"] .tabs-list > button:not(:disabled):not([aria-selected="true"]):hover > svg,
+.tabs[data-variant="contained"][data-demo-state="hover"] .tabs-list > button:not(:disabled):not([aria-selected="true"]) > svg {
+  color: var(--component-tab-contained-icon-hover,var(--icon-base-primary));
+}
+.tabs[data-variant="contained"] .tabs-list > button[aria-selected="true"] > svg {
+  color: var(--component-tab-contained-icon-active,var(--icon-brand-primary));
+}
+.tabs[data-variant="underline"] .tabs-list > button:not(:disabled):not([aria-selected="true"]):hover > svg,
+.tabs[data-variant="underline"][data-demo-state="hover"] .tabs-list > button:not(:disabled):not([aria-selected="true"]) > svg {
+  color: var(--component-tab-underline-icon-hover,var(--icon-base-primary));
+}
+.tabs[data-variant="underline"] .tabs-list > button[aria-selected="true"] > svg {
+  color: var(--component-tab-underline-icon-active,var(--icon-brand-primary));
 }

@@ -104,10 +104,12 @@
 .combo[data-size="small"] .combo-control {
   min-height: 2rem;
   padding: 0.25rem 0.5rem;
+  height: 2rem;
 }
 .combo[data-size="large"] .combo-control {
   min-height: 3rem;
   padding: 0.75rem;
+  height: 3rem;
 }
 .combo-control:not([data-disabled],:focus-within):is(
   :has(> input[data-demo-state="hover"]),

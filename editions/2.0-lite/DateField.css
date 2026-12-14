@@ -71,9 +71,13 @@
 }
 .date-field[data-size="small"] .date-control {
   padding: 0.25rem 0.5rem;
+  height: 2rem;
+  min-height: 2rem;
 }
 .date-field[data-size="large"] .date-control {
   padding: 0.75rem;
+  height: 3rem;
+  min-height: 3rem;
 }
 .date-field[data-disabled] .date-control {
   background: var(--bg-status-disable-primary);
@@ -143,4 +147,23 @@
   width: 1.25rem;
   height: 1.25rem;
   flex-shrink: 0;
+}
+.date-field[data-range][data-size="small"] .date-control > button {
+  width: 1rem;
+  height: 1rem;
+}
+.date-field[data-range][data-size="small"] .date-control > button > svg {
+  width: 1rem;
+  height: 1rem;
+}
+.date-field[data-range][data-size="small"] .date-control > .date-range-arrow {
+  width: 1rem;
+  height: 1rem;
+}
+.date-field[data-range][data-size="small"] .date-control > .date-range-arrow > svg {
+  width: 1rem;
+  height: 1rem;
+}
+.date-field[data-range] > span > label {
+  font-weight: var(--font-weight-medium);
 }

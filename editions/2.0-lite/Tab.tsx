@@ -96,7 +96,7 @@ export function Tab({
             <span>{item.label}</span>
             {variant === 'browser' && (
               <CloseButton
-                size={20}
+                size={16}
                 fill={false}
                 decorative
               />

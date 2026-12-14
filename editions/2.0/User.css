@@ -9,7 +9,7 @@
 .user-content {
   display: flex;
   flex-direction: column;
-  gap: 0.25rem;
+  gap: 0;
 }
 .user-name {
   font: var(--font-weight-semibold) var(--font-size-web-body-md)/var(--font-line-height-web-body-body-md) var(--font-type-body), system-ui, sans-serif;
@@ -45,5 +45,5 @@
   border: 0.0625rem solid var(--border-base-primary);
   border-radius: 0.5rem;
   background: var(--bg-surface-primary);
-  box-shadow: var(--effect-shadow-base-elevation-1-position-x) var(--effect-shadow-base-elevation-1-position-y) var(--effect-shadow-base-elevation-1-blur) var(--effect-shadow-base-elevation-1-spread) var(--effect-shadow-base-elevation-1-color);
+  box-shadow: var(--effect-shadow-base-elevation-1);
 }

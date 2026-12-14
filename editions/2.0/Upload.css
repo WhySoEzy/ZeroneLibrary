@@ -17,11 +17,11 @@
   padding: calc(var(--space-inset-4,0.25rem) - 0.0625rem);
   background: var(--component-upload-background-default,var(--bg-surface-primary));
   border: 0.0625rem solid var(--component-upload-border-default,var(--border-base-primary));
-  border-radius: var(--component-upload-radiuscorner-outer,var(--radius-rounded-8));
+  border-radius: var(--component-upload-radiuscorner-outer,var(--radius-base-rounded-8));
 }
 .upload-image > img {
   display: block;
-  border-radius: var(--component-upload-radiuscorner-inner,var(--radius-rounded-4));
+  border-radius: var(--component-upload-radiuscorner-inner,var(--radius-base-rounded-4));
   object-fit: cover;
 }
 .upload-image button {
@@ -51,7 +51,7 @@
   height: 6rem;
   padding: var(--space-inset-8,0.5rem);
   border: 0.0625rem solid var(--component-upload-border-default,var(--border-base-primary));
-  border-radius: var(--component-upload-radiuscorner-outer,var(--radius-rounded-8));
+  border-radius: var(--component-upload-radiuscorner-outer,var(--radius-base-rounded-8));
   color: var(--component-upload-text-default,var(--text-base-secondary));
   font: inherit;
   background: var(--component-upload-background-default,var(--bg-surface-primary));
