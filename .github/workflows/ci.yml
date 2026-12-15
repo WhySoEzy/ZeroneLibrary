@@ -4,6 +4,7 @@ on:
   push:
     branches: [main]
   pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -20,3 +21,48 @@ jobs:
       - run: npm ci
       - run: npm run check
       - run: npm test
+
+  release:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: test
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency:
+      group: zerone-stable-release
+      cancel-in-progress: false
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Publish the next stable patch
+        shell: bash
+        run: |
+          set -euo pipefail
+          head_sha=$(gh api "repos/$GH_REPO/commits/main" --jq .sha)
+          if [[ "$head_sha" != "$GITHUB_SHA" ]]; then
+            echo "A newer main commit is awaiting verification."
+            exit 0
+          fi
+
+          latest=$(gh api "repos/$GH_REPO/releases/latest" --jq .tag_name)
+          if [[ ! "$latest" =~ ^v([0-9]+)\.([0-9]+)\.([0-9]+)$ ]]; then
+            echo "::error::Latest stable release has an unexpected tag: $latest"
+            exit 1
+          fi
+          major=${BASH_REMATCH[1]}
+          minor=${BASH_REMATCH[2]}
+          patch=${BASH_REMATCH[3]}
+          latest_sha=$(gh api "repos/$GH_REPO/commits/$latest" --jq .sha)
+          if [[ "$latest_sha" == "$GITHUB_SHA" ]]; then
+            echo "$latest already points to this commit."
+            exit 0
+          fi
+
+          tags=$(gh api --paginate "repos/$GH_REPO/tags?per_page=100" --jq '.[].name')
+          tag="v$major.$minor.$((++patch))"
+          while grep -Fxq "$tag" <<< "$tags"; do
+            tag="v$major.$minor.$((++patch))"
+          done
+          gh release create "$tag" --target "$GITHUB_SHA" --latest \
+            --title "Zerone Library $tag" --generate-notes --notes-start-tag "$latest"
