@@ -15,23 +15,31 @@ Use an existing React + TypeScript app that supports CSS imports. Your app keeps
 
 ### Create a test app (optional)
 
-If you already have a React + TypeScript app, open its folder and go straight to [Install the CLI once](#install-the-cli-once). If you're starting from an empty folder, use these commands to create a test app with [Vite](https://vite.dev/guide/#scaffolding-your-first-vite-project).
+If you already have a React + TypeScript app, open its folder and go to [Install the CLI once](#install-the-cli-once). Otherwise, create an app with Vite. Copy and run each command separately so you can replace `zerone-test` in the first two commands before pressing Enter. [Vite setup guide](https://vite.dev/guide/#scaffolding-your-first-vite-project)
 
 ```sh
 npm create vite@latest zerone-test -- --template react-ts --no-interactive
+```
+
+```sh
 cd zerone-test
+```
+
+```sh
 npm install
 ```
 
-In VS Code, open `zerone-test` with **File → Open Folder**. The Explorer should show `package.json` alongside `src/`.
+In VS Code, open the folder you just created with **File → Open Folder**. Check that `package.json` and `src/` appear next to each other in the Explorer. Run the Zerone commands from that folder.
 
 ### Install the CLI once
 
 From the folder containing your app's `package.json`, add the CLI as a development dependency. After this step, run Zerone commands with `npx zerone`.
 
 ```sh
-npm i -D "WhySoEzy/ZeroneLibrary#v1.1.5"
+npm i -D "WhySoEzy/ZeroneLibrary#v1.1.6"
 ```
+
+To install a newer stable CLI, use its published tag in the install command. [Latest Zerone release](https://github.com/WhySoEzy/ZeroneLibrary/releases/latest)
 
 ### Choose how to install Zerone
 
@@ -39,7 +47,7 @@ Choose 2.0 for Global, Alias and Component tokens, or 2.0 Lite for Global and Al
 
 #### Install a full edition
 
-Use `init` to install the full component library, styles, assets and [Agent Skill](#for-ai-agents).
+Use `init` to install the full component library, styles, assets and [Agent Skill](https://dev.zeronelibrary.space/develop/#for-ai-agents).
 
 **Zerone 2.0**
 
@@ -53,22 +61,29 @@ npx zerone init --edition 2.0
 npx zerone init --edition 2.0-lite
 ```
 
-Rerunning `init` skips identical files and reports conflicting paths before copying. It also copies the Agent Skill to `skills/zerone/`. See [For AI agents](#for-ai-agents) to register it with your agent.
+The CLI copies source to `src/zerone/`, assets to `public/assets/zerone/`, and the Agent Skill to `skills/zerone/`. Rerunning `init` skips identical files and reports conflicts before copying. [Agent Skill setup](https://dev.zeronelibrary.space/develop/#for-ai-agents)
 
-Continue with the [Develop guide](https://zerone-design-system-site.vercel.app/develop/) to install selected components, configure your app, render your first component, and explore CLI commands for updates and token management.
+#### Install selected components
 
-## Text styles
+After installing the CLI, use `add` to start with just the components you need. You can skip the full edition install.
 
-After installing Zerone, import `zerone-tokens.css` followed by `zerone-typography.css` once at your app entry point. Use both files from the same edition. See [Typography](https://zerone-design-system-site.vercel.app/typography/) for the Web and App scales, CSS presets, and usage examples.
+Choose an edition and replace `button modal` with the component names you want, separated by spaces. Use `npx zerone list --edition 2.0` or `npx zerone list --edition 2.0-lite` to look up names. The CLI copies your selected components with their required dependencies, tokens and typography.
 
-## For AI agents
+**Zerone 2.0**
 
-The [Zerone Agent Skill](skills/zerone/SKILL.md) helps coding agents use the components and tokens from your installed edition. Use the `skills/zerone/` folder copied by `zerone init`, or get the bundle and setup instructions from [Develop](https://zerone-design-system-site.vercel.app/develop/#for-ai-agents). Keep the whole `zerone` folder intact.
+```sh
+npx zerone add button modal --edition 2.0
+```
 
-| Agent | How to register the skill |
-| --- | --- |
-| Codex | Copy the folder to `.agents/skills/zerone/` at your project root. |
-| Claude Code | Copy the folder to `.claude/skills/zerone/` at your project root. |
+**Zerone 2.0 Lite**
+
+```sh
+npx zerone add button modal --edition 2.0-lite
+```
+
+The CLI remembers your edition, so you can omit `--edition` when adding more components later.
+
+Continue to Develop for app setup, your first component, updating or upgrading Zerone, using an older release, and managing components and tokens. [Zerone Dev guide](https://dev.zeronelibrary.space/develop/)
 
 ## Contributing
 
