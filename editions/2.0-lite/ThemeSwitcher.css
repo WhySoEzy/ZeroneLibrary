@@ -1,0 +1,48 @@
+/* ThemeSwitcher styles. Load Inter in the consuming app. */
+.theme-mode-switcher[data-s-segments] {
+  --switcher-surface: var(--color-white-500);
+  --switcher-track: var(--color-grey-50);
+  --switcher-text: var(--color-grey-900);
+  width: 10.25rem;
+  height: auto;
+  padding: var(--space-inset-2);
+  background: var(--switcher-track);
+  color: var(--switcher-text);
+  font: var(--font-weight-medium) var(--font-size-web-body-md)/var(--font-line-height-web-body-body-md) var(--font-type-body), system-ui, sans-serif;
+  letter-spacing: var(--font-letter-spacing-web-body);
+}
+.theme-mode-switcher[data-switcher-mode="dark"] {
+  --switcher-surface: var(--color-grey-800);
+  --switcher-track: var(--color-grey-700);
+  --switcher-text: var(--color-grey-100);
+}
+.theme-mode-switcher[data-inverse] {
+  background: var(--switcher-surface);
+}
+.theme-mode-switcher[data-s-segments] > button {
+  gap: var(--space-gap-4);
+  padding: var(--number-6px) var(--space-inset-8);
+  border-radius: var(--radius-base-pill);
+  color: inherit;
+}
+.theme-mode-switcher[data-s-segments] > button:not(:disabled):hover,
+.theme-mode-switcher[data-s-segments] > button[aria-pressed="true"] {
+  color: inherit;
+}
+.theme-mode-switcher[data-s-segments] > button[aria-pressed="true"] {
+  background: var(--switcher-surface);
+}
+.theme-mode-switcher[data-s-segments][data-inverse] > button[aria-pressed="true"] {
+  background: var(--switcher-track);
+}
+.theme-mode-switcher[data-compact] {
+  width: fit-content;
+}
+.theme-mode-switcher[data-compact] > button {
+  flex: none;
+  padding: var(--number-6px);
+}
+.theme-mode-switcher > button > img {
+  display: block;
+  flex: none;
+}

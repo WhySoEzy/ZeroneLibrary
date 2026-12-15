@@ -39,6 +39,7 @@ Read [Component usage](component-usage.md) for anatomy, selection, patterns, and
 | `InlineContent.tsx` | InlineContent | — |
 | `InputStepper.tsx` | InputStepper | Button, Icon |
 | `Label.tsx` | Label | Icon, Tooltip |
+| `LanguageSwitcher.tsx` | LanguageSwitcher | EmbeddedSvg, SegmentedControls |
 | `Loading.tsx` | Loading | — |
 | `Modal.tsx` | Modal | CloseButton |
 | `PIN.tsx` | PIN | — |
@@ -49,7 +50,7 @@ Read [Component usage](component-usage.md) for anatomy, selection, patterns, and
 | `ProgressUpload.tsx` | ProgressUpload | CloseButton, Icon, ProgressBar |
 | `SearchBar.tsx` | SearchBar | ClearTextControl, CloseButton, Icon |
 | `SegmentedControls.tsx` | SegmentedControls | — |
-| `SelectionControls.tsx` | SelectionControls | SAssets |
+| `SelectionControls.tsx` | SelectionControls | — |
 | `Sidebar.tsx` | SidebarFooter, Sidebar | Badge, BrandLogo, Button, Divider, Dropdown, Icon, LucideIcon, SegmentedControls, SmallHeader, Tooltip, User |
 | `SkeletonLoading.tsx` | SkeletonLoading | — |
 | `Slider.tsx` | SliderThumb, Slider | Tooltip |
@@ -61,6 +62,7 @@ Read [Component usage](component-usage.md) for anatomy, selection, patterns, and
 | `Tag.tsx` | Tag | Avatar, CloseButton, ComponentState |
 | `TextArea.tsx` | TextArea | ClearTextControl, CloseButton, FieldDefaults, Label |
 | `TextInput.tsx` | TextInput | ClearTextControl, CloseButton, FieldDefaults, Icon, Label |
+| `ThemeSwitcher.tsx` | ThemeSwitcher | EmbeddedSvg, SegmentedControls |
 | `Toast.tsx` | Toast | ActionButton, CloseButton, Divider, TUAssets |
 | `Tooltip.tsx` | Tooltip | CloseButton, TUAssets |
 | `TreeSelect.tsx` | TreeSelectSupportItem, TreeSelect | Icon, SelectionControls |
@@ -100,6 +102,7 @@ Read [Component usage](component-usage.md) for anatomy, selection, patterns, and
 | `InlineContent.tsx` | InlineContent | — |
 | `InputStepper.tsx` | InputStepper | Button, Icon |
 | `Label.tsx` | Label | Icon, Tooltip |
+| `LanguageSwitcher.tsx` | LanguageSwitcher | EmbeddedSvg, SegmentedControls |
 | `Loading.tsx` | Loading | — |
 | `Modal.tsx` | Modal | CloseButton |
 | `PIN.tsx` | PIN | — |
@@ -110,7 +113,7 @@ Read [Component usage](component-usage.md) for anatomy, selection, patterns, and
 | `ProgressUpload.tsx` | ProgressUpload | CloseButton, Icon, ProgressBar |
 | `SearchBar.tsx` | SearchBar | ClearTextControl, CloseButton, Icon |
 | `SegmentedControls.tsx` | SegmentedControls | — |
-| `SelectionControls.tsx` | SelectionControls | SAssets |
+| `SelectionControls.tsx` | SelectionControls | — |
 | `Sidebar.tsx` | SidebarFooter, Sidebar | Badge, BrandLogo, Button, Divider, Dropdown, Icon, LucideIcon, SegmentedControls, SmallHeader, Tooltip, User |
 | `SkeletonLoading.tsx` | SkeletonLoading | — |
 | `Slider.tsx` | SliderThumb, Slider | Tooltip |
@@ -122,6 +125,7 @@ Read [Component usage](component-usage.md) for anatomy, selection, patterns, and
 | `Tag.tsx` | Tag | Avatar, CloseButton, ComponentState |
 | `TextArea.tsx` | TextArea | ClearTextControl, CloseButton, FieldDefaults, Label |
 | `TextInput.tsx` | TextInput | ClearTextControl, CloseButton, FieldDefaults, Icon, Label |
+| `ThemeSwitcher.tsx` | ThemeSwitcher | EmbeddedSvg, SegmentedControls |
 | `Toast.tsx` | Toast | ActionButton, CloseButton, Divider, TUAssets |
 | `Tooltip.tsx` | Tooltip | CloseButton, TUAssets |
 | `TreeSelect.tsx` | TreeSelectSupportItem, TreeSelect | Icon, SelectionControls |

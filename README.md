@@ -1,6 +1,6 @@
 # Zerone Library
 
-Zerone is a copy-and-paste React design system with TypeScript components, plain CSS, and light and dark design tokens. The [Zerone documentation website](https://github.com/WhySoEzy/ZeroneDS) has its own repository.
+Zerone is a copy-and-paste React design system with TypeScript components, plain CSS, and light and dark design tokens. The [Zerone documentation website](https://github.com/WhySoEzy/ZeroneDev) has its own repository.
 
 | Edition | Tokens | Source | Figma |
 | --- | --- | --- | --- |

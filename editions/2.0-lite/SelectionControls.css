@@ -64,10 +64,10 @@
 .selection-on {
   display: none;
 }
-.selection input:checked ~ .selection-off {
+.selection[data-type="radio"] input:checked ~ .selection-off {
   display: none;
 }
-.selection input:checked ~ .selection-on {
+.selection[data-type="radio"] input:checked ~ .selection-on {
   display: block;
 }
 .selection :is(img,svg) {
@@ -184,10 +184,12 @@
 .selection[data-type="toggle"] input:checked ~ .selection-on {
   display: none;
 }
-.selection[data-type="checkbox"] :is(.selection-off,.selection-on),
-.selection[data-type="toggle"] .selection-off,
-.selection[data-type="toggle"] .selection-off::after {
-  transition: none;
+@media (prefers-reduced-motion: reduce) {
+  .selection[data-type="checkbox"] :is(.selection-off,.selection-on),
+  .selection[data-type="toggle"] .selection-off,
+  .selection[data-type="toggle"] .selection-off::after {
+    transition: none;
+  }
 }
 .selection[data-type="toggle"] input:focus-visible ~ .selection-off {
   border-radius: 62.4375rem;

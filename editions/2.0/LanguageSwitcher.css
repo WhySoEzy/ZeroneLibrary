@@ -1,0 +1,43 @@
+/* LanguageSwitcher styles. Load Inter in the consuming app. */
+.language-switcher[data-s-segments] {
+  width: fit-content;
+  height: auto;
+  gap: var(--space-gap-2);
+  padding: var(--space-inset-2);
+  background: var(--bg-surface-secondary);
+  font: var(--font-weight-medium) var(--font-size-web-body-lg)/var(--font-line-height-web-body-body-lg) var(--font-type-body), system-ui, sans-serif;
+  letter-spacing: var(--font-letter-spacing-web-body);
+}
+.language-switcher[data-s-segments] > button {
+  flex: none;
+  inline-size: 2.75rem;
+  padding: var(--space-inset-4) var(--space-inset-8);
+  border-radius: var(--radius-base-rounded-6);
+  color: var(--text-base-tertiary);
+}
+.language-switcher[data-s-segments] > button[aria-pressed="true"] {
+  background: var(--bg-surface-primary);
+  color: var(--text-brand-primary);
+}
+.language-switcher[data-switcher-variant="icon"] > button {
+  inline-size: auto;
+  padding: var(--space-inset-8) var(--space-inset-12);
+  border-radius: var(--radius-base-pill);
+}
+.language-switcher abbr {
+  text-decoration: none;
+}
+.language-switcher-flag {
+  display: grid;
+  place-content: center;
+  inline-size: 1.333333rem;
+  block-size: 1rem;
+  overflow: hidden;
+  border-radius: 0.125rem;
+  mask-position: center;
+  mask-repeat: no-repeat;
+}
+.language-switcher-flag > img {
+  display: block;
+  max-inline-size: none;
+}

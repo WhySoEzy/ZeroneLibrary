@@ -32,6 +32,7 @@ When the user chooses the default Zerone style, use the default brand palette (`
 - Use the `Bg/surface/secondary` alias (`--bg-surface-secondary`) on hover for interactive items and cards. Keep the state styles defined by Zerone for named components.
 - Center inline items vertically when they share one line. When text wraps, keep the icon, checkbox, or radio button aligned with the first line. Size it to that line height and keep it from shrinking or stretching across the full text block.
 - Use white surfaces on grey backgrounds without a `Border/base/primary` outline unless the user asks for a border. Use the equivalent semantic surfaces in Dark mode.
+- Use a black backdrop at 60% opacity in Light mode and 80% in Dark mode behind active drawers, modals, and bottom sheets. Use `--color-black-alpha-60` and `--color-black-alpha-80` for the backdrop across both editions.
 - Set responsive containers and fields to `width: 100%` within their parent or grid column. Preserve the intrinsic sizing of controls such as icon buttons, checkboxes, and radios.
 - Use corner radii of `1.5rem`, `1rem`, and `0.5rem` (24px, 16px, and 8px) for large, medium, and small cards or containers. Use `1.25rem` (20px) for container padding and gaps on desktop, and `1rem` (16px) on tablet and mobile. Use the installed spacing and radius tokens for those values.
 - Write authored CSS lengths in `rem`. Keep the documented units for component props and SVG geometry.
