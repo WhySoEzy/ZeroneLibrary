@@ -383,7 +383,7 @@ async function status(project) {
   const manifest = JSON.parse(await readFile(await projectPath(project, 'package.json'), 'utf8'));
   const lock = await projectFile(await projectPath(project, 'npm-shrinkwrap.json'))
     ?? await projectFile(await projectPath(project, 'package-lock.json'));
-  const release = describeZeroneRelease(manifest, lock ? JSON.parse(lock) : null, state?.release);
+  const release = await describeZeroneRelease(manifest, lock ? JSON.parse(lock) : null, state?.release);
   const files = await editionFiles(edition);
   const installed = new Set();
   const modified = [];

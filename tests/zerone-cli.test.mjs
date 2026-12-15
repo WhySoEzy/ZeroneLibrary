@@ -209,7 +209,19 @@ if (staging) {
 }
 writeFileSync('package-lock.json', JSON.stringify(lock));
 `);
-    const mockRelease = 'data:text/javascript,' + encodeURIComponent(`globalThis.fetch = async () => Response.redirect('https://github.com/WhySoEzy/ZeroneLibrary/releases/tag/v9.0.0', 302);`);
+    const mockRelease = 'data:text/javascript,' + encodeURIComponent(`
+      globalThis.fetch = async url => {
+        const { hostname, pathname } = new URL(url);
+        if (hostname === 'github.com' && pathname.endsWith('/releases/latest')) {
+          return Response.redirect('https://github.com/WhySoEzy/ZeroneLibrary/releases/tag/v9.0.0', 302);
+        }
+        if (pathname.endsWith('/tags')) return Response.json([{ name: 'v9.0.0', commit: { sha: '${commit}' } }]);
+        if (pathname.endsWith('/releases/tags/v9.0.0')) {
+          return Response.json({ tag_name: 'v9.0.0', draft: false, prerelease: false });
+        }
+        throw new Error('Unexpected request: ' + url);
+      };
+    `);
     const run = (args, input, additions = false) => spawnSync(process.execPath, ['--import', mockRelease, cli, ...args], {
       cwd: project, input, encoding: 'utf8', timeout: 15000,
       env: { ...process.env, npm_execpath: npm, ZERONE_TEST_SOURCE: fileURLToPath(new URL('../', import.meta.url)), ZERONE_TEST_ADDITIONS: additions ? '1' : '' },
@@ -287,6 +299,12 @@ writeFileSync('package-lock.json', JSON.stringify(lock));
     const repeat = run(['upgrade'], 'y\n', true);
     assert.equal(repeat.status, 0, repeat.stderr);
     assert.doesNotMatch(repeat.stdout, /Install \d+ new component|Add \d+ new token/);
+    const manifestPath = join(project, '.zerone/install.json');
+    const legacyInstall = JSON.parse(await readFile(manifestPath, 'utf8'));
+    delete legacyInstall.release;
+    await writeFile(manifestPath, JSON.stringify(legacyInstall));
+    assert.match(run(['status']).stdout, /^Release: v9\.0\.0$/m);
+    assert.deepEqual(JSON.parse(await readFile(manifestPath, 'utf8')), legacyInstall);
     const lock = join(project, 'package-lock.json');
     const differentCommit = 'b'.repeat(40);
     await writeFile(lock, (await readFile(lock, 'utf8')).replace(commit, differentCommit));

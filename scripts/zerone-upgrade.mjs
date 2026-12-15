@@ -6,6 +6,7 @@ import { basename, dirname, join } from 'node:path';
 const packageName = 'zerone-library-source';
 const repo = 'WhySoEzy/ZeroneLibrary';
 const github = 'https://github.com';
+const repositoryApi = `https://api.github.com/repos/${repo}`;
 const repositorySpec = `git+${github}/${repo}.git`;
 const stableTag = /^v?\d+\.\d+\.\d+$/;
 const commitSha = /^[a-f0-9]{40}$/i;
@@ -53,14 +54,39 @@ function zeroneRef(spec) {
   return releaseSources.includes(remote.toLowerCase()) ? ref : '';
 }
 
-export function describeZeroneRelease(manifest, lockfile, recorded) {
+async function stableReleaseForCommit(commit) {
+  const options = {
+    headers: { accept: 'application/vnd.github+json', 'user-agent': 'zerone-cli' },
+    signal: AbortSignal.timeout(3000),
+  };
+  try {
+    for (let page = 1; ; page++) {
+      const response = await fetch(`${repositoryApi}/tags?per_page=100&page=${page}`, options);
+      if (!response.ok) return null;
+      const tags = await response.json();
+      for (const tag of tags) {
+        if (!stableTag.test(tag.name) || tag.commit?.sha !== commit) continue;
+        const release = await fetch(`${repositoryApi}/releases/tags/${tag.name}`, options);
+        if (!release.ok) continue;
+        const { draft, prerelease, tag_name: releaseTag } = await release.json();
+        if (releaseTag === tag.name && draft === false && prerelease === false) return releaseTag;
+      }
+      if (!response.headers.get('link')?.includes('rel="next"')) return null;
+    }
+  } catch {
+    return null;
+  }
+}
+
+export async function describeZeroneRelease(manifest, lockfile, recorded) {
   const lockedProject = lockfile?.packages?.[''];
   const ref = zeroneRef(lockedProject?.devDependencies?.[packageName] ?? lockedProject?.dependencies?.[packageName]
     ?? manifest.devDependencies?.[packageName] ?? manifest.dependencies?.[packageName]);
   const commit = lockedZeroneCommit(lockfile) ?? (commitSha.test(ref) ? ref.toLowerCase() : null);
   if (stableTag.test(ref)) return ref;
   if (recorded && commit === recorded.commit && stableTag.test(recorded.tag)) return recorded.tag;
-  return commit ? `unknown (commit ${commit.slice(0, 8)})` : 'unknown';
+  if (!commit) return 'unknown';
+  return await stableReleaseForCommit(commit) ?? `unknown (commit ${commit.slice(0, 8)})`;
 }
 
 async function npmInstall(project, spec, save) {
