@@ -8,7 +8,7 @@ import { parseArgs } from 'node:util';
 import { componentCatalog, componentFiles } from './zerone-components.mjs';
 import { matchingTokenGroups, parseTokenGroups, planTokenUpgrade, tokenClosure, tokenReferences, tokenSheet, unusedComponents, unusedTokens, withoutTokens, withTokens } from './zerone-prune.mjs';
 import { checkBundledRenames, checkRenameCollisions, checkRenameSources, declaredTokens, parseRenamePairs, projectTokenFiles, renameTokens, validateRenameBatch } from './zerone-token-renames.mjs';
-import { currentZeroneDependency, isPinnedZeroneRelease, lockedZeroneCommit, withLatestZeroneRelease } from './zerone-upgrade.mjs';
+import { currentZeroneDependency, describeZeroneRelease, isPinnedZeroneRelease, lockedZeroneCommit, withLatestZeroneRelease } from './zerone-upgrade.mjs';
 
 const repository = fileURLToPath(new URL('../', import.meta.url));
 const usage = `Usage:
@@ -380,6 +380,10 @@ async function status(project) {
     console.log('No Zerone installation found.');
     return;
   }
+  const manifest = JSON.parse(await readFile(await projectPath(project, 'package.json'), 'utf8'));
+  const lock = await projectFile(await projectPath(project, 'npm-shrinkwrap.json'))
+    ?? await projectFile(await projectPath(project, 'package-lock.json'));
+  const release = describeZeroneRelease(manifest, lock ? JSON.parse(lock) : null, state?.release);
   const files = await editionFiles(edition);
   const installed = new Set();
   const modified = [];
@@ -394,6 +398,7 @@ async function status(project) {
   }
   const installedComponents = [...componentCatalog(files)].filter(([, path]) => installed.has(path)).map(([name]) => name);
   console.log(`Edition: ${edition}`);
+  console.log(`Release: ${release}`);
   console.log(`Installation: ${state?.components ? 'selected components' : state ? 'whole edition' : 'legacy (untracked)'}`);
   console.log(`Installed components: ${installedComponents.join(', ') || 'none'}`);
   if (state?.components) console.log(`Selected components: ${state.components.filter(name => !state.prunedComponents?.includes(name)).join(', ') || 'none'}`);
@@ -1118,9 +1123,10 @@ async function update(project, edition, files, targets, overwrite, upgrade) {
     }
   }
   const recordAssetRoot = completeAssetMigration && state.assetRoot !== assetRoot;
+  const recordRelease = upgrade && (state.release?.tag !== upgrade.tag || state.release?.commit !== upgrade.commit);
   const skippedChanged = choices && (choices.skippedComponents.size !== (state.skippedComponents?.length ?? 0) || choices.skippedTokens.size !== (state.skippedTokens?.length ?? 0));
   const selectionChanged = choices && choices.selectedComponents !== state.components;
-  if (!changes.length && !recordAssetRoot && !upgrade?.installCli && !restored.length && !restoredTokens.length && !skippedChanged && !selectionChanged) {
+  if (!changes.length && !recordAssetRoot && !recordRelease && !upgrade?.installCli && !restored.length && !restoredTokens.length && !skippedChanged && !selectionChanged) {
     console.log('No files to update.');
     return;
   }
@@ -1180,6 +1186,7 @@ async function update(project, edition, files, targets, overwrite, upgrade) {
       completed = true;
     } finally {
       if (completed && recordAssetRoot) current.assetRoot = assetRoot;
+      if (completed && recordRelease) current.release = { tag: upgrade.tag, commit: upgrade.commit };
       if (completed && selectionChanged) current.components = choices.selectedComponents;
       if (completed && (restored.length || restoredTokens.length || skippedChanged)) {
         rememberPrune(current, 'prunedComponents', (state.prunedComponents ?? []).filter(name => !restored.includes(name)));
@@ -1187,7 +1194,7 @@ async function update(project, edition, files, targets, overwrite, upgrade) {
         rememberPrune(current, 'skippedComponents', [...(choices?.skippedComponents ?? state.skippedComponents ?? [])].filter(name => !restored.includes(name)));
         rememberPrune(current, 'skippedTokens', [...(choices?.skippedTokens ?? state.skippedTokens ?? [])].filter(name => !restoredTokens.includes(name)));
       }
-      if (applied || (completed && (recordAssetRoot || restored.length || restoredTokens.length || skippedChanged || selectionChanged))) {
+      if (applied || (completed && (recordAssetRoot || recordRelease || restored.length || restoredTokens.length || skippedChanged || selectionChanged))) {
         await replaceFile(await projectPath(project, statePath), `${JSON.stringify(current, null, 2)}\n`);
       }
     }

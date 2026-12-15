@@ -51,7 +51,7 @@ Read [Component usage](component-usage.md) for anatomy, selection, patterns, and
 | `SearchBar.tsx` | SearchBar | ClearTextControl, CloseButton, Icon |
 | `SegmentedControls.tsx` | SegmentedControls | — |
 | `SelectionControls.tsx` | SelectionControls | — |
-| `Sidebar.tsx` | SidebarFooter, Sidebar | Badge, BrandLogo, Button, Divider, Dropdown, Icon, LucideIcon, SegmentedControls, SmallHeader, Tooltip, User |
+| `Sidebar.tsx` | SidebarFooter, Sidebar | Badge, BrandLogo, Button, Divider, Dropdown, Icon, SmallHeader, ThemeSwitcher, Tooltip, User |
 | `SkeletonLoading.tsx` | SkeletonLoading | — |
 | `Slider.tsx` | SliderThumb, Slider | Tooltip |
 | `SmallHeader.tsx` | SmallHeader | ActionButton |
@@ -114,7 +114,7 @@ Read [Component usage](component-usage.md) for anatomy, selection, patterns, and
 | `SearchBar.tsx` | SearchBar | ClearTextControl, CloseButton, Icon |
 | `SegmentedControls.tsx` | SegmentedControls | — |
 | `SelectionControls.tsx` | SelectionControls | — |
-| `Sidebar.tsx` | SidebarFooter, Sidebar | Badge, BrandLogo, Button, Divider, Dropdown, Icon, LucideIcon, SegmentedControls, SmallHeader, Tooltip, User |
+| `Sidebar.tsx` | SidebarFooter, Sidebar | Badge, BrandLogo, Button, Divider, Dropdown, Icon, SmallHeader, ThemeSwitcher, Tooltip, User |
 | `SkeletonLoading.tsx` | SkeletonLoading | — |
 | `Slider.tsx` | SliderThumb, Slider | Tooltip |
 | `SmallHeader.tsx` | SmallHeader | ActionButton |

@@ -27,6 +27,7 @@ for (const edition of ['2.0', '2.0-lite']) {
 
     const add = run('add', 'tree-select', '--edition', edition);
     assert.equal(add.status, 0, add.stderr);
+    assert.match(run('status').stdout, /^Release: unknown$/m);
     const source = join(project, 'src', 'zerone');
     assert.match(await readFile(join(source, 'TreeSelect.tsx'), 'utf8'), /export function TreeSelectSupportItem/);
     assert.match(await readFile(join(source, 'TreeSelect.css'), 'utf8'), /\.tree-support-item/);
@@ -214,6 +215,7 @@ writeFileSync('package-lock.json', JSON.stringify(lock));
       env: { ...process.env, npm_execpath: npm, ZERONE_TEST_SOURCE: fileURLToPath(new URL('../', import.meta.url)), ZERONE_TEST_ADDITIONS: additions ? '1' : '' },
     });
     assert.equal(run(['add', 'button', '--edition', edition]).status, 0);
+    assert.match(run(['status']).stdout, /^Release: v2\.1\.0$/m);
     const rename = run(['token', 'rename', 'color/primary', 'to', 'color/bluesea'], 'y\n');
     assert.equal(rename.status, 0, rename.stderr);
     await writeFile(join(project, 'src/App.tsx'), "export { Button } from './zerone/Button';\n");
@@ -234,6 +236,7 @@ writeFileSync('package-lock.json', JSON.stringify(lock));
     assert.equal(await readFile(button, 'utf8'), before);
     assert.doesNotMatch(await readFile(tokens, 'utf8'), /--color-bluesea-950\s*:/);
     assert.equal(await readFile(join(project, 'package.json'), 'utf8'), manifest);
+    assert.match(run(['status']).stdout, /^Release: v2\.1\.0$/m);
 
     const applied = run(['upgrade'], 'y\n');
     assert.equal(applied.status, 0, applied.stderr);
@@ -243,6 +246,7 @@ writeFileSync('package-lock.json', JSON.stringify(lock));
     assert.match(await readFile(tokens, 'utf8'), /--color-bluesea-950\s*:/);
     assert.equal(await readFile(tsx, 'utf8'), local);
     assert.match(await readFile(join(project, 'package.json'), 'utf8'), new RegExp(commit));
+    assert.match(run(['status']).stdout, /^Release: v9\.0\.0$/m);
     await assert.rejects(readFile(join(project, 'src/zerone/Modal.tsx')), { code: 'ENOENT' });
     const backups = join(project, '.zerone/backups');
     const upgrade = (await readdir(backups)).find(path => path.startsWith('upgrade-'));
@@ -283,6 +287,10 @@ writeFileSync('package-lock.json', JSON.stringify(lock));
     const repeat = run(['upgrade'], 'y\n', true);
     assert.equal(repeat.status, 0, repeat.stderr);
     assert.doesNotMatch(repeat.stdout, /Install \d+ new component|Add \d+ new token/);
+    const lock = join(project, 'package-lock.json');
+    const differentCommit = 'b'.repeat(40);
+    await writeFile(lock, (await readFile(lock, 'utf8')).replace(commit, differentCommit));
+    assert.match(run(['status']).stdout, /^Release: unknown \(commit bbbbbbbb\)$/m);
   });
 }
 

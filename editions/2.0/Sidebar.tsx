@@ -1,5 +1,5 @@
 /** @jsxImportSource react */
-import { useState, type CSSProperties, type HTMLAttributes, type ReactNode } from 'react';
+import { useState, type HTMLAttributes, type ReactNode } from 'react';
 import { Dropdown } from './Dropdown';
 import { Tooltip } from './Tooltip';
 import { SmallHeader } from './SmallHeader';
@@ -8,66 +8,16 @@ import { Badge } from './Badge';
 import { Button } from './Button';
 import { User } from './User';
 import { Icon } from './Icon';
-import { LucideIcon } from './LucideIcon';
-import { SegmentedControls } from './SegmentedControls';
+import { ThemeSwitcher, type ThemeMode } from './ThemeSwitcher';
 import { BrandLogo } from './BrandLogo';
 import './Sidebar.css';
-const themeOptions = [
-  {
-    value: 'light',
-    label: (
-      <>
-        <LucideIcon
-          name="Sun"
-          size={16}
-        />
-        <span>Light</span>
-      </>
-    ),
-  },
-  {
-    value: 'dark',
-    label: (
-      <>
-        <LucideIcon
-          name="Moon"
-          size={16}
-        />
-        <span>Dark</span>
-      </>
-    ),
-  },
-];
-
-export type SidebarTheme = 'light' | 'dark';
+export type SidebarTheme = ThemeMode;
 
 interface SidebarThemeProps {
   /** The current theme from the app. */
   theme?: SidebarTheme;
   /** Requests a theme change. The app applies it. */
   onThemeChange?: (theme: SidebarTheme) => void;
-}
-
-function SidebarThemeControl({
-  theme,
-  onThemeChange,
-  className,
-  style,
-}: SidebarThemeProps & { className?: string; style?: CSSProperties }) {
-  return (
-    <SegmentedControls
-      aria-label="Sidebar theme"
-      className={className}
-      shape="pill"
-      items={themeOptions}
-      value={theme ?? ''}
-      disabled={!theme || !onThemeChange}
-      onValueChange={(value) => {
-        if (value === 'light' || value === 'dark') onThemeChange?.(value);
-      }}
-      style={style}
-    />
-  );
 }
 
 export function SidebarFooter({
@@ -88,7 +38,7 @@ export function SidebarFooter({
           style={{ width: '100%' }}
         />
       )}
-      <SidebarThemeControl theme={theme} onThemeChange={onThemeChange} style={{ width: '100%' }} />
+      <ThemeSwitcher aria-label="Sidebar theme" value={theme} onValueChange={onThemeChange} disabled={!theme || !onThemeChange} />
       {type === 'theme-button' && (
         <Button
           variant="outline"
@@ -345,7 +295,14 @@ export function Sidebar({
         <div className="sidebar-custom-footer">{footer}</div>
       ) : (
         showFooter && (
-          <SidebarThemeControl className="sidebar-footer" theme={theme} onThemeChange={onThemeChange} />
+          <ThemeSwitcher
+            aria-label="Sidebar theme"
+            className="sidebar-footer"
+            compact={small}
+            value={theme}
+            onValueChange={onThemeChange}
+            disabled={!theme || !onThemeChange}
+          />
         )
       )}
     </nav>

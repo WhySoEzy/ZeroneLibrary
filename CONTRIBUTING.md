@@ -6,4 +6,8 @@ Keep React source in sync across both editions. Keep component-level token decla
 
 For UI changes check both themes and the relevant keyboard, focus, disabled, and nested component behavior.
 
+When a component contains a control already available in Zerone, compose the shared component and keep its interaction and variants in the shared implementation.
+
+After each fix or update and before pushing, review both editions for obsolete files and embedded assets. Check component imports, public paths, dynamic references, and CLI dependencies before deleting files. Run the source checks after cleanup.
+
 After updating component exports, run `npm run generate:skill` to refresh the Agent Skill's component catalog. Keep the [token references](skills/zerone/references/) in sync with changes to the edition CSS.

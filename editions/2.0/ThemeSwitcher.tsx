@@ -50,7 +50,9 @@ export function ThemeSwitcher({
       value: option,
       label: (
         <>
-          <img src={icons[mode][option]} alt={compact ? label : ''} width={24} height={24} />
+          <span className="theme-switcher-icon">
+            <img src={icons[mode][option]} alt={compact ? label : ''} width={20} height={20} />
+          </span>
           {!compact && <span>{label}</span>}
         </>
       ),

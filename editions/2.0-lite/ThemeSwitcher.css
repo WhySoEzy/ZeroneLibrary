@@ -42,7 +42,13 @@
   flex: none;
   padding: var(--number-6px);
 }
-.theme-mode-switcher > button > img {
-  display: block;
+.theme-switcher-icon {
+  display: grid;
+  place-items: center;
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
   flex: none;
+}
+.theme-switcher-icon > img {
+  display: block;
 }

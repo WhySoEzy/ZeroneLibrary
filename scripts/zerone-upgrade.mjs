@@ -7,6 +7,9 @@ const packageName = 'zerone-library-source';
 const repo = 'WhySoEzy/ZeroneLibrary';
 const github = 'https://github.com';
 const repositorySpec = `git+${github}/${repo}.git`;
+const stableTag = /^v?\d+\.\d+\.\d+$/;
+const commitSha = /^[a-f0-9]{40}$/i;
+const releaseSources = [repositorySpec, `github:${repo}`, `git+ssh://git@github.com/${repo}.git`, repo].map(source => source.toLowerCase());
 
 async function latestRelease() {
   const response = await fetch(`${github}/${repo}/releases/latest`, {
@@ -20,7 +23,7 @@ async function latestRelease() {
   const release = new URL(response.headers.get('location') ?? '', github);
   const prefix = `/${repo}/releases/tag/`;
   const tag = release.pathname.startsWith(prefix) ? release.pathname.slice(prefix.length) : '';
-  if (release.origin !== github || !/^v?\d+\.\d+\.\d+$/.test(tag)) {
+  if (release.origin !== github || !stableTag.test(tag)) {
     throw new Error('GitHub did not return a stable Zerone release tag.');
   }
   return tag;
@@ -40,10 +43,24 @@ export function lockedZeroneCommit(lockfile) {
 }
 
 export function isPinnedZeroneRelease(spec, { tag, commit }) {
-  if (typeof spec !== 'string') return false;
-  const [remote, ref] = spec.split('#');
-  const sources = [repositorySpec, `github:${repo}`, `git+ssh://git@github.com/${repo}.git`];
-  return sources.some(source => source.toLowerCase() === remote.toLowerCase()) && (ref === tag || ref === commit);
+  const ref = zeroneRef(spec);
+  return ref === tag || ref === commit;
+}
+
+function zeroneRef(spec) {
+  if (typeof spec !== 'string') return '';
+  const [remote, ref = ''] = spec.split('#');
+  return releaseSources.includes(remote.toLowerCase()) ? ref : '';
+}
+
+export function describeZeroneRelease(manifest, lockfile, recorded) {
+  const lockedProject = lockfile?.packages?.[''];
+  const ref = zeroneRef(lockedProject?.devDependencies?.[packageName] ?? lockedProject?.dependencies?.[packageName]
+    ?? manifest.devDependencies?.[packageName] ?? manifest.dependencies?.[packageName]);
+  const commit = lockedZeroneCommit(lockfile) ?? (commitSha.test(ref) ? ref.toLowerCase() : null);
+  if (stableTag.test(ref)) return ref;
+  if (recorded && commit === recorded.commit && stableTag.test(recorded.tag)) return recorded.tag;
+  return commit ? `unknown (commit ${commit.slice(0, 8)})` : 'unknown';
 }
 
 async function npmInstall(project, spec, save) {

@@ -227,26 +227,13 @@
 .sidebar .sidebar-footer {
   align-self: center;
   flex: none;
-  width: calc(100% - 1rem);
   margin-top: auto;
-  padding: 0.125rem;
 }
-.sidebar .sidebar-footer > button {
-  position: relative;
-  gap: 0.25rem;
-  color: var(--text-base-primary);
-  font: var(--font-weight-medium) var(--font-size-web-body-md)/var(--font-line-height-web-body-body-md) var(--font-type-body), system-ui, sans-serif;
-  letter-spacing: var(--font-letter-spacing-web-body);
+.sidebar:not([data-collapsed="true"]) .sidebar-footer {
+  width: 100%;
 }
 .sidebar[data-collapsed="true"] .sidebar-footer {
-  width: 4.75rem;
   max-width: none;
-}
-.sidebar[data-collapsed="true"] .sidebar-footer > button > span {
-  position: absolute;
-  inset: 0;
-  clip-path: inset(50%);
-  overflow: hidden;
 }
 .sidebar[data-demo-state="hover"]:not([data-item-only]) section button:not([aria-current]) {
   background: var(--bg-surface-secondary);
