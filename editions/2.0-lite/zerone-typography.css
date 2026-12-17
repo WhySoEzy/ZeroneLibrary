@@ -9,7 +9,8 @@
  *
  * Web: native <h1>–<h5> use the default heading scale. Add a class to select
  * a different style, e.g. <h1 class="text-display-1"> or <p class="body-md">.
- * Use text-display-2 and body-sm through body-xl for the other presets.
+ * Use text-display-2 or text-display-3 for the other display presets, and
+ * body-sm through body-xl for body text.
  *
  * App: choose an explicit class, e.g. <h1 class="text-app-h1-bold">.
  * The App scale can be used at any viewport width.
@@ -45,6 +46,17 @@
   font-family: var(--font-type-display), system-ui, sans-serif;
   font-size: var(--font-size-web-display-d2);
   line-height: var(--font-line-height-web-display-d2);
+  letter-spacing: var(--font-letter-spacing-web-display);
+  font-weight: var(--font-weight-bold);
+  font-style: normal;
+  text-transform: none;
+  text-decoration-line: none;
+}
+
+.text-display-3 {
+  font-family: var(--font-type-display), system-ui, sans-serif;
+  font-size: var(--font-size-web-display-d3);
+  line-height: var(--font-line-height-web-display-d3);
   letter-spacing: var(--font-letter-spacing-web-display);
   font-weight: var(--font-weight-bold);
   font-style: normal;
@@ -175,6 +187,16 @@
   font-family: var(--font-type-display), system-ui, sans-serif;
   font-size: var(--font-size-web-display-d2);
   line-height: var(--font-line-height-web-display-d2);
+  letter-spacing: var(--font-letter-spacing-web-display);
+}
+
+.text-display-3-regular,
+.text-display-3-medium,
+.text-display-3-semibold,
+.text-display-3-bold {
+  font-family: var(--font-type-display), system-ui, sans-serif;
+  font-size: var(--font-size-web-display-d3);
+  line-height: var(--font-line-height-web-display-d3);
   letter-spacing: var(--font-letter-spacing-web-display);
 }
 
@@ -582,6 +604,7 @@
 
 .text-display-1-regular,
 .text-display-2-regular,
+.text-display-3-regular,
 .text-h1-regular,
 .text-h2-regular,
 .text-h3-regular,
@@ -613,6 +636,7 @@
 
 .text-display-1-medium,
 .text-display-2-medium,
+.text-display-3-medium,
 .text-h1-medium,
 .text-h2-medium,
 .text-h3-medium,
@@ -644,6 +668,7 @@
 
 .text-display-1-semibold,
 .text-display-2-semibold,
+.text-display-3-semibold,
 .text-h1-semibold,
 .text-h2-semibold,
 .text-h3-semibold,
@@ -671,6 +696,7 @@
 
 .text-display-1-bold,
 .text-display-2-bold,
+.text-display-3-bold,
 .text-h1-bold,
 .text-h2-bold,
 .text-h3-bold,

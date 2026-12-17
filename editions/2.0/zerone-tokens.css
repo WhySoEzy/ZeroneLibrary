@@ -415,7 +415,8 @@
   --font-size-web-heading-h3: var(--number-32px);
   --font-size-web-heading-h2: var(--number-40px);
   --font-size-web-heading-h1: var(--number-48px);
-  --font-size-web-display-d2: var(--number-64px);
+  --font-size-web-display-d2: var(--number-72px);
+  --font-size-web-display-d3: var(--number-64px);
   --font-size-web-display-d1: var(--number-80px);
   --font-size-web-component-button-sm: var(--number-14px);
   --font-size-web-component-button-base: var(--number-16px);
@@ -448,7 +449,8 @@
   --font-line-height-web-heading-h2: var(--number-48px);
   --font-line-height-web-heading-h1: var(--number-56px);
   --font-line-height-web-display-d1: var(--number-88px);
-  --font-line-height-web-display-d2: var(--number-72px);
+  --font-line-height-web-display-d2: var(--number-80px);
+  --font-line-height-web-display-d3: var(--number-72px);
   --font-line-height-web-component-input: var(--number-24px);
   --font-line-height-web-component-button: var(--number-24px);
 

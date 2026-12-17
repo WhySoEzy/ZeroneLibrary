@@ -2,6 +2,12 @@
 
 Use the typography stylesheet for exact classes when the installed edition includes it. Otherwise use the declared font tokens. Choose Web or App roles for the matching layout, and use component type roles within components. Keep semantic heading levels independent of visual styles.
 
+## Display styles
+
+Display 1 uses 80px font size and 88px line height. Display 2 uses 72px and 80px. Display 3 uses 64px and 72px. All three provide Regular, Medium, Semibold, and Bold variants with zero letter spacing.
+
+Use `.text-display-3` or the corresponding weight variant to keep the former Display 2 sizing of 64px with 72px line height.
+
 ## Customize the font family
 
 In the Figma Typography collection for both editions, `Font/family` is set to Inter. `Font/type/display`, `Font/type/heading`, and `Font/type/body` each point directly to `Font/family`. The CSS preserves that binding, so setting `--font-family` also changes each role that still follows the shared family.
@@ -15,7 +21,7 @@ Load your font files and the weights you use through the app's font loader or `@
 }
 ```
 
-In this example, styles using `--font-type-heading` use Poppins. Display and Body still use Geist. Use `--font-type-display` for Display 1 and 2 or `--font-type-body` for body text and component styles that use the Body role. A component can also read `--font-family` directly, so check the affected selector before changing a role across components.
+In this example, styles using `--font-type-heading` use Poppins. Display and Body still use Geist. Use `--font-type-display` for Display styles or `--font-type-body` for body text and component styles that use the Body role. A component can also read `--font-family` directly, so check the affected selector before changing a role across components.
 
 Review the Web and App type scales and affected components after changing a font. The family override preserves the size and line-height tokens, while different font metrics can change wrapping, truncation, and vertical fit.
 
@@ -38,7 +44,8 @@ Review the Web and App type scales and affected components after changing a font
 | `Font/size/web/heading/h3` | `Number/32px` (32) |
 | `Font/size/web/heading/h2` | `Number/40px` (40) |
 | `Font/size/web/heading/h1` | `Number/48px` (48) |
-| `Font/size/web/display/d2` | `Number/64px` (64) |
+| `Font/size/web/display/d2` | `Number/72px` (72) |
+| `Font/size/web/display/d3` | `Number/64px` (64) |
 | `Font/size/web/display/d1` | `Number/80px` (80) |
 | `Font/size/web/component/button/sm` | `Number/14px` (14) |
 | `Font/size/web/component/button/base` | `Number/16px` (16) |
@@ -67,7 +74,8 @@ Review the Web and App type scales and affected components after changing a font
 | `Font/line height/web/heading/h2` | `Number/48px` (48) |
 | `Font/line height/web/heading/h1` | `Number/56px` (56) |
 | `Font/line height/web/display/d1` | `Number/88px` (88) |
-| `Font/line height/web/display/d2` | `Number/72px` (72) |
+| `Font/line height/web/display/d2` | `Number/80px` (80) |
+| `Font/line height/web/display/d3` | `Number/72px` (72) |
 | `Font/line height/web/component/input` | `Number/24px` (24) |
 | `Font/line height/web/component/button` | `Number/24px` (24) |
 | `Font/line height/app/body/body-xs` | `Number/14px` (14) |
@@ -110,7 +118,8 @@ Review the Web and App type scales and affected components after changing a font
 | `Font/size/web/heading/h3` | `Number/32px` (32) |
 | `Font/size/web/heading/h2` | `Number/40px` (40) |
 | `Font/size/web/heading/h1` | `Number/48px` (48) |
-| `Font/size/web/display/d2` | `Number/64px` (64) |
+| `Font/size/web/display/d2` | `Number/72px` (72) |
+| `Font/size/web/display/d3` | `Number/64px` (64) |
 | `Font/size/web/display/d1` | `Number/80px` (80) |
 | `Font/size/web/component/button/sm` | `Number/14px` (14) |
 | `Font/size/web/component/button/base` | `Number/16px` (16) |
@@ -138,7 +147,8 @@ Review the Web and App type scales and affected components after changing a font
 | `Font/line height/web/heading/h3` | `Number/40px` (40) |
 | `Font/line height/web/heading/h2` | `Number/48px` (48) |
 | `Font/line height/web/heading/h1` | `Number/56px` (56) |
-| `Font/line height/web/display/d2` | `Number/72px` (72) |
+| `Font/line height/web/display/d2` | `Number/80px` (80) |
+| `Font/line height/web/display/d3` | `Number/72px` (72) |
 | `Font/line height/web/display/d1` | `Number/88px` (88) |
 | `Font/line height/web/component/input` | `Number/24px` (24) |
 | `Font/line height/web/component/button` | `Number/24px` (24) |

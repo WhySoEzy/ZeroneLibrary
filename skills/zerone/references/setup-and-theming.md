@@ -11,7 +11,7 @@ Start with a React and TypeScript app that supports CSS imports. Run the followi
 
 ### Install with the CLI
 
-Install the CLI as a development dependency using the pinned command on [Develop](https://zerone-design-system-site.vercel.app/develop/) or in the [Zerone source README](https://github.com/WhySoEzy/ZeroneLibrary#install-the-cli-once). In the command below, replace `<release-tag>` with the recommended release tag before running it.
+Install the CLI as a development dependency using the pinned command on [Develop](https://dev.zeronelibrary.space/develop/) or in the [Zerone source README](https://github.com/WhySoEzy/ZeroneLibrary#install-the-cli-once). In the command below, replace `<release-tag>` with the recommended release tag before running it.
 
 ```sh
 npm i -D "WhySoEzy/ZeroneLibrary#<release-tag>"
@@ -33,7 +33,7 @@ Use `2.0-lite` in either command for Lite. The CLI copies component and CSS file
 
 ### Register the Agent Skill
 
-`zerone init` copies the skill into `skills/zerone/`. You can also get the same skill folder from the [Skill Bundle on Develop](https://zerone-design-system-site.vercel.app/develop/#for-ai-agents). To make the skill discoverable, copy the whole `zerone` folder to your agent's skill directory at the app's repository root.
+`zerone init` copies the skill into `skills/zerone/`. You can also get the same skill folder from the [Skill Bundle on Develop](https://dev.zeronelibrary.space/develop/#for-ai-agents). To make the skill discoverable, copy the whole `zerone` folder to your agent's skill directory at the app's repository root.
 
 | Agent | Project skill path |
 | --- | --- |
@@ -64,4 +64,4 @@ Use the `Bg/surface` aliases for surfaces in both editions. For example, `Bg/sur
 
 Set `data-theme="light"` or `data-theme="dark"` on `<html>` to force a mode. Removing the attribute follows the OS preference. If the app already persists a choice, apply it using the app's existing theme initialization.
 
-Import `zerone-typography.css` after the token stylesheet. Use native `h1`–`h5`, `.text-display-1` or `.text-display-2`, and `.body-sm` through `.body-xl`. Read the stylesheet for named App, Web and component variants. See [Typography](typography.md#customize-the-font-family) for the shared font family, role overrides, and font loading.
+Import `zerone-typography.css` after the token stylesheet. Use native `h1`–`h5`, `.text-display-1` through `.text-display-3`, and `.body-sm` through `.body-xl`. Read the stylesheet for named App, Web and component variants. See [Typography](typography.md#customize-the-font-family) for the shared font family, role overrides, and font loading.

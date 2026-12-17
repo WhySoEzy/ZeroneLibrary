@@ -26,11 +26,12 @@ export function SearchBar({
 }: SearchBarProps) {
   const [internal, setInternal] = useState(String(defaultValue)),
     input = useRef<HTMLInputElement>(null),
-    current = String(value ?? internal);
+    current = String(value ?? internal),
+    hasValue = current.length > 0;
   return (
     <div
       className={`search-bar ${className}`}
-      data-filled={current.length > 0 || undefined}
+      data-filled={hasValue || undefined}
       data-inverse={inverse || undefined}
       data-disabled={disabled || undefined}
       data-s-search=""
@@ -61,11 +62,11 @@ export function SearchBar({
           if (e.key === 'Enter') onSearch?.(e.currentTarget.value);
         }}
       />
-      {clearable && (
+      {clearable && hasValue && !disabled && (
         <CloseButton
           size={20}
           aria-label="Clear search"
-          disabled={disabled || props.readOnly}
+          disabled={props.readOnly}
           onClick={() => {
             const el = input.current;
             if (el) clearTextControl(el);
