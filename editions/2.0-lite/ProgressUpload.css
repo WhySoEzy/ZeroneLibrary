@@ -1,0 +1,69 @@
+/* ProgressUpload styles. Load Inter in the consuming app. */
+/* Keep the track, percentage and actions on one row even when text wraps. */
+.zr-progress-upload {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-auto-columns: max-content;
+  align-items: center;
+  column-gap: var(--space-gap-16);
+  width: 100%;
+  min-width: 0;
+  color: var(--text-base-primary);
+  font: var(--font-weight-regular) var(--font-size-web-body-md)/var(--font-line-height-web-body-body-md) var(--font-type-body), system-ui, sans-serif;
+  letter-spacing: var(--font-letter-spacing-web-body);
+}
+.zr-progress-upload:has(.zr-upload-heading, .zr-upload-subtext) {
+  grid-template-rows: auto minmax(1.5rem, auto) auto;
+}
+.zr-upload-content {
+  display: contents;
+}
+.zr-upload-content > [role="progressbar"] {
+  grid-area: 2 / 1;
+  width: 100%;
+}
+.zr-progress-upload > :not(.zr-upload-content) {
+  grid-row: 2;
+}
+.zr-upload-heading {
+  grid-area: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font: var(--font-weight-regular) var(--font-size-web-body-md)/var(--font-line-height-web-body-body-md) var(--font-type-body), system-ui, sans-serif;
+  letter-spacing: var(--font-letter-spacing-web-body);
+  color: var(--text-base-secondary);
+}
+.zr-upload-heading strong {
+  font: var(--font-weight-bold) var(--font-size-web-body-md)/var(--font-line-height-web-body-body-md) var(--font-type-body), system-ui, sans-serif;
+  letter-spacing: var(--font-letter-spacing-web-body);
+  color: var(--text-base-primary);
+}
+.zr-upload-subtext {
+  grid-area: 3 / 1;
+  margin: 0;
+  color: var(--text-base-secondary);
+}
+.zr-progress-upload[data-status="error"] .zr-upload-subtext {
+  color: var(--text-status-error-primary);
+}
+.zr-progress-upload[data-status="success"] .zr-upload-subtext {
+  color: var(--text-status-success-primary);
+}
+.zr-progress-upload > button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 1.5rem;
+  height: 1.5rem;
+  padding: 0;
+  border: 0;
+  color: inherit;
+  background: transparent;
+  cursor: pointer;
+}
+.zr-progress-upload > button:focus-visible {
+  outline: 0.125rem solid var(--brand-primary);
+  outline-offset: 0.125rem;
+}

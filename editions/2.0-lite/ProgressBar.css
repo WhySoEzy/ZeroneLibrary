@@ -1,0 +1,46 @@
+/* ProgressBar styles. Load Inter in the consuming app. */
+.zr-progress-bar {
+  display: block;
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  height: 0.25rem;
+  overflow: hidden;
+  border-radius: 6.1875rem;
+  background: var(--bg-surface-secondary);
+}
+.zr-progress-fill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--bg-brand-primary);
+}
+.zr-progress-bar[data-status="success"] .zr-progress-fill {
+  background: var(--bg-status-success-primary);
+}
+.zr-progress-bar[data-status="error"] .zr-progress-fill {
+  background: var(--bg-status-error-primary);
+}
+.zr-progress-bar[data-indeterminate] .zr-progress-fill {
+  position: absolute;
+  inset-block: 0;
+  animation: zr-progress-indeterminate 1.4s linear infinite;
+}
+
+@keyframes zr-progress-indeterminate {
+  from {
+    left: 0;
+    transform: translateX(-100%);
+  }
+  to {
+    left: 100%;
+    transform: translateX(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .zr-progress-bar[data-indeterminate] .zr-progress-fill {
+    animation: none;
+    left: 42.5%;
+  }
+}

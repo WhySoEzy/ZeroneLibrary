@@ -1,0 +1,31 @@
+name: Bug report
+description: Steps to reproduce and actual behavior
+body:
+  - type: markdown
+    attributes:
+      value: 'For sensitive reports, use [private reporting](https://github.com/WhySoEzy/ZeroneLibrary/security/advisories/new). Remove secrets from examples.'
+  - type: dropdown
+    id: edition
+    attributes:
+      label: Edition
+      options: ['2.0', '2.0 Lite', 'Both', 'CLI or skill only']
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: CLI version, OS, Node.js and package manager versions
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Steps to reproduce and actual behavior
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true

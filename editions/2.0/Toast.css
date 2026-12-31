@@ -1,0 +1,67 @@
+/* Toast styles. Load Inter in the consuming app. */
+.zr-toast {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-gap-8);
+  width: 21.4375rem;
+  max-width: 100%;
+  min-height: 3rem;
+  padding: 0 var(--space-inset-12);
+  border-radius: var(--component-toast-radiuscorner);
+  background: var(--component-toast-background);
+  box-shadow: var(--effect-shadow-base-elevation-1-position-x) var(--effect-shadow-base-elevation-1-position-y) var(--effect-shadow-base-elevation-1-blur) var(--effect-shadow-base-elevation-1-spread) var(--effect-shadow-base-elevation-1-color);
+  color: var(--component-toast-text);
+  font: var(--font-weight-regular) var(--font-size-web-body-lg)/var(--font-line-height-web-body-body-lg) var(--font-type-body), system-ui, sans-serif;
+  letter-spacing: var(--font-letter-spacing-web-body);
+}
+.zr-toast-content {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  align-items: center;
+  gap: var(--space-gap-8);
+}
+.zr-toast-content > :is(svg, img) {
+  flex: none;
+  width: 1.5rem;
+  height: 1.5rem;
+}
+.zr-toast-content > svg,
+.zr-toast .zr-toast-close {
+  color: var(--component-toast-icon);
+}
+.zr-toast-message {
+  margin: 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.zr-toast .zr-toast-action {
+  flex: none;
+  padding: 0;
+  white-space: nowrap;
+}
+.zr-toast .zr-toast-divider::after {
+  left: -0.03125rem;
+  background: var(--component-toast-divider);
+}
+.zr-toast[data-variant="small"] {
+  width: max-content;
+  min-height: 2.25rem;
+  padding: var(--space-inset-8) var(--space-inset-12);
+  font: var(--font-weight-regular) var(--font-size-web-body-md)/var(--font-line-height-web-body-body-md) var(--font-type-body), system-ui, sans-serif;
+  letter-spacing: var(--font-letter-spacing-web-body);
+  color: var(--text-base-primary);
+  background: var(--bg-surface-primary);
+  box-shadow: inset 0 0 0 0.0625rem var(--border-base-primary), var(--effect-shadow-base-elevation-1-position-x) var(--effect-shadow-base-elevation-1-position-y) var(--effect-shadow-base-elevation-1-blur) var(--effect-shadow-base-elevation-1-spread) var(--effect-shadow-base-elevation-1-color);
+}
+.zr-toast[data-variant="small"] .zr-toast-content {
+  padding-inline-end: var(--space-inset-8);
+}
+.zr-toast[data-variant="small"] .zr-toast-content > :is(svg, img) {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+.zr-toast[data-variant="small"] .zr-toast-close {
+  color: var(--icon-base-tertiary);
+}

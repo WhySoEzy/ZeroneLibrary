@@ -1,0 +1,82 @@
+/* Table styles. Load Inter in the consuming app. */
+.zr-table {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  overflow: auto;
+  border: 0.0625rem solid var(--component-table-border);
+  border-radius: var(--component-table-radiuscorner);
+  font: var(--font-weight-regular) var(--font-size-web-body-md)/var(--font-line-height-web-body-body-md) var(--font-type-body), system-ui, sans-serif;
+  letter-spacing: var(--font-letter-spacing-web-body);
+  color: var(--component-table-text-content);
+}
+.zr-table table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+.zr-table caption {
+  position: absolute;
+  width: 0.0625rem;
+  height: 0.0625rem;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.zr-table th {
+  height: 3rem;
+  padding: var(--space-inset-8) 1rem;
+  box-sizing: border-box;
+  background: var(--component-table-background-header);
+  color: var(--component-table-text-header);
+  font: var(--font-weight-semibold) var(--font-size-web-body-md)/var(--font-line-height-web-body-body-md) var(--font-type-body), system-ui, sans-serif;
+  letter-spacing: var(--font-letter-spacing-web-body);
+}
+.zr-table td {
+  height: 4rem;
+  padding: var(--space-inset-8) 1rem;
+  border-top: 0.0625rem solid var(--component-table-border);
+  box-sizing: border-box;
+  background: var(--component-table-background-row-default);
+}
+.zr-table th.zr-table-check,
+.zr-table td.zr-table-check {
+  width: 4rem;
+  text-align: left;
+  padding: var(--space-inset-8) 1.25rem;
+}
+.zr-table th button {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+.zr-table tr[data-selected] td {
+  background: var(--component-table-background-header);
+}
+.zr-table tbody tr:hover td {
+  background: var(--component-table-background-row-hover);
+}
+.zr-table td > img {
+  display: inline-block;
+  object-fit: cover;
+  border-radius: 50%;
+  vertical-align: middle;
+}
+.zr-table :is(th,td) > .zr-table-cell {
+  max-width: 100%;
+  padding: 0;
+  vertical-align: middle;
+}
+.zr-table .zr-table-cell-text {
+  min-width: 0;
+}
+.zr-table .zr-table-cell-text > :is(span,small) {
+  display: block;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

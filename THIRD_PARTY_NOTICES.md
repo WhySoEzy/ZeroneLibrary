@@ -1,0 +1,30 @@
+# Third-party notices
+
+- Lucide icons retain their [catalog license](editions/2.0/LUCIDE-LICENSE).
+- The Lucide license is included in each edition. Third-party marks depicted in artwork remain the property of their respective owners. Inter is recommended and can be obtained separately under its own license.
+- Country flags in CountryFlag and LanguageSwitcher come from [FlagCDN](https://flagcdn.com/). [Flagpedia](https://flagpedia.net/download) identifies these SVGs as public domain. The library embeds the files and makes no runtime CDN requests.
+
+## Devicon
+
+The [Google](https://github.com/devicons/devicon/blob/54cfe13ac10eaa1ef817a343ab0a9437eb3c2e08/icons/google/google-original.svg), [Apple](https://github.com/devicons/devicon/blob/54cfe13ac10eaa1ef817a343ab0a9437eb3c2e08/icons/apple/apple-original.svg) and [GitHub](https://github.com/devicons/devicon/blob/54cfe13ac10eaa1ef817a343ab0a9437eb3c2e08/icons/github/github-original.svg) marks come from [Devicon v2.17.0](https://github.com/devicons/devicon/blob/54cfe13ac10eaa1ef817a343ab0a9437eb3c2e08/LICENSE). Both editions include standalone and embedded copies. The GitHub fill follows the surrounding text color. These marks identify their respective services. Their owners retain trademark rights.
+
+The MIT License (MIT)
+
+Copyright (c) 2015 konpa
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of
+this software and associated documentation files (the "Software"), to deal in
+the Software without restriction, including without limitation the rights to
+use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of
+the Software, and to permit persons to whom the Software is furnished to do so,
+subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS
+FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
+COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
+IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
+CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.

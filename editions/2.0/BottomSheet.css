@@ -1,0 +1,179 @@
+/* BottomSheet styles. Load Inter in the consuming app. */
+.zr-bottom-sheet {
+  --zr-skeleton-highlight: var(--component-bottomsheet-background);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  width: 23.4375rem;
+  max-width: 100%;
+  overflow: clip;
+  border-radius: var(--component-bottomsheet-radiuscorner) var(--component-bottomsheet-radiuscorner) 0 0;
+  background: var(--component-bottomsheet-background);
+  font-family: var(--font-family), system-ui, sans-serif;
+  font-size: var(--font-size-web-body-md);
+  line-height: var(--font-line-height-web-body-body-md);
+  color: var(--component-bottomsheet-text);
+}
+.zr-bottom-sheet * {
+  box-sizing: border-box;
+}
+.zr-sheet-header {
+  display: grid;
+  grid-template-columns: 3rem minmax(0,1fr) 3rem;
+  align-items: center;
+  position: relative;
+  flex: none;
+  min-height: 3rem;
+  margin: 0 var(--space-inset-16);
+}
+.zr-sheet-header h2 {
+  grid-column: 2;
+  grid-row: 1;
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: center;
+  font: var(--font-weight-bold) var(--font-size-app-body-lg)/var(--font-line-height-app-body-body-lg) var(--font-type-body), system-ui, sans-serif;
+  letter-spacing: var(--font-letter-spacing-app-body);
+}
+.zr-sheet-header > .zr-sheet-close {
+  grid-column: 3;
+  grid-row: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  width: 3rem;
+  height: 3rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--component-bottomsheet-icon);
+  cursor: pointer;
+}
+.zr-sheet-header > .zr-sheet-close:focus-visible {
+  outline: 0.125rem solid var(--component-input-border-focus);
+  outline-offset: -0.125rem;
+}
+.zr-sheet-content {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  padding: var(--space-inset-16);
+}
+.zr-sheet-content[data-scrollbar]::after {
+  content: "";
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-end: 0.40625rem;
+  inline-size: 0.25rem;
+  block-size: 6.375rem;
+  max-block-size: 100%;
+  border-radius: 6.1875rem;
+  background: var(--bg-surface-tertiary);
+  pointer-events: none;
+}
+.zr-sheet-content > .zr-sheet-skeleton {
+  flex: none;
+  height: 20rem;
+}
+.zr-sheet-skeleton {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 1.5rem;
+  width: 100%;
+  min-height: 0;
+}
+.zr-sheet-skeleton > .zr-skeleton {
+  flex: 0 1 auto;
+  min-height: 0;
+}
+.zr-bottom-sheet[data-header-only] {
+  border-radius: 0;
+}
+.zr-sheet-handle {
+  display: block;
+  flex: none;
+  width: 2.5rem;
+  height: 0.25rem;
+  margin: 0.625rem auto;
+  border-radius: 0.625rem;
+  background: var(--bg-surface-tertiary);
+}
+.zr-visually-hidden {
+  position: absolute;
+  width: 0.0625rem;
+  height: 0.0625rem;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.zr-sheet-placeholder {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  font: var(--font-weight-bold) var(--font-size-web-body-xl)/var(--font-line-height-web-body-body-xl) var(--font-family), system-ui, sans-serif;
+}
+.zr-sheet-home-indicator {
+  display: flex;
+  flex: none;
+  align-items: flex-end;
+  justify-content: center;
+  height: 2.125rem;
+  padding-bottom: 0.5rem;
+}
+.zr-sheet-home-indicator > span {
+  width: 8.375rem;
+  height: 0.3125rem;
+  border-radius: 6.25rem;
+  background: var(--bg-surface-pure-black);
+}
+.zr-sheet-header > .zr-sheet-divider {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  grid-column: 1 / -1;
+  width: 100%;
+  max-width: none;
+}
+.zr-sheet-header > .zr-sheet-divider::after {
+  top: auto;
+  bottom: 0;
+  height: 0.0625rem;
+  background: var(--border-base-primary);
+}
+.zr-sheet-leading {
+  display: inline-flex;
+  grid-column: 1;
+  grid-row: 1;
+  align-items: center;
+  height: 3rem;
+  color: var(--component-bottomsheet-icon);
+}
+.zr-sheet-header :is(.zr-sheet-leading,.zr-sheet-close) > :is(svg,img) {
+  width: 1.5rem;
+  height: 1.5rem;
+  flex: none;
+}
+
+/* Optional host for the inline surface. The app opens the dialog with showModal(). */
+dialog.zr-bottom-sheet-overlay {
+  box-sizing: border-box;
+  margin: auto auto 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  max-width: 100%;
+  max-height: 100dvh;
+  overflow: auto;
+}
+dialog.zr-bottom-sheet-overlay::backdrop {
+  background: var(--bg-overlay-primary);
+}

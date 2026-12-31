@@ -1,0 +1,394 @@
+{
+  "commands": [
+    {
+      "group": "Getting started",
+      "name": "init",
+      "id": "init",
+      "args": "",
+      "description": "Install an entire edition with components, assets, styles and project guidance.",
+      "options": [
+        "edition",
+        "path",
+        "dry-run",
+        "yes",
+        "json"
+      ],
+      "examples": [
+        "npx zerone init --edition 2.0-lite --path src/zerone"
+      ]
+    },
+    {
+      "group": "Getting started",
+      "name": "add",
+      "id": "add",
+      "args": "<component...>",
+      "description": "Copy only the requested components and their dependencies. Existing edits are kept.",
+      "options": [
+        "edition",
+        "path",
+        "dry-run",
+        "yes",
+        "json"
+      ],
+      "examples": [
+        "npx zerone add button modal --edition 2.0-lite",
+        "npx zerone add chart --dry-run"
+      ]
+    },
+    {
+      "group": "Discovery",
+      "name": "list",
+      "id": "list",
+      "args": "",
+      "description": "Browse available components. Search by purpose or filter by category.",
+      "options": [
+        "edition",
+        "search",
+        "category",
+        "json"
+      ],
+      "examples": [
+        "npx zerone list --category navigation",
+        "npx zerone list --search input"
+      ]
+    },
+    {
+      "group": "Discovery",
+      "name": "info",
+      "id": "info",
+      "args": "<component>",
+      "description": "Inspect props, defaults, sizing, composition, dependencies and a usage example.",
+      "options": [
+        "edition",
+        "json"
+      ],
+      "examples": [
+        "npx zerone info button",
+        "npx zerone info sidebar --json"
+      ]
+    },
+    {
+      "group": "Project management",
+      "name": "status",
+      "id": "status",
+      "args": "",
+      "description": "Inspect the installation, source, paths, local edits and skill compatibility.",
+      "options": [
+        "json"
+      ],
+      "examples": [
+        "npx zerone status"
+      ]
+    },
+    {
+      "group": "Project management",
+      "name": "doctor",
+      "id": "doctor",
+      "args": "",
+      "description": "Check project setup, missing files, imports, CSS, tokens, icons and skills. Errors return exit code 1.",
+      "options": [
+        "json",
+        "ui"
+      ],
+      "examples": [
+        "npx zerone doctor",
+        "npx zerone doctor --json",
+        "npx zerone doctor --ui --json"
+      ]
+    },
+    {
+      "group": "Project management",
+      "name": "move",
+      "id": "move",
+      "args": "<folder>",
+      "description": "Move tracked files and assets to a new location under src/. Review custom imports afterwards.",
+      "options": [
+        "dry-run",
+        "yes",
+        "json"
+      ],
+      "examples": [
+        "npx zerone move src/learning-ui --dry-run"
+      ]
+    },
+    {
+      "group": "Project management",
+      "name": "switch",
+      "id": "switch",
+      "args": "",
+      "description": "Change editions while keeping compatible token values. Incompatible edits stop the switch.",
+      "options": [
+        "edition",
+        "strict",
+        "dry-run",
+        "yes",
+        "json"
+      ],
+      "examples": [
+        "npx zerone switch --edition 2.0 --dry-run"
+      ]
+    },
+    {
+      "group": "Updates",
+      "name": "update",
+      "id": "update",
+      "args": "<files...> | --all",
+      "description": "Refresh managed files from the installed CLI. Review the plan before applying.",
+      "options": [
+        "edition",
+        "all",
+        "overwrite",
+        "strict",
+        "dry-run",
+        "yes",
+        "json"
+      ],
+      "examples": [
+        "npx zerone update --all --dry-run",
+        "npx zerone update --all --yes --strict --json",
+        "npx zerone update Button.tsx Button.css",
+        "npx zerone update --all"
+      ]
+    },
+    {
+      "group": "Updates",
+      "name": "upgrade",
+      "id": "upgrade",
+      "args": "",
+      "description": "Fetch the latest stable release for your installation channel and review new components and tokens. With --yes, accept the proposed additions.",
+      "options": [
+        "yes",
+        "json",
+        "strict"
+      ],
+      "examples": [
+        "npx zerone upgrade"
+      ]
+    },
+    {
+      "group": "Token management",
+      "name": "theme set",
+      "id": "theme-set",
+      "args": "",
+      "description": "Customize the installed palette or font in place. Preview values before applying.",
+      "options": [
+        "color",
+        "palette",
+        "font",
+        "dry-run",
+        "yes",
+        "json"
+      ],
+      "examples": [
+        "npx zerone theme set --color \"#006B5F\" --font \"Be Vietnam Pro\" --dry-run",
+        "npx zerone theme set --color \"#006B5F\" --yes",
+        "npx zerone theme set --palette secondary --color \"#245580\" --dry-run"
+      ]
+    },
+    {
+      "group": "Token management",
+      "name": "token list",
+      "id": "token-list",
+      "args": "",
+      "description": "Read actual CSS variables and values from the installed theme, including renamed groups.",
+      "options": [
+        "group",
+        "search",
+        "json"
+      ],
+      "examples": [
+        "npx zerone token list --search surface",
+        "npx zerone token list --group color/primary"
+      ]
+    },
+    {
+      "group": "Token management",
+      "name": "token group list",
+      "id": "token-group-list",
+      "args": "",
+      "description": "Find current token paths and the number of variables in each group.",
+      "options": [
+        "search",
+        "json"
+      ],
+      "examples": [
+        "npx zerone token group list"
+      ]
+    },
+    {
+      "group": "Token management",
+      "name": "token group add",
+      "id": "token-group-add",
+      "args": "<group>",
+      "description": "Restore a pruned token group and the variables it needs.",
+      "options": [
+        "and",
+        "dry-run",
+        "yes",
+        "json"
+      ],
+      "examples": [
+        "npx zerone token group add color/primary --and color/red --dry-run"
+      ]
+    },
+    {
+      "group": "Token management",
+      "name": "token rename",
+      "id": "token-rename",
+      "args": "<from> to <to>",
+      "description": "Rename a token path and its references. Future updates reuse the mapping.",
+      "options": [
+        "and",
+        "apply",
+        "dry-run",
+        "yes",
+        "json"
+      ],
+      "examples": [
+        "npx zerone token rename color/primary to color/academy --dry-run",
+        "npx zerone token rename color/primary to color/academy --and color/red to color/coral"
+      ]
+    },
+    {
+      "group": "Cleanup",
+      "name": "prune",
+      "id": "prune",
+      "args": "",
+      "description": "Preview unused components and tokens by default. Review dynamic usage before applying.",
+      "options": [
+        "apply",
+        "verbose",
+        "json",
+        "dry-run",
+        "yes"
+      ],
+      "examples": [
+        "npx zerone prune",
+        "npx zerone prune --verbose",
+        "npx zerone prune --apply"
+      ]
+    },
+    {
+      "group": "Cleanup",
+      "name": "prune undo",
+      "id": "prune-undo",
+      "args": "",
+      "description": "Restore the last applied prune and the previous installation record.",
+      "options": [
+        "dry-run",
+        "yes",
+        "json"
+      ],
+      "examples": [
+        "npx zerone prune undo --dry-run",
+        "npx zerone prune undo"
+      ]
+    },
+    {
+      "group": "Agent skill",
+      "name": "skill install",
+      "id": "skill-install",
+      "args": "[claude]",
+      "description": "Install the bundled skill in .agents/skills or select Claude Code explicitly.",
+      "options": [],
+      "examples": [
+        "npx zerone skill install",
+        "npx zerone skill install claude"
+      ]
+    },
+    {
+      "group": "Agent skill",
+      "name": "skill update",
+      "id": "skill-update",
+      "args": "[claude]",
+      "description": "Refresh a standalone project skill from the stable release. Locally edited files are preserved.",
+      "options": [
+        "yes",
+        "json",
+        "strict"
+      ],
+      "examples": [
+        "npx zerone skill update",
+        "npx zerone skill update claude"
+      ]
+    }
+  ],
+  "options": {
+    "edition": [
+      "<edition>",
+      "Use 2.0 or 2.0-lite. Required for a first install and for switch."
+    ],
+    "path": [
+      "<folder>",
+      "Choose a location under src/ on first install. The default is src/zerone."
+    ],
+    "search": [
+      "<text>",
+      "Match component names, categories and keywords, or token paths."
+    ],
+    "category": [
+      "<name>",
+      "Filter by category, for example navigation, forms or feedback."
+    ],
+    "color": [
+      "<hex>",
+      "Set the selected Global palette from a hex seed at shade 700. Quote the hex value."
+    ],
+    "palette": [
+      "<name>",
+      "Choose primary (default), secondary or tertiary with --color. Additional palettes leave interaction roles intact."
+    ],
+    "strict": [
+      "",
+      "Return exit code 1 for skips, conflicts or cancellation. A clean preview exits 0."
+    ],
+    "font": [
+      "<family>",
+      "Set the Global font family. Load the font separately in the app."
+    ],
+    "group": [
+      "<path>",
+      "Limit results to a token group such as color/primary."
+    ],
+    "all": [
+      "",
+      "Refresh all files in the current installation scope."
+    ],
+    "overwrite": [
+      "",
+      "Include locally edited files for interactive review. Cannot be combined with --yes."
+    ],
+    "apply": [
+      "",
+      "Apply a prune plan or the short token rename syntax after confirmation."
+    ],
+    "and": [
+      "",
+      "Separate pairs or groups in a batch."
+    ],
+    "dry-run": [
+      "",
+      "Show the plan without changing the project or installing packages."
+    ],
+    "yes": [
+      "",
+      "Accept ordinary confirmations. Does not override file protection."
+    ],
+    "ui": [
+      "",
+      "Review JSX composition, app styles, accessibility and theme token contrast without editing files."
+    ],
+    "json": [
+      "",
+      "Print a report. For updates, switches and theme changes use --dry-run or --yes."
+    ],
+    "verbose": [
+      "",
+      "Include individual component and token names."
+    ],
+    "help": [
+      "",
+      "Show usage and examples for a command."
+    ]
+  }
+}

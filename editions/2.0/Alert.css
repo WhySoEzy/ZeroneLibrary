@@ -1,0 +1,75 @@
+/* Alert styles. Load Inter in the consuming app. */
+.zr-alert {
+  --alert-border-color: var(--component-alert-border-info);
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: var(--space-gap-8);
+  width: 100%;
+  min-width: 0;
+  padding: var(--space-inset-8) var(--space-inset-8) var(--space-inset-8) var(--space-inset-12);
+  border: 0;
+  outline: 0.03125rem solid var(--alert-border-color);
+  outline-offset: -0.03125rem;
+  border-radius: var(--component-alert-radiuscorner);
+  background: var(--component-alert-background-info);
+  color: var(--component-alert-text);
+  font: var(--font-weight-regular) var(--font-size-web-body-md)/var(--font-line-height-web-body-body-md) var(--font-type-body), system-ui, sans-serif;
+  letter-spacing: var(--font-letter-spacing-web-body);
+}
+.zr-alert * {
+  box-sizing: border-box;
+}
+.zr-alert[data-tone="error"] {
+  background: var(--component-alert-background-error);
+  --alert-border-color: var(--component-alert-border-error);
+}
+.zr-alert[data-tone="success"] {
+  background: var(--component-alert-background-success);
+  --alert-border-color: var(--component-alert-border-success);
+}
+.zr-alert[data-tone="warning"] {
+  background: var(--component-alert-background-warning);
+  --alert-border-color: var(--component-alert-border-warning);
+}
+.zr-alert-icon {
+  display: inline-flex;
+  flex: none;
+  align-self: flex-start;
+  color: var(--text-status-link-primary);
+}
+.zr-alert[data-tone="error"] .zr-alert-icon {
+  color: var(--support-error-primary);
+}
+.zr-alert[data-tone="success"] .zr-alert-icon {
+  color: var(--support-success-primary);
+}
+.zr-alert[data-tone="warning"] .zr-alert-icon {
+  color: var(--icon-status-warning-primary);
+}
+.zr-alert-content {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-gap-4);
+}
+.zr-alert-content strong {
+  font-size: var(--font-size-web-body-md);
+  font-weight: var(--font-weight-bold);
+}
+.zr-alert-wrapper {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--space-gap-8);
+  min-width: 0;
+  padding: var(--space-inset-8) var(--space-inset-4) var(--space-inset-8) 0;
+}
+.zr-alert .zr-alert-close {
+  align-self: stretch;
+  height: auto;
+  padding: var(--space-inset-8);
+  box-sizing: content-box;
+  color: var(--component-alert-icon);
+}

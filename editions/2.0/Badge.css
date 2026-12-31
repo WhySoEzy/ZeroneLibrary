@@ -1,0 +1,43 @@
+/* Badge styles. Load Inter in the consuming app. */
+.zr-badge {
+  box-sizing: border-box;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-inset-2) var(--space-inset-8);
+  border: 0.0625rem solid var(--component-badge-border);
+  border-radius: var(--component-badge-radiuscorner);
+  background: var(--component-badge-background-negative);
+  color: var(--component-badge-text-inverse);
+  font: var(--font-weight-semibold) var(--font-size-web-body-sm)/var(--font-line-height-web-body-body-sm) var(--font-type-body), system-ui, sans-serif;
+  letter-spacing: var(--font-letter-spacing-web-body);
+}
+.zr-badge * {
+  box-sizing: border-box;
+}
+.zr-badge[data-variant="dot"] {
+  width: 0.5rem;
+  height: 0.5rem;
+  padding: 0;
+}
+.zr-badge[data-tone="positive"] {
+  background: var(--component-badge-background-positive);
+}
+.zr-badge[data-tone="normal"] {
+  background: var(--component-badge-background-normal);
+  color: var(--component-badge-text-default);
+}
+.zr-badge[data-tone="warning"] {
+  background: var(--component-badge-background-warning);
+}
+.zr-badge[data-tone="inprogress"] {
+  background: var(--component-badge-background-inprogress);
+}
+.zr-badge[data-tone="info"] {
+  background: var(--component-badge-background-info);
+}
+.zr-badge[data-variant="number"] {
+  border: 0;
+  box-shadow: inset 0 0 0 0.0625rem var(--component-badge-border);
+}

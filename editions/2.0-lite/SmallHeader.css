@@ -1,0 +1,25 @@
+/* SmallHeader styles. Load Inter in the consuming app. */
+.zr-small-header {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+  min-width: 0;
+  font: var(--font-weight-medium) var(--font-size-web-body-md)/var(--font-line-height-web-body-body-md) var(--font-type-body), system-ui, sans-serif;
+  letter-spacing: var(--font-letter-spacing-web-body);
+  color: var(--text-base-primary);
+}
+.zr-small-header-label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.zr-small-header[data-uppercase] .zr-small-header-label {
+  text-transform: uppercase;
+}
+.zr-small-header[data-secondary] .zr-small-header-label {
+  color: var(--text-base-tertiary);
+}

@@ -1,0 +1,102 @@
+/* Tag styles. Load Inter in the consuming app. */
+.zr-tag {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 1.75rem;
+  padding: var(--space-inset-4) var(--space-inset-2);
+  border-radius: var(--component-tag-radiuscorner-rounded);
+  background: var(--component-tag-background-default);
+  color: var(--component-tag-text-default);
+  font: var(--font-weight-medium) var(--font-size-web-body-md)/var(--font-line-height-web-body-body-md) var(--font-type-body), system-ui, sans-serif;
+  letter-spacing: var(--font-letter-spacing-web-body);
+  white-space: nowrap;
+}
+.zr-tag[data-pill] {
+  border-radius: var(--component-tag-radiuscorner-pill);
+}
+.zr-tag[data-inverse] {
+  background: var(--component-tag-background-inverse);
+}
+.zr-tag[data-selected] {
+  background: var(--component-tag-background-active);
+  color: var(--component-tag-text-active);
+  box-shadow: inset 0 0 0 0.0625rem var(--component-tag-border-active);
+}
+.zr-tag-content {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-gap-4);
+  padding-inline: var(--space-inset-8);
+}
+.zr-tag[data-tone] {
+  padding-inline: 0;
+  background: var(--bg-surface-secondary);
+  color: var(--text-base-primary);
+}
+.zr-tag[data-tone="positive"] {
+  background: var(--bg-dim-green-primary);
+  color: var(--text-status-success-primary);
+}
+.zr-tag[data-tone="negative"] {
+  background: var(--bg-dim-red-primary);
+  color: var(--text-status-error-primary);
+}
+.zr-tag[data-tone="warning"] {
+  background: var(--bg-dim-yellow-primary);
+  color: var(--text-status-warning-primary);
+}
+.zr-tag[data-tone="info"] {
+  background: var(--bg-dim-blue-primary);
+  color: var(--text-status-link-primary);
+}
+.zr-tag[data-tone="inprogress"] {
+  background: var(--bg-dim-orange-primary);
+  color: var(--text-status-inprogress-primary);
+}
+.zr-tag-content > :is(svg, img) {
+  width: 1.25rem;
+  height: 1.25rem;
+  flex: none;
+}
+.zr-tag:not([data-tone]) .zr-tag-content > svg {
+  color: var(--component-tag-icon-default);
+}
+.zr-tag[data-selected]:not([data-tone]) .zr-tag-content > svg {
+  color: var(--component-tag-icon-active);
+}
+.zr-tag-label {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  color: inherit;
+  background: transparent;
+  font: inherit;
+}
+.zr-tag button {
+  cursor: pointer;
+}
+.zr-tag > .zr-tag-image {
+  box-sizing: border-box;
+  margin: 0;
+  border: 0;
+}
+.zr-tag:not([data-pill]) > .zr-tag-image {
+  border-radius: var(--radius-rounded-4);
+}
+.zr-tag[data-pill] > .zr-tag-image {
+  border-radius: var(--component-tag-radiuscorner-pill);
+}
+.zr-tag:not([data-tone],[data-selected]):has(.zr-tag-label[type="button"]):hover {
+  color: var(--component-tag-text-hover);
+  box-shadow: inset 0 0 0 0.0625rem var(--component-tag-border-hover);
+}
+.zr-tag:not([data-tone],[data-selected]):has(.zr-tag-label[type="button"]):hover .zr-tag-content > svg {
+  color: var(--component-tag-icon-hover);
+}
+.zr-tag-label[type="button"]:focus-visible {
+  outline: 0.125rem solid var(--brand-primary);
+  outline-offset: 0.125rem;
+  border-radius: 0.25rem;
+}

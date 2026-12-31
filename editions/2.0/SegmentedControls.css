@@ -1,0 +1,54 @@
+/* SegmentedControls styles. Load Inter in the consuming app. */
+.zr-segments {
+  box-sizing: border-box;
+  display: flex;
+  width: calc(0.5rem + 7.5rem * var(--segment-count,2));
+  max-width: 100%;
+  height: 2.5rem;
+  padding: var(--space-inset-4);
+  border-radius: var(--component-segmented-radiuscorner-base);
+  background: var(--component-segmented-background-base);
+  font: var(--font-weight-semibold) var(--font-size-web-body-md)/var(--font-line-height-web-body-body-lg) var(--font-type-body), system-ui, sans-serif;
+  letter-spacing: var(--font-letter-spacing-web-body);
+}
+.zr-segments button {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-inset-4);
+  border: 0;
+  border-radius: var(--component-segmented-radiuscorner-item-default);
+  color: var(--component-segmented-text-default);
+  background: transparent;
+  font: inherit;
+  cursor: pointer;
+}
+.zr-segments button[aria-pressed="true"] {
+  color: var(--component-segmented-text-active);
+  background: var(--component-segmented-background-active);
+}
+.zr-segments button:not(:disabled):not([aria-pressed="true"]):hover {
+  color: var(--component-segmented-text-hover);
+}
+.zr-segments button:focus-visible {
+  outline: 0.125rem solid var(--brand-primary);
+  outline-offset: -0.125rem;
+}
+.zr-segments button:disabled {
+  opacity: .4;
+  cursor: not-allowed;
+}
+.zr-segments[data-shape="pill"] {
+  border-radius: var(--component-segmented-radiuscorner-item-pill);
+}
+.zr-segments[data-shape="pill"] > button {
+  border-radius: var(--component-segmented-radiuscorner-item-pill);
+}
+.zr-segments[data-item-only] {
+  width: 7.5rem;
+  height: 2rem;
+  padding: 0;
+  background: transparent;
+}

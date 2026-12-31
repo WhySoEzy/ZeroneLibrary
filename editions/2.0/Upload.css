@@ -1,0 +1,90 @@
+/* Upload styles. Load Inter in the consuming app. */
+.zr-upload {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-gap-16);
+  color: var(--text-base-secondary);
+  font: var(--font-weight-regular) var(--font-size-web-body-md)/var(--font-line-height-web-body-body-md) var(--font-type-body), system-ui, sans-serif;
+  letter-spacing: var(--font-letter-spacing-web-body);
+}
+.zr-upload-image {
+  display: flex;
+  position: relative;
+  box-sizing: border-box;
+  width: 6rem;
+  height: 6rem;
+  padding: calc(var(--space-inset-4) - 0.0625rem);
+  background: var(--component-upload-background-default);
+  border: 0.0625rem solid var(--component-upload-border-default);
+  border-radius: var(--component-upload-radiuscorner-outer);
+}
+.zr-upload-image > img {
+  display: block;
+  border-radius: var(--component-upload-radiuscorner-inner);
+  object-fit: cover;
+}
+.zr-upload-image button {
+  position: absolute;
+  right: 0.4375rem;
+  bottom: 0.4375rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 0;
+  border-radius: 50%;
+  padding: var(--space-inset-4);
+  background: var(--bg-surface-primary);
+  color: var(--icon-base-primary);
+  cursor: pointer;
+}
+.zr-upload-add {
+  display: flex;
+  box-sizing: border-box;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: var(--space-gap-8);
+  width: 6rem;
+  height: 6rem;
+  padding: calc(var(--space-inset-8) - var(--number-1px));
+  border: 0.0625rem solid var(--component-upload-border-default);
+  border-radius: var(--component-upload-radiuscorner-outer);
+  color: var(--component-upload-text-default);
+  font: inherit;
+  background: var(--component-upload-background-default);
+  cursor: pointer;
+}
+.zr-upload-add > svg {
+  color: var(--component-upload-icon-default);
+}
+.zr-upload-add:not(:disabled):hover {
+  background: var(--component-upload-background-hover);
+}
+.zr-upload-add:focus-visible {
+  outline: 0.125rem solid var(--brand-primary);
+  outline-offset: 0.125rem;
+}
+.zr-upload[data-variant="file"] .zr-upload-add {
+  flex-direction: row;
+  width: auto;
+  min-width: 6.625rem;
+  height: auto;
+  min-height: 1.75rem;
+  padding: calc(var(--space-inset-4) - 0.0625rem) calc(var(--space-inset-16) - 0.0625rem);
+}
+.zr-upload input[type="file"] {
+  font: inherit;
+  color: inherit;
+  display: none;
+}
+.zr-upload[data-disabled] {
+  opacity: .4;
+}
+.zr-upload small {
+  color: var(--text-base-secondary);
+  font: var(--font-weight-regular) var(--font-size-web-body-sm)/var(--font-line-height-web-body-body-sm) var(--font-type-body), system-ui, sans-serif;
+  letter-spacing: var(--font-letter-spacing-web-body);
+}

@@ -1,0 +1,120 @@
+/* Calendar styles. Load Inter in the consuming app. */
+.zr-calendar {
+  box-sizing: border-box;
+  width: 21.4375rem;
+  max-width: 100%;
+  padding: var(--space-inset-16);
+  border-radius: var(--radius-base-rounded-16);
+  background: var(--bg-surface-primary);
+  box-shadow: var(--effect-shadow-base-elevation-1-position-x) var(--effect-shadow-base-elevation-1-position-y) var(--effect-shadow-base-elevation-1-blur) var(--effect-shadow-base-elevation-1-spread) var(--effect-shadow-base-elevation-1-color);
+  color: var(--text-base-primary);
+  font: var(--font-weight-regular) var(--font-size-web-body-lg)/var(--font-line-height-web-body-body-lg) var(--font-type-body), system-ui, sans-serif;
+  letter-spacing: var(--font-letter-spacing-web-body);
+}
+.zr-calendar * {
+  box-sizing: border-box;
+}
+.zr-calendar[data-dates-only] {
+  width: 19.25rem;
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.zr-calendar header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 1.5rem;
+  margin-bottom: var(--space-gap-8);
+}
+.zr-calendar header button:where(:not(.zr-button)) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+.zr-calendar header .zr-calendar-nav {
+  width: 1.5rem;
+  height: 1.5rem;
+  flex: none;
+}
+.zr-calendar strong {
+  font: var(--font-weight-semibold) var(--font-size-web-body-lg)/var(--font-line-height-web-body-body-lg) var(--font-type-body), system-ui, sans-serif;
+  letter-spacing: var(--font-letter-spacing-web-body);
+}
+.zr-calendar table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+}
+.zr-calendar th {
+  height: 2.5rem;
+  padding: 0;
+  font: var(--font-weight-semibold) var(--font-size-web-body-lg)/var(--font-line-height-web-body-body-lg) var(--font-type-body), system-ui, sans-serif;
+  letter-spacing: var(--font-letter-spacing-web-body);
+  text-align: center;
+}
+.zr-calendar td {
+  padding: 0;
+  height: 2.75rem;
+  text-align: center;
+}
+.zr-calendar td button {
+  width: 100%;
+}
+.zr-calendar button:focus-visible {
+  outline: 0.125rem solid var(--border-brand-primary);
+  outline-offset: 0.125rem;
+}
+.zr-visually-hidden {
+  position: absolute;
+  width: 0.0625rem;
+  height: 0.0625rem;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.zr-calendar thead::after {
+  content: "";
+  display: table-row;
+  height: var(--space-gap-8);
+}
+.zr-calendar header .zr-calendar-heading {
+  font: inherit;
+  width: auto;
+  padding: 0 0.5rem;
+}
+.zr-calendar [data-calendar-jump] {
+  display: flex;
+  gap: var(--space-gap-8);
+  padding: 0.5rem 0;
+}
+.zr-calendar [data-calendar-jump][hidden] {
+  display: none;
+}
+.zr-calendar select,
+.zr-calendar input {
+  min-width: 0;
+  width: 50%;
+  font: inherit;
+  color: inherit;
+  background: var(--bg-surface-primary);
+  border: 0.0625rem solid var(--border-base-primary);
+  border-radius: 0.5rem;
+  padding: 0.25rem 0.5rem;
+}
+.zr-calendar footer {
+  display: flex;
+  justify-content: center;
+  padding-top: var(--space-gap-8);
+}
+.zr-calendar footer button:hover {
+  background: var(--bg-surface-secondary);
+}

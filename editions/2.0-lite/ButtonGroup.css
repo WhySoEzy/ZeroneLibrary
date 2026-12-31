@@ -1,0 +1,42 @@
+/* ButtonGroup styles. Load Inter in the consuming app. */
+.zr-button-group {
+  box-sizing: border-box;
+  display: inline-flex;
+  gap: var(--space-gap-12);
+  width: fit-content;
+  min-width: 0;
+  max-width: 100%;
+  font-family: var(--font-family), system-ui, sans-serif;
+  font-size: var(--font-size-web-body-md);
+  line-height: var(--font-line-height-web-body-body-md);
+}
+.zr-button-group * {
+  box-sizing: border-box;
+}
+.zr-button-group[data-full-width] {
+  width: 100%;
+}
+.zr-button-group[data-direction="horizontal"][data-wrap] {
+  flex-wrap: wrap;
+}
+.zr-button-group > * {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 100%;
+}
+.zr-button-group[data-full-width][data-direction="horizontal"] > * {
+  flex: 1 1 auto;
+}
+.zr-button-group[data-direction="vertical"] {
+  flex-direction: column;
+}
+.zr-button-group > button:not([data-icon-only]) {
+  height: auto;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.zr-button-group[data-joined] {
+  gap: 0.0625rem;
+  overflow: hidden;
+  border-radius: var(--radius-component-button);
+}

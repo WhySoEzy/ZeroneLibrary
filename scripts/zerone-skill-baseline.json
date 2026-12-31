@@ -1,0 +1,143 @@
+{
+  "version": "1.1.1",
+  "files": {
+    "LICENSE": "a1ca6d8c81ba6ea9cda4da125a61875f8e99ba764b24c5b02bd73107f8dbde33",
+    "SKILL.md": "77c5a3be494995eb6212bd59db815eca030f58032b61529f988576534386fb72",
+    "agents/openai.yaml": "a2024fff469bf3e22e178cd4e17a1139d60972cb95aa06dbab80dc2b6c739b97",
+    "assets/2.0-lite/zerone-tokens.css": "6f638def71ca32cca1a7fdc869951201695a126ead56f895cb35738c49091013",
+    "assets/2.0-lite/zerone-typography.css": "b8e282f486ab30f49a014629aa31d0cfeb09ae9da265020e1073fdb51e86723d",
+    "assets/2.0/zerone-tokens.css": "131144fce931ae7310c9fe2ef6b44b9a4c6bd54cecc20c59e34a6e3427e3407e",
+    "assets/2.0/zerone-typography.css": "b8e282f486ab30f49a014629aa31d0cfeb09ae9da265020e1073fdb51e86723d",
+    "references/accessibility.md": "02059af83302d4e020c897938cf63f9147f899816739b8a77bfceab1540909b7",
+    "references/alias-tokens.md": "c2fe704bf0a6f28e17cfb27cbe6313011a86c83e331b3de76cafb943207a9041",
+    "references/cli.md": "eca4b46c6d44c971c3f2faf2c20b2a18c7f7c15a2aba5338f6c426eb01a5fac2",
+    "references/code-quality.md": "e3e5982462e6a7d894cf7f86a61888020890d4692363fe487b86165d91bdde0b",
+    "references/component-selection.md": "bff019ac8db446118b96fc614f5483a9fbbe09a4de54998717b7c00e90df4d06",
+    "references/component-tokens.md": "1561026aa9f8741ec5179e7dc6826593600d24ba2f1d86e05e21445aac6cd9ab",
+    "references/component-usage.md": "997ca8015c8f93415e34806193178052fe9c0fcff0b1cd21ecdda873eba612c0",
+    "references/components.md": "fcb65d843b16b411539e64a29d460d3d02717a0bb71dbecca4abba47ce7c5343",
+    "references/composition-examples.md": "0d5e8a611f2c05dbee5e319c3fa42445953e8e6f9ba7a96d069adc671ca1cbda",
+    "references/global-tokens.md": "22eb810f3c2259ffb0c955c449d8646272bc44e10ed7b30773a909e2fa689858",
+    "references/icons.md": "ceaf1738db8da3870a043469ecebdc4b4a7b74048edec7c9b29c772c9092115c",
+    "references/implementation-audit.md": "c98ba3460ad6340daa46131dc04775bf6bcb3da3d5d7bb8107dd7b759f8d61c9",
+    "references/layout.md": "a9cc0b9b3a1587c65fbb1c4c8cffdfa4cfd9c1eb41a76e4ffcd93ab691bc918a",
+    "references/setup-and-theming.md": "86b7e17ab030b290a1f87ec208258e7c13407d4c4ca58b73158e6c8e20242c4b",
+    "references/theming.md": "3ebc814f682950b13233265ec8ced25402f3ad3a72d493229bde7121158466f1",
+    "references/troubleshooting.md": "cd7005d65c53c87e8ed1c5b3ef5816af6dc7c33904783a9075efa74ab02edfe3",
+    "references/typography.md": "d42b7f90bb2b2622f08f1fdd43e1d74cbc4318c052bc1a32388c2e7856872dd0",
+    "references/visual-design.md": "3a1b05bff02595883b47f3a127f3fa131320870b2f6cfdc8363ffac9d7df44f6",
+    "references/zerone-lite.md": "b686218f902f848622c37d8c19ae9bdfac120040ec6f8e7d81348ec16918d72c"
+  },
+  "legacy": {
+    "SKILL.md": [
+      "e45072663e60a1f1dc1d02f48baf9f9f926922ccc1c3ef4f7796a836c94f72f6",
+      "11d9e2b7bd9e5d5ce106c4386d12fd616298d590170f76c46f019d22f831cb07",
+      "a02539a5daa52520ed456b81e698178a9f86c8c0e01339dc4d646f17a9f9b8f8",
+      "61859c748fd9f985442de7dcab8759fe1cea225f4f0174d6213d8b3cde45b316",
+      "04b2437357a1ad41c84875bc676708d539ef5aeb67ff69ac138aefad0347f844",
+      "8069e001512a81392a95959694c29af0318b9a433545d243d23240f9f5ff0012",
+      "0d2b626423b501b1fae5d8d1aabdbcf270d85586549bdd6c7c57c6a50bb69ad6",
+      "c8fe960458f48128255ab2f727f4f1a7a1101d4c90024512f4ad235a1e497e1b",
+      "8fb09b87b257dd73f0fffe45ef09eeb83913c4dfab5b719fdddcd6b4195206cc"
+    ],
+    "assets/2.0-lite/zerone-tokens.css": [
+      "e11a94b88521252ce469c274743a94923f7231a0071c2ef85d87e9a982ba253a",
+      "1aa45e4fd2de1357f93de164501ab31b5fd57992f45ec3412c1d81f0468c7c92",
+      "446483be72f44923908f7c5b422a406803ff5ea764793969c90ef8d84f8d568f",
+      "ac7e45ab3d52b5df01ad0ae0bb0d59f155440a29031a752a4e08d5d59019144a",
+      "ca88401ae6d79d7334c494fb7eb45c1cade93bc2f4ed7a194917bd227af5d070"
+    ],
+    "assets/2.0/zerone-tokens.css": [
+      "72e2e16173c851b6eceef5704c0da56ad010291e9a48b6c9c2a5802f382c4ab2",
+      "571b09fdc2ce983d9929d5d96d220784d3352b46984055a8e5dd6c8958a2ffa8",
+      "f987d714f66b2373579d3057aeed8029c550338f1168e2ca50075fb1aaec64fb",
+      "77cf1260668994a1606f3e55ed69cb66f8d7990d90f6e134467c5cb42aa9e24d",
+      "9021e372093d991869389a204c2420f2069b6b004b85a783803bf019da8af369",
+      "52659426bac5f09491a59ec12d267cbe3bb120666068ff955d024754eccdb9ec",
+      "52874b91e36392d3435df9d441bdfa05ea9de96c8f20e68128b068162ae15503"
+    ],
+    "references/alias-tokens.md": [
+      "4eeb25e7de05a7283dc1024b10c5089e94651022a6425ce2f2a7fbe5b87006ea",
+      "c2fe704bf0a6f28e17cfb27cbe6313011a86c83e331b3de76cafb943207a9041",
+      "c76c6069c7e9b2f56d1056a69e2fef74638cf73e8cba481e226b958a9fd1c6a0"
+    ],
+    "references/component-tokens.md": [
+      "c8b0e5ddce1ceab0e889b914da20428aa26b855a696728d6287bcc664934b0f8",
+      "2d381b9d33c11cf2b54b60dfb6824bc38a6b8b594ac82261ecf6ac7ca4169aeb",
+      "a066843be8843fefeea46e77d31b4f5140cc91f7e2028904143f5965babc1001"
+    ],
+    "references/component-usage.md": [
+      "f040ae3f9df75f273a4fb463b93d30a2845278e840331707c5fb21af169640ec",
+      "23dc734535bd453f50e2e4645f06e2ed559fb762d012bb8d130259cd0e774d76",
+      "c7266d5bcd51228986376ad699d7216ca0b105aadb1d99b4e2793f497c171408",
+      "9145f99321b0e8e132cad1bb01320ca535b333aadcfda2a752b73ae14ba17d9a",
+      "c950bcb5a08365cc89280b01d118df13efd71606cbf1196cd48f4f743a20d463"
+    ],
+    "references/components.md": [
+      "898b2a26a455b31f193a7c5a739d6acf89d39746ee059332018fb5482cf93ea4",
+      "592b867a0be66265befd693da7dc500cd12808ae2e7864823d2d3cd1b2ec6ae4",
+      "c0865d2fdac9b2226343465c34e94977b96f288631851c4b7813db4efb06b89f",
+      "6fd4368b57576c1392db8e3c3ceb809b6c87e0109c22ab34a75582d5f1cfa512",
+      "6c2fd79a22590279ebb7aff5392221137e43e388e9f9ca2ac4e78b68b5ad4cf6"
+    ],
+    "references/global-tokens.md": [
+      "4022b32d436962a11b356064913d7e38494472fa6b378c122d6871fc2b6a860c"
+    ],
+    "references/icons.md": [
+      "73aa5aa9d1769fad0cb8990d44e95f431b740e51f68d9de63305439397ff4a30"
+    ],
+    "references/implementation-audit.md": [
+      "0e7866cbf69f897f5aa7b11e3ddd183d3e24f06f0664a47992080d9313fca71e",
+      "331a4da4d1401901a11ab9b8a0512b70d10ba3c53216e6da41f16bdf339ed896",
+      "c9abc16e66a7b3165e100f3402c99326cae23017a788d8abcb0bafb2de50973f",
+      "68c79a9a7793834e1f5063a7e11c65ccc11034521af5cb4579d9e8a5b65d9ee9"
+    ],
+    "references/layout.md": [
+      "a1896ac62d97594b686f6d4258beee50d74d7143e2d0425d9e443c0c4b693c0c",
+      "05787dcfb5648016c46fad3c23548728f70957dd31873a430a813331e4cd0604"
+    ],
+    "references/setup-and-theming.md": [
+      "36d16c91a5d64f0604f54e40959e48efedbea2b4a9e08847c4678f1d4391a73c",
+      "a31c830fffc6b4e93e4ba53e2d1a59a998313c054dc2dda6e35448be36300520",
+      "aeaa35258fe297f2fbf22caa90bb0f4227893890964c949ad34c7fca8e58a7d3",
+      "81d9e61ca881cca141c918ac0f040ff2f1f0ec3a1a18d592239061cbae4e7467",
+      "00a7a5d36febf6f8252131a6f9af4fc5b88bd5bd5d316221ddf801d7e31b0875"
+    ],
+    "references/theming.md": [
+      "3934d615752aa14f733d5145cbb23bda29ac052e4bae4627f1526572ecf157f4",
+      "855d567438ac7f0e88747b54bbc3afde9a11b881936a680ef7bb4eaf83fa5f4c",
+      "c1e5c6fedbd7826b7581d5dab657cca895b8a0ff3c3df036941657e3a8a4c224",
+      "9dae35c735d97d0847d7bd98cbeb37fcc9d83ae8fae80db49c59ef6744a01661",
+      "f077961883d08a47247f0082e2eeb604639872d43507dca548ddb15ea468a704",
+      "ce143c90b57438043b11800f969c4fe9973146d0c20f1c7567e9f76892b9dcb6",
+      "e59eae1ce9a22d6e443e3eac75826614c9cbf1326c682ee10634bd7baef47e4d",
+      "95c519dcb7f95bd2fd3a6e32a0726094040ba6c7911e78ff06f8e004dd6c9dce"
+    ],
+    "references/cli.md": [
+      "2be52787cd28b4d4341fcd046566e8275c0cb38e8f20727c3b54b7e4c766407e",
+      "d45ab8b2b31a3c981eb9e75d3a7c62f3db5fb1fc8e6502b1c7925c3e48790800",
+      "9ac9ec7f83711ff130e8139d9be3f435b540739569285cce294c40e1abc0b5ad",
+      "8cfe311474c881a799db5932b30615bb46394c2ccec09b18b6be130a1d85cce1",
+      "2aa21971e820e0c6f965a6a4a848350a3bd1d5b001de1269b27310029ef7bdea",
+      "efa0eb2ac4ef991c6d114835dc916394861474a3d21d752bd8d88866b139f7d2",
+      "6e2e1d671e5a7849198762130892124cd2eda12d2b5a2808cc3407ada29439a7"
+    ],
+    "assets/2.0-lite/zerone-typography.css": [
+      "2bf0edc17360e505ba911781bac8306a4e8f0a8c08eb5e7e1afe6a22c35ce8f9"
+    ],
+    "references/troubleshooting.md": [
+      "f856ff0fec905b6c178612c9f413556e670970cf5d5e3800dd0fc3e03ad6a6eb",
+      "63505f2f282561f759f7a973df8b011554ca9c71298785a64d0216886e5b9946"
+    ],
+    "references/composition-examples.md": [
+      "d9be6a96212769809c69b450a8e7be722ac4cd775120855d67239df7bd5bb5a2",
+      "50478e6745e8ea91279006da952d54d2d3e11d93445e21dd80d1bdd137746991"
+    ],
+    "references/component-selection.md": [
+      "a3cf475114b1312fe71019d7a4b9145c906b639641c81e4efbf14e0fc266406b"
+    ],
+    "references/typography.md": [
+      "77f6c9ffadde1341f35eb0f60d22aebc101590cec1c241d7d1c6a6249b7df5b5"
+    ]
+  }
+}

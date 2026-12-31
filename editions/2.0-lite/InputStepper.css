@@ -1,0 +1,78 @@
+/* InputStepper styles. Load Inter in the consuming app. */
+.zr-stepper {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: var(--space-gap-8);
+  width: 8.5rem;
+  max-width: 100%;
+  font: var(--font-weight-regular) var(--font-size-web-component-input-sm)/var(--font-line-height-web-component-input) var(--font-type-body), system-ui, sans-serif;
+  letter-spacing: var(--font-letter-spacing-web-body);
+  color: var(--text-base-primary);
+}
+.zr-stepper[data-unit-input] {
+  width: var(--number-40px);
+}
+.zr-stepper * {
+  box-sizing: border-box;
+}
+.zr-stepper .zr-stepper-button[data-variant="outline"] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 2.5rem;
+  width: 2.5rem;
+  height: 2.5rem;
+  min-height: 2.5rem;
+  padding: 0;
+  border-width: 0.09375rem;
+  border-radius: var(--radius-component-button);
+}
+.zr-stepper .zr-stepper-button:disabled {
+  opacity: .4;
+  cursor: default;
+}
+.zr-stepper input {
+  flex: 1;
+  width: 0;
+  min-width: 0;
+  height: var(--number-40px);
+  padding: var(--space-inset-8) 0;
+  border: 0;
+  border-radius: var(--radius-component-input);
+  background: var(--bg-surface-secondary);
+  color: var(--text-base-primary);
+  font: inherit;
+  text-align: center;
+  appearance: textfield;
+}
+.zr-stepper input:disabled {
+  background: var(--bg-status-disable-primary);
+  color: var(--text-status-disable-secondary);
+}
+.zr-stepper input[data-background="false"] {
+  background: transparent;
+}
+.zr-stepper input::-webkit-inner-spin-button,
+.zr-stepper input::-webkit-outer-spin-button {
+  appearance: none;
+  margin: 0;
+}
+.zr-stepper input:focus-visible {
+  outline: 0.125rem solid var(--border-brand-primary);
+  outline-offset: 0.125rem;
+}
+.zr-stepper input:focus {
+  caret-color: var(--bg-surface-pure-black);
+}
+.zr-stepper[data-inverse] input:not([data-background="false"]) {
+  background: var(--bg-surface-primary);
+}
+.zr-stepper[data-inverse] input:not([data-background="false"]):disabled {
+  background: var(--bg-surface-primary);
+}
+.zr-stepper[data-inverse] input:not([data-background="false"],:disabled,:focus):hover {
+  background: var(--bg-surface-primary);
+  outline: 0.0625rem solid var(--border-base-primary);
+  outline-offset: 0;
+}

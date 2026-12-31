@@ -1,0 +1,20 @@
+.zr-status-icon > :first-child {
+  fill: currentColor;
+}
+.zr-status-icon > :not(:first-child) {
+  stroke: var(--color-white-500);
+  fill: none;
+}
+
+.zr-status-icon.zr-status-icon-inverse[data-z-icon="info"] {
+  color: var(--color-blue-500);
+}
+.zr-status-icon.zr-status-icon-inverse[data-z-icon="success"] {
+  color: var(--color-green-700);
+}
+.zr-status-icon.zr-status-icon-inverse[data-z-icon="error"] {
+  color: var(--color-red-600);
+}
+.zr-status-icon.zr-status-icon-inverse[data-z-icon="warning"] {
+  color: var(--color-yellow-700);
+}

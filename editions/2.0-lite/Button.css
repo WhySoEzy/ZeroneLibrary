@@ -1,0 +1,348 @@
+/* Button base. Load Inter in the consuming app. */
+.zr-button {
+  --zr-button-icon-size: 1.25rem;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-gap-8);
+  height: 2.5rem;
+  min-height: 2.5rem;
+  padding: 0 var(--space-inset-16);
+  border: 0;
+  border-radius: var(--radius-component-button);
+  background: var(--zr-button-bg);
+  color: var(--zr-button-text);
+  font: var(--font-weight-medium) var(--font-size-web-component-button-sm)/var(--font-line-height-web-component-button) var(--font-type-body), system-ui, sans-serif;
+  letter-spacing: var(--font-letter-spacing-web-body);
+  cursor: pointer;
+}
+.zr-button * {
+  box-sizing: border-box;
+}
+.zr-button:where(:any-link) {
+  text-decoration: none;
+}
+.zr-button > span {
+  display: inline-flex;
+}
+.zr-button > :is(svg, img) {
+  width: 1.25rem;
+  height: 1.25rem;
+  flex-shrink: 0;
+}
+.zr-button > [aria-hidden="true"] {
+  color: var(--zr-button-icon, currentColor);
+}
+.zr-button > [aria-hidden="true"] > :is(svg, img) {
+  width: var(--zr-button-icon-size);
+  height: var(--zr-button-icon-size);
+  flex: none;
+}
+
+/* Sizes and icon-only layout */
+.zr-button:where([data-size="small"]) {
+  height: 2rem;
+  min-height: 2rem;
+  padding: 0 var(--space-inset-8);
+}
+.zr-button:where([data-size="large"]) {
+  height: 3rem;
+  min-height: 3rem;
+  padding: 0 var(--space-inset-24);
+  font-size: var(--font-size-web-component-button-base);
+}
+.zr-button:where([data-icon-only]) {
+  width: 2.5rem;
+  padding: 0;
+  flex: none;
+}
+.zr-button:where([data-icon-only][data-size="small"]) {
+  width: 2rem;
+  padding: var(--space-inset-4);
+}
+.zr-button:where([data-icon-only][data-size="large"]) {
+  width: 3rem;
+  padding: var(--space-inset-12);
+}
+.zr-button:where([data-size="large"], [data-size="medium"][data-icon-only]:not([data-variant="ghost"])) {
+  --zr-button-icon-size: 1.5rem;
+}
+
+/* Variants */
+.zr-button:where([data-variant="outline"], [data-tone="social"]) {
+  border: 0.0625rem solid var(--zr-button-border);
+}
+.zr-button:where([data-variant="outline"]) {
+  box-shadow: none;
+}
+.zr-button:where([data-variant="ghost"]) {
+  width: fit-content;
+  height: auto;
+  min-height: 0;
+  padding: 0;
+}
+.zr-button:where([data-variant="ghost"][data-icon-only]) {
+  width: 1.5rem;
+  height: 1.5rem;
+  min-height: 1.5rem;
+}
+.zr-button:where([data-variant="ghost"][data-icon-only][data-size="small"]) {
+  padding: var(--space-inset-4);
+}
+.zr-button:where([data-variant="ghost"][data-icon-only][data-size="large"]) {
+  padding: var(--space-inset-12);
+}
+
+/* Inverse tones without a dedicated component palette */
+.zr-button:where([data-inverse]) {
+  --zr-button-bg: var(--bg-brand-inverse-primary);
+  --zr-button-bg-hover: var(--bg-brand-inverse-secondary);
+  --zr-button-bg-pressed: var(--bg-brand-inverse-tertiary);
+  --zr-button-text: var(--brand-primary);
+}
+.zr-button:where([data-inverse][data-variant="tonal"]) {
+  --zr-button-bg: var(--bg-dim-white-primary);
+  --zr-button-bg-hover: var(--bg-dim-white-secondary);
+  --zr-button-bg-pressed: var(--bg-dim-white-tertiary);
+  --zr-button-text: var(--text-base-inverse-primary);
+}
+.zr-button:where([data-inverse][data-variant="outline"]) {
+  --zr-button-bg: transparent;
+  --zr-button-bg-hover: var(--bg-dim-white-primary);
+  --zr-button-bg-pressed: var(--bg-dim-white-secondary);
+  --zr-button-border: var(--border-brand-inverse-primary);
+  --zr-button-border-hover: var(--border-brand-inverse-secondary);
+  --zr-button-border-pressed: var(--border-brand-inverse-tertiary);
+  --zr-button-text: var(--text-base-inverse-primary);
+}
+.zr-button:where([data-inverse][data-variant="ghost"]) {
+  --zr-button-bg: transparent;
+  --zr-button-bg-hover: transparent;
+  --zr-button-bg-pressed: transparent;
+  --zr-button-text: var(--text-base-inverse-primary);
+}
+.zr-button:where([data-tone="negative"]) {
+  --brand-primary: var(--support-error-primary);
+}
+.zr-button:where([data-tone="positive"]) {
+  --brand-primary: var(--support-success-primary);
+}
+.zr-button:where([data-tone="social"]) {
+  --zr-button-bg: transparent;
+  --zr-button-bg-hover: transparent;
+  --zr-button-bg-pressed: transparent;
+  --zr-button-border: var(--border-base-primary);
+  --zr-button-border-hover: var(--border-base-secondary);
+  --zr-button-border-pressed: var(--border-base-tertiary);
+  --zr-button-text: var(--text-base-primary);
+  --zr-button-text-hover: var(--text-base-secondary);
+  --zr-button-text-pressed: var(--text-base-primary);
+}
+.zr-button:where([data-tone="social"][data-inverse]) {
+  --zr-button-border: var(--border-brand-inverse-primary);
+}
+
+.zr-button:where([data-tone="social"][data-inverse]:not([data-variant="solid"])) {
+  --zr-button-text: var(--text-base-inverse-primary);
+}
+.zr-button:where([data-tone="social"][data-inverse][data-variant="tonal"]) {
+  --zr-button-bg: var(--bg-dim-white-primary);
+}
+.zr-button:where([data-tone="neutral"][data-inverse][data-variant="outline"]) {
+  --zr-button-border: var(--border-base-primary);
+}
+/* Palette bindings */
+.zr-button:where([data-tone="brand"]:not([data-inverse])[data-variant="solid"]) {
+  --zr-button-bg: var(--bg-brand-primary);
+  --zr-button-text: var(--text-base-inverse-primary);
+  --zr-button-icon: var(--icon-base-inverse-primary);
+  --zr-button-bg-hover: var(--bg-brand-secondary);
+  --zr-button-bg-pressed: var(--bg-brand-tertiary);
+}
+.zr-button:where([data-tone="brand"]:not([data-inverse])[data-variant="outline"]) {
+  --zr-button-bg: transparent;
+  --zr-button-text: var(--text-brand-primary);
+  --zr-button-border: var(--border-brand-primary);
+  border-width: 0.0625rem;
+  --zr-button-icon: var(--icon-brand-primary);
+  --zr-button-bg-hover: var(--bg-dim-brand-primary);
+  --zr-button-icon-hover: var(--icon-brand-secondary);
+  --zr-button-bg-pressed: var(--bg-dim-brand-secondary);
+  --zr-button-border-pressed: var(--border-brand-tertiary);
+  --zr-button-icon-pressed: var(--icon-brand-primary);
+}
+.zr-button:where([data-tone="brand"]:not([data-inverse])[data-variant="tonal"]) {
+  --zr-button-bg: var(--bg-dim-brand-primary);
+  --zr-button-text: var(--text-brand-primary);
+  --zr-button-icon: var(--icon-brand-primary);
+  --zr-button-bg-hover: var(--bg-dim-brand-secondary);
+  --zr-button-bg-pressed: var(--bg-dim-brand-tertiary);
+}
+.zr-button:where([data-tone="brand"]:not([data-inverse])[data-variant="ghost"]) {
+  --zr-button-bg: transparent;
+  --zr-button-text: var(--text-brand-primary);
+  border-radius: var(--radius-base-rounded-8);
+  --zr-button-icon: var(--icon-brand-primary);
+  --zr-button-text-hover: var(--text-brand-secondary);
+  --zr-button-icon-hover: var(--icon-brand-secondary);
+  --zr-button-text-pressed: var(--text-brand-tertiary);
+  --zr-button-icon-pressed: var(--icon-brand-tertiary);
+}
+.zr-button:where([data-tone="brand"][data-inverse][data-variant="solid"]) {
+  --zr-button-bg: var(--bg-brand-inverse-primary);
+  --zr-button-text: var(--text-brand-primary);
+  --zr-button-icon: var(--icon-brand-primary);
+  --zr-button-bg-hover: var(--bg-brand-inverse-secondary);
+  --zr-button-bg-pressed: var(--bg-brand-inverse-tertiary);
+}
+.zr-button:where([data-tone="brand"][data-inverse][data-variant="outline"]) {
+  --zr-button-bg: transparent;
+  --zr-button-text: var(--text-base-inverse-primary);
+  --zr-button-border: var(--border-brand-inverse-primary);
+  --zr-button-icon: var(--icon-base-inverse-primary);
+  --zr-button-bg-hover: var(--bg-dim-white-primary);
+  --zr-button-border-hover: var(--border-brand-inverse-secondary);
+  --zr-button-bg-pressed: var(--bg-dim-white-secondary);
+  --zr-button-border-pressed: var(--border-brand-inverse-tertiary);
+}
+.zr-button:where([data-tone="brand"][data-inverse][data-variant="tonal"]) {
+  --zr-button-bg: var(--bg-dim-white-primary);
+  --zr-button-text: var(--text-base-inverse-primary);
+  --zr-button-icon: var(--icon-base-inverse-primary);
+  --zr-button-bg-hover: var(--bg-dim-white-secondary);
+  --zr-button-bg-pressed: var(--bg-dim-white-tertiary);
+}
+.zr-button:where([data-tone="brand"][data-inverse][data-variant="ghost"]) {
+  --zr-button-bg: transparent;
+  --zr-button-text: var(--text-base-inverse-primary);
+  --zr-button-icon: var(--icon-base-inverse-primary);
+  --zr-button-bg-hover: transparent;
+  --zr-button-bg-pressed: transparent;
+}
+.zr-button:where([data-tone="neutral"]:not([data-inverse])[data-variant="solid"]) {
+  --zr-button-bg: var(--bg-surface-inverse-primary);
+  --zr-button-text: var(--text-base-inverse-primary);
+  --zr-button-icon: var(--icon-base-inverse-primary);
+  --zr-button-bg-hover: var(--bg-surface-inverse-secondary);
+  --zr-button-bg-pressed: var(--bg-surface-inverse-tertiary);
+}
+.zr-button:where([data-tone="neutral"]:not([data-inverse])[data-variant="outline"]) {
+  --zr-button-bg: transparent;
+  --zr-button-text: var(--text-base-primary);
+  --zr-button-border: var(--border-base-primary);
+  --zr-button-icon: var(--icon-base-primary);
+  --zr-button-bg-hover: var(--bg-surface-secondary);
+  --zr-button-bg-pressed: var(--bg-surface-tertiary);
+}
+.zr-button:where([data-tone="neutral"]:not([data-inverse])[data-variant="tonal"]) {
+  --zr-button-bg: var(--bg-surface-secondary);
+  --zr-button-text: var(--text-base-primary);
+  --zr-button-icon: var(--icon-base-primary);
+  --zr-button-bg-hover: var(--bg-surface-tertiary);
+  --zr-button-bg-pressed: var(--bg-surface-quaternary);
+}
+.zr-button:where([data-tone="neutral"]:not([data-inverse])[data-variant="ghost"]) {
+  --zr-button-bg: transparent;
+  --zr-button-text: var(--text-base-primary);
+  border-radius: var(--radius-base-rounded-8);
+  --zr-button-icon: var(--icon-base-primary);
+  --zr-button-text-hover: var(--text-base-secondary);
+}
+.zr-button:where([data-tone="negative"]:not([data-inverse])[data-variant="solid"]) {
+  --zr-button-bg: var(--bg-status-error-primary);
+  --zr-button-text: var(--text-base-inverse-primary);
+  --zr-button-icon: var(--icon-base-inverse-primary);
+  --zr-button-bg-hover: var(--bg-status-error-secondary);
+  --zr-button-bg-pressed: var(--bg-status-error-tertiary);
+}
+.zr-button:where([data-tone="negative"]:not([data-inverse])[data-variant="outline"]) {
+  --zr-button-bg: transparent;
+  --zr-button-text: var(--text-status-error-primary);
+  --zr-button-border: var(--border-status-error-primary);
+  --zr-button-icon: var(--icon-status-error-primary);
+  --zr-button-border-hover: var(--border-status-error-secondary);
+  --zr-button-border-pressed: var(--border-status-error-tertiary);
+}
+.zr-button:where([data-tone="negative"]:not([data-inverse])[data-variant="tonal"]) {
+  --zr-button-bg: var(--bg-dim-red-primary);
+  --zr-button-text: var(--text-status-error-primary);
+  --zr-button-icon: var(--icon-status-error-primary);
+  --zr-button-bg-hover: var(--bg-dim-red-secondary);
+  --zr-button-bg-pressed: var(--bg-dim-red-tertiary);
+}
+.zr-button:where([data-tone="negative"]:not([data-inverse])[data-variant="ghost"]) {
+  --zr-button-bg: transparent;
+  --zr-button-text: var(--text-status-error-primary);
+  --zr-button-icon: var(--icon-status-error-primary);
+}
+.zr-button:where([data-tone="positive"]:not([data-inverse])[data-variant="solid"]) {
+  --zr-button-bg: var(--bg-status-success-primary);
+  --zr-button-text: var(--text-base-inverse-primary);
+  --zr-button-icon: var(--icon-base-inverse-primary);
+  --zr-button-bg-hover: var(--bg-status-success-secondary);
+  --zr-button-bg-pressed: var(--bg-status-success-tertiary);
+}
+.zr-button:where([data-tone="positive"]:not([data-inverse])[data-variant="outline"]) {
+  --zr-button-bg: transparent;
+  --zr-button-text: var(--text-status-success-primary);
+  --zr-button-border: var(--border-status-success-primary);
+  --zr-button-icon: var(--icon-status-success-primary);
+  --zr-button-border-hover: var(--border-status-success-secondary);
+  --zr-button-border-pressed: var(--border-status-success-tertiary);
+}
+.zr-button:where([data-tone="positive"]:not([data-inverse])[data-variant="tonal"]) {
+  --zr-button-bg: var(--bg-dim-green-primary);
+  --zr-button-text: var(--text-status-success-primary);
+  --zr-button-icon: var(--icon-status-success-primary);
+  --zr-button-bg-hover: var(--bg-dim-green-secondary);
+  --zr-button-bg-pressed: var(--bg-dim-green-tertiary);
+}
+.zr-button:where([data-tone="positive"]:not([data-inverse])[data-variant="ghost"]) {
+  --zr-button-bg: transparent;
+  --zr-button-text: var(--text-status-success-primary);
+  --zr-button-icon: var(--icon-status-success-primary);
+}
+.zr-button:where([data-tone="social"]:not([data-inverse])[data-variant="outline"]) {
+  --zr-button-bg: transparent;
+  --zr-button-text: var(--text-base-primary);
+  --zr-button-border: var(--border-base-primary);
+  --zr-button-icon: var(--icon-base-primary);
+  --zr-button-bg-hover: transparent;
+  --zr-button-text-hover: var(--text-base-secondary);
+  --zr-button-border-hover: var(--border-base-secondary);
+  --zr-button-icon-hover: var(--icon-base-secondary);
+  --zr-button-bg-pressed: transparent;
+  --zr-button-text-pressed: var(--text-base-primary);
+  --zr-button-border-pressed: var(--border-base-tertiary);
+  --zr-button-icon-pressed: var(--icon-base-primary);
+}
+
+/* Interaction states */
+.zr-button:where(:not(:disabled):hover) {
+  background: var(--zr-button-bg-hover, var(--zr-button-bg));
+  color: var(--zr-button-text-hover, var(--zr-button-text));
+  border-color: var(--zr-button-border-hover, var(--zr-button-border, currentColor));
+}
+.zr-button:where(:not(:disabled):hover) > [aria-hidden="true"] {
+  color: var(--zr-button-icon-hover, var(--zr-button-icon, currentColor));
+}
+.zr-button:where(:not(:disabled):active) {
+  background: var(--zr-button-bg-pressed, var(--zr-button-bg));
+  color: var(--zr-button-text-pressed, var(--zr-button-text));
+  border-color: var(--zr-button-border-pressed, var(--zr-button-border, currentColor));
+}
+.zr-button:where(:not(:disabled):active) > [aria-hidden="true"] {
+  color: var(--zr-button-icon-pressed, var(--zr-button-icon, currentColor));
+}
+.zr-button:where(:focus-visible) {
+  outline: 0.125rem solid var(--border-brand-primary);
+  outline-offset: 0.125rem;
+}
+.zr-button:where(:disabled) {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+.zr-button:where([data-icon-color="inherit"]) > [aria-hidden="true"] {
+  color: inherit;
+}

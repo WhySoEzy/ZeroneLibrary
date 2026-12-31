@@ -1,0 +1,41 @@
+/* Divider styles. Load Inter in the consuming app. */
+.zr-divider {
+  box-sizing: border-box;
+  position: relative;
+  flex: none;
+  width: var(--divider-length,15rem);
+  max-width: 100%;
+  height: 0;
+  border: 0;
+  font-family: var(--font-family), system-ui, sans-serif;
+  font-size: var(--font-size-web-body-md);
+  line-height: var(--font-line-height-web-body-body-md);
+}
+.zr-divider::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 0.0625rem;
+  background: var(--border-base-primary);
+}
+.zr-divider[data-weight="thin"]::after {
+  height: 0.03125rem;
+}
+.zr-divider[data-orientation="vertical"] {
+  width: 0;
+  height: var(--divider-length,7.5rem);
+}
+.zr-divider[data-orientation="vertical"]::after {
+  width: 0.0625rem;
+  height: 100%;
+}
+.zr-separator {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--icon-base-tertiary);
+  font: var(--font-weight-regular) var(--font-size-web-body-lg)/var(--font-line-height-web-body-body-lg) var(--font-type-body), system-ui, sans-serif;
+  letter-spacing: var(--font-letter-spacing-web-body);
+}

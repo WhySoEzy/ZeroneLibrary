@@ -1,0 +1,217 @@
+/* SelectionControls styles. Load Inter in the consuming app. */
+.zr-selection {
+  --selection-control-size: 1.5rem;
+  display: inline-flex;
+  gap: var(--space-gap-8);
+  align-items: flex-start;
+  font: var(--font-weight-regular) var(--font-size-web-body-md)/var(--font-line-height-web-body-body-md) var(--font-type-body), system-ui, sans-serif;
+  letter-spacing: var(--font-letter-spacing-web-body);
+  color: var(--text-base-primary);
+  cursor: pointer;
+}
+.zr-selection[data-size="small"]:not([data-type="toggle"]) {
+  --selection-control-size: 1.25rem;
+}
+.zr-selection-control {
+  display: inline-flex;
+  position: relative;
+  width: var(--selection-control-size);
+  height: var(--selection-control-size);
+  flex: none;
+  align-items: center;
+  justify-content: center;
+}
+.zr-selection:has(> .zr-selection-label) > .zr-selection-control {
+  min-height: 1lh;
+}
+.zr-selection > .zr-selection-label {
+  padding-block: max(0rem, calc((var(--selection-control-size) - 1lh) / 2));
+}
+.zr-selection[data-label-tone="secondary"]:not([data-disabled]) .zr-selection-label {
+  color: var(--text-base-secondary);
+}
+.zr-selection input {
+  font: inherit;
+  color: inherit;
+  border: 0;
+  padding: 0;
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: inherit;
+  z-index: 1;
+  margin: 0;
+  width: 100%;
+  height: 100%;
+}
+.zr-selection-off {
+  box-sizing: border-box;
+  display: block;
+  width: 1.25rem;
+  height: 1.25rem;
+  border: 0.09375rem solid;
+}
+.zr-selection[data-type="radio"][data-size="small"] :is(.zr-selection-off,.zr-selection-on svg) {
+  width: 1.041667rem;
+  height: 1.041667rem;
+}
+.zr-selection[data-type="radio"] .zr-selection-off {
+  border-color: var(--border-base-secondary);
+  background: var(--bg-surface-primary);
+  border-radius: var(--radius-base-pill);
+}
+.zr-selection[data-type="checkbox"] .zr-selection-off {
+  border-color: var(--border-base-secondary);
+  background: var(--bg-surface-primary);
+  border-radius: var(--radius-base-rounded-4);
+}
+.zr-selection-on {
+  display: none;
+}
+.zr-selection[data-type="radio"] input:checked ~ .zr-selection-off {
+  display: none;
+}
+.zr-selection[data-type="radio"] input:checked ~ .zr-selection-on {
+  display: block;
+}
+.zr-selection :is(img,svg) {
+  display: block;
+}
+.zr-selection .zr-selection-radio-ring {
+  fill: var(--bg-surface-primary);
+  stroke: var(--border-status-info-primary);
+}
+.zr-selection .zr-selection-radio-dot {
+  fill: var(--bg-status-info-primary);
+}
+.zr-selection[data-type="toggle"] .zr-selection-control {
+  width: 2.5rem;
+}
+.zr-selection[data-type="toggle"] .zr-selection-off {
+  width: 2.5rem;
+  height: 1.25rem;
+  border: 0;
+  display: block;
+  position: relative;
+  border-radius: var(--radius-base-pill);
+  background: var(--bg-surface-tertiary);
+  transition: background-color 180ms ease;
+}
+.zr-selection input:focus-visible ~ span {
+  outline: 0.125rem solid var(--brand-primary);
+  outline-offset: 0.125rem;
+  border-radius: var(--radius-base-rounded-4);
+}
+.zr-selection[data-disabled] {
+  cursor: not-allowed;
+  color: var(--text-status-disable-secondary);
+}
+.zr-selection[data-type="checkbox"][data-disabled] .zr-selection-off {
+  border-color: var(--border-status-disable-secondary);
+}
+.zr-selection[data-type="radio"][data-disabled] .zr-selection-off {
+  border-color: var(--border-status-disable-secondary);
+}
+.zr-selection[data-inverse] {
+  --text-base-primary: var(--text-base-inverse-primary);
+  --text-base-secondary: var(--text-base-inverse-secondary);
+  --bg-surface-secondary: var(--bg-surface-inverse-primary);
+}
+.zr-selection[data-reverse] {
+  flex-direction: row-reverse;
+}
+.zr-selection[data-type="checkbox"] :is(.zr-selection-off,.zr-selection-on) {
+  position: absolute;
+  display: block;
+  transition: opacity 160ms ease,transform 160ms ease;
+}
+.zr-selection[data-type="checkbox"] .zr-selection-on {
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  width: 1.25rem;
+  height: 1.25rem;
+  border: 0.09375rem solid var(--border-status-info-primary);
+  border-radius: var(--radius-base-rounded-4);
+  background: var(--bg-status-info-primary);
+  opacity: 0;
+  transform: scale(.75);
+  color: var(--icon-base-inverse-primary);
+}
+.zr-selection[data-type="checkbox"][data-size="small"] :is(.zr-selection-off,.zr-selection-on) {
+  width: 1.041667rem;
+  height: 1.041667rem;
+}
+.zr-selection[data-type="checkbox"][data-disabled] .zr-selection-on {
+  border-color: var(--border-status-disable-secondary);
+}
+.zr-selection[data-type="checkbox"] input:checked ~ .zr-selection-off {
+  opacity: 0;
+}
+.zr-selection[data-type="checkbox"] input:checked ~ .zr-selection-on {
+  opacity: 1;
+  transform: scale(1);
+}
+.zr-selection[data-type="toggle"] .zr-selection-on {
+  display: none;
+}
+.zr-selection[data-type="toggle"] .zr-selection-off::after {
+  content: '';
+  position: absolute;
+  top: 0.125rem;
+  left: 0.125rem;
+  width: 1rem;
+  height: 1rem;
+  border-radius: 50%;
+  background: var(--bg-surface-primary);
+  transition: transform 180ms ease;
+}
+.zr-selection[data-type="toggle"] input:checked ~ .zr-selection-off {
+  display: block;
+  background: var(--bg-status-success-primary);
+}
+.zr-selection[data-type="toggle"] input:disabled ~ .zr-selection-off {
+  background: var(--bg-status-disable-primary);
+}
+.zr-selection[data-type="toggle"] input:checked ~ .zr-selection-off::after {
+  transform: translateX(1.25rem);
+}
+.zr-selection[data-type="toggle"] input:checked ~ .zr-selection-on {
+  display: none;
+}
+.zr-selection[data-type="toggle"] input:focus-visible ~ .zr-selection-off {
+  border-radius: var(--radius-base-pill);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .zr-selection[data-type="checkbox"] :is(.zr-selection-off,.zr-selection-on),
+  .zr-selection[data-type="toggle"] .zr-selection-off,
+  .zr-selection[data-type="toggle"] .zr-selection-off::after {
+    transition: none;
+  }
+}
+
+.zr-selection-group {
+  min-width: 0;
+  margin: 0;
+  border: 0;
+  padding: 0;
+  color: var(--text-base-primary);
+  font-family: var(--font-family), system-ui, sans-serif;
+}
+.zr-selection-group > legend {
+  padding: 0;
+  margin-bottom: var(--space-gap-8);
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
+.zr-selection-group > div {
+  display: flex;
+  align-items: flex-start;
+  flex-direction: column;
+  gap: var(--space-gap-12);
+}
+.zr-selection-group > div[data-direction="horizontal"] {
+  flex-direction: row;
+  flex-wrap: wrap;
+}

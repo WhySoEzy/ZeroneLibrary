@@ -1,0 +1,111 @@
+/* ProgressStep styles. Load Inter in the consuming app. */
+.zr-progress-steps {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-family), system-ui, sans-serif;
+  color: var(--component-progressstep-label-default);
+  list-style: none;
+}
+.zr-step {
+  position: relative;
+  width: 7rem;
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-gap-4);
+}
+.zr-step-marker {
+  display: flex;
+  align-items: center;
+  gap: var(--space-gap-4);
+  width: 100%;
+  height: 1.5rem;
+}
+.zr-step-circle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  flex: none;
+  border-radius: var(--component-progressstep-radiuscorner);
+  background: var(--component-progressstep-background-default);
+  color: var(--component-progressstep-number);
+  font: var(--font-weight-regular) var(--font-size-web-body-md)/var(--font-line-height-web-body-body-md) var(--font-type-body), system-ui, sans-serif;
+  letter-spacing: var(--font-letter-spacing-web-body);
+}
+.zr-step-line {
+  height: 0.0625rem;
+  flex: 1;
+  background: var(--component-progressstep-line-default);
+}
+.zr-step-line[data-hidden] {
+  visibility: hidden;
+}
+.zr-step-text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+.zr-step-label {
+  font: var(--font-weight-semibold) var(--font-size-web-body-lg)/var(--font-line-height-web-body-body-lg) var(--font-type-body), system-ui, sans-serif;
+  letter-spacing: var(--font-letter-spacing-web-body);
+  color: var(--component-progressstep-label-default);
+}
+.zr-step-description {
+  margin: 0;
+  font: var(--font-weight-regular) var(--font-size-web-body-md)/var(--font-line-height-web-body-body-md) var(--font-type-body), system-ui, sans-serif;
+  letter-spacing: var(--font-letter-spacing-web-body);
+  color: var(--component-progressstep-description-default);
+}
+.zr-step[data-current] .zr-step-circle,
+.zr-step[data-completed] .zr-step-circle {
+  background: var(--component-progressstep-background-success);
+}
+.zr-step[data-current] .zr-step-label,
+.zr-step[data-completed] .zr-step-label {
+  color: var(--component-progressstep-label-success);
+}
+.zr-step[data-completed] .zr-step-circle > svg {
+  color: var(--component-progressstep-icon);
+}
+.zr-step[data-completed] .zr-step-description {
+  color: var(--component-progressstep-description-success);
+}
+.zr-step[data-completed] .zr-step-line {
+  background: var(--component-progressstep-line-success);
+}
+.zr-progress-steps[data-orientation="vertical"] {
+  flex-direction: column;
+  width: 15rem;
+}
+.zr-progress-steps[data-orientation="vertical"] .zr-step {
+  width: 100%;
+  flex-direction: row;
+  align-items: stretch;
+  gap: var(--space-gap-16);
+}
+.zr-progress-steps[data-orientation="vertical"] .zr-step-marker {
+  width: 1.5rem;
+  height: auto;
+  flex-direction: column;
+  padding-bottom: var(--space-inset-4);
+}
+.zr-progress-steps[data-orientation="vertical"] .zr-step-marker > .zr-step-line:first-child {
+  display: none;
+}
+.zr-progress-steps[data-orientation="vertical"] .zr-step-line {
+  width: 0.0625rem;
+  height: auto;
+  min-height: 1.5rem;
+}
+.zr-progress-steps[data-orientation="vertical"] .zr-step-text {
+  flex: 1;
+  min-width: 0;
+  align-items: flex-start;
+  text-align: left;
+  padding-bottom: var(--space-inset-16);
+}

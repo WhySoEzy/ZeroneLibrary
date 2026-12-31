@@ -1,0 +1,10 @@
+[extend]
+useDefault = true
+
+# Generated SHA-256 values for the five token reference files, not API keys.
+[[allowlists]]
+description = "Zerone skill token file checksums"
+condition = "AND"
+paths = ['''(^|/)scripts/zerone-skill-baseline\.json$''']
+regexTarget = "line"
+regexes = ['''^\s*"(assets/2\.0(-lite)?/zerone-tokens\.css|references/(alias|component|global)-tokens\.md)": "[a-f0-9]{64}",?\s*$''']

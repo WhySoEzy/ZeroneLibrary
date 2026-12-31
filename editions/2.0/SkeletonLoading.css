@@ -1,0 +1,69 @@
+/* SkeletonLoading styles. Load Inter in the consuming app. */
+.zr-skeleton {
+  --skeleton-gradient: linear-gradient(95deg,var(--bg-surface-secondary),var(--bg-surface-tertiary),var(--bg-surface-secondary));
+  box-sizing: border-box;
+  width: 14rem;
+  height: 1rem;
+  border-radius: var(--radius-rounded-4);
+  background: var(--skeleton-gradient);
+}
+.zr-skeleton[data-variant="paragraph"] {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  width: 27.5rem;
+  height: auto;
+  background: none;
+}
+.zr-skeleton[data-variant="paragraph"] > span {
+  display: block;
+  height: 1rem;
+  min-width: 0;
+  border-radius: var(--radius-rounded-4);
+  background: var(--skeleton-gradient);
+}
+.zr-skeleton[data-variant="button"] {
+  width: 6.5rem;
+  height: 2.5rem;
+  border-radius: var(--component-button-radiuscorner);
+}
+.zr-skeleton[data-variant="image"] {
+  width: 5rem;
+  height: 5rem;
+  border-radius: var(--radius-rounded-8);
+}
+.zr-skeleton[data-variant="avatar"] {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+}
+.zr-skeleton,
+.zr-skeleton[data-variant="paragraph"] > span {
+  position: relative;
+  overflow: hidden;
+}
+.zr-skeleton[data-animate]:not([data-variant="paragraph"])::after,
+.zr-skeleton[data-animate][data-variant="paragraph"] > span::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg,transparent,color-mix(in srgb,var(--zr-skeleton-highlight, var(--bg-surface-primary)) 65%,transparent),transparent);
+  transform: translateX(-100%);
+  animation: zr-skeleton-shimmer 1.6s linear infinite;
+}
+
+@keyframes zr-skeleton-shimmer {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
+
+@media (prefers-reduced-motion:reduce) {
+  .zr-skeleton[data-animate]::after, .zr-skeleton[data-animate] > span::after {
+    animation: none;
+    content: none;
+  }
+}

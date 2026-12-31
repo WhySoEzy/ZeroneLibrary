@@ -1,0 +1,61 @@
+{
+  "name": "zerone-library-source",
+  "version": "1.1.1",
+  "private": true,
+  "type": "module",
+  "description": "Zerone library CLI for React components, design tokens and AI agent skills",
+  "homepage": "https://dev.zeronelibrary.space/develop/",
+  "repository": {"type":"git","url":"git+https://github.com/WhySoEzy/ZeroneLibrary.git"},
+  "bugs": {"url":"https://github.com/WhySoEzy/ZeroneLibrary/issues"},
+  "author": "Zerone library",
+  "keywords": ["react","typescript","design-tokens","figma","cli","zerone"],
+  "license": "MIT",
+  "bin": {
+    "zerone": "scripts/zerone.mjs"
+  },
+  "files": [
+    "scripts/zerone.mjs",
+    "scripts/zerone-commands.mjs",
+    "scripts/zerone-inspect.mjs",
+    "scripts/zerone-ui.mjs",
+    "scripts/zerone-theme.mjs",
+    "scripts/zerone-contrast.mjs",
+    "scripts/zerone-merge.mjs",
+    "scripts/component-info.json",
+    "scripts/cli-reference.json",
+    "scripts/zerone-components.mjs",
+    "scripts/zerone-paths.mjs",
+    "scripts/zerone-prune.mjs",
+    "scripts/zerone-token-renames.mjs",
+    "scripts/zerone-upgrade.mjs",
+    "scripts/zerone-notify.mjs",
+    "scripts/zerone-managers.mjs",
+    "scripts/zerone-skill-baseline.json",
+    "editions/",
+    "skills/zerone-library/",
+    "THIRD_PARTY_NOTICES.md"
+  ],
+  "scripts": {
+    "test:registry": "node scripts/check-registry.mjs",
+    "pack:cli": "node scripts/pack-cli.mjs",
+    "check": "tsc --noEmit",
+    "generate:cli": "node scripts/generate-cli.mjs",
+    "generate:skill": "node scripts/generate-skill-references.mjs && npm run generate:cli",
+    "test": "node --test",
+    "test:browser": "node scripts/check-responsive.mjs"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "esbuild": "0.28.2",
+    "lucide-react": "1.96.0",
+    "playwright-core": "1.66.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "typescript": "5.9.3"
+  },
+  "dependencies": {
+    "cross-spawn": "7.1.2",
+    "prettier": "3.6.2"
+  }
+}

@@ -1,0 +1,78 @@
+/* TreeSelect styles. Load Inter in the consuming app. */
+.zr-tree,
+.zr-tree ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  font: var(--font-weight-regular) var(--font-size-web-body-md)/var(--font-line-height-web-body-body-lg) var(--font-type-body), system-ui, sans-serif;
+  letter-spacing: var(--font-letter-spacing-web-body);
+  color: var(--text-base-primary);
+}
+.zr-tree {
+  width: 100%;
+  min-width: 0;
+}
+.zr-tree ul[hidden] {
+  display: none;
+}
+.zr-tree-row {
+  background: var(--component-treeselect-background-default);
+  display: flex;
+  align-items: center;
+  min-height: 2rem;
+  box-sizing: border-box;
+  border-radius: var(--component-treeselect-radiuscorner);
+}
+.zr-tree-row:hover {
+  background: var(--component-treeselect-background-hover);
+}
+.zr-tree-row > button {
+  display: flex;
+  align-items: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+.zr-tree-row > .zr-tree-label {
+  flex: 1;
+  min-width: 0;
+  padding-inline: var(--space-inset-8);
+  min-height: 2rem;
+  text-align: left;
+}
+.zr-tree li:not([aria-selected="true"]) > .zr-tree-row > .zr-tree-label {
+  color: var(--component-treeselect-text-child);
+}
+.zr-tree li[aria-expanded]:not([aria-selected="true"]) > .zr-tree-row > .zr-tree-label {
+  color: var(--component-treeselect-text-parent);
+}
+.zr-tree-support-item {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  inline-size: 1.5rem;
+  block-size: 2rem;
+  color: var(--icon-base-secondary);
+}
+.zr-tree-support-item[data-type="line"]::before {
+  content: "";
+  inline-size: 0.0625rem;
+  block-size: 100%;
+  background: var(--border-base-primary);
+}
+.zr-tree li[aria-expanded] > .zr-tree-row > .zr-tree-label {
+  font: var(--font-weight-medium) var(--font-size-web-body-md)/var(--font-line-height-web-body-body-lg) var(--font-type-body), system-ui, sans-serif;
+  letter-spacing: var(--font-letter-spacing-web-body);
+}
+.zr-tree li[aria-selected="true"] > .zr-tree-row {
+  color: var(--brand-primary);
+  background: var(--bg-surface-secondary);
+}
+.zr-tree-row > button:focus-visible {
+  outline: 0.125rem solid var(--brand-primary);
+  outline-offset: 0.125rem;
+}

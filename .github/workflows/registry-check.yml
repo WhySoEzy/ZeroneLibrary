@@ -1,0 +1,32 @@
+name: Rehearse CLI installation
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  install:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        manager: [npm, pnpm, yarn, bun]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Install isolated package manager
+        shell: bash
+        run: |
+          case "${{ matrix.manager }}" in
+            pnpm) npm i --no-save --package-lock=false pnpm@10.32.1 ;;
+            yarn) npm i --no-save --package-lock=false @yarnpkg/cli-dist@4.19.0 ;;
+            bun) npm i --no-save --package-lock=false bun@1 ;;
+          esac
+      - run: npm run test:registry -- ${{ matrix.manager }}

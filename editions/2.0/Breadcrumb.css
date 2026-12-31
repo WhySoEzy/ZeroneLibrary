@@ -1,0 +1,42 @@
+/* Breadcrumb styles. Load Inter in the consuming app. */
+.zr-breadcrumb {
+  box-sizing: border-box;
+  font: var(--font-weight-regular) var(--font-size-web-body-lg)/var(--font-line-height-web-body-body-lg) var(--font-type-body), system-ui, sans-serif;
+  letter-spacing: var(--font-letter-spacing-web-body);
+}
+.zr-breadcrumb * {
+  box-sizing: border-box;
+}
+.zr-breadcrumb ol {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-gap-8);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.zr-breadcrumb li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-gap-8);
+}
+.zr-breadcrumb a {
+  color: var(--text-base-primary);
+  text-decoration: none;
+}
+.zr-breadcrumb a:hover,
+.zr-breadcrumb li[data-state="hover"] > a {
+  color: var(--text-brand-primary);
+  text-decoration: none;
+}
+.zr-breadcrumb [aria-current="page"] {
+  color: var(--text-brand-primary);
+  font: var(--font-weight-bold) var(--font-size-web-body-lg)/var(--font-line-height-web-body-body-lg) var(--font-type-body), system-ui, sans-serif;
+  letter-spacing: var(--font-letter-spacing-web-body);
+}
+.zr-breadcrumb-separator {
+  display: inline-flex;
+  align-items: center;
+  color: var(--icon-base-tertiary);
+}

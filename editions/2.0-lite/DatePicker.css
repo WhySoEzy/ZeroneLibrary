@@ -1,0 +1,55 @@
+/* DatePicker styles. Load Inter in the consuming app. */
+.zr-date-picker {
+  box-sizing: border-box;
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  font-family: var(--font-family), system-ui, sans-serif;
+  font-size: var(--font-size-web-body-md);
+  line-height: var(--font-line-height-web-body-body-md);
+}
+.zr-date-picker * {
+  box-sizing: border-box;
+}
+.zr-date-picker-popup {
+  position: absolute;
+  z-index: 2;
+  top: 4.75rem;
+  left: 0;
+  right: 0;
+}
+.zr-date-picker-popup[hidden] {
+  display: none;
+}
+.zr-date-picker[data-calendar-layout="contained"] {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-gap-8);
+}
+.zr-date-picker[data-calendar-layout="contained"] .zr-date-picker-popup {
+  position: static;
+  width: 100%;
+}
+.zr-date-picker > div > span[data-size] > label {
+  font: var(--font-weight-medium) var(--font-size-web-body-md)/var(--font-line-height-web-body-body-md) var(--font-type-body), system-ui, sans-serif;
+  letter-spacing: var(--font-letter-spacing-web-body);
+}
+
+.zr-date-picker-popup[data-floating] {
+  position: fixed;
+  z-index: 1000;
+  inset: auto;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  max-width: 21.4375rem;
+  max-height: var(--zr-room, none);
+  overflow: auto;
+  overscroll-behavior: contain;
+  border-radius: var(--radius-base-rounded-16);
+  box-shadow: var(--effect-shadow-base-elevation-1-position-x) var(--effect-shadow-base-elevation-1-position-y) var(--effect-shadow-base-elevation-1-blur) var(--effect-shadow-base-elevation-1-spread) var(--effect-shadow-base-elevation-1-color);
+}
+.zr-date-picker-popup[data-floating] > .zr-calendar {
+  box-shadow: none;
+}

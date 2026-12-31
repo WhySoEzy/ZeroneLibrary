@@ -1,0 +1,23 @@
+/* PageControls styles. Load Inter in the consuming app. */
+.zr-page-controls {
+  display: flex;
+  align-items: center;
+  gap: 2.5rem;
+  font: var(--font-weight-regular) var(--font-size-web-body-lg)/var(--font-line-height-web-body-body-lg) var(--font-family), system-ui, sans-serif;
+}
+.zr-page-controls > .zr-page-controls-button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-sizing: border-box;
+  flex: 0 0 2.5rem;
+  width: 2.5rem;
+  height: 2.5rem;
+  min-height: 2.5rem;
+  padding: 0;
+  border-width: 0.09375rem;
+  border-radius: var(--component-button-radiuscorner);
+}
+.zr-page-controls[data-compact] {
+  gap: var(--space-gap-24);
+}

@@ -1,0 +1,130 @@
+/* Tooltip styles. Load Inter in the consuming app. */
+.zr-tooltip {
+  --tooltip-arrow-depth: 0.5rem;
+  --tooltip-surface: var(--bg-surface-primary);
+  display: inline-flex;
+  position: relative;
+  max-width: 100%;
+  font: var(--font-weight-regular) var(--font-size-web-body-md)/var(--font-line-height-web-body-body-md) var(--font-type-body), system-ui, sans-serif;
+  letter-spacing: var(--font-letter-spacing-web-body);
+  color: var(--text-base-primary);
+  filter: drop-shadow(
+    var(--effect-shadow-component-tooltip-position-x)
+    var(--effect-shadow-component-tooltip-position-y)
+    var(--effect-shadow-component-tooltip-blur)
+    var(--effect-shadow-component-tooltip-color)
+  );
+}
+.zr-tooltip[hidden] {
+  display: none;
+}
+.zr-tooltip-body {
+  display: flex;
+  align-items: flex-start;
+  border-radius: var(--radius-base-rounded-8);
+  background: var(--tooltip-surface);
+}
+.zr-tooltip-body > span {
+  padding: var(--space-inset-8);
+}
+.zr-tooltip-body > button {
+  margin: var(--space-inset-8);
+  color: var(--icon-base-primary);
+}
+.zr-tooltip[data-rich] {
+  --tooltip-rich-body-width: 15rem;
+  width: var(--tooltip-rich-body-width);
+}
+.zr-tooltip[data-rich]:is([data-side="left"], [data-side="right"]) {
+  --tooltip-rich-body-width: calc(15rem - var(--tooltip-arrow-depth));
+}
+.zr-tooltip[data-rich] .zr-tooltip-body {
+  flex: 1;
+  min-width: 0;
+}
+.zr-tooltip[data-rich] .zr-tooltip-body > span {
+  flex: 1;
+  min-width: 0;
+}
+.zr-tooltip-arrow {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 0.5rem;
+  height: 0.875rem;
+  top: calc(50% - 0.4375rem);
+  right: -0.5rem;
+  pointer-events: none;
+}
+.zr-tooltip-arrow > span {
+  display: block;
+  flex: none;
+  width: 0.875rem;
+  height: 0.5rem;
+  background: var(--tooltip-surface);
+  mask-position: center;
+  mask-repeat: no-repeat;
+  mask-size: contain;
+  transform: rotate(90deg);
+}
+.zr-tooltip[data-side="right"] .zr-tooltip-arrow {
+  right: auto;
+  left: calc(-1 * var(--tooltip-arrow-depth));
+}
+.zr-tooltip[data-side="right"] .zr-tooltip-arrow > span {
+  transform: rotate(-90deg);
+}
+.zr-tooltip[data-side="bottom"] .zr-tooltip-arrow,
+.zr-tooltip[data-side="top"] .zr-tooltip-arrow {
+  width: 0.875rem;
+  height: 0.5rem;
+  right: auto;
+  left: calc(50% - 0.4375rem);
+}
+.zr-tooltip[data-side="bottom"] .zr-tooltip-arrow {
+  top: -0.5rem;
+}
+.zr-tooltip[data-side="bottom"] .zr-tooltip-arrow > span {
+  transform: none;
+}
+.zr-tooltip[data-side="top"] .zr-tooltip-arrow {
+  top: auto;
+  bottom: -0.5rem;
+}
+.zr-tooltip[data-side="top"] .zr-tooltip-arrow > span {
+  transform: rotate(180deg);
+}
+.zr-tooltip-trigger {
+  position: relative;
+  display: inline-flex;
+}
+.zr-tooltip-trigger > .zr-tooltip[popover] {
+  position: fixed;
+  z-index: 10;
+  inset: auto;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: visible;
+  background: transparent;
+  width: var(--tooltip-rich-body-width,max-content);
+  max-width: min(20rem, calc(100vw - 2rem));
+  overflow-wrap: anywhere;
+}
+.zr-tooltip-trigger > .zr-tooltip .zr-tooltip-body,
+.zr-tooltip-trigger > .zr-tooltip .zr-tooltip-body > span {
+  min-width: 0;
+}
+/* Keep the pointer over the trigger while it crosses the arrow gap. */
+.zr-tooltip-trigger > .zr-tooltip::before {
+  content: '';
+  position: absolute;
+  inset: -0.75rem 0;
+}
+.zr-tooltip-trigger > .zr-tooltip:is([data-side="left"],[data-side="right"])::before {
+  inset: 0 -0.75rem;
+}
+.zr-tooltip-trigger > .zr-tooltip .zr-tooltip-body {
+  position: relative;
+}

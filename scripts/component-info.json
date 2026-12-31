@@ -1,0 +1,3715 @@
+{
+  "accordion": {
+    "symbol": "Accordion",
+    "category": "display",
+    "sizing": "fill",
+    "props": {
+      "title": {
+        "type": "ReactNode",
+        "required": true
+      },
+      "icon": {
+        "type": "'caretDown' | 'plus'",
+        "required": false
+      },
+      "readOnly": {
+        "type": "boolean",
+        "required": false
+      },
+      "onOpenChange": {
+        "type": "(open: boolean) => void",
+        "required": false
+      }
+    },
+    "defaults": {
+      "icon": "'caretDown'",
+      "readOnly": "false"
+    },
+    "dependencies": [
+      "GroupChecks",
+      "Icon"
+    ],
+    "example": "<AccordionGroup expandHitArea><Accordion title=\"Delivery\">Two days</Accordion><Accordion title=\"Returns\">30 days</Accordion></AccordionGroup>",
+    "composition": {
+      "guidance": "Use multiple for independent expansion. In a card with --space-inset-20 horizontal padding, use <AccordionGroup expandHitArea> to extend clicks into the empty side gutters. Keep the padding on the card only. Header text, icons, dividers and content stay aligned. Omit expandHitArea when there is no free space on either side, including nested lists.",
+      "related": [
+        "AccordionGroup"
+      ],
+      "imports": {
+        "Accordion": "Accordion",
+        "AccordionGroup": "Accordion"
+      },
+      "slots": [
+        "title"
+      ],
+      "group": {
+        "parent": "AccordionGroup",
+        "direct": true,
+        "gap": "--space-gap-16",
+        "mode": "single",
+        "options": [
+          "multiple",
+          "expandHitArea"
+        ]
+      }
+    }
+  },
+  "action-button": {
+    "symbol": "ActionButton",
+    "category": "actions",
+    "sizing": "hug",
+    "props": {
+      "tone": {
+        "type": "'brand' | 'destructive' | 'inverse'",
+        "required": false
+      },
+      "iconOnly": {
+        "type": "boolean",
+        "required": false
+      }
+    },
+    "defaults": {
+      "tone": "'brand'",
+      "iconOnly": "false"
+    },
+    "dependencies": [],
+    "example": "<ActionButton>Edit</ActionButton>",
+    "composition": {
+      "guidance": "Name icon-only actions and preserve their hit target.",
+      "related": [],
+      "imports": {
+        "ActionButton": "ActionButton"
+      },
+      "slots": []
+    }
+  },
+  "alert": {
+    "symbol": "Alert",
+    "category": "feedback",
+    "sizing": "fill",
+    "props": {
+      "tone": {
+        "type": "'info' | 'success' | 'warning' | 'error'",
+        "required": false
+      },
+      "title": {
+        "type": "ReactNode",
+        "required": false
+      },
+      "icon": {
+        "type": "ReactNode",
+        "required": false
+      },
+      "closable": {
+        "type": "boolean",
+        "required": false
+      },
+      "onClose": {
+        "type": "() => void",
+        "required": false
+      }
+    },
+    "defaults": {
+      "tone": "'info'",
+      "closable": "false"
+    },
+    "dependencies": [
+      "ZeroneLabels",
+      "CloseButton",
+      "Icon"
+    ],
+    "example": "<Alert title=\"Saved\">Your changes are ready.</Alert>",
+    "composition": {
+      "guidance": "Use tone for meaning and include a readable message.",
+      "related": [],
+      "imports": {
+        "Alert": "Alert"
+      },
+      "slots": [
+        "title",
+        "icon"
+      ]
+    }
+  },
+  "app-bar-header": {
+    "symbol": "AppBarHeader",
+    "category": "navigation",
+    "sizing": "hug",
+    "props": {
+      "title": {
+        "type": "ReactNode",
+        "required": true
+      },
+      "leading": {
+        "type": "ReactNode",
+        "required": false
+      },
+      "trailing": {
+        "type": "ReactNode",
+        "required": false
+      },
+      "inverse": {
+        "type": "boolean",
+        "required": false
+      }
+    },
+    "defaults": {
+      "leading": "<Icon name=\"caretLeft\" />",
+      "inverse": "false"
+    },
+    "dependencies": [
+      "Icon"
+    ],
+    "example": "<AppBarHeader title=\"Orders\" />",
+    "composition": {
+      "guidance": "Use leading and trailing slots for actions.",
+      "related": [],
+      "imports": {
+        "AppBarHeader": "AppBarHeader"
+      },
+      "slots": [
+        "title",
+        "leading",
+        "trailing"
+      ]
+    }
+  },
+  "app-navbar": {
+    "symbol": "AppNavbar",
+    "category": "navigation",
+    "sizing": "hug",
+    "props": {
+      "items": {
+        "type": "AppNavbarItem[]",
+        "required": true
+      },
+      "value": {
+        "type": "string",
+        "required": false
+      },
+      "defaultValue": {
+        "type": "string",
+        "required": false
+      },
+      "onValueChange": {
+        "type": "(value: string) => void",
+        "required": false
+      },
+      "showLabels": {
+        "type": "boolean",
+        "required": false
+      },
+      "itemOnly": {
+        "type": "boolean",
+        "required": false
+      }
+    },
+    "defaults": {
+      "showLabels": "true",
+      "itemOnly": "false"
+    },
+    "dependencies": [
+      "LucideIcon",
+      "ComponentState"
+    ],
+    "example": "<AppNavbar items={[{value:\"home\",label:\"Home\",icon:<LucideIcon name=\"Home\" />}]} />",
+    "composition": {
+      "guidance": "Supply items with icons and labels. Sync the selected value with navigation.",
+      "related": [
+        "LucideIcon"
+      ],
+      "imports": {
+        "AppNavbar": "AppNavbar",
+        "LucideIcon": "LucideIcon"
+      },
+      "slots": [],
+      "collection": "items"
+    }
+  },
+  "avatar": {
+    "symbol": "Avatar",
+    "category": "display",
+    "sizing": "fixed",
+    "props": {
+      "src": {
+        "type": "string",
+        "required": false
+      },
+      "alt": {
+        "type": "string",
+        "required": true
+      },
+      "initials": {
+        "type": "string",
+        "required": false
+      },
+      "icon": {
+        "type": "ReactNode",
+        "required": false
+      },
+      "size": {
+        "type": "20 | 24 | 32 | 40 | 44 | 52 | 64",
+        "required": false
+      },
+      "shape": {
+        "type": "'circle' | 'square'",
+        "required": false
+      },
+      "online": {
+        "type": "boolean",
+        "required": false
+      }
+    },
+    "defaults": {
+      "initials": "'A'",
+      "size": "40",
+      "shape": "'circle'",
+      "online": "false"
+    },
+    "dependencies": [
+      "Badge"
+    ],
+    "example": "<Avatar initials=\"AN\" alt=\"An Nguyen\" />",
+    "composition": {
+      "guidance": "Provide meaningful alt text or empty alt beside an identical name.",
+      "related": [],
+      "imports": {
+        "Avatar": "Avatar"
+      },
+      "slots": [
+        "icon"
+      ]
+    }
+  },
+  "badge": {
+    "symbol": "Badge",
+    "category": "feedback",
+    "sizing": "hug",
+    "props": {
+      "variant": {
+        "type": "'dot' | 'label' | 'number'",
+        "required": false
+      },
+      "tone": {
+        "type": "'negative' | 'positive' | 'normal' | 'warning' | 'inprogress' | 'info'",
+        "required": false
+      },
+      "count": {
+        "type": "number",
+        "required": false
+      },
+      "max": {
+        "type": "number",
+        "required": false
+      }
+    },
+    "defaults": {
+      "variant": "'label'",
+      "tone": "'negative'",
+      "max": "999"
+    },
+    "dependencies": [],
+    "example": "<Badge count={3} />",
+    "composition": {
+      "guidance": "Use counts or notification dots. Use Tag for status text.",
+      "related": [],
+      "imports": {
+        "Badge": "Badge"
+      },
+      "slots": []
+    }
+  },
+  "bottom-sheet": {
+    "symbol": "BottomSheet",
+    "category": "overlays",
+    "sizing": "constrained",
+    "props": {
+      "title": {
+        "type": "ReactNode",
+        "required": true
+      },
+      "open": {
+        "type": "boolean",
+        "required": false
+      },
+      "header": {
+        "type": "'default' | 'handle'",
+        "required": false
+      },
+      "leading": {
+        "type": "ReactNode",
+        "required": false
+      },
+      "closable": {
+        "type": "boolean",
+        "required": false
+      },
+      "closeIcon": {
+        "type": "ReactNode",
+        "required": false
+      },
+      "showDivider": {
+        "type": "boolean",
+        "required": false
+      },
+      "showScrollbar": {
+        "type": "boolean",
+        "required": false
+      },
+      "headerOnly": {
+        "type": "boolean",
+        "required": false
+      },
+      "onClose": {
+        "type": "() => void",
+        "required": false
+      }
+    },
+    "defaults": {
+      "open": "true",
+      "header": "'default'",
+      "closable": "true",
+      "showDivider": "true",
+      "showScrollbar": "false",
+      "headerOnly": "false"
+    },
+    "dependencies": [
+      "ZeroneLabels",
+      "CloseButton",
+      "Divider",
+      "SkeletonContent"
+    ],
+    "example": "<BottomSheet title=\"Filters\">Filters</BottomSheet>",
+    "composition": {
+      "guidance": "Use one backdrop and focus owner. Test dismissal on touch.",
+      "related": [],
+      "imports": {
+        "BottomSheet": "BottomSheet"
+      },
+      "slots": [
+        "title",
+        "leading",
+        "closeIcon"
+      ]
+    }
+  },
+  "brand-logo": {
+    "symbol": "BrandLogo",
+    "category": "display",
+    "sizing": "hug",
+    "props": {
+      "size": {
+        "type": "number",
+        "required": false
+      }
+    },
+    "defaults": {
+      "size": "40"
+    },
+    "dependencies": [
+      "EmbeddedSvg"
+    ],
+    "example": "<BrandLogo />",
+    "composition": {
+      "guidance": "Keep the intrinsic aspect ratio.",
+      "related": [],
+      "imports": {
+        "BrandLogo": "BrandLogo"
+      },
+      "slots": []
+    }
+  },
+  "breadcrumb": {
+    "symbol": "Breadcrumb",
+    "category": "navigation",
+    "sizing": "hug",
+    "props": {
+      "items": {
+        "type": "BreadcrumbItem[]",
+        "required": true
+      },
+      "separator": {
+        "type": "string",
+        "required": false
+      }
+    },
+    "defaults": {
+      "separator": "'/'"
+    },
+    "dependencies": [
+      "Divider"
+    ],
+    "example": "<Breadcrumb items={[{label:\"Orders\"},{label:\"Details\"}]} />",
+    "composition": {
+      "guidance": "Supply ordered navigation items and mark the current destination.",
+      "related": [],
+      "imports": {
+        "Breadcrumb": "Breadcrumb"
+      },
+      "slots": [],
+      "collection": "items"
+    }
+  },
+  "button": {
+    "symbol": "Button",
+    "category": "actions",
+    "sizing": "hug",
+    "props": {
+      "variant": {
+        "type": "'solid' | 'tonal' | 'outline' | 'ghost'",
+        "required": false
+      },
+      "tone": {
+        "type": "'brand' | 'neutral' | 'negative' | 'positive' | 'social'",
+        "required": false
+      },
+      "inverse": {
+        "type": "boolean",
+        "required": false
+      },
+      "size": {
+        "type": "'small' | 'medium' | 'large'",
+        "required": false
+      },
+      "startIcon": {
+        "type": "ReactNode",
+        "required": false
+      },
+      "endIcon": {
+        "type": "ReactNode",
+        "required": false
+      },
+      "iconOnly": {
+        "type": "boolean",
+        "required": false
+      },
+      "iconColor": {
+        "type": "'token' | 'inherit'",
+        "required": false
+      },
+      "href": {
+        "type": "string",
+        "required": false
+      }
+    },
+    "defaults": {
+      "variant": "'solid'",
+      "tone": "'brand'",
+      "inverse": "false",
+      "size": "'small'",
+      "iconColor": "'token'",
+      "iconOnly": "!children && Boolean(startIcon || endIcon)"
+    },
+    "dependencies": [
+      "Icon"
+    ],
+    "example": "<Button size=\"medium\" variant=\"solid\">Continue</Button>",
+    "composition": {
+      "guidance": "Give icon-only buttons an accessible name. Keep standard foreground tokens.",
+      "related": [],
+      "imports": {
+        "Button": "Button"
+      },
+      "slots": [
+        "startIcon",
+        "endIcon"
+      ],
+      "group": {
+        "parent": "ButtonGroup",
+        "direct": true,
+        "gap": "--space-gap-12",
+        "options": [
+          "joined",
+          "wrap",
+          "fullWidth",
+          "direction"
+        ]
+      }
+    }
+  },
+  "button-group": {
+    "symbol": "ButtonGroup",
+    "category": "actions",
+    "sizing": "hug",
+    "props": {
+      "direction": {
+        "type": "'horizontal' | 'vertical'",
+        "required": false
+      },
+      "joined": {
+        "type": "boolean",
+        "required": false
+      },
+      "fullWidth": {
+        "type": "boolean",
+        "required": false
+      },
+      "wrap": {
+        "type": "boolean",
+        "required": false
+      }
+    },
+    "defaults": {
+      "direction": "'horizontal'",
+      "joined": "false",
+      "fullWidth": "false",
+      "wrap": "!joined"
+    },
+    "dependencies": [
+      "Button",
+      "Icon"
+    ],
+    "example": "<ButtonGroup><Button>Cancel</Button><Button>Save</Button></ButtonGroup>",
+    "composition": {
+      "guidance": "Pass buttons directly. Use joined only for a connected set.",
+      "related": [
+        "Button"
+      ],
+      "imports": {
+        "ButtonGroup": "ButtonGroup",
+        "Button": "Button"
+      },
+      "slots": []
+    }
+  },
+  "calendar": {
+    "symbol": "Calendar",
+    "category": "forms",
+    "sizing": "constrained",
+    "props": {
+      "year": {
+        "type": "number",
+        "required": false
+      },
+      "month": {
+        "type": "number",
+        "required": false
+      },
+      "defaultMonth": {
+        "type": "string",
+        "required": false
+      },
+      "value": {
+        "type": "string",
+        "required": false
+      },
+      "defaultValue": {
+        "type": "string",
+        "required": false
+      },
+      "min": {
+        "type": "string",
+        "required": false
+      },
+      "max": {
+        "type": "string",
+        "required": false
+      },
+      "range": {
+        "type": "{ start: string; end: string }",
+        "required": false
+      },
+      "selectionMode": {
+        "type": "'single' | 'range'",
+        "required": false
+      },
+      "defaultRange": {
+        "type": "CalendarRange",
+        "required": false
+      },
+      "onRangeChange": {
+        "type": "(range: CalendarRange) => void",
+        "required": false
+      },
+      "firstWeekday": {
+        "type": "number",
+        "required": false
+      },
+      "locale": {
+        "type": "string",
+        "required": false
+      },
+      "showToday": {
+        "type": "boolean",
+        "required": false
+      },
+      "monthYearLabel": {
+        "type": "string",
+        "required": false
+      },
+      "datesOnly": {
+        "type": "boolean",
+        "required": false
+      },
+      "today": {
+        "type": "string | null",
+        "required": false
+      },
+      "onValueChange": {
+        "type": "(value: string) => void",
+        "required": false
+      },
+      "onMonthChange": {
+        "type": "(year: number, month: number) => void",
+        "required": false
+      }
+    },
+    "defaults": {
+      "defaultValue": "''",
+      "selectionMode": "'single'",
+      "locale": "'en-US'",
+      "showToday": "false",
+      "datesOnly": "false"
+    },
+    "dependencies": [
+      "ZeroneLabels",
+      "CalendarCell",
+      "Icon",
+      "Button",
+      "CalendarModel"
+    ],
+    "example": "<Calendar />",
+    "composition": {
+      "guidance": "Keep month and date values consistent. Use DatePicker for a popup.",
+      "related": [],
+      "imports": {
+        "Calendar": "Calendar"
+      },
+      "slots": []
+    }
+  },
+  "calendar-cell": {
+    "symbol": "CalendarCell",
+    "category": "forms",
+    "sizing": "fixed",
+    "props": {
+      "selected": {
+        "type": "boolean",
+        "required": false
+      },
+      "today": {
+        "type": "boolean",
+        "required": false
+      },
+      "defaultSelected": {
+        "type": "boolean",
+        "required": false
+      },
+      "outside": {
+        "type": "boolean",
+        "required": false
+      },
+      "inRange": {
+        "type": "boolean",
+        "required": false
+      },
+      "rangeEdge": {
+        "type": "'start' | 'end'",
+        "required": false
+      }
+    },
+    "defaults": {
+      "defaultSelected": "false"
+    },
+    "dependencies": [],
+    "example": "<CalendarCell>14</CalendarCell>",
+    "composition": {
+      "guidance": "Use Calendar for a complete date grid.",
+      "related": [],
+      "imports": {
+        "CalendarCell": "CalendarCell"
+      },
+      "slots": []
+    }
+  },
+  "chart": {
+    "symbol": "Chart",
+    "category": "display",
+    "sizing": "flexible",
+    "props": {
+      "variant": {
+        "type": "'pie' | 'donut' | 'rounded-donut' | 'radial' | 'bar' | 'bar-item' | 'tooltip' | 'line' | 'area'",
+        "required": false
+      },
+      "data": {
+        "type": "readonly ChartDatum[]",
+        "required": false
+      },
+      "responsive": {
+        "type": "boolean",
+        "required": false
+      },
+      "width": {
+        "type": "number | string",
+        "required": false
+      },
+      "height": {
+        "type": "number | string",
+        "required": false
+      },
+      "maxBarWidth": {
+        "type": "number | string",
+        "required": false
+      },
+      "value": {
+        "type": "number",
+        "required": false
+      },
+      "valueLabel": {
+        "type": "string",
+        "required": false
+      },
+      "valueFormat": {
+        "type": "'percent' | 'raw'",
+        "required": false
+      },
+      "valueFormatter": {
+        "type": "(value: number, datum: ChartDatum) => string",
+        "required": false
+      },
+      "valueDescription": {
+        "type": "string",
+        "required": false
+      },
+      "valuePosition": {
+        "type": "'inside' | 'outside'",
+        "required": false
+      },
+      "barType": {
+        "type": "'with-value' | 'no-value' | 'multiple'",
+        "required": false
+      },
+      "barState": {
+        "type": "'default' | 'hover'",
+        "required": false
+      },
+      "max": {
+        "type": "number",
+        "required": false
+      },
+      "barLabel": {
+        "type": "string",
+        "required": false
+      },
+      "tooltipTitle": {
+        "type": "string",
+        "required": false
+      }
+    },
+    "defaults": {
+      "variant": "'pie'",
+      "responsive": "false",
+      "value": "80",
+      "valuePosition": "'inside'",
+      "barType": "'with-value'",
+      "barState": "'default'",
+      "max": "100"
+    },
+    "dependencies": [],
+    "example": "<Chart variant=\"bar\" responsive height={220} valueFormat=\"raw\" data={[{label:\"Mon\",value:60}]} />",
+    "composition": {
+      "guidance": "Set the scale and unit. Use raw for counts and percent for ratios.",
+      "related": [],
+      "imports": {
+        "Chart": "Chart"
+      },
+      "slots": [],
+      "collection": "data"
+    }
+  },
+  "close-button": {
+    "symbol": "CloseButton",
+    "category": "actions",
+    "sizing": "fixed",
+    "props": {
+      "size": {
+        "type": "16 | 20 | 24 | 28 | 32",
+        "required": false
+      },
+      "fill": {
+        "type": "boolean",
+        "required": false
+      },
+      "glyph": {
+        "type": "'x'",
+        "required": false
+      },
+      "decorative": {
+        "type": "boolean",
+        "required": false
+      }
+    },
+    "defaults": {
+      "size": "32",
+      "fill": "true",
+      "decorative": "false"
+    },
+    "dependencies": [
+      "ZeroneLabels",
+      "Icon"
+    ],
+    "example": "<CloseButton aria-label=\"Close filters\" />",
+    "composition": {
+      "guidance": "Provide a target-specific accessible name and dismissal handler.",
+      "related": [],
+      "imports": {
+        "CloseButton": "CloseButton"
+      },
+      "slots": []
+    }
+  },
+  "combo-field": {
+    "symbol": "ComboField",
+    "category": "forms",
+    "sizing": "fill",
+    "props": {
+      "inverse": {
+        "type": "boolean",
+        "required": false
+      },
+      "outline": {
+        "type": "boolean",
+        "required": false
+      },
+      "label": {
+        "type": "string",
+        "required": true
+      },
+      "labelIcon": {
+        "type": "ReactNode",
+        "required": false
+      },
+      "prefix": {
+        "type": "ReactNode",
+        "required": true
+      },
+      "prefixIcon": {
+        "type": "ReactNode",
+        "required": false
+      },
+      "prefixLabel": {
+        "type": "string",
+        "required": false
+      },
+      "prefixOptions": {
+        "type": "DropdownOption[]",
+        "required": false
+      },
+      "prefixValue": {
+        "type": "string",
+        "required": false
+      },
+      "prefixMenuMinWidth": {
+        "type": "number",
+        "required": false
+      },
+      "portalContainer": {
+        "type": "HTMLElement | null",
+        "required": false
+      },
+      "onPrefixValueChange": {
+        "type": "(value: string) => void",
+        "required": false
+      },
+      "onPrefixClick": {
+        "type": "() => void",
+        "required": false
+      },
+      "helperText": {
+        "type": "string",
+        "required": false
+      },
+      "clearable": {
+        "type": "boolean",
+        "required": false
+      },
+      "size": {
+        "type": "'small' | 'medium' | 'large'",
+        "required": false
+      },
+      "status": {
+        "type": "'default' | 'error' | 'success'",
+        "required": false
+      }
+    },
+    "defaults": {
+      "inverse": "false",
+      "outline": "false",
+      "prefixMenuMinWidth": "100",
+      "clearable": "true",
+      "size": "'medium'",
+      "status": "'default'"
+    },
+    "dependencies": [
+      "ZeroneLabels",
+      "ClearTextControl",
+      "CloseButton",
+      "Divider",
+      "Dropdown",
+      "Label",
+      "Icon"
+    ],
+    "example": "<ComboField label=\"Amount\" prefix=\"USD\" />",
+    "composition": {
+      "guidance": "Use prefixOptions for selectable prefixes. Verify the popup inside dialogs.",
+      "related": [],
+      "imports": {
+        "ComboField": "ComboField"
+      },
+      "slots": [
+        "labelIcon",
+        "prefix",
+        "prefixIcon"
+      ]
+    }
+  },
+  "date-field": {
+    "symbol": "DateField",
+    "category": "forms",
+    "sizing": "fill",
+    "props": {
+      "inverse": {
+        "type": "boolean",
+        "required": false
+      },
+      "outline": {
+        "type": "boolean",
+        "required": false
+      },
+      "label": {
+        "type": "string",
+        "required": true
+      },
+      "labelIcon": {
+        "type": "ReactNode",
+        "required": false
+      },
+      "range": {
+        "type": "boolean",
+        "required": false
+      },
+      "endValue": {
+        "type": "string",
+        "required": false
+      },
+      "defaultEndValue": {
+        "type": "string",
+        "required": false
+      },
+      "onEndChange": {
+        "type": "ChangeEventHandler<HTMLInputElement>",
+        "required": false
+      },
+      "size": {
+        "type": "'small' | 'medium' | 'large'",
+        "required": false
+      },
+      "helperText": {
+        "type": "string",
+        "required": false
+      },
+      "status": {
+        "type": "'default' | 'error' | 'success'",
+        "required": false
+      },
+      "onCalendarClick": {
+        "type": "() => void",
+        "required": false
+      }
+    },
+    "defaults": {
+      "inverse": "false",
+      "outline": "false",
+      "range": "false",
+      "size": "'medium'",
+      "status": "'default'"
+    },
+    "dependencies": [
+      "ZeroneLabels",
+      "Label",
+      "Icon"
+    ],
+    "example": "<DateField label=\"Due date\" onCalendarClick={() => {}} />",
+    "composition": {
+      "guidance": "Connect onCalendarClick or use DatePicker for an integrated calendar.",
+      "related": [],
+      "imports": {
+        "DateField": "DateField"
+      },
+      "slots": [
+        "labelIcon"
+      ]
+    }
+  },
+  "date-picker": {
+    "symbol": "DatePicker",
+    "category": "forms",
+    "sizing": "fill",
+    "props": {
+      "value": {
+        "type": "string",
+        "required": false
+      },
+      "defaultValue": {
+        "type": "string",
+        "required": false
+      },
+      "defaultOpen": {
+        "type": "boolean",
+        "required": false
+      },
+      "open": {
+        "type": "boolean",
+        "required": false
+      },
+      "range": {
+        "type": "boolean",
+        "required": false
+      },
+      "onEndValueChange": {
+        "type": "(value: string) => void",
+        "required": false
+      },
+      "onRangeChange": {
+        "type": "(range: CalendarRange) => void",
+        "required": false
+      },
+      "calendarLayout": {
+        "type": "'overlay' | 'contained'",
+        "required": false
+      },
+      "portal": {
+        "type": "boolean",
+        "required": false
+      },
+      "portalContainer": {
+        "type": "HTMLElement | null",
+        "required": false
+      },
+      "year": {
+        "type": "number",
+        "required": false
+      },
+      "month": {
+        "type": "number",
+        "required": false
+      },
+      "min": {
+        "type": "string",
+        "required": false
+      },
+      "max": {
+        "type": "string",
+        "required": false
+      },
+      "locale": {
+        "type": "string",
+        "required": false
+      },
+      "firstWeekday": {
+        "type": "number",
+        "required": false
+      },
+      "onValueChange": {
+        "type": "(value: string) => void",
+        "required": false
+      },
+      "onOpenChange": {
+        "type": "(open: boolean) => void",
+        "required": false
+      },
+      "keepOpenOnPointerDownWithin": {
+        "type": "HTMLElement | null",
+        "required": false
+      }
+    },
+    "defaults": {
+      "defaultValue": "''",
+      "range": "false",
+      "defaultOpen": "false",
+      "calendarLayout": "'overlay'"
+    },
+    "dependencies": [
+      "FloatingLayer",
+      "DateField",
+      "Calendar",
+      "CalendarModel"
+    ],
+    "example": "<DatePicker label=\"Due date\" />",
+    "composition": {
+      "guidance": "Use the integrated calendar. Keep popup hosts inside active dialogs.",
+      "related": [],
+      "imports": {
+        "DatePicker": "DatePicker"
+      },
+      "slots": []
+    }
+  },
+  "divider": {
+    "symbol": "Divider",
+    "category": "display",
+    "sizing": "fill",
+    "props": {
+      "orientation": {
+        "type": "\"horizontal\" | \"vertical\"",
+        "required": false
+      },
+      "weight": {
+        "type": "\"thin\" | \"thick\"",
+        "required": false
+      },
+      "length": {
+        "type": "number | string",
+        "required": false
+      },
+      "symbol": {
+        "type": "\"arrow\" | \"slash\" | \"dot\"",
+        "required": false
+      }
+    },
+    "defaults": {
+      "orientation": "\"horizontal\"",
+      "weight": "\"thick\"",
+      "length": "240"
+    },
+    "dependencies": [
+      "LucideIconBase"
+    ],
+    "example": "<Divider />",
+    "composition": {
+      "guidance": "Let a single layer own separation and surrounding space.",
+      "related": [],
+      "imports": {
+        "Divider": "Divider"
+      },
+      "slots": []
+    }
+  },
+  "drawer": {
+    "symbol": "Drawer",
+    "category": "overlays",
+    "sizing": "constrained",
+    "props": {
+      "title": {
+        "type": "ReactNode",
+        "required": true
+      },
+      "footer": {
+        "type": "ReactNode",
+        "required": false
+      },
+      "open": {
+        "type": "boolean",
+        "required": false
+      },
+      "showHeader": {
+        "type": "boolean",
+        "required": false
+      },
+      "closable": {
+        "type": "boolean",
+        "required": false
+      },
+      "onClose": {
+        "type": "() => void",
+        "required": false
+      }
+    },
+    "defaults": {
+      "open": "true",
+      "showHeader": "true",
+      "closable": "true"
+    },
+    "dependencies": [
+      "ButtonGroup",
+      "Button",
+      "ZeroneLabels",
+      "CloseButton",
+      "SkeletonContent"
+    ],
+    "example": "<Drawer title=\"Filters\">Filters</Drawer>",
+    "composition": {
+      "guidance": "Use for supplementary panels. Keep workspace navigation in Sidebar.",
+      "related": [],
+      "imports": {
+        "Drawer": "Drawer"
+      },
+      "slots": [
+        "title",
+        "footer"
+      ]
+    }
+  },
+  "dropdown": {
+    "symbol": "Dropdown",
+    "category": "forms",
+    "sizing": "fill",
+    "props": {
+      "label": {
+        "type": "string",
+        "required": true
+      },
+      "labelIcon": {
+        "type": "ReactNode",
+        "required": false
+      },
+      "triggerLabel": {
+        "type": "string",
+        "required": false
+      },
+      "options": {
+        "type": "DropdownOption[]",
+        "required": true
+      },
+      "value": {
+        "type": "string",
+        "required": false
+      },
+      "defaultValue": {
+        "type": "string",
+        "required": false
+      },
+      "defaultOpen": {
+        "type": "boolean",
+        "required": false
+      },
+      "open": {
+        "type": "boolean",
+        "required": false
+      },
+      "placeholder": {
+        "type": "string",
+        "required": false
+      },
+      "disabled": {
+        "type": "boolean",
+        "required": false
+      },
+      "required": {
+        "type": "boolean",
+        "required": false
+      },
+      "size": {
+        "type": "\"small\" | \"medium\" | \"large\"",
+        "required": false
+      },
+      "helperText": {
+        "type": "string",
+        "required": false
+      },
+      "status": {
+        "type": "\"default\" | \"error\" | \"success\"",
+        "required": false
+      },
+      "clearable": {
+        "type": "boolean",
+        "required": false
+      },
+      "toggleSelection": {
+        "type": "boolean",
+        "required": false
+      },
+      "startIcon": {
+        "type": "ReactNode",
+        "required": false
+      },
+      "fieldContent": {
+        "type": "ReactNode",
+        "required": false
+      },
+      "inverse": {
+        "type": "boolean",
+        "required": false
+      },
+      "outline": {
+        "type": "boolean",
+        "required": false
+      },
+      "menuHeader": {
+        "type": "ReactNode",
+        "required": false
+      },
+      "headerType": {
+        "type": "\"search\" | \"action\" | \"checkbox\"",
+        "required": false
+      },
+      "scrollable": {
+        "type": "boolean",
+        "required": false
+      },
+      "display": {
+        "type": "\"combined\" | \"field\" | \"list\"",
+        "required": false
+      },
+      "portal": {
+        "type": "boolean",
+        "required": false
+      },
+      "portalContainer": {
+        "type": "HTMLElement | null",
+        "required": false
+      },
+      "menuMinWidth": {
+        "type": "number",
+        "required": false
+      },
+      "portalAlign": {
+        "type": "\"start\" | \"center\"",
+        "required": false
+      },
+      "searchable": {
+        "type": "boolean",
+        "required": false
+      },
+      "searchPlaceholder": {
+        "type": "string",
+        "required": false
+      },
+      "renderOptionIcon": {
+        "type": "(option: DropdownOption) => ReactNode",
+        "required": false
+      },
+      "onValueChange": {
+        "type": "(value: string) => void",
+        "required": false
+      },
+      "onOpenChange": {
+        "type": "(open: boolean) => void",
+        "required": false
+      }
+    },
+    "defaults": {
+      "defaultOpen": "false",
+      "disabled": "false",
+      "required": "false",
+      "size": "\"medium\"",
+      "status": "\"default\"",
+      "clearable": "false",
+      "toggleSelection": "false",
+      "scrollable": "true",
+      "display": "\"combined\"",
+      "portalAlign": "\"start\"",
+      "inverse": "false",
+      "outline": "false",
+      "searchable": "false"
+    },
+    "dependencies": [
+      "ZeroneLabels",
+      "FloatingLayer",
+      "Label",
+      "Icon",
+      "CloseButton",
+      "SelectionControls",
+      "ActionButton",
+      "SearchBar",
+      "Tag",
+      "InlineContent",
+      "LucideIconBase",
+      "EmbeddedSvg"
+    ],
+    "example": "<Dropdown label=\"Team\" options={[{value:\"a\",label:\"First\"},{value:\"b\",label:\"Second\"}]} />",
+    "composition": {
+      "guidance": "Use inverse on muted surfaces. Check scrolling and placement near viewport edges.",
+      "related": [],
+      "imports": {
+        "Dropdown": "Dropdown"
+      },
+      "slots": [
+        "labelIcon",
+        "startIcon",
+        "fieldContent",
+        "menuHeader",
+        "renderOptionIcon"
+      ],
+      "collection": "options"
+    }
+  },
+  "dropzone": {
+    "symbol": "Dropzone",
+    "category": "files",
+    "sizing": "fill",
+    "props": {
+      "zoneType": {
+        "type": "'1' | '2' | '3'",
+        "required": false
+      },
+      "device": {
+        "type": "'desktop' | 'mobile'",
+        "required": false
+      },
+      "subtext": {
+        "type": "string",
+        "required": false
+      },
+      "showAttachments": {
+        "type": "boolean",
+        "required": false
+      },
+      "defaultAttachments": {
+        "type": "Pick<FileAttachmentProps, 'fileName' | 'fileSize' | 'fileIcon'>[]",
+        "required": false
+      },
+      "accept": {
+        "type": "string",
+        "required": false
+      },
+      "multiple": {
+        "type": "boolean",
+        "required": false
+      },
+      "disabled": {
+        "type": "boolean",
+        "required": false
+      },
+      "showAdd": {
+        "type": "boolean",
+        "required": false
+      },
+      "status": {
+        "type": "'default' | 'uploading' | 'error'",
+        "required": false
+      },
+      "progress": {
+        "type": "number",
+        "required": false
+      },
+      "onFilesChange": {
+        "type": "(files: File[]) => void",
+        "required": false
+      }
+    },
+    "defaults": {
+      "zoneType": "'1'",
+      "showAttachments": "true",
+      "defaultAttachments": "[]",
+      "multiple": "true",
+      "disabled": "false",
+      "showAdd": "true",
+      "status": "'default'",
+      "progress": "40"
+    },
+    "dependencies": [
+      "EmbeddedSvg",
+      "Button",
+      "FileAttachment",
+      "ProgressBar",
+      "Icon"
+    ],
+    "example": "<Dropzone />",
+    "composition": {
+      "guidance": "Provide a keyboard alternative to file dragging. Verify accept and size feedback.",
+      "related": [],
+      "imports": {
+        "Dropzone": "Dropzone"
+      },
+      "slots": []
+    }
+  },
+  "export-button": {
+    "symbol": "ExportButton",
+    "category": "actions",
+    "sizing": "hug",
+    "props": {
+      "children": {
+        "type": "ReactNode",
+        "required": false
+      },
+      "fileIcon": {
+        "type": "FileIconType",
+        "required": false
+      },
+      "state": {
+        "type": "'default' | 'hover'",
+        "required": false
+      }
+    },
+    "defaults": {
+      "children": "'Export'",
+      "fileIcon": "'docs'",
+      "state": "'default'"
+    },
+    "dependencies": [
+      "FileIcon"
+    ],
+    "example": "<ExportButton>Export</ExportButton>",
+    "composition": {
+      "guidance": "Connect the export action to real file generation.",
+      "related": [],
+      "imports": {
+        "ExportButton": "ExportButton"
+      },
+      "slots": [
+        "children"
+      ]
+    }
+  },
+  "file-attachment": {
+    "symbol": "FileAttachment",
+    "category": "files",
+    "sizing": "hug",
+    "props": {
+      "type": {
+        "type": "'small' | 'large'",
+        "required": false
+      },
+      "state": {
+        "type": "'default' | 'hover'",
+        "required": false
+      },
+      "fileName": {
+        "type": "string",
+        "required": false
+      },
+      "fileSize": {
+        "type": "string",
+        "required": false
+      },
+      "fileIcon": {
+        "type": "FileIconType",
+        "required": false
+      },
+      "removable": {
+        "type": "boolean",
+        "required": false
+      },
+      "onRemove": {
+        "type": "() => void",
+        "required": false
+      }
+    },
+    "defaults": {
+      "type": "'small'",
+      "state": "'default'",
+      "fileName": "'File-name.png'",
+      "fileSize": "'24 KB'",
+      "fileIcon": "'docs'",
+      "removable": "true"
+    },
+    "dependencies": [
+      "CloseButton",
+      "FileIcon",
+      "Icon"
+    ],
+    "example": "<FileAttachment fileName=\"Report.pdf\" />",
+    "composition": {
+      "guidance": "Connect removal and show the actual file name.",
+      "related": [],
+      "imports": {
+        "FileAttachment": "FileAttachment"
+      },
+      "slots": []
+    }
+  },
+  "icon": {
+    "symbol": "Icon",
+    "category": "display",
+    "sizing": "fixed",
+    "props": {
+      "name": {
+        "type": "keyof typeof standardIcons | keyof typeof artworkIcons",
+        "required": true
+      },
+      "inverse": {
+        "type": "boolean",
+        "required": false
+      },
+      "size": {
+        "type": "number",
+        "required": false
+      },
+      "style": {
+        "type": "CSSProperties",
+        "required": false
+      }
+    },
+    "defaults": {
+      "size": "24",
+      "inverse": "false"
+    },
+    "dependencies": [
+      "EmbeddedSvg",
+      "LucideIconBase"
+    ],
+    "example": "<Icon name=\"dateCalendar\" />",
+    "composition": {
+      "guidance": "Use a built-in alias. Label the enclosing interactive control.",
+      "related": [],
+      "imports": {
+        "Icon": "Icon"
+      },
+      "slots": []
+    }
+  },
+  "indicator": {
+    "symbol": "Indicator",
+    "category": "feedback",
+    "sizing": "hug",
+    "props": {
+      "variant": {
+        "type": "'dot' | 'lines' | 'line' | 'number'",
+        "required": false
+      },
+      "count": {
+        "type": "number",
+        "required": false
+      },
+      "value": {
+        "type": "number",
+        "required": false
+      },
+      "defaultValue": {
+        "type": "number",
+        "required": false
+      },
+      "onValueChange": {
+        "type": "(index: number) => void",
+        "required": false
+      }
+    },
+    "defaults": {
+      "variant": "'dot'",
+      "count": "3",
+      "defaultValue": "0"
+    },
+    "dependencies": [],
+    "example": "<Indicator count={3} />",
+    "composition": {
+      "guidance": "Keep count and selection synchronized with the slides.",
+      "related": [],
+      "imports": {
+        "Indicator": "Indicator"
+      },
+      "slots": []
+    }
+  },
+  "inline-content": {
+    "symbol": "InlineContent",
+    "category": "display",
+    "sizing": "hug",
+    "props": {
+      "as": {
+        "type": "'div' | 'span'",
+        "required": false
+      },
+      "icon": {
+        "type": "ReactNode",
+        "required": false
+      },
+      "label": {
+        "type": "string",
+        "required": false
+      },
+      "children": {
+        "type": "ReactNode",
+        "required": true
+      },
+      "tone": {
+        "type": "'primary' | 'secondary'",
+        "required": false
+      },
+      "size": {
+        "type": "'large' | 'medium' | 'small'",
+        "required": false
+      }
+    },
+    "defaults": {
+      "as": "'div'",
+      "tone": "'primary'",
+      "size": "'large'"
+    },
+    "dependencies": [
+      "Icon"
+    ],
+    "example": "<InlineContent>Details</InlineContent>",
+    "composition": {
+      "guidance": "Use the icon slot and check wrapping with long text.",
+      "related": [],
+      "imports": {
+        "InlineContent": "InlineContent"
+      },
+      "slots": [
+        "icon",
+        "children"
+      ]
+    }
+  },
+  "input-stepper": {
+    "symbol": "InputStepper",
+    "category": "forms",
+    "sizing": "hug",
+    "props": {
+      "inverse": {
+        "type": "boolean",
+        "required": false
+      },
+      "value": {
+        "type": "number",
+        "required": false
+      },
+      "defaultValue": {
+        "type": "number",
+        "required": false
+      },
+      "min": {
+        "type": "number",
+        "required": false
+      },
+      "max": {
+        "type": "number",
+        "required": false
+      },
+      "step": {
+        "type": "number",
+        "required": false
+      },
+      "disabled": {
+        "type": "boolean",
+        "required": false
+      },
+      "label": {
+        "type": "string",
+        "required": false
+      },
+      "inputBackground": {
+        "type": "boolean",
+        "required": false
+      },
+      "showControls": {
+        "type": "boolean",
+        "required": false
+      },
+      "'data-demo-state'": {
+        "type": "string",
+        "required": false
+      },
+      "onValueChange": {
+        "type": "(value: number) => void",
+        "required": false
+      }
+    },
+    "defaults": {
+      "inverse": "false",
+      "defaultValue": "1",
+      "min": "0",
+      "max": "10",
+      "step": "1",
+      "disabled": "false",
+      "label": "'Quantity'",
+      "inputBackground": "true",
+      "showControls": "true"
+    },
+    "dependencies": [
+      "Button",
+      "Icon"
+    ],
+    "example": "<InputStepper min={0} max={10} />",
+    "composition": {
+      "guidance": "Set bounds and step. Verify keyboard and button changes.",
+      "related": [],
+      "imports": {
+        "InputStepper": "InputStepper"
+      },
+      "slots": []
+    }
+  },
+  "label": {
+    "symbol": "Label",
+    "category": "forms",
+    "sizing": "hug",
+    "props": {
+      "htmlFor": {
+        "type": "string",
+        "required": false
+      },
+      "size": {
+        "type": "12 | 14 | 16 | 'small' | 'base'",
+        "required": false
+      },
+      "disabled": {
+        "type": "boolean",
+        "required": false
+      },
+      "required": {
+        "type": "boolean",
+        "required": false
+      },
+      "icon": {
+        "type": "ReactNode",
+        "required": false
+      },
+      "tooltip": {
+        "type": "string | Pick<TooltipProps, 'content' | 'rich' | 'side' | 'open'>",
+        "required": false
+      }
+    },
+    "defaults": {
+      "size": "12",
+      "disabled": "false",
+      "required": "false"
+    },
+    "dependencies": [
+      "ZeroneLabels",
+      "Tooltip",
+      "Icon"
+    ],
+    "example": "<Label htmlFor=\"reference\">Reference</Label>",
+    "composition": {
+      "guidance": "Connect htmlFor to the input id. Avoid duplicating built-in labels.",
+      "related": [],
+      "imports": {
+        "Label": "Label"
+      },
+      "slots": [
+        "icon"
+      ]
+    }
+  },
+  "language-switcher": {
+    "symbol": "LanguageSwitcher",
+    "category": "forms",
+    "sizing": "hug",
+    "props": {
+      "variant": {
+        "type": "'text' | 'icon'",
+        "required": false
+      },
+      "value": {
+        "type": "Language",
+        "required": false
+      },
+      "defaultValue": {
+        "type": "Language",
+        "required": false
+      },
+      "disabled": {
+        "type": "boolean",
+        "required": false
+      },
+      "onValueChange": {
+        "type": "(language: Language) => void",
+        "required": false
+      }
+    },
+    "defaults": {
+      "variant": "'text'",
+      "defaultValue": "'vi'"
+    },
+    "dependencies": [
+      "EmbeddedSvg",
+      "SegmentedControls"
+    ],
+    "example": "<LanguageSwitcher />",
+    "composition": {
+      "guidance": "Connect locale changes to translated content.",
+      "related": [],
+      "imports": {
+        "LanguageSwitcher": "LanguageSwitcher"
+      },
+      "slots": []
+    }
+  },
+  "loading": {
+    "symbol": "Loading",
+    "category": "feedback",
+    "sizing": "hug",
+    "props": {
+      "size": {
+        "type": "'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'xxl'",
+        "required": false
+      },
+      "label": {
+        "type": "string",
+        "required": false
+      },
+      "showLabel": {
+        "type": "boolean",
+        "required": false
+      }
+    },
+    "defaults": {
+      "size": "'xs'",
+      "label": "'Loading ...'",
+      "showLabel": "true"
+    },
+    "dependencies": [],
+    "example": "<Loading label=\"Loading orders\" />",
+    "composition": {
+      "guidance": "Name the operation and avoid repeated announcements.",
+      "related": [],
+      "imports": {
+        "Loading": "Loading"
+      },
+      "slots": []
+    }
+  },
+  "lucide-icon": {
+    "symbol": "LucideIcon",
+    "category": "display",
+    "sizing": "fixed",
+    "props": {
+      "name": {
+        "type": "string",
+        "required": true
+      },
+      "size": {
+        "type": "number",
+        "required": false
+      },
+      "style": {
+        "type": "CSSProperties",
+        "required": false
+      },
+      "originalGeometry": {
+        "type": "boolean",
+        "required": false
+      }
+    },
+    "defaults": {
+      "size": "20"
+    },
+    "dependencies": [
+      "LucideIconBase",
+      "LucideFallback"
+    ],
+    "example": "<LucideIcon name=\"Calendar\" />",
+    "composition": {
+      "guidance": "Use a supported icon name. Label the parent action.",
+      "related": [],
+      "imports": {
+        "LucideIcon": "LucideIcon"
+      },
+      "slots": []
+    }
+  },
+  "modal": {
+    "symbol": "Modal",
+    "category": "overlays",
+    "sizing": "constrained",
+    "props": {
+      "type": {
+        "type": "'default' | 'temporary'",
+        "required": false
+      },
+      "title": {
+        "type": "ReactNode",
+        "required": false
+      },
+      "children": {
+        "type": "ReactNode",
+        "required": false
+      },
+      "footer": {
+        "type": "ReactNode",
+        "required": false
+      },
+      "statusIcon": {
+        "type": "ReactNode",
+        "required": false
+      },
+      "size": {
+        "type": "'small' | 'medium' | 'large' | 'mobile'",
+        "required": false
+      },
+      "open": {
+        "type": "boolean",
+        "required": false
+      },
+      "closable": {
+        "type": "boolean",
+        "required": false
+      },
+      "part": {
+        "type": "'surface' | 'header' | 'footer'",
+        "required": false
+      },
+      "onClose": {
+        "type": "() => void",
+        "required": false
+      }
+    },
+    "defaults": {
+      "type": "'default'",
+      "title": "'Label'",
+      "children": "'Content goes here...'",
+      "size": "'small'",
+      "open": "true",
+      "closable": "true",
+      "part": "'surface'"
+    },
+    "dependencies": [
+      "ButtonGroup",
+      "Button",
+      "ZeroneLabels",
+      "CloseButton"
+    ],
+    "example": "<Modal title=\"Confirm\" footer={<Button>Save</Button>}>Save changes?</Modal>",
+    "composition": {
+      "guidance": "Use the footer slot for actions. Keep a single dialog and backdrop owner.",
+      "related": [
+        "Button"
+      ],
+      "imports": {
+        "Modal": "Modal",
+        "Button": "Button"
+      },
+      "slots": [
+        "title",
+        "children",
+        "footer",
+        "statusIcon"
+      ]
+    }
+  },
+  "page-controls": {
+    "symbol": "PageControls",
+    "category": "navigation",
+    "sizing": "hug",
+    "props": {
+      "count": {
+        "type": "number",
+        "required": false
+      },
+      "value": {
+        "type": "number",
+        "required": false
+      },
+      "defaultValue": {
+        "type": "number",
+        "required": false
+      },
+      "showIndicator": {
+        "type": "boolean",
+        "required": false
+      },
+      "loop": {
+        "type": "boolean",
+        "required": false
+      },
+      "onValueChange": {
+        "type": "(index: number) => void",
+        "required": false
+      }
+    },
+    "defaults": {
+      "count": "3",
+      "defaultValue": "0",
+      "showIndicator": "true",
+      "loop": "true"
+    },
+    "dependencies": [
+      "Button",
+      "Indicator",
+      "Icon"
+    ],
+    "example": "<PageControls count={4} />",
+    "composition": {
+      "guidance": "Synchronize count and index with the visible page.",
+      "related": [],
+      "imports": {
+        "PageControls": "PageControls"
+      },
+      "slots": []
+    }
+  },
+  "pagination": {
+    "symbol": "Pagination",
+    "category": "navigation",
+    "sizing": "hug",
+    "props": {
+      "pageCount": {
+        "type": "number",
+        "required": false
+      },
+      "value": {
+        "type": "number",
+        "required": false
+      },
+      "defaultValue": {
+        "type": "number",
+        "required": false
+      },
+      "compact": {
+        "type": "boolean",
+        "required": false
+      },
+      "responsive": {
+        "type": "boolean",
+        "required": false
+      },
+      "extended": {
+        "type": "boolean",
+        "required": false
+      },
+      "pageSize": {
+        "type": "number",
+        "required": false
+      },
+      "totalCount": {
+        "type": "number",
+        "required": false
+      },
+      "onValueChange": {
+        "type": "(page: number) => void",
+        "required": false
+      },
+      "onPageSizeChange": {
+        "type": "(size: number) => void",
+        "required": false
+      }
+    },
+    "defaults": {
+      "pageCount": "5",
+      "defaultValue": "1",
+      "compact": "false",
+      "responsive": "false",
+      "extended": "false",
+      "pageSize": "10"
+    },
+    "dependencies": [
+      "Icon",
+      "Dropdown"
+    ],
+    "example": "<Pagination pageCount={6} />",
+    "composition": {
+      "guidance": "Reset the page when filters change.",
+      "related": [],
+      "imports": {
+        "Pagination": "Pagination"
+      },
+      "slots": []
+    }
+  },
+  "pin": {
+    "symbol": "PIN",
+    "category": "forms",
+    "sizing": "hug",
+    "props": {
+      "inverse": {
+        "type": "boolean",
+        "required": false
+      },
+      "length": {
+        "type": "1 | 4 | 5 | 6",
+        "required": false
+      },
+      "value": {
+        "type": "string",
+        "required": false
+      },
+      "defaultValue": {
+        "type": "string",
+        "required": false
+      },
+      "helperText": {
+        "type": "string",
+        "required": false
+      },
+      "status": {
+        "type": "'normal' | 'success' | 'error'",
+        "required": false
+      },
+      "secret": {
+        "type": "boolean",
+        "required": false
+      },
+      "revealDelay": {
+        "type": "number",
+        "required": false
+      },
+      "disabled": {
+        "type": "boolean",
+        "required": false
+      },
+      "onValueChange": {
+        "type": "(value: string) => void",
+        "required": false
+      },
+      "onComplete": {
+        "type": "(value: string) => void",
+        "required": false
+      }
+    },
+    "defaults": {
+      "inverse": "false",
+      "length": "4",
+      "defaultValue": "''",
+      "status": "'normal'",
+      "secret": "false",
+      "revealDelay": "1000",
+      "disabled": "false"
+    },
+    "dependencies": [],
+    "example": "<PIN length={6} />",
+    "composition": {
+      "guidance": "Use one PIN component per code. Exercise paste and deletion.",
+      "related": [],
+      "imports": {
+        "PIN": "PIN"
+      },
+      "slots": []
+    }
+  },
+  "progress-bar": {
+    "symbol": "ProgressBar",
+    "category": "feedback",
+    "sizing": "fill",
+    "props": {
+      "value": {
+        "type": "number",
+        "required": false
+      },
+      "max": {
+        "type": "number",
+        "required": false
+      },
+      "indeterminate": {
+        "type": "boolean",
+        "required": false
+      },
+      "status": {
+        "type": "'normal' | 'success' | 'error'",
+        "required": false
+      },
+      "label": {
+        "type": "string",
+        "required": false
+      }
+    },
+    "defaults": {
+      "value": "30",
+      "max": "100",
+      "indeterminate": "false",
+      "status": "'normal'",
+      "label": "'Progress'"
+    },
+    "dependencies": [
+      "ProgressValue"
+    ],
+    "example": "<ProgressBar label=\"Weekly goal\" value={22} max={25} />",
+    "composition": {
+      "guidance": "Check the parent width and pass a matching value and maximum.",
+      "related": [],
+      "imports": {
+        "ProgressBar": "ProgressBar"
+      },
+      "slots": []
+    }
+  },
+  "progress-step": {
+    "symbol": "ProgressStep",
+    "category": "navigation",
+    "sizing": "hug",
+    "props": {
+      "items": {
+        "type": "ProgressStepItem[]",
+        "required": true
+      },
+      "orientation": {
+        "type": "'horizontal' | 'vertical'",
+        "required": false
+      },
+      "value": {
+        "type": "number",
+        "required": false
+      },
+      "defaultValue": {
+        "type": "number",
+        "required": false
+      },
+      "gap": {
+        "type": "number",
+        "required": false
+      },
+      "position": {
+        "type": "'start' | 'middle' | 'end'",
+        "required": false
+      }
+    },
+    "defaults": {
+      "orientation": "'horizontal'",
+      "defaultValue": "-1",
+      "gap": "0"
+    },
+    "dependencies": [
+      "Icon"
+    ],
+    "example": "<ProgressStep items={[{label:\"Start\"},{label:\"Finish\"}]} />",
+    "composition": {
+      "guidance": "Provide ordered steps. Check narrow screens and long labels.",
+      "related": [],
+      "imports": {
+        "ProgressStep": "ProgressStep"
+      },
+      "slots": [],
+      "collection": "items"
+    }
+  },
+  "progress-upload": {
+    "symbol": "ProgressUpload",
+    "category": "files",
+    "sizing": "fill",
+    "props": {
+      "value": {
+        "type": "number",
+        "required": false
+      },
+      "label": {
+        "type": "string",
+        "required": false
+      },
+      "subtext": {
+        "type": "string",
+        "required": false
+      },
+      "showValue": {
+        "type": "boolean",
+        "required": false
+      },
+      "status": {
+        "type": "'loading' | 'determinate' | 'success' | 'error'",
+        "required": false
+      },
+      "cancelable": {
+        "type": "boolean",
+        "required": false
+      },
+      "retryable": {
+        "type": "boolean",
+        "required": false
+      },
+      "onCancel": {
+        "type": "() => void",
+        "required": false
+      },
+      "onRetry": {
+        "type": "() => void",
+        "required": false
+      }
+    },
+    "defaults": {
+      "value": "40",
+      "showValue": "true",
+      "status": "'loading'",
+      "cancelable": "false",
+      "retryable": "true"
+    },
+    "dependencies": [
+      "ProgressBar",
+      "ProgressValue",
+      "CloseButton",
+      "Icon"
+    ],
+    "example": "<ProgressUpload label=\"Report.pdf\" value={40} />",
+    "composition": {
+      "guidance": "Bind progress to upload state and connect cancellation.",
+      "related": [],
+      "imports": {
+        "ProgressUpload": "ProgressUpload"
+      },
+      "slots": []
+    }
+  },
+  "search-bar": {
+    "symbol": "SearchBar",
+    "category": "forms",
+    "sizing": "fill",
+    "props": {
+      "clearable": {
+        "type": "boolean",
+        "required": false
+      },
+      "inverse": {
+        "type": "boolean",
+        "required": false
+      },
+      "status": {
+        "type": "'default' | 'success' | 'error'",
+        "required": false
+      },
+      "onValueChange": {
+        "type": "(value: string) => void",
+        "required": false
+      },
+      "onSearch": {
+        "type": "(value: string) => void",
+        "required": false
+      }
+    },
+    "defaults": {
+      "clearable": "true",
+      "inverse": "false",
+      "status": "'default'"
+    },
+    "dependencies": [
+      "ZeroneLabels",
+      "ClearTextControl",
+      "CloseButton",
+      "Icon"
+    ],
+    "example": "<SearchBar aria-label=\"Find orders\" />",
+    "composition": {
+      "guidance": "Connect filtering and reset stale results on clear.",
+      "related": [],
+      "imports": {
+        "SearchBar": "SearchBar"
+      },
+      "slots": []
+    }
+  },
+  "segmented-controls": {
+    "symbol": "SegmentedControls",
+    "category": "forms",
+    "sizing": "hug",
+    "props": {
+      "items": {
+        "type": "SegmentOption[]",
+        "required": true
+      },
+      "disabled": {
+        "type": "boolean",
+        "required": false
+      },
+      "shape": {
+        "type": "'rounded' | 'pill'",
+        "required": false
+      },
+      "value": {
+        "type": "string",
+        "required": false
+      },
+      "defaultValue": {
+        "type": "string",
+        "required": false
+      },
+      "onValueChange": {
+        "type": "(value: string) => void",
+        "required": false
+      }
+    },
+    "defaults": {
+      "disabled": "false",
+      "shape": "'rounded'"
+    },
+    "dependencies": [],
+    "example": "<SegmentedControls items={[{value:\"a\",label:\"First\"},{value:\"b\",label:\"Second\"}]} />",
+    "composition": {
+      "guidance": "Use items for mutually exclusive views. Keep values unique.",
+      "related": [],
+      "imports": {
+        "SegmentedControls": "SegmentedControls"
+      },
+      "slots": [],
+      "collection": "items"
+    }
+  },
+  "selection-controls": {
+    "symbol": "SelectionControls",
+    "category": "forms",
+    "sizing": "fixed",
+    "props": {
+      "type": {
+        "type": "'radio' | 'checkbox' | 'toggle'",
+        "required": false
+      },
+      "label": {
+        "type": "ReactNode",
+        "required": false
+      },
+      "size": {
+        "type": "'small' | 'base'",
+        "required": false
+      },
+      "labelTone": {
+        "type": "'primary' | 'secondary'",
+        "required": false
+      },
+      "reverse": {
+        "type": "boolean",
+        "required": false
+      },
+      "inverse": {
+        "type": "boolean",
+        "required": false
+      },
+      "onCheckedChange": {
+        "type": "(checked: boolean) => void",
+        "required": false
+      }
+    },
+    "defaults": {
+      "type": "'radio'",
+      "size": "'base'",
+      "labelTone": "'primary'",
+      "reverse": "false",
+      "inverse": "false"
+    },
+    "dependencies": [
+      "GroupChecks"
+    ],
+    "example": "<SelectionGroup legend=\"Delivery\" name=\"delivery\"><SelectionControls value=\"a\" label=\"Standard\" /><SelectionControls value=\"b\" label=\"Express\" /></SelectionGroup>",
+    "composition": {
+      "guidance": "Use one fieldset per question. Give radios distinct values and one name.",
+      "related": [
+        "SelectionGroup"
+      ],
+      "imports": {
+        "SelectionControls": "SelectionControls",
+        "SelectionGroup": "SelectionControls"
+      },
+      "slots": [
+        "label"
+      ],
+      "group": {
+        "parent": "SelectionGroup",
+        "direct": true,
+        "gap": "--space-gap-12",
+        "options": [
+          "legend",
+          "name",
+          "direction"
+        ]
+      }
+    }
+  },
+  "sidebar": {
+    "symbol": "Sidebar",
+    "category": "navigation",
+    "sizing": "constrained",
+    "props": {
+      "theme": {
+        "type": "SidebarTheme",
+        "required": false
+      },
+      "onThemeChange": {
+        "type": "(theme: SidebarTheme) => void",
+        "required": false
+      },
+      "groups": {
+        "type": "SidebarGroup[]",
+        "required": true
+      },
+      "logo": {
+        "type": "ReactNode",
+        "required": false
+      },
+      "showHeader": {
+        "type": "boolean",
+        "required": false
+      },
+      "showFooter": {
+        "type": "boolean",
+        "required": false
+      },
+      "footer": {
+        "type": "ReactNode",
+        "required": false
+      },
+      "expandItems": {
+        "type": "boolean",
+        "required": false
+      },
+      "itemOnly": {
+        "type": "boolean",
+        "required": false
+      },
+      "collapsed": {
+        "type": "boolean",
+        "required": false
+      },
+      "defaultCollapsed": {
+        "type": "boolean",
+        "required": false
+      },
+      "value": {
+        "type": "string",
+        "required": false
+      },
+      "defaultValue": {
+        "type": "string",
+        "required": false
+      },
+      "onValueChange": {
+        "type": "(value: string) => void",
+        "required": false
+      },
+      "onCollapsedChange": {
+        "type": "(collapsed: boolean) => void",
+        "required": false
+      },
+      "onExpandedChange": {
+        "type": "(values: string[]) => void",
+        "required": false
+      }
+    },
+    "defaults": {
+      "showHeader": "true",
+      "showFooter": "false",
+      "expandItems": "false",
+      "itemOnly": "false",
+      "defaultCollapsed": "false"
+    },
+    "dependencies": [
+      "ZeroneLabels",
+      "Dropdown",
+      "Tooltip",
+      "SmallHeader",
+      "Divider",
+      "Badge",
+      "Button",
+      "User",
+      "Icon",
+      "ThemeSwitcher",
+      "BrandLogo",
+      "FloatingLayer"
+    ],
+    "example": "<Sidebar groups={[{items:[{label:\"Home\",value:\"home\"}]}]} />",
+    "composition": {
+      "guidance": "Use groups directly at every breakpoint. Check the rail and footer widths.",
+      "related": [],
+      "imports": {
+        "Sidebar": "Sidebar"
+      },
+      "slots": [
+        "logo",
+        "footer"
+      ],
+      "collection": "groups"
+    }
+  },
+  "skeleton-loading": {
+    "symbol": "SkeletonLoading",
+    "category": "feedback",
+    "sizing": "hug",
+    "props": {
+      "variant": {
+        "type": "'content' | 'paragraph' | 'button' | 'image' | 'avatar'",
+        "required": false
+      },
+      "width": {
+        "type": "number | string",
+        "required": false
+      },
+      "height": {
+        "type": "number | string",
+        "required": false
+      },
+      "lines": {
+        "type": "number",
+        "required": false
+      },
+      "lastLineWidth": {
+        "type": "number | string",
+        "required": false
+      },
+      "animate": {
+        "type": "boolean",
+        "required": false
+      }
+    },
+    "defaults": {
+      "variant": "'content'",
+      "lines": "3",
+      "lastLineWidth": "'calc(100% - 7.5rem)'",
+      "animate": "true"
+    },
+    "dependencies": [],
+    "example": "<SkeletonLoading lines={3} />",
+    "composition": {
+      "guidance": "Match the final layout and remove on completion.",
+      "related": [],
+      "imports": {
+        "SkeletonLoading": "SkeletonLoading"
+      },
+      "slots": []
+    }
+  },
+  "slider": {
+    "symbol": "Slider",
+    "category": "forms",
+    "sizing": "fill",
+    "props": {
+      "variant": {
+        "type": "'continuous' | 'range' | 'discrete'",
+        "required": false
+      },
+      "appearance": {
+        "type": "'classic' | 'inline'",
+        "required": false
+      },
+      "ticks": {
+        "type": "boolean",
+        "required": false
+      },
+      "min": {
+        "type": "number",
+        "required": false
+      },
+      "max": {
+        "type": "number",
+        "required": false
+      },
+      "step": {
+        "type": "number",
+        "required": false
+      },
+      "value": {
+        "type": "number | [number, number]",
+        "required": false
+      },
+      "defaultValue": {
+        "type": "number | [number, number]",
+        "required": false
+      },
+      "size": {
+        "type": "20 | 24",
+        "required": false
+      },
+      "disabled": {
+        "type": "boolean",
+        "required": false
+      },
+      "showValue": {
+        "type": "boolean",
+        "required": false
+      },
+      "onValueChange": {
+        "type": "(value: number | [number, number]) => void",
+        "required": false
+      }
+    },
+    "defaults": {
+      "variant": "'continuous'",
+      "appearance": "'classic'",
+      "min": "0",
+      "max": "100",
+      "step": "1",
+      "size": "sliderDefaults.handleSize",
+      "disabled": "false",
+      "showValue": "false"
+    },
+    "dependencies": [
+      "Tooltip"
+    ],
+    "example": "<Slider min={0} max={100} />",
+    "composition": {
+      "guidance": "Provide accessible labels and bounds. Test arrow keys.",
+      "related": [],
+      "imports": {
+        "Slider": "Slider"
+      },
+      "slots": []
+    }
+  },
+  "small-header": {
+    "symbol": "SmallHeader",
+    "category": "display",
+    "sizing": "fill",
+    "props": {
+      "label": {
+        "type": "ReactNode",
+        "required": false
+      },
+      "action": {
+        "type": "ReactNode",
+        "required": false
+      },
+      "uppercase": {
+        "type": "boolean",
+        "required": false
+      },
+      "secondary": {
+        "type": "boolean",
+        "required": false
+      },
+      "onAction": {
+        "type": "() => void",
+        "required": false
+      }
+    },
+    "defaults": {
+      "label": "'Header'",
+      "uppercase": "false",
+      "secondary": "false"
+    },
+    "dependencies": [
+      "ActionButton"
+    ],
+    "example": "<SmallHeader label=\"Recent orders\" />",
+    "composition": {
+      "guidance": "Use the action slot for a secondary action.",
+      "related": [],
+      "imports": {
+        "SmallHeader": "SmallHeader"
+      },
+      "slots": [
+        "label",
+        "action"
+      ]
+    }
+  },
+  "star-rating": {
+    "symbol": "StarRating",
+    "category": "forms",
+    "sizing": "hug",
+    "props": {
+      "count": {
+        "type": "number",
+        "required": false
+      },
+      "value": {
+        "type": "number",
+        "required": false
+      },
+      "defaultValue": {
+        "type": "number",
+        "required": false
+      },
+      "allowHalf": {
+        "type": "boolean",
+        "required": false
+      },
+      "readOnly": {
+        "type": "boolean",
+        "required": false
+      },
+      "disabled": {
+        "type": "boolean",
+        "required": false
+      },
+      "onValueChange": {
+        "type": "(value: number) => void",
+        "required": false
+      }
+    },
+    "defaults": {
+      "count": "5",
+      "defaultValue": "4",
+      "allowHalf": "true",
+      "readOnly": "false",
+      "disabled": "false"
+    },
+    "dependencies": [
+      "SAssets",
+      "ComponentState"
+    ],
+    "example": "<StarRating value={4} readOnly />",
+    "composition": {
+      "guidance": "Use readOnly for display. Expose a meaningful rating label.",
+      "related": [],
+      "imports": {
+        "StarRating": "StarRating"
+      },
+      "slots": []
+    }
+  },
+  "tab": {
+    "symbol": "Tab",
+    "category": "navigation",
+    "sizing": "hug",
+    "props": {
+      "items": {
+        "type": "TabItem[]",
+        "required": true
+      },
+      "size": {
+        "type": "28 | 32 | 40",
+        "required": false
+      },
+      "disabled": {
+        "type": "boolean",
+        "required": false
+      },
+      "variant": {
+        "type": "'contained' | 'underline' | 'browser'",
+        "required": false
+      },
+      "value": {
+        "type": "string",
+        "required": false
+      },
+      "defaultValue": {
+        "type": "string",
+        "required": false
+      },
+      "onValueChange": {
+        "type": "(value: string) => void",
+        "required": false
+      }
+    },
+    "defaults": {
+      "disabled": "false",
+      "variant": "'contained'"
+    },
+    "dependencies": [
+      "CloseButton"
+    ],
+    "example": "<Tab items={[{value:\"a\",label:\"First\"},{value:\"b\",label:\"Second\"}]} />",
+    "composition": {
+      "guidance": "Use one items array. Synchronize the active panel with its value.",
+      "related": [],
+      "imports": {
+        "Tab": "Tab"
+      },
+      "slots": [],
+      "collection": "items"
+    }
+  },
+  "table": {
+    "symbol": "Table",
+    "category": "display",
+    "sizing": "fill",
+    "props": {
+      "minTableWidth": {
+        "type": "number | string",
+        "required": false
+      },
+      "columns": {
+        "type": "TableColumn[]",
+        "required": true
+      },
+      "rows": {
+        "type": "TableRow[]",
+        "required": true
+      },
+      "selectable": {
+        "type": "boolean",
+        "required": false
+      },
+      "selected": {
+        "type": "string[]",
+        "required": false
+      },
+      "defaultSelected": {
+        "type": "string[]",
+        "required": false
+      },
+      "onSelectionChange": {
+        "type": "(ids: string[]) => void",
+        "required": false
+      },
+      "caption": {
+        "type": "string",
+        "required": false
+      },
+      "showHeader": {
+        "type": "boolean",
+        "required": false
+      }
+    },
+    "defaults": {
+      "selectable": "true",
+      "defaultSelected": "[]",
+      "showHeader": "true"
+    },
+    "dependencies": [
+      "ZeroneLabels",
+      "SelectionControls",
+      "TableCell"
+    ],
+    "example": "<Table columns={[{key:\"name\",title:\"Name\"}]} rows={[]} />",
+    "composition": {
+      "guidance": "Use columns and rows. Confine scrolling to the table on narrow screens.",
+      "related": [],
+      "imports": {
+        "Table": "Table"
+      },
+      "slots": [],
+      "collection": "columns"
+    }
+  },
+  "table-cell": {
+    "symbol": "TableCell",
+    "category": "display",
+    "sizing": "hug",
+    "props": {
+      "kind": {
+        "type": "'header' | 'content' | 'support'",
+        "required": false
+      },
+      "type": {
+        "type": "string",
+        "required": false
+      },
+      "text": {
+        "type": "string",
+        "required": false
+      },
+      "description": {
+        "type": "string",
+        "required": false
+      },
+      "showText": {
+        "type": "boolean",
+        "required": false
+      },
+      "startIcon": {
+        "type": "ReactNode",
+        "required": false
+      },
+      "endIcon": {
+        "type": "ReactNode",
+        "required": false
+      },
+      "imageSrc": {
+        "type": "string",
+        "required": false
+      }
+    },
+    "defaults": {
+      "kind": "'content'",
+      "type": "'text'",
+      "description": "'Description'",
+      "showText": "true",
+      "imageSrc": "imagePlaceholder"
+    },
+    "dependencies": [
+      "ActionButton",
+      "Avatar",
+      "Icon",
+      "SelectionControls",
+      "SkeletonLoading",
+      "Tag",
+      "TextInput"
+    ],
+    "example": "<TableCell text=\"Order\" />",
+    "composition": {
+      "guidance": "Prefer the table column renderer. Keep status styles consistent.",
+      "related": [],
+      "imports": {
+        "TableCell": "TableCell"
+      },
+      "slots": [
+        "startIcon",
+        "endIcon"
+      ]
+    }
+  },
+  "tag": {
+    "symbol": "Tag",
+    "category": "display",
+    "sizing": "hug",
+    "props": {
+      "pill": {
+        "type": "boolean",
+        "required": false
+      },
+      "inverse": {
+        "type": "boolean",
+        "required": false
+      },
+      "removable": {
+        "type": "boolean",
+        "required": false
+      },
+      "selected": {
+        "type": "boolean",
+        "required": false
+      },
+      "defaultSelected": {
+        "type": "boolean",
+        "required": false
+      },
+      "selectable": {
+        "type": "boolean",
+        "required": false
+      },
+      "tone": {
+        "type": "'normal' | 'positive' | 'negative' | 'warning' | 'info' | 'inprogress'",
+        "required": false
+      },
+      "startIcon": {
+        "type": "ReactNode",
+        "required": false
+      },
+      "endIcon": {
+        "type": "ReactNode",
+        "required": false
+      },
+      "image": {
+        "type": "string | boolean",
+        "required": false
+      },
+      "onRemove": {
+        "type": "() => void",
+        "required": false
+      },
+      "onSelectedChange": {
+        "type": "(selected: boolean) => void",
+        "required": false
+      }
+    },
+    "defaults": {
+      "pill": "false",
+      "inverse": "false",
+      "removable": "false",
+      "defaultSelected": "false",
+      "selectable": "false"
+    },
+    "dependencies": [
+      "CloseButton",
+      "Avatar",
+      "ComponentState"
+    ],
+    "example": "<Tag>Pending</Tag>",
+    "composition": {
+      "guidance": "Use the same shape for statuses in a set.",
+      "related": [],
+      "imports": {
+        "Tag": "Tag"
+      },
+      "slots": [
+        "startIcon",
+        "endIcon"
+      ]
+    }
+  },
+  "text-area": {
+    "symbol": "TextArea",
+    "category": "forms",
+    "sizing": "fill",
+    "props": {
+      "inverse": {
+        "type": "boolean",
+        "required": false
+      },
+      "outline": {
+        "type": "boolean",
+        "required": false
+      },
+      "label": {
+        "type": "string",
+        "required": false
+      },
+      "labelIcon": {
+        "type": "ReactNode",
+        "required": false
+      },
+      "helperText": {
+        "type": "string",
+        "required": false
+      },
+      "status": {
+        "type": "'default' | 'error'",
+        "required": false
+      },
+      "resize": {
+        "type": "'none' | 'vertical' | 'both'",
+        "required": false
+      },
+      "clearable": {
+        "type": "boolean",
+        "required": false
+      },
+      "onClear": {
+        "type": "() => void",
+        "required": false
+      }
+    },
+    "defaults": {
+      "inverse": "false",
+      "outline": "false",
+      "label": "'Label'",
+      "status": "'default'",
+      "resize": "'vertical'",
+      "clearable": "true"
+    },
+    "dependencies": [
+      "ZeroneLabels",
+      "ClearTextControl",
+      "CloseButton",
+      "Label"
+    ],
+    "example": "<TextArea label=\"Notes\" />",
+    "composition": {
+      "guidance": "Use built-in labeling and helper slots. Check focus and error states.",
+      "related": [],
+      "imports": {
+        "TextArea": "TextArea"
+      },
+      "slots": [
+        "labelIcon"
+      ]
+    }
+  },
+  "text-input": {
+    "symbol": "TextInput",
+    "category": "forms",
+    "sizing": "fill",
+    "props": {
+      "label": {
+        "type": "string",
+        "required": false
+      },
+      "labelIcon": {
+        "type": "ReactNode",
+        "required": false
+      },
+      "labelTooltip": {
+        "type": "LabelProps['tooltip']",
+        "required": false
+      },
+      "helperText": {
+        "type": "string",
+        "required": false
+      },
+      "status": {
+        "type": "'default' | 'error' | 'success'",
+        "required": false
+      },
+      "controlSize": {
+        "type": "'small' | 'medium' | 'large'",
+        "required": false
+      },
+      "startIcon": {
+        "type": "ReactNode",
+        "required": false
+      },
+      "endIcon": {
+        "type": "ReactNode",
+        "required": false
+      },
+      "inverse": {
+        "type": "boolean",
+        "required": false
+      },
+      "outline": {
+        "type": "boolean",
+        "required": false
+      },
+      "showPasswordToggle": {
+        "type": "boolean",
+        "required": false
+      },
+      "clearable": {
+        "type": "boolean",
+        "required": false
+      },
+      "onClear": {
+        "type": "() => void",
+        "required": false
+      }
+    },
+    "defaults": {
+      "status": "'default'",
+      "controlSize": "'medium'",
+      "clearable": "true",
+      "inverse": "false",
+      "outline": "false",
+      "showPasswordToggle": "false"
+    },
+    "dependencies": [
+      "LucideIcon",
+      "ZeroneLabels",
+      "ClearTextControl",
+      "CloseButton",
+      "Icon",
+      "Label"
+    ],
+    "example": "<TextInput label=\"Name\" />",
+    "composition": {
+      "guidance": "Use built-in control styling. Check for a second focus ring. Supply a label, aria-label or aria-labelledby.",
+      "related": [],
+      "imports": {
+        "TextInput": "TextInput"
+      },
+      "slots": [
+        "labelIcon",
+        "startIcon",
+        "endIcon"
+      ]
+    }
+  },
+  "theme-switcher": {
+    "symbol": "ThemeSwitcher",
+    "category": "forms",
+    "sizing": "hug",
+    "props": {
+      "compact": {
+        "type": "boolean",
+        "required": false
+      },
+      "inverse": {
+        "type": "boolean",
+        "required": false
+      },
+      "value": {
+        "type": "ThemeMode",
+        "required": false
+      },
+      "defaultValue": {
+        "type": "ThemeMode",
+        "required": false
+      },
+      "disabled": {
+        "type": "boolean",
+        "required": false
+      },
+      "onValueChange": {
+        "type": "(mode: ThemeMode) => void",
+        "required": false
+      }
+    },
+    "defaults": {
+      "compact": "false",
+      "inverse": "false",
+      "defaultValue": "'light'"
+    },
+    "dependencies": [
+      "ZeroneLabels",
+      "EmbeddedSvg",
+      "SegmentedControls"
+    ],
+    "example": "<ThemeSwitcher />",
+    "composition": {
+      "guidance": "Bind to the actual theme and use compact mode on a collapsed rail.",
+      "related": [],
+      "imports": {
+        "ThemeSwitcher": "ThemeSwitcher"
+      },
+      "slots": []
+    }
+  },
+  "toast": {
+    "symbol": "Toast",
+    "category": "feedback",
+    "sizing": "constrained",
+    "props": {
+      "variant": {
+        "type": "'default' | 'small'",
+        "required": false
+      },
+      "message": {
+        "type": "ReactNode",
+        "required": false
+      },
+      "tone": {
+        "type": "'normal' | 'info' | 'warning' | 'error' | 'success'",
+        "required": false
+      },
+      "action": {
+        "type": "ReactNode",
+        "required": false
+      },
+      "icon": {
+        "type": "ReactNode",
+        "required": false
+      },
+      "iconStatus": {
+        "type": "'info' | 'warning' | 'error' | 'success'",
+        "required": false
+      },
+      "divider": {
+        "type": "boolean",
+        "required": false
+      },
+      "closable": {
+        "type": "boolean",
+        "required": false
+      },
+      "onAction": {
+        "type": "() => void",
+        "required": false
+      },
+      "onClose": {
+        "type": "() => void",
+        "required": false
+      }
+    },
+    "defaults": {
+      "variant": "'default'",
+      "message": "'Message here'",
+      "tone": "'normal'",
+      "divider": "Boolean(action)",
+      "closable": "true"
+    },
+    "dependencies": [
+      "ZeroneLabels",
+      "CloseButton",
+      "ActionButton",
+      "Divider",
+      "Icon"
+    ],
+    "example": "<Toast message=\"Saved\" />",
+    "composition": {
+      "guidance": "Announce feedback once and provide enough time to read it.",
+      "related": [],
+      "imports": {
+        "Toast": "Toast"
+      },
+      "slots": [
+        "message",
+        "action",
+        "icon"
+      ]
+    }
+  },
+  "tooltip": {
+    "symbol": "Tooltip",
+    "category": "feedback",
+    "sizing": "constrained",
+    "props": {
+      "content": {
+        "type": "ReactNode",
+        "required": false
+      },
+      "rich": {
+        "type": "boolean",
+        "required": false
+      },
+      "side": {
+        "type": "'left' | 'right' | 'top' | 'bottom'",
+        "required": false
+      },
+      "closable": {
+        "type": "boolean",
+        "required": false
+      },
+      "onClose": {
+        "type": "() => void",
+        "required": false
+      },
+      "trigger": {
+        "type": "ReactNode",
+        "required": false
+      },
+      "disabled": {
+        "type": "boolean",
+        "required": false
+      },
+      "triggerClassName": {
+        "type": "string",
+        "required": false
+      },
+      "open": {
+        "type": "boolean",
+        "required": false
+      },
+      "defaultOpen": {
+        "type": "boolean",
+        "required": false
+      },
+      "onOpenChange": {
+        "type": "(open: boolean) => void",
+        "required": false
+      }
+    },
+    "defaults": {
+      "content": "'This is tooltip'",
+      "rich": "false",
+      "side": "'left'",
+      "closable": "true",
+      "disabled": "false",
+      "triggerClassName": "''"
+    },
+    "dependencies": [
+      "ZeroneLabels",
+      "CloseButton",
+      "TUAssets",
+      "FloatingLayer"
+    ],
+    "example": "<Tooltip content=\"More information\" trigger={<button>Help</button>} />",
+    "composition": {
+      "guidance": "Use a focusable trigger. Check both keyboard and pointer access.",
+      "related": [],
+      "imports": {
+        "Tooltip": "Tooltip"
+      },
+      "slots": [
+        "content",
+        "trigger"
+      ]
+    }
+  },
+  "tree-select": {
+    "symbol": "TreeSelect",
+    "category": "forms",
+    "sizing": "fill",
+    "props": {
+      "items": {
+        "type": "TreeNode[]",
+        "required": true
+      },
+      "value": {
+        "type": "string[]",
+        "required": false
+      },
+      "defaultValue": {
+        "type": "string[]",
+        "required": false
+      },
+      "expanded": {
+        "type": "string[]",
+        "required": false
+      },
+      "defaultExpanded": {
+        "type": "string[]",
+        "required": false
+      },
+      "checkable": {
+        "type": "boolean",
+        "required": false
+      },
+      "onValueChange": {
+        "type": "(value: string[]) => void",
+        "required": false
+      },
+      "onExpandedChange": {
+        "type": "(expanded: string[]) => void",
+        "required": false
+      }
+    },
+    "defaults": {
+      "defaultValue": "[]",
+      "defaultExpanded": "[]",
+      "checkable": "false"
+    },
+    "dependencies": [
+      "Icon",
+      "SelectionControls"
+    ],
+    "example": "<TreeSelect items={[{value:\"a\",label:\"First\"},{value:\"b\",label:\"Second\"}]} />",
+    "composition": {
+      "guidance": "Use nested items and stable unique values.",
+      "related": [],
+      "imports": {
+        "TreeSelect": "TreeSelect"
+      },
+      "slots": [],
+      "collection": "items"
+    }
+  },
+  "upload": {
+    "symbol": "Upload",
+    "category": "files",
+    "sizing": "hug",
+    "props": {
+      "variant": {
+        "type": "'image' | 'file' | 'dropzone'",
+        "required": false
+      },
+      "subtext": {
+        "type": "string",
+        "required": false
+      },
+      "children": {
+        "type": "ReactNode",
+        "required": false
+      },
+      "accept": {
+        "type": "string",
+        "required": false
+      },
+      "multiple": {
+        "type": "boolean",
+        "required": false
+      },
+      "disabled": {
+        "type": "boolean",
+        "required": false
+      },
+      "defaultImages": {
+        "type": "string[]",
+        "required": false
+      },
+      "showAdd": {
+        "type": "boolean",
+        "required": false
+      },
+      "status": {
+        "type": "'default' | 'uploading' | 'error'",
+        "required": false
+      },
+      "progress": {
+        "type": "number",
+        "required": false
+      },
+      "onFilesChange": {
+        "type": "(files: File[]) => void",
+        "required": false
+      },
+      "onRemove": {
+        "type": "(index: number) => void",
+        "required": false
+      }
+    },
+    "defaults": {
+      "variant": "'image'",
+      "multiple": "true",
+      "disabled": "false",
+      "defaultImages": "[]",
+      "showAdd": "true",
+      "status": "'default'",
+      "progress": "40"
+    },
+    "dependencies": [
+      "Icon",
+      "ProgressBar",
+      "Dropzone"
+    ],
+    "example": "<Upload />",
+    "composition": {
+      "guidance": "Connect file handling and validation. Use Dropzone for a drop surface.",
+      "related": [],
+      "imports": {
+        "Upload": "Upload"
+      },
+      "slots": [
+        "children"
+      ]
+    }
+  },
+  "user": {
+    "symbol": "User",
+    "category": "display",
+    "sizing": "hug",
+    "props": {
+      "name": {
+        "type": "string",
+        "required": false
+      },
+      "description": {
+        "type": "string",
+        "required": false
+      },
+      "descriptionHref": {
+        "type": "string",
+        "required": false
+      },
+      "avatarSrc": {
+        "type": "string",
+        "required": false
+      },
+      "avatarProps": {
+        "type": "Omit<AvatarProps, 'alt'>",
+        "required": false
+      },
+      "icon": {
+        "type": "ReactNode",
+        "required": false
+      },
+      "menu": {
+        "type": "ReactNode",
+        "required": false
+      }
+    },
+    "defaults": {
+      "name": "'User name'"
+    },
+    "dependencies": [
+      "Avatar",
+      "Icon"
+    ],
+    "example": "<User name=\"An Nguyen\" />",
+    "composition": {
+      "guidance": "Use built-in avatar and description slots.",
+      "related": [],
+      "imports": {
+        "User": "User"
+      },
+      "slots": [
+        "icon",
+        "menu"
+      ]
+    }
+  }
+}

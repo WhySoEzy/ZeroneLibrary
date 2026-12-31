@@ -1,0 +1,99 @@
+/* TextArea styles. Load Inter in the consuming app. */
+.zr-text-area {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-gap-4);
+  width: 100%;
+  min-width: 0;
+  color: var(--component-input-text-filled);
+  font: var(--font-weight-regular) var(--font-size-web-component-input-sm)/var(--font-line-height-web-component-input) var(--font-type-body), system-ui, sans-serif;
+  letter-spacing: var(--font-letter-spacing-web-body);
+}
+.zr-text-area-help {
+  margin: 0;
+  font: var(--font-weight-regular) var(--font-size-web-body-sm)/var(--font-line-height-web-body-body-sm) var(--font-type-body), system-ui, sans-serif;
+  letter-spacing: var(--font-letter-spacing-web-body);
+  color: var(--component-input-text-helper);
+}
+.zr-text-area[data-status="error"] .zr-text-area-help {
+  color: var(--component-input-text-error);
+}
+.zr-text-area[data-disabled] :is(textarea,.zr-text-area-help) {
+  color: var(--component-input-text-disable);
+}
+.zr-text-area[data-disabled] textarea::placeholder {
+  color: var(--component-input-text-disable);
+}
+.zr-text-area-control {
+  position: relative;
+  display: flex;
+  width: 100%;
+  border-radius: var(--component-input-radiuscorner-textarea);
+}
+.zr-text-area textarea {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 9.25rem;
+  height: 9.25rem;
+  border: 0;
+  outline: 0;
+  padding: var(--space-inset-8) var(--space-inset-12);
+  color: var(--component-input-text-filled);
+  font: inherit;
+  border-radius: var(--component-input-radiuscorner-textarea);
+  background: var(--component-input-background-default);
+}
+.zr-text-area-control:focus-within {
+  outline: 0.125rem solid var(--component-input-border-focus);
+  outline-offset: -0.125rem;
+}
+.zr-text-area textarea:focus {
+  outline: none;
+  caret-color: var(--bg-surface-pure-black);
+}
+.zr-text-area textarea::placeholder {
+  color: var(--component-input-text-unfill);
+  opacity: 1;
+}
+.zr-text-area[data-filled] .zr-text-area-control:focus-within:has([data-tu-clear]:not(:disabled)) textarea {
+  padding-right: calc(var(--space-inset-12) + var(--number-16px) + var(--space-gap-8));
+}
+.zr-text-area-control > button {
+  position: absolute;
+  top: var(--space-inset-8);
+  right: var(--space-inset-12);
+}
+.zr-text-area-control [data-tu-clear] {
+  visibility: hidden;
+  pointer-events: none;
+}
+.zr-text-area[data-filled] .zr-text-area-control:focus-within [data-tu-clear]:not(:disabled) {
+  visibility: visible;
+  pointer-events: auto;
+}
+.zr-text-area[data-disabled] textarea {
+  background: var(--component-input-background-disable);
+}
+.zr-text-area:not([data-inverse],[data-disabled]) textarea:not(:focus):hover {
+  background: var(--component-input-background-hover);
+}
+.zr-text-area-control > svg {
+  color: var(--component-input-icon-unfill);
+}
+.zr-text-area[data-status="error"] .zr-text-area-control:not(:focus-within) {
+  outline: 0.0625rem solid var(--component-input-border-error);
+  outline-offset: -0.0625rem;
+  box-shadow: none;
+}
+.zr-text-area[data-inverse] textarea {
+  background: var(--component-input-background-inverse-default);
+}
+.zr-text-area[data-inverse][data-disabled] textarea {
+  background: var(--component-input-background-inverse-disable);
+}
+.zr-text-area[data-inverse]:not([data-status="error"],[data-status="success"],[data-disabled]) .zr-text-area-control:not(:focus-within):hover textarea {
+  background: var(--component-input-background-inverse-hover);
+  outline: 0.0625rem solid var(--component-input-border-inverse-hover);
+  outline-offset: 0;
+}

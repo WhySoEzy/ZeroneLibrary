@@ -1,0 +1,154 @@
+/* TextInput styles. Load Inter in the consuming app. */
+.zr-text-input {
+  --text-input-icon-size: 1.25rem;
+  --text-input-icon-color: var(--icon-base-tertiary);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-gap-4);
+  width: 100%;
+  min-width: 0;
+  color: var(--text-base-primary);
+  font: var(--font-weight-regular) var(--font-size-web-component-input-sm)/var(--font-line-height-web-component-input) var(--font-type-body), system-ui, sans-serif;
+  letter-spacing: var(--font-letter-spacing-web-body);
+}
+.zr-text-input[data-size="small"] {
+  --text-input-icon-size: 1rem;
+}
+.zr-text-input[data-filled] {
+  --text-input-icon-color: var(--icon-base-tertiary);
+}
+.zr-text-input-control {
+  display: flex;
+  align-items: center;
+  gap: var(--space-gap-8);
+  padding: var(--space-inset-8) var(--space-inset-12);
+  background: var(--text-input-bg,var(--bg-surface-secondary));
+  color: var(--text-base-primary);
+  border-radius: var(--radius-component-input);
+  box-sizing: border-box;
+  height: 2.5rem;
+  min-height: 2.5rem;
+}
+.zr-text-input-control:focus-within {
+  outline: 0.125rem solid var(--border-brand-primary);
+  outline-offset: 0;
+}
+.zr-text-input-control input {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  border: 0;
+  padding: 0;
+  outline: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-overflow: ellipsis;
+}
+.zr-text-input-control input::placeholder {
+  color: var(--text-base-tertiary);
+  opacity: 1;
+}
+.zr-text-input-control > :not(input) {
+  flex: none;
+}
+.zr-text-input-control > :is(svg,img,.zr-text-input-password-toggle),
+.zr-text-input-password-toggle > :is(svg,img) {
+  width: var(--text-input-icon-size);
+  height: var(--text-input-icon-size);
+  color: var(--text-input-icon-color);
+}
+.zr-text-input-password-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.zr-text-input-password-toggle:focus-visible {
+  outline: 0.125rem solid var(--border-brand-primary);
+  outline-offset: 0.125rem;
+}
+.zr-text-input-password-toggle:disabled {
+  cursor: default;
+}
+.zr-text-input-help {
+  font: var(--font-weight-regular) var(--font-size-web-body-sm)/var(--font-line-height-web-body-body-sm) var(--font-type-body), system-ui, sans-serif;
+  letter-spacing: var(--font-letter-spacing-web-body);
+  margin: 0;
+  color: var(--text-base-secondary);
+}
+.zr-text-input[data-size="small"] .zr-text-input-control {
+  height: 2rem;
+  min-height: 2rem;
+  padding: var(--space-inset-4) var(--space-inset-8);
+}
+.zr-text-input[data-size="large"] .zr-text-input-control {
+  min-height: 3rem;
+  padding: var(--space-inset-12);
+}
+.zr-text-input[data-status="error"] .zr-text-input-help {
+  color: var(--text-status-error-primary);
+}
+.zr-text-input[data-status="success"] .zr-text-input-help {
+  color: var(--text-status-success-primary);
+}
+.zr-text-input[data-disabled] {
+  --text-input-icon-color: var(--icon-status-disable-primary);
+  --text-input-bg: var(--bg-status-disable-primary);
+}
+.zr-text-input[data-disabled][data-password] .zr-text-input-control > :is(svg,img):first-child {
+  color: var(--icon-status-disable-secondary);
+}
+.zr-text-input[data-disabled] :is(.zr-text-input-control,.zr-text-input-help),
+.zr-text-input[data-disabled] input::placeholder {
+  color: var(--text-status-disable-secondary);
+}
+.zr-text-input[data-disabled] input {
+  opacity: 1;
+}
+.zr-text-input[data-status="success"] .zr-text-input-control:not(:focus-within) {
+  box-shadow: inset 0 0 0 0.0625rem var(--border-status-success-primary);
+}
+.zr-text-input-control [data-tu-clear] {
+  display: none;
+}
+.zr-text-input[data-filled] .zr-text-input-control:focus-within [data-tu-clear]:not(:disabled) {
+  display: inline-flex;
+}
+.zr-text-input input:focus {
+  caret-color: var(--bg-surface-pure-black);
+}
+.zr-text-input[data-inverse] {
+  --text-input-bg: var(--bg-surface-primary);
+  --text-input-hover-bg: var(--bg-surface-primary);
+}
+.zr-text-input[data-inverse][data-disabled] {
+  --text-input-bg: var(--bg-surface-primary);
+}
+.zr-text-input[data-inverse]:not([data-disabled],[data-status="error"],[data-status="success"]) .zr-text-input-control:not(:focus-within):hover {
+  outline: 0.0625rem solid var(--border-base-primary);
+  outline-offset: 0;
+}
+.zr-text-input:not([data-outline],[data-disabled]) .zr-text-input-control:not(:focus-within):hover {
+  background: var(--text-input-hover-bg,var(--bg-surface-tertiary));
+}
+.zr-text-input[data-status="error"] .zr-text-input-control:not(:focus-within) {
+  outline: 0.0625rem solid var(--border-status-error-primary);
+  outline-offset: -0.0625rem;
+  box-shadow: none;
+}
+
+.zr-text-input[data-outline] .zr-text-input-control {
+  background: transparent;
+}
+.zr-text-input[data-outline]:not([data-status="error"],[data-status="success"]) .zr-text-input-control:not(:focus-within) {
+  outline: var(--number-1px) solid var(--border-base-primary);
+  outline-offset: calc(-1 * var(--number-1px));
+}
+.zr-text-input[data-outline]:not([data-disabled],[data-status="error"],[data-status="success"]) .zr-text-input-control:not(:focus-within):not(:disabled,[data-disabled]):hover {
+  outline-color: var(--border-base-secondary);
+  outline-offset: 0;
+}

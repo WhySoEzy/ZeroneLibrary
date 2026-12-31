@@ -1,0 +1,142 @@
+{
+  "brand/default-logo.svg": {
+    "hash": "7b9b8aa4e112e2f1dc2f15eb1232fa1d3456ee6a8da2966d03428a857c9855bb",
+    "origin": "Zerone logo",
+    "rightsEvidence": "Original logo designed by the Zerone owner, confirmed by the creator."
+  },
+  "components-s/asset-016.svg": {
+    "hash": "b1bbc1f27dbc1748de9100a51426492151293e3eac1fee819333f09cf032f343",
+    "origin": "Zerone logo",
+    "rightsEvidence": "Original logo designed by the Zerone owner, confirmed by the creator."
+  },
+  "components-s/asset-131.svg": {
+    "hash": "9a02edd74051bcd77dd48a0734c930d1bc3b915c71ba521fa8d73c46c80128b8",
+    "origin": "Zerone native Figma star",
+    "rightsEvidence": "Native Figma STAR shape on the Zerone Star rating master, node 1341:11369."
+  },
+  "components-tu/asset-115.svg": {
+    "hash": "65ea8b8dcb7a713ba1b1ddc7093086cc4f913034ea81aa3e558518cb5bf82841",
+    "origin": "Zerone Tooltip arrow (Figma)",
+    "rightsEvidence": "The Zerone library owner confirmed drawing this triangle directly in the Zerone Figma design file."
+  },
+  "components-tu/image-placeholder.png": {
+    "hash": "9eb58e89f81cc3296111dce672af3fedcf16365a7b1b5795e3b7326a2cb50163",
+    "origin": "Figma image placeholder",
+    "rightsEvidence": "64 x 64 checkerboard from the original Zerone Table Cell export (asset-097.png). Matches the Image fill in both Figma libraries, Tag 356:6201 and Table Cell 3649:1610."
+  },
+  "dropzone/pictures.svg": {
+    "hash": "f23f59b6950a4f0b465dba882c877f92e88da5ed4f02a4d6f6fd5af4b95f6069",
+    "origin": "Original Zerone SVG",
+    "rightsEvidence": "Created directly for Zerone library from geometric SVG primitives. See editions/2.0/public/assets/zerone/dropzone/pictures.svg and LICENSE."
+  },
+  "playground/apple.svg": {
+    "hash": "5b5d4d3e90d75d78b83e94dd1383f8aa010c9f9c25b54bc428182cb3749ae70e",
+    "origin": "Apple social mark from the Zerone Figma design file, as confirmed by the library owner",
+    "rightsEvidence": "https://github.com/devicons/devicon/blob/54cfe13ac10eaa1ef817a343ab0a9437eb3c2e08/icons/apple/apple-original.svg (Devicon v2.17.0, MIT, see THIRD_PARTY_NOTICES.md)"
+  },
+  "playground/github.svg": {
+    "hash": "79705236a10d70ad43bacee147e3b7ede32840b890c8d70437fef92b629af78d",
+    "origin": "GitHub social mark from the Zerone Figma design file, as confirmed by the library owner",
+    "rightsEvidence": "https://github.com/devicons/devicon/blob/54cfe13ac10eaa1ef817a343ab0a9437eb3c2e08/icons/github/github-original.svg (Devicon v2.17.0, MIT, see THIRD_PARTY_NOTICES.md, fill adapted to currentColor)"
+  },
+  "playground/google.svg": {
+    "hash": "b29e76e8d0d1fc9ca838fff081379a948624b5d207b23737decbf76dc8b7a235",
+    "origin": "Google social mark from the Zerone Figma design file, as confirmed by the library owner",
+    "rightsEvidence": "https://github.com/devicons/devicon/blob/54cfe13ac10eaa1ef817a343ab0a9437eb3c2e08/icons/google/google-original.svg (Devicon v2.17.0, MIT, see THIRD_PARTY_NOTICES.md)"
+  },
+  "playground/no-data.svg": {
+    "hash": "843e829a011de17490a8d7286a717db26d9d1dc900967751d2280ad2c38c2b5d",
+    "origin": "Original Zerone SVG",
+    "rightsEvidence": "Created directly for Zerone library from geometric SVG primitives. See editions/2.0/public/assets/zerone/playground/no-data.svg and LICENSE."
+  },
+  "embedded/switchers/moon-dark.svg": {
+    "hash": "a51fd77e928bd76c4a760b0bc786a2120e1fd4da799d9ab89f6cafe036974102",
+    "origin": "Lucide theme artwork",
+    "rightsEvidence": "Creator confirmed Lucide Sun and Moon as the originals. See LUCIDE-LICENSE and https://lucide.dev/icons/moon"
+  },
+  "embedded/switchers/moon-light.svg": {
+    "hash": "ddde6bfdfc5c0d511386a83f56d6e1583a720529538bc261c0c71a78f55b8a3e",
+    "origin": "Lucide theme artwork",
+    "rightsEvidence": "Creator confirmed Lucide Sun and Moon as the originals. See LUCIDE-LICENSE and https://lucide.dev/icons/moon"
+  },
+  "embedded/switchers/sun-dark.svg": {
+    "hash": "bd470d7293fdd3f7dfe3c87c89561cf9ee13165e63abf797ca5519d4cbd591f2",
+    "origin": "Lucide theme artwork",
+    "rightsEvidence": "Creator confirmed Lucide Sun and Moon as the originals. See LUCIDE-LICENSE and https://lucide.dev/icons/sun"
+  },
+  "embedded/switchers/sun-light.svg": {
+    "hash": "7baaff2a3cc10b397daa132910878d83a57392081ee735689518caaadd540cb5",
+    "origin": "Lucide theme artwork",
+    "rightsEvidence": "Creator confirmed Lucide Sun and Moon as the originals. See LUCIDE-LICENSE and https://lucide.dev/icons/sun"
+  },
+  "embedded/brand/default-logo.svg": {
+    "hash": "7b9b8aa4e112e2f1dc2f15eb1232fa1d3456ee6a8da2966d03428a857c9855bb",
+    "origin": "Zerone logo",
+    "rightsEvidence": "Original logo designed by the Zerone owner, confirmed by the creator."
+  },
+  "embedded/components-s/asset-016.svg": {
+    "hash": "b1bbc1f27dbc1748de9100a51426492151293e3eac1fee819333f09cf032f343",
+    "origin": "Zerone logo",
+    "rightsEvidence": "Original logo designed by the Zerone owner, confirmed by the creator."
+  },
+  "embedded/components-s/asset-131.svg": {
+    "hash": "9a02edd74051bcd77dd48a0734c930d1bc3b915c71ba521fa8d73c46c80128b8",
+    "origin": "Zerone native Figma star",
+    "rightsEvidence": "Native Figma STAR shape on the Zerone Star rating master, node 1341:11369."
+  },
+  "embedded/components-tu/asset-115.svg": {
+    "hash": "65ea8b8dcb7a713ba1b1ddc7093086cc4f913034ea81aa3e558518cb5bf82841",
+    "origin": "Zerone Tooltip arrow (Figma)",
+    "rightsEvidence": "The Zerone library owner confirmed drawing this triangle directly in the Zerone Figma design file."
+  },
+  "embedded/flags/gb.svg": {
+    "hash": "42f04826dd7a76e4ecdc9a55fb4a774a26e03a425ca1363628bb1c6f6ea1a87e",
+    "origin": "FlagCDN / GB",
+    "rightsEvidence": "https://flagcdn.com/gb.svg — https://flagpedia.net/download (public domain)."
+  },
+  "embedded/flags/jp.svg": {
+    "hash": "e8e6f6e75bc02eeb35e5904edc13df9b5990da70ac1ff1daa7a9fcc61c709a03",
+    "origin": "FlagCDN / JP",
+    "rightsEvidence": "https://flagcdn.com/jp.svg — https://flagpedia.net/download (public domain)."
+  },
+  "embedded/flags/kr.svg": {
+    "hash": "4e0b6d5fa63e2fc1c3d86fda025a4c2129e52d5fc6551d8355e9385dd2d88f4b",
+    "origin": "FlagCDN / KR",
+    "rightsEvidence": "https://flagcdn.com/kr.svg — https://flagpedia.net/download (public domain)."
+  },
+  "embedded/flags/us.svg": {
+    "hash": "e1792c011daad918fdbd99a21f7f46fd71018ffd052af5a7d7faf9954d593e31",
+    "origin": "FlagCDN / US",
+    "rightsEvidence": "https://flagcdn.com/us.svg — https://flagpedia.net/download (public domain)."
+  },
+  "embedded/flags/vn.svg": {
+    "hash": "bd236e52dc564431ea569bca0a7b81ae8e8663675cb24a7b6da43ff926cc147c",
+    "origin": "FlagCDN / VN",
+    "rightsEvidence": "https://flagcdn.com/vn.svg — https://flagpedia.net/download (public domain)."
+  },
+  "embedded/playground/apple.svg": {
+    "hash": "5b5d4d3e90d75d78b83e94dd1383f8aa010c9f9c25b54bc428182cb3749ae70e",
+    "origin": "Apple social mark from the Zerone Figma design file, as confirmed by the library owner",
+    "rightsEvidence": "https://github.com/devicons/devicon/blob/54cfe13ac10eaa1ef817a343ab0a9437eb3c2e08/icons/apple/apple-original.svg (Devicon v2.17.0, MIT, see THIRD_PARTY_NOTICES.md)"
+  },
+  "embedded/playground/github.svg": {
+    "hash": "79705236a10d70ad43bacee147e3b7ede32840b890c8d70437fef92b629af78d",
+    "origin": "GitHub social mark from the Zerone Figma design file, as confirmed by the library owner",
+    "rightsEvidence": "https://github.com/devicons/devicon/blob/54cfe13ac10eaa1ef817a343ab0a9437eb3c2e08/icons/github/github-original.svg (Devicon v2.17.0, MIT, see THIRD_PARTY_NOTICES.md, fill adapted to currentColor)"
+  },
+  "embedded/playground/google.svg": {
+    "hash": "b29e76e8d0d1fc9ca838fff081379a948624b5d207b23737decbf76dc8b7a235",
+    "origin": "Google social mark from the Zerone Figma design file, as confirmed by the library owner",
+    "rightsEvidence": "https://github.com/devicons/devicon/blob/54cfe13ac10eaa1ef817a343ab0a9437eb3c2e08/icons/google/google-original.svg (Devicon v2.17.0, MIT, see THIRD_PARTY_NOTICES.md)"
+  },
+  "embedded/playground/no-data.svg": {
+    "hash": "843e829a011de17490a8d7286a717db26d9d1dc900967751d2280ad2c38c2b5d",
+    "origin": "Original Zerone SVG",
+    "rightsEvidence": "Created directly for Zerone library from geometric SVG primitives. See editions/2.0/public/assets/zerone/playground/no-data.svg and LICENSE."
+  },
+  "embedded/dropzone/pictures.svg": {
+    "hash": "f23f59b6950a4f0b465dba882c877f92e88da5ed4f02a4d6f6fd5af4b95f6069",
+    "origin": "Original Zerone SVG",
+    "rightsEvidence": "Created directly for Zerone library from geometric SVG primitives. See editions/2.0/public/assets/zerone/dropzone/pictures.svg and LICENSE."
+  }
+}

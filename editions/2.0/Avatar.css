@@ -1,0 +1,122 @@
+/* Avatar styles. Load Inter in the consuming app. */
+.zr-avatar {
+  box-sizing: border-box;
+  display: inline-flex;
+  position: relative;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--avatar-size,2.5rem);
+  height: var(--avatar-size,2.5rem);
+  border: 0.0625rem solid var(--component-avatar-border);
+  border-radius: var(--component-avatar-radiuscorner-circle);
+  background: var(--bg-surface-secondary);
+  color: var(--component-avatar-text);
+  font: var(--font-weight-medium) var(--font-size-web-body-sm)/var(--font-line-height-web-body-body-sm) var(--font-type-body), system-ui, sans-serif;
+  letter-spacing: var(--font-letter-spacing-web-body);
+}
+.zr-avatar * {
+  box-sizing: border-box;
+}
+.zr-avatar[data-shape="square"] {
+  border-radius: var(--component-avatar-radiuscorner-square);
+}
+.zr-avatar[data-content="text"] {
+  background: var(--component-avatar-background-textavatar);
+}
+.zr-avatar[data-content="icon"] {
+  background: var(--component-avatar-background-noavatar);
+  color: var(--component-avatar-icon);
+}
+.zr-avatar[data-size="20"],
+.zr-avatar[data-size="24"] {
+  --avatar-fallback-size: 0.75rem;
+}
+.zr-avatar[data-size="32"] {
+  --avatar-fallback-size: 1rem;
+}
+.zr-avatar[data-size="44"] {
+  --avatar-fallback-size: 1.5rem;
+  font: var(--font-weight-medium) var(--font-size-web-body-lg)/var(--font-line-height-web-body-body-lg) var(--font-type-body), system-ui, sans-serif;
+  letter-spacing: var(--font-letter-spacing-web-body);
+}
+.zr-avatar[data-size="52"],
+.zr-avatar[data-size="64"] {
+  --avatar-fallback-size: 2rem;
+}
+.zr-avatar > span > svg[data-z-icon="avatarFallback"] {
+  width: var(--avatar-fallback-size, 1.25rem);
+  height: var(--avatar-fallback-size, 1.25rem);
+}
+.zr-avatar[data-truncated] {
+  background: var(--component-avatar-background-truncated);
+  font: var(--font-weight-regular) var(--font-size-web-body-sm)/var(--font-line-height-web-body-body-sm) var(--font-type-body), system-ui, sans-serif;
+  letter-spacing: var(--font-letter-spacing-web-body);
+}
+.zr-avatar > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: inherit;
+}
+.zr-avatar[data-shape] > .zr-avatar-status {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: var(--avatar-dot-size,24%);
+  height: var(--avatar-dot-size,24%);
+}
+.zr-avatar[data-shape="circle"][data-size="24"] {
+  --avatar-dot-size: 0.375rem;
+}
+.zr-avatar[data-shape="circle"][data-size="32"] {
+  --avatar-dot-size: 0.5rem;
+}
+.zr-avatar[data-shape="circle"][data-size="40"] {
+  --avatar-dot-size: 0.625rem;
+}
+.zr-avatar[data-shape="circle"][data-size="44"] {
+  --avatar-dot-size: 0.75rem;
+}
+.zr-avatar[data-shape="circle"][data-size="52"] {
+  --avatar-dot-size: 0.875rem;
+}
+.zr-avatar[data-shape="circle"][data-size="64"] {
+  --avatar-dot-size: 1rem;
+}
+.zr-avatar[data-shape="circle"]:not([data-size="20"]) > .zr-avatar-status {
+  border-width: 0;
+  outline: 0.0625rem solid var(--component-badge-border);
+}
+.zr-avatar-group {
+  display: inline-flex;
+  align-items: center;
+  padding-left: 0;
+}
+.zr-avatar-group[data-stacked="true"] > .zr-avatar + .zr-avatar {
+  margin-left: -1rem;
+}
+.zr-avatar-group[data-stacked="false"] {
+  padding-left: 0;
+  gap: 0;
+}
+.zr-avatar-group[data-stacked="false"] > .zr-avatar {
+  margin-left: 0;
+}
+.zr-avatar[data-shape="square"][data-size="52"] {
+  font-size: 1.21875rem;
+  line-height: 1.625rem;
+}
+.zr-avatar[data-size="64"],
+.zr-avatar[data-shape="circle"][data-size="52"] {
+  font: var(--font-weight-medium) var(--font-size-web-heading-h4)/var(--font-line-height-web-heading-h4) var(--font-type-heading), system-ui, sans-serif;
+  letter-spacing: var(--font-letter-spacing-web-heading);
+}
+.zr-avatar[data-truncated]:is([data-size="40"], [data-size="44"], [data-size="52"], [data-size="64"]) {
+  font: var(--font-weight-regular) var(--font-size-web-body-lg)/var(--font-line-height-web-body-body-lg) var(--font-type-body), system-ui, sans-serif;
+  letter-spacing: var(--font-letter-spacing-web-body);
+}
+.zr-avatar-group[data-stacked="true"] > .zr-avatar[data-size="24"] + .zr-avatar[data-size="24"] {
+  margin-left: -0.5rem;
+}

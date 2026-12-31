@@ -1,0 +1,125 @@
+/* Accordion styles. Load Inter in the consuming app. */
+.zr-accordion {
+  margin: 0;
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  box-sizing: border-box;
+  border: 0;
+  box-shadow: inset 0 -0.0625rem var(--component-accordion-divider-default);
+  font-family: var(--font-family), system-ui, sans-serif;
+  font-size: var(--font-size-web-body-md);
+  line-height: var(--font-line-height-web-body-body-md);
+  color: var(--component-accordion-header-default);
+}
+.zr-accordion * {
+  box-sizing: border-box;
+}
+.zr-accordion > summary {
+  width: 100%;
+  margin: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-gap-12);
+  padding: 0 0 var(--space-inset-16);
+  transition: padding-bottom 180ms ease;
+  list-style: none;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+  font: var(--font-weight-semibold) var(--font-size-web-heading-h5)/var(--font-line-height-web-heading-h5) var(--font-type-heading), system-ui, sans-serif;
+  letter-spacing: var(--font-letter-spacing-web-heading);
+}
+.zr-accordion > summary::-webkit-details-marker {
+  display: none;
+}
+.zr-accordion[open] > summary {
+  padding-bottom: var(--space-gap-12);
+}
+.zr-accordion-list[data-expand-hit-area] > .zr-accordion:not([data-readonly]) > summary {
+  position: relative;
+}
+/* Only the empty side gutters participate in the extra hit area. */
+.zr-accordion-list[data-expand-hit-area] > .zr-accordion:not([data-readonly]) > summary::before,
+.zr-accordion-list[data-expand-hit-area] > .zr-accordion:not([data-readonly]) > summary::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  width: var(--space-inset-20);
+}
+.zr-accordion-list[data-expand-hit-area] > .zr-accordion:not([data-readonly]) > summary::before {
+  right: 100%;
+}
+.zr-accordion-list[data-expand-hit-area] > .zr-accordion:not([data-readonly]) > summary::after {
+  left: 100%;
+}
+.zr-accordion-content {
+  padding-bottom: var(--space-inset-16);
+  overflow-wrap: anywhere;
+  color: var(--component-accordion-content-default);
+  font: var(--font-weight-regular) var(--font-size-web-body-md)/var(--font-line-height-web-body-body-md) var(--font-type-body), system-ui, sans-serif;
+  letter-spacing: var(--font-letter-spacing-web-body);
+}
+.zr-accordion::details-content {
+  interpolate-size: allow-keywords;
+  block-size: 0;
+  overflow: clip;
+  transition: block-size 180ms ease,content-visibility 180ms allow-discrete;
+}
+.zr-accordion[open]::details-content {
+  block-size: auto;
+}
+.zr-accordion-icon {
+  color: var(--component-accordion-icon-default);
+  transition: transform 180ms ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.25rem;
+  height: 1.75rem;
+  flex: none;
+}
+.zr-accordion-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-gap-16);
+  width: 100%;
+  min-width: 0;
+}
+.zr-accordion[data-icon="caretDown"][open] > summary > .zr-accordion-icon {
+  transform: rotate(180deg);
+}
+.zr-accordion[data-icon="plus"][open] > summary > .zr-accordion-icon {
+  transform: rotate(45deg);
+}
+.zr-accordion:where(:not([open], [data-readonly]):has(> summary:hover)) {
+  box-shadow: inset 0 -0.0625rem var(--component-accordion-divider-hover);
+}
+.zr-accordion:not([data-readonly]) > summary:hover {
+  color: var(--component-accordion-header-hover);
+}
+.zr-accordion:not([data-readonly]) > summary:hover > .zr-accordion-icon {
+  color: var(--component-accordion-icon-hover);
+}
+.zr-accordion:not([data-readonly]) > summary:hover + .zr-accordion-content {
+  color: var(--component-accordion-content-hover);
+}
+.zr-accordion > summary:focus-visible {
+  outline: 0.125rem solid var(--brand-primary);
+  outline-offset: -0.125rem;
+}
+.zr-accordion[data-readonly] > summary {
+  cursor: default;
+}
+.zr-accordion[data-readonly][open] > summary > .zr-accordion-icon {
+  transform: none;
+}
+
+@media (prefers-reduced-motion:reduce) {
+  .zr-accordion::details-content, .zr-accordion > summary, .zr-accordion-icon {
+    transition: none;
+  }
+}

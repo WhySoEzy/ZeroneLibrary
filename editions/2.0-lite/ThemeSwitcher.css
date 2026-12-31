@@ -1,0 +1,49 @@
+/* ThemeSwitcher styles. Load Inter in the consuming app. */
+.zr-theme-mode-switcher[data-s-segments] {
+  width: 10.25rem;
+  height: auto;
+  padding: var(--space-inset-2);
+  background: var(--bg-surface-secondary);
+  color: var(--text-base-primary);
+  font: var(--font-weight-medium) var(--font-size-web-body-md)/var(--font-line-height-web-body-body-md) var(--font-type-body), system-ui, sans-serif;
+  letter-spacing: var(--font-letter-spacing-web-body);
+}
+.zr-theme-mode-switcher[data-inverse] {
+  background: var(--bg-surface-primary);
+}
+.zr-theme-mode-switcher[data-s-segments] > button {
+  gap: var(--space-gap-4);
+  padding: var(--number-6px) var(--space-inset-8);
+  border-radius: var(--radius-base-pill);
+  color: inherit;
+}
+.zr-theme-mode-switcher[data-s-segments] > button:not(:disabled):hover,
+.zr-theme-mode-switcher[data-s-segments] > button[aria-pressed="true"] {
+  color: inherit;
+}
+.zr-theme-mode-switcher[data-s-segments] > button[aria-pressed="true"] {
+  background: var(--bg-surface-primary);
+}
+.zr-theme-mode-switcher[data-s-segments][data-inverse] > button[aria-pressed="true"] {
+  background: var(--bg-surface-secondary);
+}
+.zr-theme-mode-switcher[data-compact] {
+  width: fit-content;
+}
+.zr-theme-mode-switcher[data-compact] > button {
+  flex: none;
+  padding: var(--number-6px);
+}
+.zr-theme-switcher-icon {
+  display: grid;
+  place-items: center;
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
+  flex: none;
+}
+.zr-theme-switcher-icon > span {
+  width: 1.25rem;
+  height: 1.25rem;
+  background: var(--icon-base-primary);
+  mask: center / contain no-repeat;
+}

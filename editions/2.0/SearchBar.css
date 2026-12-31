@@ -1,0 +1,82 @@
+/* SearchBar styles. Load Inter in the consuming app. */
+.zr-search-bar {
+  --search-background: var(--component-input-background-default);
+  --search-background-hover: var(--component-input-background-hover);
+  --search-background-disabled: var(--component-input-background-disable);
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: var(--space-gap-8);
+  width: 100%;
+  min-width: 0;
+  height: 2.5rem;
+  padding: var(--space-inset-8) var(--space-inset-12);
+  border-radius: var(--component-input-radiuscorner-inputfield);
+  background: var(--search-background);
+  color: var(--component-input-icon-unfill);
+  font: var(--font-weight-regular) var(--font-size-web-component-input-sm)/var(--font-line-height-web-component-input) var(--font-type-body), system-ui, sans-serif;
+  letter-spacing: var(--font-letter-spacing-web-body);
+}
+.zr-search-bar[data-inverse] {
+  --search-background: var(--component-input-background-inverse-default);
+  --search-background-hover: var(--component-input-background-inverse-hover);
+  --search-background-disabled: var(--component-input-background-inverse-disable);
+}
+.zr-search-bar[data-filled] {
+  color: var(--component-input-icon-filled);
+}
+.zr-search-bar input {
+  min-width: 0;
+  width: 100%;
+  flex: 1;
+  border: 0;
+  outline: 0;
+  padding: 0;
+  background: transparent;
+  font: inherit;
+  color: var(--component-input-text-filled);
+  text-overflow: ellipsis;
+}
+.zr-search-bar input::placeholder {
+  color: var(--component-input-text-unfill);
+  opacity: 1;
+}
+.zr-search-bar input::-webkit-search-cancel-button {
+  appearance: none;
+}
+.zr-search-bar[data-disabled] {
+  background: var(--search-background-disabled);
+  color: var(--component-input-icon-disable);
+}
+.zr-search-bar[data-disabled] input,
+.zr-search-bar[data-disabled] input::placeholder {
+  color: var(--component-input-text-disable);
+}
+.zr-search-bar[data-disabled] input {
+  cursor: not-allowed;
+}
+.zr-search-bar:not([data-disabled]):focus-within {
+  outline: 0.125rem solid var(--component-input-border-focus);
+}
+.zr-search-bar:not([data-disabled],:focus-within):not([data-filled]):hover {
+  background: var(--search-background-hover);
+}
+.zr-search-bar[data-inverse]:not([data-disabled],[data-status],:focus-within):not([data-filled]):hover {
+  outline: 0.0625rem solid var(--component-input-border-inverse-hover);
+}
+.zr-search-bar[data-status="success"]:not([data-disabled],:focus-within) {
+  outline: 0.0625rem solid var(--component-input-border-success);
+  outline-offset: -0.0625rem;
+}
+.zr-search-bar[data-status="error"]:not([data-disabled],:focus-within) {
+  outline: 0.0625rem solid var(--component-input-border-error);
+  outline-offset: -0.0625rem;
+}
+.zr-search-bar input:focus {
+  caret-color: var(--bg-surface-pure-black);
+}
+.zr-search-bar > :is(svg, img) {
+  width: 1.25rem;
+  height: 1.25rem;
+  flex-shrink: 0;
+}

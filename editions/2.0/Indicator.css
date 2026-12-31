@@ -1,0 +1,57 @@
+/* Indicator styles. Load Inter in the consuming app. */
+.zr-indicator {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  color: var(--text-base-primary);
+  font: var(--font-weight-regular) var(--font-size-web-body-lg)/var(--font-line-height-web-body-body-lg) var(--font-type-body), system-ui, sans-serif;
+  letter-spacing: var(--font-letter-spacing-web-body);
+}
+.zr-indicator button {
+  font: inherit;
+  color: inherit;
+  box-sizing: border-box;
+  width: 0.75rem;
+  height: 0.75rem;
+  flex: none;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--bg-surface-tertiary);
+  cursor: pointer;
+}
+.zr-indicator button[aria-pressed="true"] {
+  background: var(--bg-brand-primary);
+}
+.zr-indicator button:focus-visible {
+  outline: 0.125rem solid var(--brand-primary);
+  outline-offset: 0.1875rem;
+}
+.zr-indicator[data-i-indicator="lines"] {
+  gap: 0.5rem;
+}
+.zr-indicator[data-i-indicator="lines"] button {
+  width: 2.5rem;
+  height: 0.25rem;
+  background: var(--bg-surface-secondary);
+}
+.zr-indicator[data-i-indicator="line"] {
+  gap: 0;
+  overflow: hidden;
+  border-radius: var(--radius-pill);
+  background: var(--bg-surface-tertiary);
+}
+.zr-indicator[data-i-indicator="line"] button {
+  width: 2.5rem;
+  height: 0.25rem;
+  background: transparent;
+}
+.zr-indicator:is([data-i-indicator="line"],[data-i-indicator="lines"]) button[aria-pressed="true"] {
+  background: var(--bg-brand-primary);
+}
+.zr-indicator[data-i-indicator="number"] {
+  padding: 0.25rem 1rem;
+  border-radius: var(--radius-pill);
+  background: var(--bg-surface-secondary);
+}
